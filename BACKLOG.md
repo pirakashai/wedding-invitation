@@ -2,7 +2,10 @@
 
 Changes agreed but not built yet.
 
-## Bride's name first (Tamil custom)
+## Done
+- Bride's name first (S ♥ P, Shageepana & Pirakash) — 30 Nov 2026
+
+## (Done) Bride's name first (Tamil custom)
 Added 16 Nov 2026.
 - Monogram: "P ♥ S" → "S ♥ P" (opening screen and anywhere else it shows).
 - Names: "Pirakash & Shageepana" → "Shageepana & Pirakash" everywhere:

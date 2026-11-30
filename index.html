@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pirakash & Shageepana · Wedding Invitation</title>
+<title>Shageepana & Pirakash · Wedding Invitation</title>
 <meta name="description" content="With joy we invite you to our wedding · 22 January 2027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 const CONFIG = {
   groom: { en: "Pirakash", full: "Pirakash Thavapirakasam", ta: "" },      // ta: Tamil spelling, e.g. "பிரகாஷ்"
   bride: { en: "Shageepana", full: "Shageepana Pathmanathan", ta: "" },
-  monogram: "P ♥ S",
+  monogram: "S ♥ P",
 
   // Wedding (Sri Lanka time, +05:30)
   date: "2027-01-22",
@@ -31,15 +31,15 @@ const CONFIG = {
   },
 
   timeline: [
-    { time: "9.00 am",  title: "Guests arrive",       note: "Welcome with nadhaswaram" },
+    { time: "8.00 am",  title: "Guests arrive",       note: "Welcome with nadhaswaram" },
     { time: "9.25 am",  title: "Muhurtham",            note: "Thaali kattu within the auspicious time" },
     { time: "10.30 am", title: "Blessings & photos",   note: "Come and bless the couple" },
     { time: "12.00 pm", title: "Wedding lunch",         note: "Traditional virunthu" }
   ],
 
   contacts: [
-    { name: "Pirakash",   phone: "+94 77 650 0674" },
-    { name: "Shageepana", phone: "+94 77 038 0764" }
+    { name: "Shageepana", phone: "+94 77 038 0764" },
+    { name: "Pirakash",   phone: "+94 77 650 0674" }
   ],
 
   // Reply-by date (will come from the portal later). Late replies are still accepted.
@@ -47,7 +47,7 @@ const CONFIG = {
   rsvpByText: "15 December 2026",
 
   // Seconds before the "Next" button fades in on each page
-  nextDelay: 2.5,
+  nextDelay: 1.5,
 
   // Song: put the MP3 in a "music" folder next to this file, e.g. "music/song.mp3". Empty = placeholder.
   music: "music/Oru-Venal-Puzhayil.mp3",
@@ -117,7 +117,14 @@ section::before,section::after{content:"";flex:1 1 0}
 #nav{position:fixed;left:0;right:0;bottom:22px;z-index:55;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}
 #nextBtn{pointer-events:auto;opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease;visibility:hidden}
 #nextBtn.show{opacity:1;transform:none;visibility:visible}
-#nextBtn svg{width:16px;height:16px}
+#nextBtn{border:0;background:none;color:var(--maroon);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 18px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+#nextBtn svg{width:30px;height:30px;animation:bob 1.4s ease-in-out infinite}
+#swipeHint{color:var(--gold)}
+main{perspective:1800px}
+section.turn-out{z-index:5;opacity:1!important;visibility:visible!important;transform-origin:left center;animation:pageTurn .8s cubic-bezier(.45,.05,.35,1) forwards;box-shadow:-20px 0 40px rgba(60,25,10,.25)}
+section.lift-out{z-index:5;opacity:1!important;visibility:visible!important;animation:pageLift .7s ease forwards}
+@keyframes pageTurn{0%{transform:rotateY(0)}100%{transform:rotateY(-105deg);opacity:.2}}
+@keyframes pageLift{0%{transform:none;opacity:1}100%{transform:translateY(-35%);opacity:0}}
 #dots{display:flex;gap:7px}
 #dots i{width:6px;height:6px;border-radius:50%;background:rgba(184,134,47,.35);transition:.4s}
 #dots i.on{background:var(--maroon);width:18px;border-radius:4px}
@@ -243,7 +250,8 @@ textarea{min-height:48px;resize:vertical}
 .namaste-img{width:auto;height:150px;object-fit:contain}
 #gateMono,#gateMono2{display:flex;align-items:center;justify-content:center;gap:.12em}
 #gateMono span,#gateMono2 span{display:inline-block;line-height:1}
-#gateMono span:first-child,#gateMono2 span:first-child{margin-right:.28em}
+#gateMono span:first-child,#gateMono2 span:first-child{margin-right:.14em}
+#gateMono span:last-child,#gateMono2 span:last-child{margin-left:.08em}
 #gateMono .mh,#gateMono2 .mh{font-family:Georgia,serif;font-size:.62em;color:var(--maroon)}
 .thanks-img{width:100%;max-width:340px;border-radius:14px;margin-top:20px}
 
@@ -303,6 +311,7 @@ textarea{min-height:48px;resize:vertical}
       <button class="btn" id="wbChange" type="button">Change my reply</button>
       <button class="btn ghost" id="wbView" type="button">View invitation</button>
     </div>
+    <div class="row" id="wbLinks" style="margin-top:10px"><a class="btn ghost" data-cal target="_blank" rel="noopener">Add to calendar</a><a class="btn ghost" data-map target="_blank" rel="noopener">Get directions</a></div>
     <p class="wb-note" id="wbNote" hidden>Replies have closed. To change anything, please contact us directly.</p>
   </div>
   
@@ -356,7 +365,6 @@ textarea{min-height:48px;resize:vertical}
     <div class="cal reveal d2" id="cal"></div>
     <div class="caps reveal d3">Muhurtham</div>
     <div class="muhur reveal d3" id="muhurText"></div>
-    <div class="row reveal d4"><a class="btn ghost" id="calBtn" target="_blank" rel="noopener">Add to calendar</a></div>
   </section>
 
   <!-- 4. Venue -->
@@ -368,7 +376,6 @@ textarea{min-height:48px;resize:vertical}
     <div class="venue-art reveal d2" id="venueArt" data-art="gopuram"></div>
     <div class="vname reveal d2" id="venueName"></div>
     <p class="reveal d3" style="color:var(--muted);font-style:italic" id="venueArea"></p>
-    <div class="row reveal d4"><a class="btn" id="mapBtn" target="_blank" rel="noopener">Get directions</a></div>
   </section>
 
   <!-- 5. Timeline -->
@@ -428,6 +435,7 @@ textarea{min-height:48px;resize:vertical}
     <div id="rsvpDone">
       <div class="script" id="doneTitle">Thank you</div>
       <p id="doneMsg" style="color:var(--muted);font-style:italic"></p>
+      <div class="row" id="doneLinks"><a class="btn" data-cal target="_blank" rel="noopener">Add to calendar</a><a class="btn ghost" data-map target="_blank" rel="noopener">Get directions</a></div>
       <div class="row"><button class="btn ghost" type="button" id="rEdit">Change my reply</button></div>
     </div>
   </section>
@@ -435,8 +443,9 @@ textarea{min-height:48px;resize:vertical}
   <!-- 8. Contacts -->
   <section id="contact">
     <div class="frame"></div>
-    <div class="caps reveal">Any questions?</div>
-    <h2 class="reveal d1">Contact us</h2>
+    <div class="caps reveal">We're here for you</div>
+    <h2 class="reveal d1" style="font-size:40px">How can we help you be with us?</h2>
+    <p class="reveal d1" style="font-style:italic;color:var(--muted);max-width:320px">Travel, a place to stay, anything at all, just message us.</p>
     <div class="cards" id="cards"></div>
   </section>
 
@@ -456,7 +465,7 @@ textarea{min-height:48px;resize:vertical}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
 </button>
 <div id="nav" hidden>
-  <button class="btn" id="nextBtn" type="button">Next <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button id="nextBtn" type="button" aria-label="Next page"><span id="swipeHint">Swipe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
   <div id="dots"></div>
 </div>
 <button id="backBtn" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
@@ -536,13 +545,13 @@ if (I.thanks){ const i=$("thanksImg"); i.src=I.thanks; i.hidden=false; }
 /* ---------- Text from CONFIG ---------- */
 const monoHtml = C.monogram.split("♥").map(x=>`<span>${x.trim()}</span>`).join('<span class="mh">♥</span>');
 $("gateMono").innerHTML = monoHtml; $("gateMono2").innerHTML = monoHtml;
-$("gateNames").textContent = `${C.groom.en} & ${C.bride.en}`;
+$("gateNames").textContent = `${C.bride.en} & ${C.groom.en}`;
 $("gateDate").textContent = C.dateText;
-$("groomN").textContent = C.groom.en; $("groomF").textContent = C.groom.full; $("groomT").textContent = C.groom.ta;
-$("brideN").textContent = C.bride.en; $("brideF").textContent = C.bride.full; $("brideT").textContent = C.bride.ta;
+$("groomN").textContent = C.bride.en; $("groomF").textContent = C.bride.full; $("groomT").textContent = C.bride.ta;
+$("brideN").textContent = C.groom.en; $("brideF").textContent = C.groom.full; $("brideT").textContent = C.groom.ta;
 $("dateText").textContent = C.dateText; $("muhurText").textContent = C.muhurthamText;
-$("venueName").textContent = C.venue.name; $("venueArea").textContent = C.venue.area; $("mapBtn").href = C.venue.mapUrl;
-$("thanksNames").textContent = `${C.groom.en} & ${C.bride.en}`;
+$("venueName").textContent = C.venue.name; $("venueArea").textContent = C.venue.area;
+$("thanksNames").textContent = `${C.bride.en} & ${C.groom.en}`;
 
 // Personal invitation: ?g=CODE (real site) or #g-CODE (preview)
 let code = "";
@@ -590,8 +599,8 @@ const MAX = (G0 && G0.max) || 10;
 
 // Google Calendar link
 const fmt = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g,"");
-$("calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-  + "&text=" + encodeURIComponent(`Wedding of ${C.groom.en} & ${C.bride.en}`)
+const CAL_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+  + "&text=" + encodeURIComponent(`Wedding of ${C.bride.en} & ${C.groom.en}`)
   + "&dates=" + fmt(C.muhurthamStart) + "/" + fmt(C.muhurthamEnd)
   + "&location=" + encodeURIComponent(`${C.venue.name}, ${C.venue.area}`)
   + "&details=" + encodeURIComponent(`Muhurtham ${C.muhurthamText}`);
@@ -645,17 +654,29 @@ function petals(n){
 }
 
 
+document.querySelectorAll("[data-cal]").forEach(a => a.href = CAL_URL);
+document.querySelectorAll("[data-map]").forEach(a => a.href = C.venue.mapUrl);
+
 /* ---------- Pages: one at a time ---------- */
 const pages = [...document.querySelectorAll("main section")];
 let cur = -1, nextTimer;
 $("dots").innerHTML = pages.map(()=>"<i></i>").join("");
-function go(i){
+function go(i, kind){
   if (i < 0 || i >= pages.length) return;
   clearTimeout(nextTimer);
-  if (cur >= 0) pages[cur].classList.remove("active");
+  if (cur >= 0){
+    const old = pages[cur];
+    old.classList.remove("active");
+    if (i > cur && kind){
+      const cls = kind === "lift" ? "lift-out" : "turn-out";
+      old.classList.add(cls);
+      setTimeout(() => old.classList.remove(cls), 850);
+    }
+  }
   cur = i;
   const p = pages[i];
   p.scrollTop = 0;
+  if (kind){ p.style.transition = "none"; requestAnimationFrame(() => requestAnimationFrame(() => { p.style.transition = ""; })); }
   p.querySelectorAll(".reveal").forEach(el => el.classList.remove("in"));
   p.classList.add("active");
   requestAnimationFrame(() => requestAnimationFrame(() => p.querySelectorAll(".reveal").forEach(el => el.classList.add("in"))));
@@ -664,9 +685,43 @@ function go(i){
   const nb = $("nextBtn"); nb.classList.remove("show");
   const onRsvp = p.id === "rsvp" && $("rsvpDone").style.display !== "block" && $("rsvpClosed").hidden;
   if (i < pages.length - 1 && !onRsvp) nextTimer = setTimeout(() => nb.classList.add("show"), C.nextDelay * 1000);
+  $("swipeHint").hidden = i > 0;
   setArt(p);
 }
-$("nextBtn").onclick = () => { if ($("nextBtn").classList.contains("show")) go(cur + 1); };
+const canNext = () => $("nextBtn").classList.contains("show");
+$("nextBtn").onclick = () => { if (canNext()) go(cur + 1, "turn"); };
+
+/* Swipe: right-to-left or up = next, left-to-right or down = back */
+let tx = 0, ty = 0, tStart = 0, tTarget = null;
+const mainEl = document.querySelector("main");
+mainEl.addEventListener("touchstart", e => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tStart = Date.now(); tTarget = e.target; }, { passive: true });
+mainEl.addEventListener("touchend", e => {
+  if (cur < 0) return;
+  if (tTarget && tTarget.closest("input,textarea,select,form")) return;
+  const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+  if (Date.now() - tStart > 800) return;
+  const p = pages[cur], atTop = p.scrollTop <= 2, atBottom = p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2){
+    if (dx < 0 && canNext()) go(cur + 1, "turn");
+    else if (dx > 0) go(cur - 1);
+  } else if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.2){
+    if (dy < 0 && atBottom && canNext()) go(cur + 1, "lift");
+    else if (dy > 0 && atTop) go(cur - 1);
+  }
+}, { passive: true });
+/* Laptop: mouse wheel and arrow keys */
+let wheelLock = 0;
+mainEl.addEventListener("wheel", e => {
+  if (cur < 0 || Date.now() < wheelLock || Math.abs(e.deltaY) < 25) return;
+  const p = pages[cur], atTop = p.scrollTop <= 2, atBottom = p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
+  if (e.deltaY > 0 && atBottom && canNext()){ wheelLock = Date.now() + 900; go(cur + 1, "lift"); }
+  else if (e.deltaY < 0 && atTop && cur > 0){ wheelLock = Date.now() + 900; go(cur - 1); }
+}, { passive: true });
+document.addEventListener("keydown", e => {
+  if (cur < 0 || e.target.closest("input,textarea,select")) return;
+  if ((e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") && canNext()) go(cur + 1, "turn");
+  if ((e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") && cur > 0) go(cur - 1);
+});
 $("backBtn").onclick = () => go(cur - 1);
 
 /* ---------- Desktop art panel ---------- */
@@ -697,9 +752,7 @@ $("wbChange").onclick = () => { editReply(); openInv("rsvp"); };
 if (CLOSED === null) CLOSED = !!C.rsvpBy && new Date() > new Date(C.rsvpBy + "T23:59:59+05:30");
 $("rsvpBy").textContent = "Kindly reply by " + C.rsvpByText;
 let LAST = null;
-const replyText = d => d.attending === "yes"
-  ? `You're coming · ${d.total} ${d.total===1?"person":"people"} (${d.veg} veg, ${d.nonveg} non-veg)`
-  : "You let us know you can't come";
+const replyText = d => d.attending === "yes" ? "You're blessing us in person 🙏" : "Your blessings reach us from afar 🙏";
 const digitsOf = p => p.replace(/[^\d]/g,"");
 function showClosed(){
   $("rsvpForm").style.display = "none"; $("rsvpDone").style.display = "none"; $("rsvpBy").hidden = true;
@@ -758,18 +811,20 @@ form.addEventListener("submit", async ev => {
 function showDone(d){
   LAST = d;
   form.style.display = "none"; $("rsvpDone").style.display = "block"; $("rsvpBy").hidden = true;
+  $("rsvpIntro").hidden = true;
   $("rEdit").hidden = !!CLOSED;
   $("doneTitle").textContent = d.attending === "yes" ? "See you there" : "Thank you";
+  $("doneLinks").hidden = d.attending !== "yes";
   $("doneMsg").textContent = (d.attending === "yes"
-    ? `We've noted ${d.total} ${d.total===1?"person":"people"} (${d.veg} veg, ${d.nonveg} non-veg). We can't wait to celebrate with you.`
-    : "We'll miss you, and we're grateful for your blessings.")
+    ? "You're blessing us in person 🙏 We can't wait to celebrate with you."
+    : "Your blessings reach us from afar 🙏 Thank you for being with us in spirit.")
     + (API ? "" : " (Preview: replies will reach us once the portal is connected.)");
   if (d.attending === "yes") petals(18);
   if (typeof cur !== "undefined" && pages[cur] && pages[cur].id === "rsvp") $("nextBtn").classList.add("show");
 }
-$("rLater").onclick = e => { e.preventDefault(); go(cur + 1); };
+$("rLater").onclick = e => { e.preventDefault(); go(cur + 1, "turn"); };
 function editReply(){
-  form.style.display = "block"; $("rsvpDone").style.display = "none"; $("rsvpBy").hidden = false;
+  form.style.display = "block"; $("rsvpDone").style.display = "none"; $("rsvpBy").hidden = false; $("rsvpIntro").hidden = false;
   if (LAST){
     form.querySelector(`input[name=att][value=${LAST.attending}]`).checked = true;
     cnt.veg = LAST.veg || 0; cnt.nv = LAST.nonveg || 0; $("veg").textContent = cnt.veg; $("nv").textContent = cnt.nv; showTotal();
@@ -786,10 +841,12 @@ if (PRIOR && (PRIOR.status === "Attending" || PRIOR.status === "Declined")){
 }
 if (CLOSED) showClosed();
 // Welcome back: guest has replied before
+if (!(G0 && LAST)) $("wbLinks").hidden = true;
 if (G0 && LAST){
   $("gateCaps").textContent = "Welcome back";
   $("openBtn").hidden = true; $("wbBox").hidden = false;
   $("wbReply").textContent = replyText(LAST);
+  $("wbLinks").hidden = LAST.attending !== "yes";
   if (CLOSED){ $("wbChange").hidden = true; $("wbNote").hidden = false; }
 }
 })();

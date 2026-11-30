@@ -1,5 +1,5 @@
 /**
- * Wedding portal API — Pirakash & Shageepana
+ * Wedding portal API — Shageepana & Pirakash
  * Paste into the "Wedding Portal DB" sheet: Extensions → Apps Script.
  * Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
  *

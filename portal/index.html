@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Wedding portal · Pirakash & Shageepana</title>
+<title>Wedding portal · Shageepana & Pirakash</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <script src="../config.js"></script>
 <style>
@@ -97,7 +97,7 @@ button.stat{font:inherit;color:inherit}
 <!-- Login -->
 <div class="login" id="loginView">
   <div class="card">
-    <div class="t">P ♥ S</div>
+    <div class="t">S ♥ P</div>
     <p class="sub" style="margin:4px 0 18px">Wedding portal</p>
     <form id="loginForm">
       <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
@@ -111,7 +111,7 @@ button.stat{font:inherit;color:inherit}
 <!-- App -->
 <div id="app" hidden>
   <header><div class="wrap">
-    <div><div class="t">Pirakash & Shageepana</div><div class="s" id="hdrSub">Wedding · 22 January 2027</div></div>
+    <div><div class="t">Shageepana & Pirakash</div><div class="s" id="hdrSub">Wedding · 22 January 2027</div></div>
     <button class="btn sm" id="refreshBtn" type="button" aria-label="Refresh">↻</button>
   </div></header>
   <main class="wrap" id="main"></main>
@@ -208,7 +208,7 @@ function waText(g){
     .replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
 }
 function remText(g){
-  const t = DATA.settings.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Pirakash & Shageepana";
+  const t = DATA.settings.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
   return t.replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
 }
 const remUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(remText(g));
@@ -686,7 +686,7 @@ function renderSettings(){
       <audio id="s_audio" preload="none"></audio>
       <label class="f">Groups (one per line)</label><textarea id="s_groups">${esc(groups().join("\n"))}</textarea>
       <label class="f">WhatsApp message · {name}, {link} and {rsvpBy} fill in automatically</label><textarea id="s_wa" style="min-height:260px">${esc(s.waTemplate)}</textarea>
-      <label class="f">Reminder message · same {name}, {link} and {rsvpBy}</label><textarea id="s_rem" style="min-height:110px">${esc(s.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Pirakash & Shageepana")}</textarea>
+      <label class="f">Reminder message · same {name}, {link} and {rsvpBy}</label><textarea id="s_rem" style="min-height:110px">${esc(s.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash")}</textarea>
       <div class="err" id="sErr"></div>
       <div class="actions"><button class="btn p" id="sSave" type="button">Save settings</button></div>
     </div>
