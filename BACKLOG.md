@@ -80,7 +80,10 @@ Added 1 Dec 2026.
   "Welcome back" no longer running over the temple.
 
 ## Wedding invitation: page turn freezes on iPhone, then jumps to the next page (no smooth turn, no sound)
-Added 1 Dec 2026. Reported on iPhone (opened from WhatsApp). Not fixed yet.
+Added 1 Dec 2026. Reported on iPhone (opened from WhatsApp).
+- Fix applied 1 Dec 2026 to wedding and reception (no scrolling or fade during the turn, perspective inside the
+  animation, back face hidden, sound engine woken on every swipe, iPhone silent switch no longer mutes page sounds).
+  Waiting for confirmation on a real iPhone.
 - What happens: on swipe (sideways or up), the page sits still, then the next page suddenly appears. No turning
   motion and no page sound.
 - Checked in a desktop test browser (Chromium): the turn does run there (the page rotates over 0.8 s), so the
@@ -98,3 +101,9 @@ Added 1 Dec 2026. Reported on iPhone (opened from WhatsApp). Not fixed yet.
      muted the same way). Check with the silent switch off first. If it still fails, resume the audio engine on
      every swipe (Safari can suspend it after the first tap).
 - The reception uses the same method, so check it on the iPhone at the same time and apply the same fix to both.
+
+## (Done) Move between the two invitations without leaving the page
+Added and done 1 Dec 2026. Only for guests invited to both events; nobody else ever sees these links.
+- Wedding: "Open the reception invitation" on the thank-you page, after sending a reply, and on Welcome back.
+- Reception: "Open the wedding invitation" in the same three places.
+- Uses the guest's own link, so their name and reply carry over.

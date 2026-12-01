@@ -117,6 +117,7 @@ a{color:inherit}
 .rc-ico{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold-l);background:#fff;color:var(--gold);align-items:center;justify-content:center;flex:none}
 .rc-ico svg{width:15px;height:15px}
 #rcWb .rc-btn{min-width:220px}
+.rc-xlink{border-color:#a3283a!important;color:#a3283a!important;margin-top:14px}
 .rc-icon{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 4px}
 .rc-icon.sm{width:40px;height:40px;margin:0}
 .rc-wbreply{display:flex;flex-direction:column;align-items:center;margin:0 0 6px;font-style:italic;font-size:19px;text-shadow:0 0 8px #fff}
@@ -152,8 +153,10 @@ main{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden;backgr
 main section{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;opacity:0;visibility:hidden;
   transition:opacity .8s ease,transform .8s ease,visibility 0s linear .8s;transform:translateY(18px)}
 main section.active{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s ease,visibility 0s}
-main section.turn-out{z-index:5;opacity:1!important;visibility:visible!important;transform-origin:left center;animation:rcTurn .8s cubic-bezier(.45,.05,.35,1) forwards;box-shadow:-20px 0 40px rgba(70,50,120,.22)}
-@keyframes rcTurn{0%{transform:rotateY(0)}100%{transform:rotateY(-105deg);opacity:.2}}
+main section{-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity}
+main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:hidden!important;transition:none!important;-webkit-transform-origin:left center;transform-origin:left center;-webkit-animation:rcTurn .8s cubic-bezier(.45,.05,.35,1) forwards;animation:rcTurn .8s cubic-bezier(.45,.05,.35,1) forwards;box-shadow:-20px 0 40px rgba(70,50,120,.22)}
+@-webkit-keyframes rcTurn{0%{-webkit-transform:perspective(1400px) rotateY(0);opacity:1}100%{-webkit-transform:perspective(1400px) rotateY(-95deg);opacity:0}}
+@keyframes rcTurn{0%{transform:perspective(1400px) rotateY(0);opacity:1}100%{transform:perspective(1400px) rotateY(-95deg);opacity:0}}
 .rc-page{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 28px calc(110px + var(--safe-b));z-index:2}
 .rc-page h2{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:46px;line-height:1.1;margin:6px 0 8px}
 .rc-page p{max-width:330px}
@@ -270,6 +273,7 @@ main section.turn-out{z-index:5;opacity:1!important;visibility:visible!important
       <div class="rc-row" style="flex-direction:column;align-items:center">
         <button class="rc-btn" id="rcWbChange" type="button">Change my reply</button>
         <button class="rc-btn ghost" id="rcWbView" type="button">View invitation</button>
+        <a class="rc-btn ghost rc-xlink" data-xlink hidden>Open the wedding invitation</a>
       </div>
       <p class="rc-soft" id="rcWbNote" hidden style="margin-top:10px;font-size:16px">Replies have closed. To change anything, please contact us directly.</p>
       <div class="rc-mini"><img class="rc-icon sm" src="reception/images/icons/time.png" alt=""><div class="rc-minicd"><span><b id="mcD">0</b>days</span><span><b id="mcH">0</b>hours</span><span><b id="mcM">0</b>mins</span></div></div>
@@ -354,6 +358,7 @@ main section.turn-out{z-index:5;opacity:1!important;visibility:visible!important
       <img class="rc-icon" id="rcDoneIco" alt=""><p class="rc-soft" id="rcDoneMsg" style="margin:6px auto 0"></p>
       <div class="rc-row" id="rcDoneLinks"><a class="rc-btn" data-cal target="_blank" rel="noopener">Add to calendar</a><a class="rc-btn ghost" data-map target="_blank" rel="noopener">Get directions</a></div>
       <div class="rc-row"><button class="rc-btn ghost" type="button" id="rcEdit">Change my reply</button></div>
+      <div class="rc-row"><a class="rc-btn ghost rc-xlink" data-xlink hidden>Open the wedding invitation</a></div>
     </div>
   </div></section>
 
@@ -372,6 +377,7 @@ main section.turn-out{z-index:5;opacity:1!important;visibility:visible!important
     <img class="rc-thimg reveal d2" id="rcThImg" alt="" hidden>
     <div class="rc-line reveal d2"></div>
     <div class="rc-names reveal d3" id="rcNames3" style="font-size:40px"></div>
+    <a class="rc-btn ghost rc-xlink reveal d4" data-xlink hidden>Open the wedding invitation</a>
   </div></section>
 </main>
 
@@ -528,7 +534,11 @@ let toastTimer; function toast(msg){ const t = $("rcToast"); t.textContent = msg
 const audio = $("rcAudio"), mb = $("rcMusic");
 if (C.music) audio.src = "music/" + encodeURIComponent(C.music);
 let AC = null, SOUND_ON = true;
-function initAudio(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e){} }
+function initAudio(){
+  // iPhone: let page sounds play even when the silent switch is on (Safari 17+), like the song does
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== "running") AC.resume(); } catch(e){}
+}
 function rustle(t0, dur, gain, f0, f1){
   const n = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
   for (let k = 0; k < n; k++){ const x = k / n; d[k] = (Math.random() * 2 - 1) * Math.pow(1 - x, 1.6) * (0.6 + 0.4 * Math.sin(x * 38)); }
@@ -558,6 +568,7 @@ function chime(t0, freq, gain){
 }
 function pageSound(back){
   if (!SOUND_ON || !AC) return;
+  if (AC.state !== "running") { try { AC.resume(); } catch(e){} }
   try {
     const t = AC.currentTime + 0.02;
     if (back){ breeze(t, 0.5, 0.06, 1400, 600, 0.9); chime(t + 0.05, 1760, 0.025); return; }
@@ -735,6 +746,11 @@ if (PRIOR && (PRIOR.status === "Attending" || PRIOR.status === "Declined")){
   showDone({ attending: PRIOR.status === "Attending" ? "yes" : "no", veg: v, nonveg: n, total: v + n, message: PRIOR.message || "" });
 } else if (!API){ try { const s = JSON.parse(localStorage.getItem("rsvp-r" + code) || "null"); if (s) showDone(s); } catch(e){} }
 if (CLOSED) showClosed();
+// Guests invited to both events: link across to the wedding (never shown to anyone else)
+if (G0 && G0.invitedTo === "Both"){
+  const xw = new URL("./?g=" + encodeURIComponent(code), document.baseURI).href;
+  document.querySelectorAll("[data-xlink]").forEach(a => { a.href = xw; a.hidden = false; });
+}
 if (G0 && LAST){
   $("rcCaps").textContent = "Welcome back"; $("rcCaps").hidden = false;
   $("rcOpen").hidden = true; $("rcWb").hidden = false;
