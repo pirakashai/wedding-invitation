@@ -66,3 +66,15 @@ Added 1 Dec 2026.
   - Quieter than the song, and it plays under it.
   - The music button also mutes the page sound, so a guest who turns music off gets silence.
   - Going back to a previous page: a lighter, shorter sound (or none).
+
+## Opening screen: add the venue, small calendar and map icons, less text over the picture
+Added 1 Dec 2026.
+- Under "Friday, 22 January 2027" add the venue line: "Thalsevana Beach Resort, Kankesanthurai",
+  on the first-time opening screen and on Welcome back.
+- Welcome back: remove the big "Add to calendar" and "Get directions" buttons. Instead:
+  - a small round calendar icon at the end of the date line (opens Add to calendar)
+  - a small round map-pin icon at the end of the venue line (opens Google Maps directions)
+  - icons shown only to guests who are coming; others see the plain lines.
+- Keep "Change my reply" and "View invitation" as they are.
+- Tighten the text block so more of the painting shows: smaller gaps, text kept in the calm middle area,
+  "Welcome back" no longer running over the temple.
