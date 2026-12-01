@@ -108,7 +108,7 @@ a{color:inherit}
 .rc-ring .ph{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#fff 0%,var(--lilac) 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .rc-ring img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%)}
 .rc-ring .mono{font-family:"Great Vibes",cursive;font-size:52px;color:var(--gold)}
-.rc-names{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(40px,11.5vw,52px);line-height:1.05}
+.rc-names{padding:0 .3em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(40px,11.5vw,52px);line-height:1.05}
 .rc-names .amp{display:block;font-size:.6em;line-height:1.2}
 .rc-when{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 4px;font-family:Marcellus,serif;letter-spacing:.12em;font-size:12.5px;text-transform:uppercase}
 .rc-when b{font-weight:400;font-size:38px;line-height:1;padding:0 12px;border-left:1.4px solid var(--ink);border-right:1.4px solid var(--ink);letter-spacing:0}
@@ -132,13 +132,13 @@ a{color:inherit}
 .rc-mini{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
 .rc-minicd{display:flex;gap:12px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .rc-minicd b{display:block;font-weight:400;font-size:22px;color:var(--ink);letter-spacing:0}
-.rc-dear{font-family:"Great Vibes",cursive;font-size:44px;line-height:1.15;margin:4px 0 10px;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff)}
+.rc-dear{padding:0 .3em;font-family:"Great Vibes",cursive;font-size:44px;line-height:1.15;margin:4px 0 10px;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff)}
 .rc-ring.big{width:min(70vw,270px)}
 #rcGate.wb .rc-ring{width:min(30vw,118px);margin:2px 0 8px}
 #rcGate.wb .rc-ring .mono{font-size:34px}
 #rcGate:not(.wb) #rcNames{display:none}
 #rcGate:not(.wb) .rc-ring{margin-bottom:26px}
-#rcGate.wb .rc-names{font-size:clamp(32px,9vw,40px);margin-bottom:8px!important}
+#rcGate.wb .rc-names{padding:0 .3em;font-size:clamp(32px,9vw,40px);margin-bottom:8px!important}
 #rcGate.wb .rc-names .amp{display:inline;font-size:.7em}
 #rcGate.wb .rc-icon{width:52px;height:52px}
 #rcGate.wb .rc-icon.sm{width:34px;height:34px}
@@ -158,7 +158,7 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
 @-webkit-keyframes rcTurn{0%{-webkit-transform:perspective(1400px) rotateY(0);opacity:1}100%{-webkit-transform:perspective(1400px) rotateY(-95deg);opacity:0}}
 @keyframes rcTurn{0%{transform:perspective(1400px) rotateY(0);opacity:1}100%{transform:perspective(1400px) rotateY(-95deg);opacity:0}}
 .rc-page{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 28px calc(110px + var(--safe-b));z-index:2}
-.rc-page h2{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:46px;line-height:1.1;margin:6px 0 8px}
+.rc-page h2{padding:0 .3em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:46px;line-height:1.1;margin:6px 0 8px}
 .rc-page p{max-width:330px}
 .rc-soft{font-style:italic;color:var(--ink-soft);text-shadow:0 0 8px #fff,0 0 14px #fff}
 .rc-line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent);margin:14px auto}
@@ -321,7 +321,6 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
     <img class="rc-vimg reveal d2" id="rcVenueImg" alt="The open-air reception venue" hidden>
     <div class="rc-vname reveal d2" id="rcVname"></div>
     <p class="rc-soft reveal d2" id="rcVarea"></p>
-    <div class="rc-row reveal d3"><a class="rc-btn" data-map target="_blank" rel="noopener">Get directions</a><a class="rc-btn ghost" data-cal target="_blank" rel="noopener">Add to calendar</a></div>
   </div></section>
 
   <!-- 6. Countdown -->
