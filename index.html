@@ -105,6 +105,16 @@ a{color:inherit}
 .medal-wrap{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 #gate h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(22px,6vw,30px);color:var(--maroon);letter-spacing:.06em}
 #gate .sub{color:var(--muted);font-style:italic;margin:6px 0 26px}
+.gline{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-style:italic;margin-top:4px;font-size:18px}
+.gvenue{font-size:16px;margin-bottom:16px}
+.gico{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:rgba(251,244,230,.95);color:var(--maroon);align-items:center;justify-content:center;flex:none}
+.gico svg{width:16px;height:16px}
+.gico[hidden]{display:none}
+#wbBox .row{margin-top:10px!important;flex-direction:column;align-items:center;gap:8px}
+#wbBox .btn{min-width:220px;justify-content:center;padding:11px 22px}
+.wb-reply{margin-top:0!important}
+#gate.has-img h1{font-size:clamp(20px,5.4vw,26px)}
+#gate .for{margin:0 0 4px}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);background:var(--maroon);color:#fff6e3;
   font-family:Marcellus,serif;letter-spacing:.18em;text-transform:uppercase;font-size:13px;padding:13px 26px;border-radius:40px;cursor:pointer;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--maroon)}
@@ -113,7 +123,7 @@ a{color:inherit}
 
 #gate.has-img .medal-wrap{display:none}
 #gate.has-img .thoranam{display:none}
-#gate.has-img::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:62%;transform:translate(-50%,-48%);background:radial-gradient(ellipse at center,rgba(251,244,230,.92) 0%,rgba(251,244,230,.75) 38%,rgba(251,244,230,0) 68%)}
+#gate.has-img::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:72%;transform:translate(-50%,-48%);background:radial-gradient(ellipse at center,rgba(251,244,230,.92) 0%,rgba(251,244,230,.75) 38%,rgba(251,244,230,0) 68%)}
 #gate.has-img .gmono{display:block}
 .gmono{display:none;font-family:"Great Vibes",cursive;font-size:56px;color:var(--maroon);line-height:1;margin-bottom:10px}
 #gate > *{position:relative}
@@ -315,7 +325,8 @@ textarea{min-height:48px;resize:vertical}
   <div class="caps" id="gateCaps">Specially for</div>
   <div class="for" id="gateFor"></div>
   <h1 id="gateNames"></h1>
-  <p class="sub" id="gateDate"></p>
+  <div class="gline"><span id="gateDate"></span><a class="gico" id="gCal" data-cal target="_blank" rel="noopener" aria-label="Add to calendar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div>
+  <div class="gline gvenue"><span id="gateVenue"></span><a class="gico" id="gMap" data-map target="_blank" rel="noopener" aria-label="Get directions" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a></div>
   <button class="btn pulse" id="openBtn" type="button">Open invitation</button>
   <div id="wbBox" hidden>
     <p class="wb-reply" id="wbReply"></p>
@@ -323,7 +334,6 @@ textarea{min-height:48px;resize:vertical}
       <button class="btn" id="wbChange" type="button">Change my reply</button>
       <button class="btn ghost" id="wbView" type="button">View invitation</button>
     </div>
-    <div class="row" id="wbLinks" style="margin-top:10px"><a class="btn ghost" data-cal target="_blank" rel="noopener">Add to calendar</a><a class="btn ghost" data-map target="_blank" rel="noopener">Get directions</a></div>
     <p class="wb-note" id="wbNote" hidden>Replies have closed. To change anything, please contact us directly.</p>
   </div>
   
@@ -558,7 +568,7 @@ if (I.thanks){ const i=$("thanksImg"); i.src=I.thanks; i.hidden=false; }
 const monoHtml = C.monogram.split("♥").map(x=>`<span>${x.trim()}</span>`).join('<span class="mh">♥</span>');
 $("gateMono").innerHTML = monoHtml; $("gateMono2").innerHTML = monoHtml;
 $("gateNames").textContent = `${C.bride.en} & ${C.groom.en}`;
-$("gateDate").textContent = C.dateText;
+$("gateDate").textContent = C.dateText; $("gateVenue").textContent = `${C.venue.name}, ${C.venue.area.split(",")[0]}`;
 $("groomN").textContent = C.bride.en; $("groomF").textContent = C.bride.full; $("groomT").textContent = C.bride.ta;
 $("brideN").textContent = C.groom.en; $("brideF").textContent = C.groom.full; $("brideT").textContent = C.groom.ta;
 $("dateText").textContent = C.dateText; $("muhurText").textContent = C.muhurthamText;
@@ -644,10 +654,32 @@ let tt; function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.
 /* ---------- Music ---------- */
 const audio = $("audio"), mb = $("music");
 if (C.music) audio.src = C.music;
+/* Page-turn sound, made with Web Audio (no file) */
+let AC = null, SOUND_ON = true;
+function initAudio(){ try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e){} }
+function rustle(t0, dur, gain, f0, f1){
+  const n = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+  for (let k = 0; k < n; k++){ const x = k / n; d[k] = (Math.random() * 2 - 1) * Math.pow(1 - x, 1.6) * (0.6 + 0.4 * Math.sin(x * 38)); }
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const bp = AC.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 0.9;
+  bp.frequency.setValueAtTime(f0, t0); bp.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+  const hp = AC.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 350;
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(gain, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(AC.destination); src.start(t0); src.stop(t0 + dur + 0.02);
+}
+function pageSound(back){
+  if (!SOUND_ON || !AC) return;
+  try {
+    const t = AC.currentTime + 0.01;
+    if (back){ rustle(t, 0.18, 0.12, 2600, 1400); return; }
+    rustle(t, 0.32, 0.22, 3200, 900);          // the sweep of the page
+    rustle(t + 0.26, 0.12, 0.14, 1800, 700);   // the soft landing
+  } catch(e){}
+}
 function play(){ if(!C.music) return; audio.play().then(()=>mb.classList.add("playing")).catch(()=>{}); }
 mb.onclick = () => {
   if (!C.music){ toast("Song coming soon"); return; }
-  if (audio.paused) play(); else { audio.pause(); mb.classList.remove("playing"); }
+  if (audio.paused){ play(); SOUND_ON = true; } else { audio.pause(); mb.classList.remove("playing"); SOUND_ON = false; }
 };
 
 /* ---------- Petals ---------- */
@@ -679,6 +711,8 @@ function go(i, kind){
   if (cur >= 0){
     const old = pages[cur];
     old.classList.remove("active");
+    if (i > cur && kind) pageSound(false);
+    else if (i < cur) pageSound(true);
     if (i > cur && kind){
       const cls = kind === "lift" ? "lift-out" : "turn-out";
       old.classList.add(cls);
@@ -717,7 +751,7 @@ mainEl.addEventListener("touchend", e => {
     if (dx < 0 && canNext()) go(cur + 1, "turn");
     else if (dx > 0) go(cur - 1);
   } else if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.2){
-    if (dy < 0 && atBottom && canNext()) go(cur + 1, "lift");
+    if (dy < 0 && atBottom && canNext()) go(cur + 1, "turn");
     else if (dy > 0 && atTop) go(cur - 1);
   }
 }, { passive: true });
@@ -726,7 +760,7 @@ let wheelLock = 0;
 mainEl.addEventListener("wheel", e => {
   if (cur < 0 || Date.now() < wheelLock || Math.abs(e.deltaY) < 25) return;
   const p = pages[cur], atTop = p.scrollTop <= 2, atBottom = p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
-  if (e.deltaY > 0 && atBottom && canNext()){ wheelLock = Date.now() + 900; go(cur + 1, "lift"); }
+  if (e.deltaY > 0 && atBottom && canNext()){ wheelLock = Date.now() + 900; go(cur + 1, "turn"); }
   else if (e.deltaY < 0 && atTop && cur > 0){ wheelLock = Date.now() + 900; go(cur - 1); }
 }, { passive: true });
 document.addEventListener("keydown", e => {
@@ -749,6 +783,7 @@ if (I.gate){ $("artA").style.backgroundImage = `url("${I.gate}")`; $("artA").cla
 
 /* ---------- Open ---------- */
 function openInv(startId){
+  initAudio();
   $("gate").classList.add("hide");
   play(); petals(28);
   $("nav").hidden = false;
@@ -853,12 +888,11 @@ if (PRIOR && (PRIOR.status === "Attending" || PRIOR.status === "Declined")){
 }
 if (CLOSED) showClosed();
 // Welcome back: guest has replied before
-if (!(G0 && LAST)) $("wbLinks").hidden = true;
 if (G0 && LAST){
   $("gateCaps").textContent = "Welcome back";
   $("openBtn").hidden = true; $("wbBox").hidden = false;
   $("wbReply").textContent = replyText(LAST);
-  $("wbLinks").hidden = LAST.attending !== "yes";
+  $("gCal").hidden = $("gMap").hidden = LAST.attending !== "yes";
   if (CLOSED){ $("wbChange").hidden = true; $("wbNote").hidden = false; }
 }
 })();

@@ -9,7 +9,7 @@ const PASSWORD = 'change-me';
 
 const COLS = ['code','name','side','group','invitedTo','max','phone','notes','sentAt',
   'w_status','w_veg','w_nonveg','w_message','w_source','w_at',
-  'r_status','r_veg','r_nonveg','r_message','r_source','r_at','updatedAt','rsvpBy','physical','physicalSentAt','address','lat','lng','locSource'];
+  'r_status','r_veg','r_nonveg','r_message','r_source','r_at','updatedAt','rsvpBy','physical','physicalSentAt','address','lat','lng','locSource','sentBy','cardBy'];
 const REPO = 'pirakashai/wedding-invitation';
 
 function doGet(e) { return handle_(e.parameter || {}); }

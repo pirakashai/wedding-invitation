@@ -117,13 +117,14 @@ button.stat{font:inherit;color:inherit}
   <main class="wrap" id="main"></main>
   <nav class="tabs"><div class="wrap">
     <button data-tab="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-4H4z"/></svg>Overview</button>
-    <button data-tab="Pirakash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Pirakash</button>
-    <button data-tab="Shageepana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Shageepana</button>
+    <button data-tab="guests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.8.2 4.8 2 5.5 5"/></svg>Guests</button>
+    <button data-tab="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg>Cards</button>
     <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.1a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Settings</button>
   </div></nav>
 </div>
 
 <div class="panel" id="panel" hidden><div class="sheet" id="sheet"></div></div>
+<div class="panel" id="dlg" hidden style="align-items:center;z-index:50"><div class="sheet" style="border-radius:16px;max-width:360px;margin:16px" id="dlgBox"></div></div>
 <div id="toast"></div>
 
 <script>
@@ -132,7 +133,9 @@ const API = window.WEDDING_API || "";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let PW = "", DATA = { guests: [], settings: {} };
-const ui = { tab: "overview", event: "w", group: "All", filter: "All", q: "" };
+let WHO = ""; try { WHO = localStorage.getItem("wwho") || ""; } catch(e){}
+let SIDE0 = ""; try { SIDE0 = localStorage.getItem("wside") || ""; } catch(e){}
+const ui = { tab: "overview", side: SIDE0 || WHO || "Shageepana", sub: "physical", event: "w", group: "All", filter: "All", q: "" };
 
 /* ---------- API ---------- */
 async function call(action, extra){
@@ -159,8 +162,67 @@ $("loginForm").onsubmit = async e => {
 };
 async function start(){
   await load();
-  $("loginView").hidden = true; $("app").hidden = false; render();
+  $("loginView").hidden = true; $("app").hidden = false;
+  history.replaceState({ root: 1 }, ""); history.pushState(viewState(), "");
+  render();
+  if (!WHO) askWho();
 }
+/* ---------- Small dialog ---------- */
+function dlg(text, buttons){
+  return new Promise(res => {
+    $("dlgBox").innerHTML = `<p style="font-size:16px;margin:4px 0 14px">${text}</p><div style="display:grid;gap:8px">${buttons.map((b,i) => `<button class="btn ${i===0?"p":""}" data-i="${i}" type="button" style="justify-content:center">${esc(b)}</button>`).join("")}</div>`;
+    $("dlg").hidden = false;
+    $("dlgBox").querySelectorAll("[data-i]").forEach(x => x.onclick = () => { $("dlg").hidden = true; res(+x.dataset.i); });
+  });
+}
+async function askWho(){
+  const i = await dlg("Who is using this phone? Invitations you send are marked with your name, so you don't both send the same one.", ["Shageepana", "Pirakash"]);
+  WHO = i === 0 ? "Shageepana" : "Pirakash";
+  try { localStorage.setItem("wwho", WHO); } catch(e){}
+  if (!SIDE0){ ui.side = WHO; }
+  render();
+}
+
+/* ---------- Back button: every screen is a history step ---------- */
+let IGNORE_POP = false, PANEL_DIRTY = false;
+const viewState = () => ({ tab: ui.tab, side: ui.side, sub: ui.sub });
+function setTabButtons(){ document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === ui.tab)); }
+function navTo(patch){
+  Object.assign(ui, patch);
+  if (patch.side){ try { localStorage.setItem("wside", patch.side); } catch(e){} }
+  history.pushState(viewState(), "");
+  setTabButtons(); render(); scrollTo(0,0);
+}
+function showPanel(){
+  $("panel").hidden = false; document.body.style.overflow = "hidden"; PANEL_DIRTY = false;
+  history.pushState(Object.assign(viewState(), { panel: 1 }), "");
+}
+function hidePanel(fromPop){
+  if ($("panel").hidden) return;
+  $("panel").hidden = true; document.body.style.overflow = ""; PANEL_DIRTY = false;
+  if (!fromPop && history.state && history.state.panel){ IGNORE_POP = true; history.back(); }
+}
+window.addEventListener("popstate", async e => {
+  if (IGNORE_POP){ IGNORE_POP = false; return; }
+  if (!$("dlg").hidden){ $("dlg").hidden = true; }
+  if (!$("panel").hidden){
+    if (PANEL_DIRTY){
+      const i = await dlg("Discard your changes to this guest?", ["Keep editing", "Discard"]);
+      if (i === 0){ history.pushState(Object.assign(viewState(), { panel: 1 }), ""); return; }
+    }
+    hidePanel(true); return;
+  }
+  const st = e.state;
+  if (!st || st.root){
+    if (ui.tab !== "overview"){ ui.tab = "overview"; history.pushState(viewState(), ""); setTabButtons(); render(); return; }
+    const i = await dlg("Leave the wedding portal?", ["Stay", "Leave"]);
+    if (i === 0) history.pushState(viewState(), "");
+    else { IGNORE_POP = true; history.back(); }
+    return;
+  }
+  Object.assign(ui, { tab: st.tab, side: st.side || ui.side, sub: st.sub || ui.sub });
+  setTabButtons(); render();
+});
 async function load(){
   const j = await call("list"); DATA.guests = j.guests; DATA.settings = j.settings;
 }
@@ -222,16 +284,14 @@ const dirUrl = g => g.lat && g.lng ? `https://www.google.com/maps/dir/?api=1&des
 
 /* ---------- Tabs ---------- */
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
-  ui.tab = b.dataset.tab; ui.group = "All"; ui.filter = "All"; ui.q = "";
-  document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
-  render(); scrollTo(0,0);
+  if (ui.tab === b.dataset.tab) return;
+  navTo({ tab: b.dataset.tab, group: "All", filter: "All", q: "" });
 });
 function render(){
   if (ui.tab === "overview") renderOverview();
   else if (ui.tab === "settings") renderSettings();
-  else if (ui.tab === "physical") renderPhysical();
-  else if (ui.tab === "nophone") renderNoPhone();
-  else renderSide(ui.tab);
+  else if (ui.tab === "cards") (ui.sub === "nophone" ? renderNoPhone() : renderPhysical());
+  else renderSide(ui.side);
 }
 function evSeg(){
   return `<div class="seg" id="evSeg"><button data-ev="w" class="${ui.event==="w"?"on":""}">Wedding</button><button data-ev="r" class="${ui.event==="r"?"on":""}">Reception</button></div>`;
@@ -282,21 +342,26 @@ function renderOverview(){
     <p class="sub" style="margin-bottom:8px">Invitations sent but not answered. Tap WhatsApp to send a gentle reminder.</p>
     <div class="list" id="pendList"></div>`;
   bindSeg();
-  $("physCard").onclick = () => { ui.tab = "physical"; render(); scrollTo(0,0); };
-  $("noPhCard").onclick = () => { ui.tab = "nophone"; render(); scrollTo(0,0); };
+  $("physCard").onclick = () => navTo({ tab: "cards", sub: "physical" });
+  $("noPhCard").onclick = () => navTo({ tab: "cards", sub: "nophone" });
   const pend = DATA.guests.filter(g => status(g, ev).k === "pending");
   $("pendList").innerHTML = pend.length ? pend.map(rowHtml).join("") : `<div class="empty">No one is waiting. 🎉</div>`;
   bindRows($("pendList"));
 }
 
 /* ---------- Side view ---------- */
+const SIDE_TABS = ["Shageepana","Pirakash","Shared","All"];
+function sideSeg(){
+  const n = s => s === "All" ? DATA.guests.length : DATA.guests.filter(g => g.side === s).length;
+  return `<div class="seg" id="sideSeg" style="margin-top:14px;display:flex;width:100%">${SIDE_TABS.map(s => `<button data-side="${s}" class="${ui.side===s?"on":""}" style="flex:1;padding:8px 4px">${s}<span class="sub" style="display:block;font-size:11px">${n(s)}</span></button>`).join("")}</div>`;
+}
 function renderSide(side){
-  const base = DATA.guests.filter(g => sideMatch(g, side));
+  const base = side === "All" ? DATA.guests.slice() : DATA.guests.filter(g => g.side === side);
   const gl = ["All"].concat(groups());
   const counts = {}; base.forEach(g => counts[g.group] = (counts[g.group]||0) + 1);
   const filters = [["All","All"],["unsent","Not sent"],["pending","No reply"],["yes","Coming"],["no","Not coming"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"]];
-  $("main").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">${evSeg()}
+  $("main").innerHTML = sideSeg() + `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">${evSeg()}
       <button class="btn p sm" id="addBtn" type="button">+ Add guest</button></div>
     <div class="toolbar"><input type="text" id="q" placeholder="Search name or number" value="${esc(ui.q)}"></div>
     <div class="chips" id="gChips">${gl.map(x => `<button class="chip ${ui.group===x?"on":""}" data-g="${esc(x)}">${esc(x)}<i>${x==="All"?base.length:(counts[x]||0)}</i></button>`).join("")}</div>
@@ -304,7 +369,8 @@ function renderSide(side){
     <div class="sub" id="cnt" style="margin:2px 0 8px"></div>
     <div class="list" id="gList"></div>`;
   bindSeg();
-  $("addBtn").onclick = () => openEditor({ side, group: ui.group !== "All" ? ui.group : (groups()[0]||""), invitedTo: ui.event === "r" ? "Reception" : "Wedding", max: num(DATA.settings.defaultMax) || 2 });
+  document.querySelectorAll("#sideSeg button").forEach(b => b.onclick = () => { if (ui.side !== b.dataset.side) navTo({ side: b.dataset.side, group: "All", filter: "All", q: "" }); });
+  $("addBtn").onclick = () => openEditor({ side: side === "All" ? (WHO || "Shageepana") : side, group: ui.group !== "All" ? ui.group : (groups()[0]||""), invitedTo: ui.event === "r" ? "Reception" : "Wedding", max: num(DATA.settings.defaultMax) || 2 });
   $("q").oninput = e => { ui.q = e.target.value; drawList(base); };
   document.querySelectorAll("#gChips .chip").forEach(b => b.onclick = () => { ui.group = b.dataset.g; renderSide(side); });
   document.querySelectorAll("#fChips .chip").forEach(b => b.onclick = () => { ui.filter = b.dataset.f; renderSide(side); });
@@ -323,7 +389,8 @@ function drawList(base){
 function rowHtml(g){
   const s = status(g), ev = ui.event;
   const meals = (s.k === "yes" ? `${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg` : `${esc(g.group)} · up to ${num(g.max)||1}${g.side==="Shared"?" · Shared":""}`)
-    + (needsCard(g) ? (g.physicalSentAt ? " · card given" : " · card") : "");
+    + (needsCard(g) ? (g.physicalSentAt ? " · card given" : " · card") : "")
+    + (g.sentAt && g.sentBy ? ` · sent by ${esc(g.sentBy)}` : "");
   const canSend = g.phone && invited(g, ev) && (s.k === "unsent" || s.k === "pending");
   return `<div class="row" data-code="${esc(g.code)}"><div class="n"><b>${esc(g.name)}</b><small>${meals}</small>${chToggle(g)}</div>
     ${canSend ? (s.k === "pending"
@@ -352,33 +419,50 @@ function bindRows(root){
 }
 function remindMenu(g){
   $("sheet").innerHTML = `<div class="top"><b>${esc(g.name)}</b><button class="btn sm" id="rmX" type="button">Cancel</button></div>
-    <p class="sub">Sent ${g.sentAt ? new Date(g.sentAt).toLocaleDateString() : ""} to ${esc(fmtPhone(g.phone))}. No reply yet.</p>
+    <p class="sub">Sent ${g.sentAt ? new Date(g.sentAt).toLocaleDateString() : ""}${g.sentBy ? " by " + esc(g.sentBy) : ""} to ${esc(fmtPhone(g.phone))}. No reply yet.</p>
     <div style="display:grid;gap:10px;margin-top:14px">
       <a class="btn wa" id="rmSend" href="${esc(remUrl(g))}" target="_blank" rel="noopener" style="justify-content:center">Send reminder on WhatsApp</a>
       <button class="btn" id="rmUnsend" type="button" style="justify-content:center">Mark as not sent</button>
       <p class="sub">Use "Mark as not sent" if the invitation went to a wrong number. The Send button comes back.</p>
     </div>`;
-  $("panel").hidden = false; document.body.style.overflow = "hidden";
-  const close = () => { $("panel").hidden = true; document.body.style.overflow = ""; };
+  showPanel();
+  const close = () => hidePanel();
   $("rmX").onclick = close; $("panel").onclick = e => { if (e.target === $("panel")) close(); };
   $("rmSend").onclick = () => setTimeout(close, 300);
   $("rmUnsend").onclick = () => { close(); markUnsent(g.code); };
 }
+function replySummary(g){
+  const parts = [];
+  ["w","r"].forEach(ev => {
+    const st = g[ev+"_status"], name = ev === "w" ? "Wedding" : "Reception";
+    if (st === "Attending") parts.push(`${name}: coming · ${num(g[ev+"_veg"]) + num(g[ev+"_nonveg"])} people`);
+    if (st === "Declined") parts.push(`${name}: not coming`);
+  });
+  return parts.join(", ");
+}
 async function markUnsent(code){
   const g = DATA.guests.find(x => x.code === code); if (!g) return;
-  g.sentAt = ""; render();
-  try { const j = await call("save", { guest: { code, sentAt: "" } }); Object.assign(g, j.guest); toast("Marked as not sent"); } catch(e){ toast(e.message); }
+  const sum = replySummary(g);
+  if (sum){
+    const i = await dlg(`This also clears ${esc(g.name)}'s reply (${esc(sum)}). Continue?`, ["Clear reply and mark not sent", "Cancel"]);
+    if (i !== 0) return;
+  }
+  const patch = { code, sentAt: "", sentBy: "" };
+  ["w","r"].forEach(ev => { if (invited(g, ev)) Object.assign(patch, { [ev+"_status"]: "Pending", [ev+"_veg"]: 0, [ev+"_nonveg"]: 0, [ev+"_message"]: "", [ev+"_source"]: "", [ev+"_at"]: "" }); });
+  Object.assign(g, patch); render();
+  try { const j = await call("save", { guest: patch }); Object.assign(g, j.guest); toast("Marked as not sent"); } catch(e){ toast(e.message); }
 }
 async function markSent(code){
   const g = DATA.guests.find(x => x.code === code); if (!g || g.sentAt) return;
-  g.sentAt = new Date().toISOString(); setTimeout(render, 400);
-  try { const j = await call("markSent", { code }); Object.assign(g, j.guest); } catch(e){ toast(e.message); }
+  g.sentAt = new Date().toISOString(); g.sentBy = WHO; setTimeout(render, 400);
+  try { const j = await call("save", { guest: { code, sentAt: g.sentAt, sentBy: WHO } }); Object.assign(g, j.guest); } catch(e){ toast(e.message); }
 }
 
 /* ---------- Physical invitations (grouped by side) ---------- */
-function backBar(title){
-  return `<div style="display:flex;align-items:center;gap:10px;margin:14px 0 4px"><button class="btn sm" id="backOv" type="button">‹ Overview</button><h2 style="margin:0">${title}</h2></div>`;
+function backBar(){
+  return `<div class="seg" id="cardSeg" style="margin:14px 0 8px;display:flex;width:100%"><button data-sub="physical" class="${ui.sub!=="nophone"?"on":""}" style="flex:1">Physical invitations</button><button data-sub="nophone" class="${ui.sub==="nophone"?"on":""}" style="flex:1">No phone number</button></div><button id="backOv" hidden></button>`;
 }
+function bindCardSeg(){ document.querySelectorAll("#cardSeg button").forEach(b => b.onclick = () => { if (ui.sub !== b.dataset.sub) navTo({ sub: b.dataset.sub }); }); }
 function renderPhysical(){
   const all = DATA.guests.filter(g => needsCard(g) && !notInvitedAtAll(g));
   let h = backBar("Physical invitations") + `<p class="sub">Everyone who gets a card in person, including guests who also got WhatsApp. Tap "Mark as given" when you hand it over.</p>`;
@@ -392,7 +476,7 @@ function renderPhysical(){
       const given = !!g.physicalSentAt, d = dirUrl(g);
       h += `<div class="row" data-code="${esc(g.code)}" style="${given ? "background:var(--okb)" : ""}">
         <div class="n"><b style="${given ? "color:var(--ok)" : ""}">${given ? "✓ " : ""}${esc(g.name)}</b>
-          <small>${esc(g.group)}${eff(g) === "Physical only" ? " · card only" : " · WhatsApp + card"}${g.address ? " · " + esc(g.address) : ""}</small>${chToggle(g)}</div>
+          <small>${esc(g.group)}${eff(g) === "Physical only" ? " · card only" : " · WhatsApp + card"}${given && g.cardBy ? " · given by " + esc(g.cardBy) : ""}${g.address ? " · " + esc(g.address) : ""}</small>${chToggle(g)}</div>
         ${d ? `<a class="btn sm" href="${esc(d)}" target="_blank" rel="noopener" data-stop="1">Directions</a>` : ""}
         <button class="btn sm ${given ? "" : "p"}" data-give="${esc(g.code)}" type="button">${given ? "Undo" : "Mark as given"}</button></div>`;
     });
@@ -400,14 +484,14 @@ function renderPhysical(){
   });
   if (!all.length) h += `<div class="empty">No physical invitations yet. Set "Physical invitation" in a guest's edit screen.</div>`;
   $("main").innerHTML = h;
-  $("backOv").onclick = () => { ui.tab = "overview"; render(); };
+  bindCardSeg();
   document.querySelectorAll("[data-stop]").forEach(a => a.onclick = e => e.stopPropagation());
   bindCh($("main"), renderPhysical);
   document.querySelectorAll("[data-give]").forEach(b => b.onclick = async e => {
     e.stopPropagation();
     const g = DATA.guests.find(x => x.code === b.dataset.give); const val = g.physicalSentAt ? "" : new Date().toISOString();
-    g.physicalSentAt = val; renderPhysical();
-    try { const j = await call("save", { guest: { code: g.code, physicalSentAt: val } }); Object.assign(g, j.guest); } catch(err){ toast(err.message); }
+    g.physicalSentAt = val; g.cardBy = val ? WHO : ""; renderPhysical();
+    try { const j = await call("save", { guest: { code: g.code, physicalSentAt: val, cardBy: g.cardBy } }); Object.assign(g, j.guest); } catch(err){ toast(err.message); }
   });
   document.querySelectorAll("#main .row").forEach(r => r.onclick = () => openEditor(DATA.guests.find(g => g.code === r.dataset.code)));
 }
@@ -423,7 +507,7 @@ function renderNoPhone(){
   });
   if (!all.length) h += `<div class="empty">Everyone invited has a number. 🎉</div>`;
   $("main").innerHTML = h;
-  $("backOv").onclick = () => { ui.tab = "overview"; render(); };
+  bindCardSeg();
   bindCh($("main"), renderNoPhone);
   document.querySelectorAll("#main .row").forEach(r => r.onclick = () => openEditor(DATA.guests.find(g => g.code === r.dataset.code)));
 }
@@ -588,9 +672,10 @@ function openEditor(g0){
     </div>
     ${isNew ? "" : `<p class="sub" style="margin-top:12px">Link: ${esc(link(g))}${g.sentAt ? " · sent " + new Date(g.sentAt).toLocaleDateString() : ""}</p>`}
     ${g.sentAt ? `<button class="btn sm" id="unsendBtn" type="button" style="margin-top:6px">Mark as not sent</button>` : ""}`;
-  $("panel").hidden = false; document.body.style.overflow = "hidden";
-  const close = () => { $("panel").hidden = true; document.body.style.overflow = ""; };
+  showPanel();
+  const close = () => hidePanel();
   $("xBtn").onclick = close; $("panel").onclick = e => { if (e.target === $("panel")) close(); };
+  $("sheet").oninput = () => { PANEL_DIRTY = true; };
   const getLoc = setupLocation(g);
   if ($("unsendBtn")) $("unsendBtn").onclick = () => { close(); markUnsent(g.code); };
   $("e_inv").onchange = () => { const v = $("e_inv").value, t = {invitedTo:v}; $("rep_w").hidden = !invited(t,"w"); $("rep_r").hidden = !invited(t,"r"); };
@@ -637,7 +722,7 @@ function openEditor(g0){
       const i = DATA.guests.findIndex(x => x.code === j.guest.code);
       if (i >= 0) DATA.guests[i] = j.guest; else DATA.guests.push(j.guest);
       close(); render(); toast(isNew ? "Guest added" : "Saved");
-      if (isNew) openEditor(j.guest);
+      if (isNew) setTimeout(() => openEditor(j.guest), 150);
     } catch(e){ $("eErr").textContent = e.message; $("saveBtn").disabled = false; $("saveBtn").textContent = "Save"; }
   };
 }
@@ -664,6 +749,8 @@ function renderSettings(){
   $("main").innerHTML = `
     <h2>Settings</h2>
     <div class="card">
+      <label class="f">This phone is used by</label>
+      <div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-weight:500">${esc(WHO || "Not set")}</b><button class="btn sm" id="s_who" type="button">Change</button></div>
       <label class="f">Default reply-by date</label><input type="date" id="s_by" value="${esc(s.rsvpBy)}">
       <label class="f">How to invite, per group</label>
       <table class="tbl" id="s_gc"><tr><th>Group</th><th>Has a number</th><th>No number</th></tr>${groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return `<tr><td>${esc(gr)}</td>
@@ -734,6 +821,7 @@ function renderSettings(){
     $("s_upBtn").disabled = false; $("s_file").value = "";
   };
   $("s_song").onchange = () => { $("s_audio").pause(); $("s_play").textContent = "▶ Play"; };
+  $("s_who").onclick = () => askWho();
   $("logout").onclick = () => { try{ localStorage.removeItem("wpw"); sessionStorage.removeItem("wpw"); }catch(e){} location.reload(); };
 }
 })();
