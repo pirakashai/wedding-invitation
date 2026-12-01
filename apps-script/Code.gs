@@ -9,7 +9,7 @@ const PASSWORD = 'change-me';
 
 const COLS = ['code','name','side','group','invitedTo','max','phone','notes','sentAt',
   'w_status','w_veg','w_nonveg','w_message','w_source','w_at',
-  'r_status','r_veg','r_nonveg','r_message','r_source','r_at','updatedAt','rsvpBy','physical','physicalSentAt','address','lat','lng','locSource','sentBy','cardBy'];
+  'r_status','r_veg','r_nonveg','r_message','r_source','r_at','updatedAt','rsvpBy','physical','physicalSentAt','address','lat','lng','locSource','sentBy','cardBy','r_time'];
 const REPO = 'pirakashai/wedding-invitation';
 
 function doGet(e) { return handle_(e.parameter || {}); }
@@ -71,6 +71,7 @@ function readGuests_() {
     const o = {};
     head.forEach((h, i) => o[h] = r[i] instanceof Date ? r[i].toISOString() : r[i]);
     o.rsvpBy = dateStr_(r[head.indexOf('rsvpBy')]);
+    if (head.indexOf('r_time') >= 0) o.r_time = timeStr_(r[head.indexOf('r_time')]);
     return o;
   });
 }
@@ -87,11 +88,19 @@ function rowToObj_(row) {
   const vals = sh.getRange(row, 1, 1, COLS.length).getValues()[0];
   const o = {}; COLS.forEach((c, i) => o[c] = vals[i] instanceof Date ? vals[i].toISOString() : vals[i]);
   o.rsvpBy = dateStr_(vals[COLS.indexOf('rsvpBy')]);
+  o.r_time = timeStr_(vals[COLS.indexOf('r_time')]);
   return o;
 }
 
+function protect_(o) { if (o.r_time && String(o.r_time)[0] !== "'") o.r_time = "'" + timeStr_(o.r_time); return o; }
+function timeStr_(v) {
+  if (!v) return '';
+  if (v instanceof Date) return Utilities.formatDate(v, sheet_('Guests').getParent().getSpreadsheetTimeZone(), 'HH:mm');
+  return String(v).replace("'", '').slice(0, 5);
+}
+
 function writeObj_(row, o) {
-  ensureHeader_();
+  ensureHeader_(); protect_(o);
   sheet_('Guests').getRange(row, 1, 1, COLS.length).setValues([COLS.map(c => o[c] === undefined ? '' : o[c])]);
 }
 
@@ -116,7 +125,7 @@ function saveSettings_(updates) {
     const vals = sh.getDataRange().getValues();
     Object.keys(updates).forEach(k => {
       let i = vals.findIndex(r => r[0] === k);
-      if (i < 0) { sh.appendRow([k, updates[k]]); vals.push([k, updates[k]]); }
+      if (i < 0) { const r = sh.getLastRow() + 1; sh.getRange(r, 1).setValue(k); sh.getRange(r, 2).setNumberFormat('@').setValue(updates[k]); vals.push([k, updates[k]]); }
       else sh.getRange(i + 1, 2).setNumberFormat('@').setValue(updates[k]);
     });
     return readSettings_();
@@ -142,9 +151,10 @@ function saveGuest_(g) {
     o.updatedAt = new Date().toISOString();
     if (o.rsvpBy) o.rsvpBy = "'" + dateStr_(o.rsvpBy);
     ensureHeader_();
-    if (row < 0) { sheet_('Guests').appendRow(COLS.map(c => o[c] === undefined ? '' : o[c])); }
+    if (row < 0) { protect_(o); sheet_('Guests').appendRow(COLS.map(c => o[c] === undefined ? '' : o[c])); }
     else writeObj_(row, o);
     o.rsvpBy = dateStr_(String(o.rsvpBy || '').replace("'", ''));
+    o.r_time = timeStr_(o.r_time);
     return o;
   } finally { lock.releaseLock(); }
 }
@@ -180,13 +190,24 @@ function isClosed_(d) {
   return today > d;
 }
 
+/* ---------- Reception: own reply-by date, song and per-group start times ---------- */
+function jsonSetting_(s, k) { try { return JSON.parse(s[k] || '{}'); } catch (e) { return {}; } }
+function receptionDeadline_(s) { return dateStr_(s.r_rsvpBy) || dateStr_(s.rsvpBy) || ''; }
+function receptionTime_(g, s) {
+  return (g && timeStr_(g.r_time)) || (g && jsonSetting_(s, 'r_groupTimes')[g.group]) || String(s.r_defaultTime || '18:00').replace("'", '');
+}
+function receptionSettings_(g, s) {
+  const d = receptionDeadline_(s);
+  return { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.r_song || '', time: receptionTime_(g, s) };
+}
+
 /* ---------- Public (invitation page) ---------- */
 function guestInfo_(code) {
   const s = readSettings_();
   const row = code ? findRow_(code) : -1;
   const g = row > 0 ? rowToObj_(row) : null;
   const d = deadlineFor_(g, s);
-  const settings = { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.song || '' };
+  const settings = { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.song || '', reception: receptionSettings_(g, s) };
   if (!g) return { ok: true, guest: null, settings };
   const rep = ev => (g[ev + '_status'] === 'Attending' || g[ev + '_status'] === 'Declined')
     ? { status: g[ev + '_status'], veg: Number(g[ev + '_veg']) || 0, nonveg: Number(g[ev + '_nonveg']) || 0, message: g[ev + '_message'] } : null;
@@ -213,7 +234,7 @@ function rsvp_(req) {
     const row = req.code ? findRow_(req.code) : -1;
     if (row > 0) {
       const g = rowToObj_(row);
-      if (isClosed_(deadlineFor_(g, s))) return { ok: false, closed: true, error: 'Replies have closed' };
+      if (isClosed_(ev === 'r' ? receptionDeadline_(s) : deadlineFor_(g, s))) return { ok: false, closed: true, error: 'Replies have closed' };
       const max = Number(g.max) || 1;
       if (yes && veg + nv === 0) throw new Error('Add the number of meals');
       if (veg + nv > max) throw new Error('If more of you are coming, please call us');
@@ -221,7 +242,7 @@ function rsvp_(req) {
       if (g.rsvpBy) g.rsvpBy = "'" + g.rsvpBy;
       writeObj_(row, g);
     } else {
-      if (isClosed_(deadlineFor_(null, s))) return { ok: false, closed: true, error: 'Replies have closed' };
+      if (isClosed_(ev === 'r' ? receptionDeadline_(s) : deadlineFor_(null, s))) return { ok: false, closed: true, error: 'Replies have closed' };
       // Reply from a link without a guest code: keep it as a new, unlisted guest
       const name = String(req.name || '').trim().slice(0, 80);
       if (!name) throw new Error('Name is required');

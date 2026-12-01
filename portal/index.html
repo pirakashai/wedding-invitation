@@ -675,6 +675,7 @@ function openEditor(g0){
       <div class="actions" style="margin-top:8px"><a class="btn sm" id="l_dir" target="_blank" rel="noopener" hidden>Directions</a><button class="btn sm" id="l_clear" type="button">Clear location</button></div>
     </div>
     <label class="f">Reply-by date for this guest (leave empty to use ${esc(deadlineLabel(g))})</label><input type="date" id="e_by" value="${esc(g.rsvpBy || "")}">
+    <label class="f">Reception start time for this guest (only if invited to the reception)</label><select id="e_rt">${rTimeOpts(g.r_time || "", "Group time (" + rTimeLabel(rTimeOf(Object.assign({}, g, { r_time: "" }))) + ")")}</select>
     ${replyBlock("w","Wedding")}${replyBlock("r","Reception")}
     <div id="dupBox"></div>
     <div class="err" id="eErr"></div>
@@ -705,7 +706,7 @@ function openEditor(g0){
   $("saveBtn").onclick = async () => {
     $("eErr").textContent = "";
     const upd = { code: g.code || "", name: $("e_name").value.trim(), side: $("e_side").value, group: $("e_group").value,
-      invitedTo: $("e_inv").value, max: Math.max(1, num($("e_max").value)), phone: $("e_phone").value.trim(), notes: $("e_notes").value.trim(), rsvpBy: $("e_by").value, physical: $("e_phys").value };
+      invitedTo: $("e_inv").value, max: Math.max(1, num($("e_max").value)), phone: $("e_phone").value.trim(), notes: $("e_notes").value.trim(), rsvpBy: $("e_by").value, r_time: $("e_rt").value, physical: $("e_phys").value };
     Object.assign(upd, getLoc());
     if (!upd.name){ $("eErr").textContent = "Enter a name."; return; }
     ["w","r"].forEach(ev => {
@@ -741,20 +742,29 @@ function openEditor(g0){
   };
 }
 
+/* ---------- Reception start times ---------- */
+const R_TIMES = [["17:00","5.00 pm"],["18:00","6.00 pm"],["19:00","7.00 pm"]];
+const rGroupTimes = () => { try { return JSON.parse(DATA.settings.r_groupTimes || "{}"); } catch(e){ return {}; } };
+const rDefaultTime = () => String(DATA.settings.r_defaultTime || "18:00").replace("'", "");
+const rTimeLabel = t => (R_TIMES.find(x => x[0] === t) || [t, t])[1];
+const rTimeOf = g => (g && g.r_time) || (g && rGroupTimes()[g.group]) || rDefaultTime();
+const rTimeOpts = (cur, emptyLabel) => (emptyLabel !== undefined ? `<option value="">${esc(emptyLabel)}</option>` : "") + R_TIMES.map(([v,l]) => `<option value="${v}" ${cur===v?"selected":""}>${l}</option>`).join("");
+
 /* ---------- Songs (MP3 files in the repo's music folder) ---------- */
 const REPO = "pirakashai/wedding-invitation";
-async function loadSongs(){
-  const sel = $("s_song"), cur = DATA.settings.song || "Oru-Venal-Puzhayil.mp3";
+async function loadSongs(id, cur){
+  id = id || "s_song"; cur = cur === undefined ? (DATA.settings.song || "Oru-Venal-Puzhayil.mp3") : cur;
+  const sel = $(id);
   let files = [];
   try {
     const ac = new AbortController(); setTimeout(() => ac.abort(), 6000);
     const r = await fetch("https://api.github.com/repos/" + REPO + "/contents/music", { signal: ac.signal });
     if (r.ok) files = (await r.json()).filter(f => f.type === "file" && /\.mp3$/i.test(f.name)).map(f => f.name);
   } catch(e){}
-  if (!files.length) files = [cur];
-  if (!files.includes(cur)) files.unshift(cur);
+  if (!files.length && cur) files = [cur];
+  if (cur && !files.includes(cur)) files.unshift(cur);
   const label = f => f.replace(/\.mp3$/i, "").replace(/[-_]+/g, " ");
-  sel.innerHTML = files.map(f => `<option value="${esc(f)}" ${f===cur?"selected":""}>${esc(label(f))}</option>`).join("");
+  sel.innerHTML = (id === "s_rsong" ? `<option value="" ${!cur?"selected":""}>Same as the wedding</option>` : "") + files.map(f => `<option value="${esc(f)}" ${f===cur?"selected":""}>${esc(label(f))}</option>`).join("");
 }
 
 /* ---------- Settings ---------- */
@@ -785,6 +795,14 @@ function renderSettings(){
         <div style="display:flex;gap:8px"><input type="password" id="s_tok" placeholder="github_pat_…" autocomplete="off"><button class="btn" id="s_tokBtn" type="button">Save key</button></div>
       </div>
       <audio id="s_audio" preload="none"></audio>
+      <h3 style="margin:22px 0 4px;font-size:16px;font-weight:500;color:#6b4fa0">Reception</h3>
+      <label class="f">Reception reply-by date</label><input type="date" id="s_rby" value="${esc(s.r_rsvpBy || "2026-12-16")}">
+      <label class="f">Reception song</label>
+      <div style="display:flex;gap:8px"><select id="s_rsong"><option value="">Loading songs…</option></select></div>
+      <label class="f">Default start time (groups without a time)</label><select id="s_rdef">${rTimeOpts(rDefaultTime())}</select>
+      <label class="f">Start time per group · guests see only their own time</label>
+      <div id="s_rgt">${groups().map(gr => `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="flex:1;font-size:14px">${esc(gr)}</span><select data-rgt="${esc(gr)}" style="width:170px">${rTimeOpts(rGroupTimes()[gr] || "", "Default")}</select></div>`).join("")}</div>
+      <p class="sub">You can still give one guest a different time in their details.</p>
       <label class="f">Groups (one per line)</label><textarea id="s_groups">${esc(groups().join("\n"))}</textarea>
       <label class="f">WhatsApp message · {name}, {link} and {rsvpBy} fill in automatically</label><textarea id="s_wa" style="min-height:260px">${esc(s.waTemplate)}</textarea>
       <label class="f">Reminder message · same {name}, {link} and {rsvpBy}</label><textarea id="s_rem" style="min-height:110px">${esc(s.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash")}</textarea>
@@ -796,13 +814,13 @@ function renderSettings(){
     <div class="actions" style="margin:22px 0"><button class="btn danger" id="logout" type="button">Sign out of this device</button></div>`;
   const prev = () => { const t = { name: "Kamala Aunty", code: "abc123" }; const old = DATA.settings.waTemplate; DATA.settings.waTemplate = $("s_wa").value; $("waPrev").textContent = waText(t); DATA.settings.waTemplate = old; };
   prev(); $("s_wa").oninput = prev;
-  loadSongs();
+  loadSongs(); loadSongs("s_rsong", DATA.settings.r_song || "");
   $("sSave").onclick = async () => {
     const by = $("s_by").value;
     const byText = by ? new Date(by + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
     const gr = $("s_groups").value.split("\n").map(x=>x.trim()).filter(Boolean).join("|");
     $("sSave").disabled = true;
-    try { const j = await call("settings", { settings: { rsvpBy: by, rsvpByText: byText, siteUrl: $("s_url").value.trim(), groupChannels: JSON.stringify(Object.fromEntries(groups().map(gr => [gr, { hasNumber: document.querySelector(`[data-gch="${CSS.escape(gr)}"]`).value, noNumber: document.querySelector(`[data-gcn="${CSS.escape(gr)}"]`).value }]))), googleMapsKey: $("s_gkey").value.trim(), waReminder: $("s_rem").value, groups: gr, groupDeadlines: JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-gd]")].filter(i => i.value).map(i => [i.dataset.gd, i.value]))), defaultMax: Math.max(1, num($("s_max").value)), song: $("s_song").value, waTemplate: $("s_wa").value } }); DATA.settings = j.settings; toast("Settings saved"); }
+    try { const j = await call("settings", { settings: { rsvpBy: by, rsvpByText: byText, siteUrl: $("s_url").value.trim(), groupChannels: JSON.stringify(Object.fromEntries(groups().map(gr => [gr, { hasNumber: document.querySelector(`[data-gch="${CSS.escape(gr)}"]`).value, noNumber: document.querySelector(`[data-gcn="${CSS.escape(gr)}"]`).value }]))), googleMapsKey: $("s_gkey").value.trim(), waReminder: $("s_rem").value, groups: gr, groupDeadlines: JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-gd]")].filter(i => i.value).map(i => [i.dataset.gd, i.value]))), defaultMax: Math.max(1, num($("s_max").value)), song: $("s_song").value, r_rsvpBy: $("s_rby").value, r_song: $("s_rsong").value, r_defaultTime: $("s_rdef").value, r_groupTimes: JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-rgt]")].filter(i => i.value).map(i => [i.dataset.rgt, i.value]))), waTemplate: $("s_wa").value } }); DATA.settings = j.settings; toast("Settings saved"); }
     catch(e){ $("sErr").textContent = e.message; }
     $("sSave").disabled = false;
   };
