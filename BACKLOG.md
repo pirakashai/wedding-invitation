@@ -41,3 +41,17 @@ may send them the invitation.
   No phone number list, moved out of the Overview so they're one tap away.
 - **Overview** keeps the totals, adds a small "Shageepana · Pirakash · Shared" breakdown,
   and the "Waiting for a reply" list.
+
+## Phone Back button should go to the previous screen, not close the portal
+Added 1 Dec 2026.
+- Cause: the portal changes screens inside one page without telling the browser, so the phone's Back
+  has no "previous screen" to go to and leaves the portal.
+- Fix (browser History API): every screen change adds a step to the page's history:
+  opening a guest, the Remind menu, switching tabs/lists, opening Cards or No phone number.
+  Back then closes the open guest/menu, or returns to the previous list or tab.
+- On the home screen (Overview), Back shows "Leave the wedding portal?" with Stay / Leave.
+  Leave exits; Stay keeps you there.
+- The X / close button of the app or browser closes straight away, with no question.
+- Unsaved edits in a guest's screen: Back asks "Discard changes?" before closing it.
+- Optional, same idea for the invitation: Back goes to the previous invitation page instead of
+  leaving, and on the first page it leaves normally (no question for guests).
