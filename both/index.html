@@ -382,7 +382,17 @@ textarea{min-height:48px;resize:vertical}
   #gate.has-img .medal-wrap{display:flex}
   #gate.has-img .gmono{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}
+  /* Phones with Reduce Motion on (often iPhone): a short soft fade instead of the page turn, never a frozen page */
+  section.turn-out{-webkit-animation:pageFade .45s ease forwards!important;animation:pageFade .45s ease forwards!important}
+  #gate > *{transition:opacity .6s ease!important}}
+@-webkit-keyframes pageFade{from{opacity:1}to{opacity:0}}
+@keyframes pageFade{from{opacity:1}to{opacity:0}}
+/* Opening screen: the painting shows first, then the text and buttons fade in */
+#gate > *:not(.gf-door){opacity:0;transition:opacity 1.2s ease}
+#gate.ready > *:not(.gf-door){opacity:1}
+#gate:not(.ready) .pulse{animation:none}
+#gate.ready .pulse{animation-delay:1.2s}
 </style>
 </head>
 <body class="locked">
@@ -648,6 +658,14 @@ document.querySelectorAll("section").forEach(sec => ["k-tl","k-tr","k-bl","k-br"
 /* ---------- Pictures (used when provided) ---------- */
 const I = C.images || {};
 if (I.gate){ const g=$("gate"); g.style.backgroundImage=`url("${I.gate}")`; g.classList.add("has-img"); }
+// Fade the opening text and buttons in only after the background painting has loaded, plus a short pause
+(function(){
+  const src = EV === "both" ? "images/both-background-2.jpg" : I.gate;
+  let done = false; const show = () => { if (done) return; done = true; setTimeout(() => $("gate").classList.add("ready"), 1000); };
+  if (!src) return show();
+  const im = new Image(); im.onload = show; im.onerror = show; im.src = src;
+  setTimeout(show, 6000);   // never wait longer than this on a slow connection
+})();
 if (I.blessing){ const s=$("blessing"); s.style.backgroundImage=`linear-gradient(rgba(251,244,230,.45),rgba(251,244,230,.45)),url("${I.blessing}")`; }
 if (I.couple){ const i=$("coupleImg"); i.src=I.couple; i.hidden=false; }
 if (I.venue){ const i=$("venueImg"); i.src=I.venue; i.hidden=false; $("venueArt").style.display="none"; }

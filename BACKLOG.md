@@ -15,7 +15,7 @@ Added 16 Nov 2026.
   - portal header and login screen
   - contact cards: Shageepana first, then Pirakash
 
-## "Mark as not sent" should also reset the reply
+## (Done) "Mark as not sent" should also reset the reply
 Added 1 Dec 2026.
 - Today "Mark as not sent" only clears the sent date. A guest who had already replied still gets the
   "Welcome back" screen when the invitation is sent again.
@@ -25,7 +25,7 @@ Added 1 Dec 2026.
 - Do it in the Apps Script too, so the reset is the same however it is triggered.
 - Result: re-sending opens the normal invitation with "Specially for …", not "Welcome back".
 
-## Portal navigation: one "Guests" tab with Shageepana / Pirakash / Shared
+## (Done) Portal navigation: one "Guests" tab with Shageepana / Pirakash / Shared
 Added 1 Dec 2026. Problem: Shared guests show under both Pirakash and Shageepana, so both of you
 may send them the invitation.
 - Bottom tabs become: **Overview · Guests · Cards · Settings**.
@@ -42,7 +42,7 @@ may send them the invitation.
 - **Overview** keeps the totals, adds a small "Shageepana · Pirakash · Shared" breakdown,
   and the "Waiting for a reply" list.
 
-## Phone Back button should go to the previous screen, not close the portal
+## (Done) Phone Back button should go to the previous screen, not close the portal
 Added 1 Dec 2026.
 - Cause: the portal changes screens inside one page without telling the browser, so the phone's Back
   has no "previous screen" to go to and leaves the portal.
@@ -55,7 +55,7 @@ Added 1 Dec 2026.
 - Unsaved edits in a guest's screen: Back asks "Discard changes?" before closing it.
 - The invitation keeps its current navigation (no Back change there).
 
-## Invitation: page-turn on every forward move, with a page-turn sound
+## (Done) Invitation: page-turn on every forward move, with a page-turn sound
 Added 1 Dec 2026.
 - Swipe up uses the same page-turn effect as swipe right-to-left (today it lifts the page away).
   Tapping the arrow, the mouse wheel and keyboard arrows also turn the page.
@@ -67,7 +67,9 @@ Added 1 Dec 2026.
   - The music button also mutes the page sound, so a guest who turns music off gets silence.
   - Going back to a previous page: a lighter, shorter sound (or none).
 
-## Opening screen: add the venue, small calendar and map icons, less text over the picture
+## (Replaced) Opening screen: add the venue, small calendar and map icons, less text over the picture
+Replaced 1 Dec 2026 by the golden rule: nothing about the events shows before the invitation is opened.
+The date, venue and icons now appear only on the Welcome back screen.
 Added 1 Dec 2026.
 - Under "Friday, 22 January 2027" add the venue line: "Thalsevana Beach Resort, Kankesanthurai",
   on the first-time opening screen and on Welcome back.
@@ -84,6 +86,10 @@ Added 1 Dec 2026. Reported on iPhone (opened from WhatsApp).
 - Fix applied 1 Dec 2026 to wedding and reception (no scrolling or fade during the turn, perspective inside the
   animation, back face hidden, sound engine woken on every swipe, iPhone silent switch no longer mutes page sounds).
   Waiting for confirmation on a real iPhone.
+- Second finding, 1 Dec 2026: iPhones with Reduce Motion on (Settings, Accessibility, Motion) switched every
+  animation off, but the old page was still held on screen for the length of the turn: exactly "stuck, then
+  jump". Now those phones get a short soft fade (0.45 s) instead. If the iPhone does not use Reduce Motion
+  and still freezes, investigate further.
 - What happens: on swipe (sideways or up), the page sits still, then the next page suddenly appears. No turning
   motion and no page sound.
 - Checked in a desktop test browser (Chromium): the turn does run there (the page rotates over 0.8 s), so the
@@ -107,3 +113,7 @@ Added and done 1 Dec 2026. Only for guests invited to both events; nobody else e
 - Wedding: "Open the reception invitation" on the thank-you page, after sending a reply, and on Welcome back.
 - Reception: "Open the wedding invitation" in the same three places.
 - Uses the guest's own link, so their name and reply carry over.
+
+## (Done) Opening screens: painting first, then the text and buttons fade in
+Added and done 1 Dec 2026. Wedding, reception and both-events opening screens wait until the background
+painting has loaded, pause about 1 second, then fade the monogram and buttons in (at most 6 s on a slow connection).

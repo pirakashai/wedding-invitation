@@ -232,7 +232,13 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
   #rcBack{left:calc(50vw + 16px)}
   #rcGate{left:50vw}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}
+  main section.turn-out{-webkit-animation:rcFade .45s ease forwards!important;animation:rcFade .45s ease forwards!important}
+  #rcGate > .rc-in{transition:opacity .6s ease!important}}
+@-webkit-keyframes rcFade{from{opacity:1}to{opacity:0}}
+@keyframes rcFade{from{opacity:1}to{opacity:0}}
+#rcGate > .rc-in{opacity:0;transition:opacity 1.2s ease}
+#rcGate.ready > .rc-in{opacity:1}
 </style>
 </head>
 <body>
@@ -453,6 +459,10 @@ const loadPics = Promise.all(Object.entries(C.images || {}).map(async ([k, v]) =
   if (I.thanks || I.couple){ $("rcThImg").src = I.thanks || I.couple; $("rcThImg").hidden = false; }
   try { setArt(cur >= 0 ? pages[cur] : null); } catch(e){}
 });
+
+// Fade the opening text and button in only after the background painting has loaded, plus a short pause
+{ let shown = false; const showGate = () => { if (shown) return; shown = true; setTimeout(() => { const g = $("rcGate"); if (g) g.classList.add("ready"); }, 1000); };
+  loadPics.then(showGate, showGate); setTimeout(showGate, 6000); }
 
 /* ---------- Guest and settings from the portal ---------- */
 let code = "";
