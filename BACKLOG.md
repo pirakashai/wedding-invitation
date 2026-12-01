@@ -24,3 +24,20 @@ Added 1 Dec 2026.
 - If the guest had already replied, show a confirmation first: "This also clears their reply (Coming · 3 people). Continue?"
 - Do it in the Apps Script too, so the reset is the same however it is triggered.
 - Result: re-sending opens the normal invitation with "Specially for …", not "Welcome back".
+
+## Portal navigation: one "Guests" tab with Shageepana / Pirakash / Shared
+Added 1 Dec 2026. Problem: Shared guests show under both Pirakash and Shageepana, so both of you
+may send them the invitation.
+- Bottom tabs become: **Overview · Guests · Cards · Settings**.
+- **Guests** tab: a switch at the top: **Shageepana · Pirakash · Shared · All** (bride first).
+  - Shared guests appear only under **Shared** (and All), never under a person's list.
+  - Group chips, search and status filters stay as they are inside each list.
+  - The app remembers the last list you used on that device.
+- **"Sent by"** for every invitation: the first time on a device, the portal asks "Who is using this
+  phone? Shageepana / Pirakash" (changeable in Settings). Every Send, Remind and card given records the
+  name, and the row shows "Sent by Pirakash · 2 Dec". A Shared guest already sent by one of you shows
+  that clearly, so the other doesn't send again.
+- **Cards** tab: the Physical invitations list (grouped Shageepana / Pirakash / Shared) and the
+  No phone number list, moved out of the Overview so they're one tap away.
+- **Overview** keeps the totals, adds a small "Shageepana · Pirakash · Shared" breakdown,
+  and the "Waiting for a reply" list.
