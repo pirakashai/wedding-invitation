@@ -10,8 +10,8 @@
 <meta property="og:title" content="Shageepana & Pirakash · Wedding Invitation">
 <meta property="og:description" content="Tap to open your personal invitation 💌">
 <meta property="og:url" content="https://pirakashai.github.io/wedding-invitation/">
-<meta property="og:image" content="https://pirakashai.github.io/wedding-invitation/images/og.jpg">
-<meta property="og:image:secure_url" content="https://pirakashai.github.io/wedding-invitation/images/og.jpg">
+<meta property="og:image" content="https://pirakashai.github.io/wedding-invitation/images/og-wedding.jpg">
+<meta property="og:image:secure_url" content="https://pirakashai.github.io/wedding-invitation/images/og-wedding.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -74,6 +74,29 @@ const CONFIG = {
     vanakkam: "images/vanakkam.png" // folded hands (transparent PNG); emoji is shown until it exists
   },
 
+  // ---------- Reception (purple invitation) ----------
+  // PLACEHOLDERS: replace with the real reception details before sending.
+  reception: {
+    date: "2027-01-24",
+    dateText: "Sunday, 24 January 2027",
+    muhurthamStart: "2027-01-24T18:30:00+05:30",
+    muhurthamEnd:   "2027-01-24T22:00:00+05:30",
+    muhurthamText: "6.30 pm onwards",
+    timeLabel: "Reception",
+    venue: {
+      name: "Reception venue (to be confirmed)",
+      area: "Jaffna",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Jaffna"
+    },
+    timeline: [
+      { time: "6.30 pm", title: "Guests arrive",     note: "Welcome drinks" },
+      { time: "7.30 pm", title: "Couple's entrance", note: "Celebrate with us" },
+      { time: "8.30 pm", title: "Dinner",            note: "Dinner and music" }
+    ],
+    music: "",   // empty = same song as the wedding
+    images: {}   // e.g. { gate: "images/reception-gate.jpg" }; missing ones use the wedding pictures
+  },
+
   // Guests come from the portal (Google Sheet). This list is only used if the portal can't be reached.
   guests: {}
 };
@@ -86,6 +109,12 @@ const CONFIG = {
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
+body.rec{--maroon:#5b2a86;--maroon-d:#3f1a62;--cream:#f8f3fc;--cream-d:#ece2f5;--ink:#3a2548;--muted:#7a6590;--marigold:#c58ad8}
+#bothBox{display:flex;flex-direction:column;gap:12px;margin-top:6px;position:relative;z-index:2}
+.evbtn{min-width:240px;flex-direction:column;justify-content:center;text-decoration:none;padding:12px 24px!important;line-height:1.2}
+.evbtn small{display:block;font-size:13px;letter-spacing:.04em;text-transform:none;opacity:.85;margin-top:3px;font-family:"Cormorant Garamond",serif}
+.evbtn.evw{background:#7a1d2c!important;border-color:#7a1d2c!important;color:#fff!important}
+.evbtn.evr{background:#5b2a86!important;border-color:#5b2a86!important;color:#fff!important}
 html,body{height:100%}
 body{background:var(--cream);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden}
@@ -328,6 +357,10 @@ textarea{min-height:48px;resize:vertical}
   <div class="gline"><span id="gateDate"></span><a class="gico" id="gCal" data-cal target="_blank" rel="noopener" aria-label="Add to calendar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div>
   <div class="gline gvenue"><span id="gateVenue"></span><a class="gico" id="gMap" data-map target="_blank" rel="noopener" aria-label="Get directions" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a></div>
   <button class="btn pulse" id="openBtn" type="button">Open invitation</button>
+  <div id="bothBox" hidden>
+    <a class="btn evbtn evw" id="goW">Wedding<small id="goWd"></small></a>
+    <a class="btn evbtn evr" id="goR">Reception<small id="goRd"></small></a>
+  </div>
   <div id="wbBox" hidden>
     <p class="wb-reply" id="wbReply"></p>
     <div class="row" style="margin-top:14px">
@@ -356,10 +389,10 @@ textarea{min-height:48px;resize:vertical}
   <!-- 2. Invitation -->
   <section id="invite">
     <div class="frame"></div>
-    <div class="caps reveal">Wedding invitation</div>
+    <div class="caps reveal" id="invCaps">Wedding invitation</div>
     <div class="divider reveal d1" data-art="divider"></div>
     <div class="guest reveal d1" id="guestName"></div>
-    <p class="reveal d2" style="font-style:italic;color:var(--muted)">With the blessings of the Almighty and our families,<br>we joyfully invite you<br>to celebrate our wedding</p>
+    <p class="reveal d2" id="invLine" style="font-style:italic;color:var(--muted)">With the blessings of the Almighty and our families,<br>we joyfully invite you<br>to celebrate our wedding</p>
     <div style="width:110px;margin-top:18px" class="reveal d3" data-art="lotus"></div>
   </section>
 
@@ -385,7 +418,7 @@ textarea{min-height:48px;resize:vertical}
     <h2 class="reveal d1">Our big day</h2>
     <div class="big-date reveal d1" id="dateText"></div>
     <div class="cal reveal d2" id="cal"></div>
-    <div class="caps reveal d3">Muhurtham</div>
+    <div class="caps reveal d3" id="muhurCaps">Muhurtham</div>
     <div class="muhur reveal d3" id="muhurText"></div>
   </section>
 
@@ -412,7 +445,7 @@ textarea{min-height:48px;resize:vertical}
   <section id="countdown">
     <div class="frame"></div>
     <div style="width:110px" class="reveal" data-art="lotus"></div>
-    <div class="caps reveal d1">Counting down to the muhurtham</div>
+    <div class="caps reveal d1" id="cdCaps">Counting down to the muhurtham</div>
     <div class="cd reveal d2">
       <div><b id="cdD">0</b><span>Days</span></div>
       <div><b id="cdH">0</b><span>Hours</span></div>
@@ -496,8 +529,17 @@ textarea{min-height:48px;resize:vertical}
 
 <script>
 (async function(){
+const EV = window.EVENT || "w";
+const WED = { dateText: CONFIG.dateText, venue: CONFIG.venue };
+if (EV === "r"){
+  const R = CONFIG.reception;
+  CONFIG.images = Object.assign({}, CONFIG.images, R.images || {});
+  Object.assign(CONFIG, R, { images: CONFIG.images, music: R.music || CONFIG.music });
+  document.body.classList.add("rec");
+}
+if (EV === "both") document.body.classList.add("both");
 const C = CONFIG, $ = id => document.getElementById(id);
-const G = "#b8862f", GL = "#e2c27a", M = "#7a1d2c", L = "#3f6b2c", O = "#e8912a", P = "#e58fa0";
+const G = "#b8862f", GL = "#e2c27a", M = EV === "r" ? "#5b2a86" : "#7a1d2c", L = "#3f6b2c", O = "#e8912a", P = EV === "r" ? "#b99ad8" : "#e58fa0";
 
 /* ---------- Drawn decoration (SVG) ---------- */
 const ART = {
@@ -574,6 +616,12 @@ $("brideN").textContent = C.groom.en; $("brideF").textContent = C.groom.full; $(
 $("dateText").textContent = C.dateText; $("muhurText").textContent = C.muhurthamText;
 $("venueName").textContent = C.venue.name; $("venueArea").textContent = C.venue.area;
 $("thanksNames").textContent = `${C.bride.en} & ${C.groom.en}`;
+if (EV === "r"){
+  $("invCaps").textContent = "Reception invitation";
+  $("invLine").innerHTML = "With the blessings of the Almighty and our families,<br>we joyfully invite you<br>to celebrate our wedding reception";
+  $("muhurCaps").textContent = C.timeLabel || "Reception"; $("cdCaps").textContent = "Counting down to the reception";
+  document.title = "Shageepana & Pirakash · Reception Invitation";
+}
 
 // Personal invitation: ?g=CODE (real site) or #g-CODE (preview)
 let code = "";
@@ -592,7 +640,13 @@ if (API){
       if (j.settings && j.settings.rsvpBy){ C.rsvpBy = j.settings.rsvpBy; C.rsvpByText = j.settings.rsvpByText || C.rsvpByText; }
       if (j.settings && typeof j.settings.closed === "boolean") CLOSED = j.settings.closed;
       if (j.settings && j.settings.song) C.music = "music/" + encodeURIComponent(j.settings.song);
-      if (j.guest){ G0 = { name: j.guest.name, max: j.guest.max }; PRIOR = j.guest.wedding; }
+      if (j.guest){
+        G0 = { name: j.guest.name, max: j.guest.max, invitedTo: j.guest.invitedTo }; PRIOR = EV === "r" ? j.guest.reception : j.guest.wedding;
+        // Always show what the portal says this guest is invited to
+        const want = { Wedding: "w", Reception: "r", Both: "both" }[j.guest.invitedTo];
+        const okHere = want === EV || (want === "both" && EV !== "both");
+        if (want && !okHere){ location.replace(new URL({ w: "./", r: "reception/", both: "both/" }[want] + "?g=" + encodeURIComponent(code), document.baseURI).href); return; }
+      }
     }
   } catch(e){}
   $("openBtn").disabled = false; $("openBtn").textContent = "Open invitation";
@@ -622,7 +676,7 @@ const MAX = (G0 && G0.max) || 10;
 // Google Calendar link
 const fmt = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g,"");
 const CAL_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-  + "&text=" + encodeURIComponent(`Wedding of ${C.bride.en} & ${C.groom.en}`)
+  + "&text=" + encodeURIComponent(`${EV === "r" ? "Wedding reception" : "Wedding"} of ${C.bride.en} & ${C.groom.en}`)
   + "&dates=" + fmt(C.muhurthamStart) + "/" + fmt(C.muhurthamEnd)
   + "&location=" + encodeURIComponent(`${C.venue.name}, ${C.venue.area}`)
   + "&details=" + encodeURIComponent(`Muhurtham ${C.muhurthamText}`);
@@ -846,13 +900,13 @@ form.addEventListener("submit", async ev => {
   let err = "";
   if (API){
     try {
-      const r = await fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(Object.assign({ action:"rsvp", event:"wedding" }, data)) });
+      const r = await fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(Object.assign({ action:"rsvp", event: EV === "r" ? "reception" : "wedding" }, data)) });
       const j = await r.json(); if (!j.ok){ if (j.closed){ CLOSED = true; showClosed(); $("rBtn").textContent = "Send reply"; $("rBtn").disabled = false; $("nextBtn").classList.add("show"); return; } err = j.error || "Couldn't send."; }
     } catch(e){ err = "Couldn't send. Check your connection and try again."; }
   }
   $("rBtn").textContent = "Send reply"; $("rBtn").disabled = false;
   if (err){ $("rErr").textContent = err; return; }
-  try { localStorage.setItem("rsvp-" + code, JSON.stringify(data)); } catch(e){}
+  try { localStorage.setItem("rsvp-" + EV + code, JSON.stringify(data)); } catch(e){}
   showDone(data);
 });
 function showDone(d){
@@ -884,9 +938,17 @@ if (PRIOR && (PRIOR.status === "Attending" || PRIOR.status === "Declined")){
   const v = parseInt(PRIOR.veg,10)||0, n = parseInt(PRIOR.nonveg,10)||0;
   showDone({ attending: PRIOR.status === "Attending" ? "yes" : "no", veg: v, nonveg: n, total: v + n, message: PRIOR.message || "" });
 } else if (!API) {
-  try { const saved = JSON.parse(localStorage.getItem("rsvp-" + code) || "null"); if (saved) showDone(saved); } catch(e){}
+  try { const saved = JSON.parse(localStorage.getItem("rsvp-" + EV + code) || "null"); if (saved) showDone(saved); } catch(e){}
 }
 if (CLOSED) showClosed();
+if (EV === "both"){
+  const R = C.reception, q = "?g=" + encodeURIComponent(code);
+  $("goW").href = new URL("./" + q, document.baseURI).href; $("goR").href = new URL("reception/" + q, document.baseURI).href;
+  $("goWd").textContent = WED.dateText; $("goRd").textContent = R.dateText;
+  $("openBtn").hidden = true; $("bothBox").hidden = false;
+  $("gateDate").textContent = "Our wedding & reception"; $("gateVenue").textContent = "Choose an invitation to open";
+  $("gCal").remove(); $("gMap").remove(); $("wbBox").remove(); LAST = null;
+}
 // Welcome back: guest has replied before
 if (G0 && LAST){
   $("gateCaps").textContent = "Welcome back";

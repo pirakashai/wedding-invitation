@@ -22,6 +22,9 @@ header .s{font-size:12px;opacity:.8}
 .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;text-decoration:none;color:var(--ink)}
 .btn.p{background:var(--m);border-color:var(--m);color:#fff}
 .btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+.btn.wa.evw{background:#7a1d2c;border-color:#7a1d2c}.btn.wa.evr{background:#6b3fa0;border-color:#6b3fa0}.btn.wa.evb{background:linear-gradient(90deg,#7a1d2c 50%,#6b3fa0 50%);border-color:#6b3fa0}
+.evtag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;vertical-align:2px;margin-left:4px}
+.evtag.evw{background:#f6e3e6;color:#7a1d2c}.evtag.evr{background:#eee5f8;color:#6b3fa0}.evtag.evb{background:linear-gradient(90deg,#f6e3e6 50%,#eee5f8 50%);color:#4a2a5c}
 .btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
 .btn.danger{color:var(--no);border-color:#efc9c9}
 .btn:disabled{opacity:.55}
@@ -268,14 +271,19 @@ const groupDates = () => { try { return JSON.parse(DATA.settings.groupDeadlines 
 const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
 const deadlineOf = g => (g && g.rsvpBy) || (g && groupDates()[g.group]) || DATA.settings.rsvpBy || "";
 function deadlineLabel(g){ const gd = g && groupDates()[g.group]; return gd ? `the ${g.group} date, ${fmtDate(gd)}` : `the default date, ${fmtDate(DATA.settings.rsvpBy)}`; }
-const link = g => (DATA.settings.siteUrl || "").replace(/\/?$/, "/") + "?g=" + g.code;
+const EVPATH = { Reception: "reception/", Both: "both/" };
+const link = g => (DATA.settings.siteUrl || "").replace(/\/?$/, "/") + (EVPATH[g.invitedTo] || "") + "?g=" + g.code;
+const EVWORD = { Wedding: "our wedding", Reception: "our wedding reception", Both: "our wedding and reception" };
+const evFix = (t, g) => t.replaceAll("{event}", EVWORD[g.invitedTo] || "our wedding").replace(/our wedding(?! reception| and reception)/, EVWORD[g.invitedTo] || "our wedding");
+const evCls = g => g.invitedTo === "Reception" ? "evr" : g.invitedTo === "Both" ? "evb" : "evw";
+const evTag = g => ["Wedding","Reception","Both"].includes(g.invitedTo) ? `<span class="evtag ${evCls(g)}">${g.invitedTo === "Both" ? "Wedding + Reception" : g.invitedTo}</span>` : "";
 function waText(g){
-  return String(DATA.settings.waTemplate || "Dear {name}, {link}")
+  return evFix(String(DATA.settings.waTemplate || "Dear {name}, {link}"), g)
     .replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
 }
 function remText(g){
   const t = DATA.settings.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
-  return t.replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
+  return evFix(t, g).replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
 }
 const remUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(remText(g));
 const waUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(waText(g));
@@ -325,6 +333,7 @@ function renderOverview(){
   $("main").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">${evSeg()}
       <span class="sub">${daysLeft === null ? "" : daysLeft >= 0 ? daysLeft + " days to reply date" : "Reply date passed"}</span></div>
+    ${DATA.guests.some(notInvitedAtAll) ? `<button class="stat" id="undecCard" type="button" style="margin-top:12px;width:100%;text-align:left;border-color:#e0b25c;background:#fff8e8;cursor:pointer"><span>⚠ Not invited to anything yet ›</span><b style="color:#9a6a12">${DATA.guests.filter(notInvitedAtAll).length}</b><small>guests marked Undecided. Choose Wedding, Reception or Both.</small></button>` : ""}
     <div class="grid g4" style="margin-top:12px">
       <div class="stat"><span>Invitations</span><b>${t.guests}</b><small>up to ${t.people} people</small></div>
       <div class="stat"><span>Coming</span><b style="color:var(--ok)">${t.yes}</b><small>people, from ${t.replied - t.no} replies</small></div>
@@ -346,6 +355,7 @@ function renderOverview(){
     <p class="sub" style="margin-bottom:8px">Invitations sent but not answered. Tap WhatsApp to send a gentle reminder.</p>
     <div class="list" id="pendList"></div>`;
   bindSeg();
+  if ($("undecCard")) $("undecCard").onclick = () => navTo({ tab: "guests", side: "All", filter: "Undecided", group: "All", q: "" });
   $("physCard").onclick = () => navTo({ tab: "cards", sub: "physical" });
   $("noPhCard").onclick = () => navTo({ tab: "cards", sub: "nophone" });
   const pend = DATA.guests.filter(g => status(g, ev).k === "pending");
@@ -363,7 +373,7 @@ function renderSide(side){
   const base = side === "All" ? DATA.guests.slice() : DATA.guests.filter(g => g.side === side);
   const gl = ["All"].concat(groups());
   const counts = {}; base.forEach(g => counts[g.group] = (counts[g.group]||0) + 1);
-  const filters = [["All","All"],["unsent","Not sent"],["pending","No reply"],["yes","Coming"],["no","Not coming"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"]];
+  const filters = [["All","All"],["unsent","Not sent"],["pending","No reply"],["yes","Coming"],["no","Not coming"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"],["Undecided","Undecided"]];
   $("main").innerHTML = sideSeg() + `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">${evSeg()}
       <button class="btn p sm" id="addBtn" type="button">+ Add guest</button></div>
@@ -383,7 +393,7 @@ function renderSide(side){
 function drawList(base){
   const q = ui.q.trim().toLowerCase(), qd = q.replace(/\D/g,"");
   const list = base.filter(g => (ui.group === "All" || g.group === ui.group)
-    && (ui.filter === "All" || (ui.filter === "nophone" ? !g.phone : ui.filter === "physical" ? needsCard(g) : status(g).k === ui.filter))
+    && (ui.filter === "All" || (ui.filter === "Undecided" ? g.invitedTo === "Undecided" : ui.filter === "nophone" ? !g.phone : ui.filter === "physical" ? needsCard(g) : status(g).k === ui.filter))
     && (!q || String(g.name).toLowerCase().includes(q) || (qd.length > 3 && normPhone(g.phone).includes(qd))))
     .sort((a,b) => String(a.name).localeCompare(String(b.name)));
   $("cnt").textContent = `${list.length} guest${list.length===1?"":"s"}`;
@@ -396,10 +406,10 @@ function rowHtml(g){
     + (needsCard(g) ? (g.physicalSentAt ? " · card given" : " · card") : "")
     + (g.sentAt && g.sentBy ? ` · sent by ${esc(g.sentBy)}` : "");
   const canSend = g.phone && invited(g, ev) && (s.k === "unsent" || s.k === "pending");
-  return `<div class="row" data-code="${esc(g.code)}"><div class="n"><b>${esc(g.name)}</b><small>${meals}</small>${chToggle(g)}</div>
+  return `<div class="row" data-code="${esc(g.code)}"><div class="n"><b>${esc(g.name)}</b> ${evTag(g)}<small>${meals}</small>${chToggle(g)}</div>
     ${canSend ? (s.k === "pending"
-      ? `<button class="btn wa sm" data-remind="${esc(g.code)}" type="button">Remind</button>`
-      : `<a class="btn wa sm" data-wa="${esc(g.code)}" href="${esc(waUrl(g))}" target="_blank" rel="noopener">Send</a>`) : ""}
+      ? `<button class="btn wa sm ${evCls(g)}" data-remind="${esc(g.code)}" type="button">Remind</button>`
+      : `<a class="btn wa sm ${evCls(g)}" data-wa="${esc(g.code)}" href="${esc(waUrl(g))}" target="_blank" rel="noopener">Send</a>`) : ""}
     <span class="badge ${s.cls}">${s.label}</span></div>`;
 }
 function chToggle(g){
@@ -671,7 +681,7 @@ function openEditor(g0){
     <div class="actions">
       <button class="btn p" id="saveBtn" type="button">Save</button>
       ${isNew ? "" : `<button class="btn" id="copyBtn" type="button">Copy link</button>
-      ${g.phone ? `<a class="btn wa" id="waBtn" href="${esc(waUrl(g))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+      ${g.phone ? `<a class="btn wa ${evCls(g)}" id="waBtn" href="${esc(waUrl(g))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
       <button class="btn danger" id="delBtn" type="button">Delete</button>`}
     </div>
     ${isNew ? "" : `<p class="sub" style="margin-top:12px">Link: ${esc(link(g))}${g.sentAt ? " · sent " + new Date(g.sentAt).toLocaleDateString() : ""}</p>`}

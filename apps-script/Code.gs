@@ -188,10 +188,10 @@ function guestInfo_(code) {
   const d = deadlineFor_(g, s);
   const settings = { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.song || '' };
   if (!g) return { ok: true, guest: null, settings };
-  const replied = g.w_status === 'Attending' || g.w_status === 'Declined';
+  const rep = ev => (g[ev + '_status'] === 'Attending' || g[ev + '_status'] === 'Declined')
+    ? { status: g[ev + '_status'], veg: Number(g[ev + '_veg']) || 0, nonveg: Number(g[ev + '_nonveg']) || 0, message: g[ev + '_message'] } : null;
   return { ok: true, settings, guest: {
-    name: g.name, max: Number(g.max) || 1, invitedTo: g.invitedTo,
-    wedding: replied ? { status: g.w_status, veg: Number(g.w_veg) || 0, nonveg: Number(g.w_nonveg) || 0, message: g.w_message } : null
+    name: g.name, max: Number(g.max) || 1, invitedTo: g.invitedTo, wedding: rep('w'), reception: rep('r')
   }};
 }
 
