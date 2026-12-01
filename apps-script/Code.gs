@@ -192,12 +192,12 @@ function isClosed_(d) {
 
 /* ---------- Reception: own reply-by date, song and per-group start times ---------- */
 function jsonSetting_(s, k) { try { return JSON.parse(s[k] || '{}'); } catch (e) { return {}; } }
-function receptionDeadline_(s) { return dateStr_(s.r_rsvpBy) || dateStr_(s.rsvpBy) || ''; }
+function receptionDeadline_(s, g) { return (g && dateStr_(g.rsvpBy)) || dateStr_(s.r_rsvpBy) || dateStr_(s.rsvpBy) || ''; }
 function receptionTime_(g, s) {
   return (g && timeStr_(g.r_time)) || (g && jsonSetting_(s, 'r_groupTimes')[g.group]) || String(s.r_defaultTime || '18:00').replace("'", '');
 }
 function receptionSettings_(g, s) {
-  const d = receptionDeadline_(s);
+  const d = receptionDeadline_(s, g);
   return { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.r_song || '', time: receptionTime_(g, s) };
 }
 
@@ -234,7 +234,7 @@ function rsvp_(req) {
     const row = req.code ? findRow_(req.code) : -1;
     if (row > 0) {
       const g = rowToObj_(row);
-      if (isClosed_(ev === 'r' ? receptionDeadline_(s) : deadlineFor_(g, s))) return { ok: false, closed: true, error: 'Replies have closed' };
+      if (isClosed_(ev === 'r' ? receptionDeadline_(s, g) : deadlineFor_(g, s))) return { ok: false, closed: true, error: 'Replies have closed' };
       const max = Number(g.max) || 1;
       if (yes && veg + nv === 0) throw new Error('Add the number of meals');
       if (veg + nv > max) throw new Error('If more of you are coming, please call us');

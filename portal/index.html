@@ -270,6 +270,12 @@ function status(g, ev){
 const groupDates = () => { try { return JSON.parse(DATA.settings.groupDeadlines || "{}"); } catch(e){ return {}; } };
 const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
 const deadlineOf = g => (g && g.rsvpBy) || (g && groupDates()[g.group]) || DATA.settings.rsvpBy || "";
+// Reply-by date used in WhatsApp messages: reception-only guests get the reception date,
+// guests invited to both get the earlier of the two. Always read from the current settings.
+const rDeadlineOf = g => (g && g.rsvpBy) || DATA.settings.r_rsvpBy || DATA.settings.rsvpBy || "";
+const msgDeadline = g => g.invitedTo === "Reception" ? rDeadlineOf(g)
+  : g.invitedTo === "Both" ? [deadlineOf(g), rDeadlineOf(g)].filter(Boolean).sort()[0] || ""
+  : deadlineOf(g);
 function deadlineLabel(g){ const gd = g && groupDates()[g.group]; return gd ? `the ${g.group} date, ${fmtDate(gd)}` : `the default date, ${fmtDate(DATA.settings.rsvpBy)}`; }
 const EVPATH = { Reception: "reception/", Both: "both/" };
 const link = g => (DATA.settings.siteUrl || "").replace(/\/?$/, "/") + (EVPATH[g.invitedTo] || "") + "?g=" + g.code;
@@ -279,11 +285,11 @@ const evCls = g => g.invitedTo === "Reception" ? "evr" : g.invitedTo === "Both" 
 const evTag = g => ["Wedding","Reception","Both"].includes(g.invitedTo) ? `<span class="evtag ${evCls(g)}">${g.invitedTo === "Both" ? "Wedding + Reception" : g.invitedTo}</span>` : "";
 function waText(g){
   return evFix(String(DATA.settings.waTemplate || "Dear {name}, {link}"), g)
-    .replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
+    .replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(msgDeadline(g)) || DATA.settings.rsvpByText || "");
 }
 function remText(g){
   const t = DATA.settings.waReminder || "Hi {name}, just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
-  return evFix(t, g).replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
+  return evFix(t, g).replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(msgDeadline(g)) || DATA.settings.rsvpByText || "");
 }
 const remUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(remText(g));
 const waUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(waText(g));
