@@ -135,6 +135,8 @@ a{color:inherit}
 .rc-ring.big{width:min(70vw,270px)}
 #rcGate.wb .rc-ring{width:min(30vw,118px);margin:2px 0 8px}
 #rcGate.wb .rc-ring .mono{font-size:34px}
+#rcGate:not(.wb) #rcNames{display:none}
+#rcGate:not(.wb) .rc-ring{margin-bottom:26px}
 #rcGate.wb .rc-names{font-size:clamp(32px,9vw,40px);margin-bottom:8px!important}
 #rcGate.wb .rc-names .amp{display:inline;font-size:.7em}
 #rcGate.wb .rc-icon{width:52px;height:52px}
@@ -150,7 +152,8 @@ main{position:fixed;inset:0;max-width:520px;margin:0 auto;overflow:hidden;backgr
 main section{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;opacity:0;visibility:hidden;
   transition:opacity .8s ease,transform .8s ease,visibility 0s linear .8s;transform:translateY(18px)}
 main section.active{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s ease,visibility 0s}
-main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;transform:rotateY(-80deg);transition:transform .8s ease,opacity .8s ease}
+main section.turn-out{z-index:5;opacity:1!important;visibility:visible!important;transform-origin:left center;animation:rcTurn .8s cubic-bezier(.45,.05,.35,1) forwards;box-shadow:-20px 0 40px rgba(70,50,120,.22)}
+@keyframes rcTurn{0%{transform:rotateY(0)}100%{transform:rotateY(-105deg);opacity:.2}}
 .rc-page{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 28px calc(110px + var(--safe-b));z-index:2}
 .rc-page h2{background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:46px;line-height:1.1;margin:6px 0 8px}
 .rc-page p{max-width:330px}
@@ -198,7 +201,7 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
 #rcNext{pointer-events:auto;display:flex;flex-direction:column;align-items:center;background:none;border:0;color:var(--gold);cursor:pointer;opacity:0;transition:opacity .6s;font-family:Marcellus,serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 #rcNext.show{opacity:1;animation:rcBounce 2s ease-in-out infinite}
 #rcNext svg{width:30px;height:30px}
-@keyframes rcBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes rcBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #rcDots{display:flex;gap:7px}
 #rcDots i{width:6px;height:6px;border-radius:50%;background:var(--lilac-d);transition:all .3s}
 #rcDots i.on{background:var(--gold);width:16px;border-radius:4px}
@@ -299,7 +302,6 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
     <div class="rc-month reveal d1" id="rcMonth2"></div>
     <div class="rc-when reveal d2"><span id="rcDay2"></span><b id="rcDate2"></b><span id="rcAt2"></span></div>
     <img class="rc-icon reveal d3" src="reception/images/icons/time.png" alt="" style="margin-top:18px">
-    <p class="rc-soft reveal d3">Your time is chosen just for you,<br>so we can welcome everyone properly.</p>
   </div></section>
 
   <!-- 3. Venue -->
@@ -375,7 +377,7 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
 
 <button id="rcMusic" type="button" aria-label="Play or pause music"><img src="reception/images/icons/music.png" alt=""></button>
 <div id="rcNav" hidden>
-  <button id="rcNext" type="button" aria-label="Next page"><span id="rcSwipe">Swipe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button id="rcNext" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg><span id="rcSwipe">Swipe up</span></button>
   <div id="rcDots"></div>
 </div>
 <button id="rcBack" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
@@ -500,7 +502,7 @@ const CAL_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE"
   + "&text=" + encodeURIComponent(`Wedding reception of ${C.bride.en} & ${C.groom.en}`)
   + "&dates=" + fmt(START) + "/" + fmt(END)
   + "&location=" + encodeURIComponent(`${C.venue.name}, ${C.venue.area}`)
-  + "&details=" + encodeURIComponent(`Your time: ${timeText}`);
+  + "&details=" + encodeURIComponent(`Wedding reception of ${C.bride.en} & ${C.groom.en}`);
 document.querySelectorAll("[data-cal]").forEach(a => a.href = CAL_URL);
 document.querySelectorAll("[data-map]").forEach(a => a.href = C.venue.mapUrl);
 
@@ -537,9 +539,31 @@ function rustle(t0, dur, gain, f0, f1){
   const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(gain, t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   src.connect(bp); bp.connect(hp); hp.connect(g); g.connect(AC.destination); src.start(t0); src.stop(t0 + dur + 0.02);
 }
+/* Page-turn sound for the reception: a soft breeze with a few wind chimes (Web Audio, no file) */
+function breeze(t0, dur, gain, f0, f1, q){
+  const n = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+  for (let k = 0; k < n; k++) d[k] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource(); src.buffer = buf;
+  const f = AC.createBiquadFilter(); f.type = "bandpass"; f.Q.value = q;
+  f.frequency.setValueAtTime(f0, t0); f.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+  const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(gain, t0 + dur * 0.4); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  src.connect(f); f.connect(g); g.connect(AC.destination); src.start(t0); src.stop(t0 + dur + 0.05);
+}
+function chime(t0, freq, gain){
+  [1, 2.76, 5.4].forEach((m, i) => {
+    const o = AC.createOscillator(); o.type = "sine"; o.frequency.value = freq * m;
+    const g = AC.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(gain / (i + 1.5), t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.4 / (i + 1));
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + 1.5);
+  });
+}
 function pageSound(back){
   if (!SOUND_ON || !AC) return;
-  try { const t = AC.currentTime + 0.01; if (back){ rustle(t, 0.18, 0.12, 2600, 1400); return; } rustle(t, 0.32, 0.22, 3200, 900); rustle(t + 0.26, 0.12, 0.14, 1800, 700); } catch(e){}
+  try {
+    const t = AC.currentTime + 0.02;
+    if (back){ breeze(t, 0.5, 0.06, 1400, 600, 0.9); chime(t + 0.05, 1760, 0.025); return; }
+    breeze(t, 0.9, 0.10, 500, 1800, 0.7); breeze(t + 0.15, 0.7, 0.06, 1400, 700, 1.2);
+    [1568, 2093, 1760, 2349, 1976].forEach((f, i) => chime(t + 0.15 + i * 0.07 + Math.random() * 0.03, f, 0.05));
+  } catch(e){}
 }
 function play(){ if (!C.music) return; audio.play().then(() => mb.classList.add("playing")).catch(() => {}); }
 mb.onclick = () => {
