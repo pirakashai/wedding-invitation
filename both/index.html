@@ -13,8 +13,8 @@
 <meta property="og:title" content="Shageepana & Pirakash · Wedding & Reception">
 <meta property="og:description" content="Tap to open your personal invitation">
 <meta property="og:url" content="https://pirakashai.github.io/wedding-invitation/both/">
-<meta property="og:image" content="https://pirakashai.github.io/wedding-invitation/images/og-both.jpg">
-<meta property="og:image:secure_url" content="https://pirakashai.github.io/wedding-invitation/images/og-both.jpg">
+<meta property="og:image" content="https://pirakashai.github.io/wedding-invitation/images/og-both-2.jpg">
+<meta property="og:image:secure_url" content="https://pirakashai.github.io/wedding-invitation/images/og-both-2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -959,9 +959,9 @@ if (CLOSED) showClosed();
 if (EV === "both"){
   const R = C.reception, q = "?g=" + encodeURIComponent(code);
   $("goW").href = new URL("./" + q, document.baseURI).href; $("goR").href = new URL("reception/" + q, document.baseURI).href;
-  $("goWd").textContent = WED.dateText; $("goRd").textContent = R.dateText;
+  $("goWd").remove(); $("goRd").remove();   // no event details before the invitation is opened
   $("openBtn").hidden = true; $("bothBox").hidden = false;
-  $("gateDate").textContent = "Our wedding & reception"; $("gateVenue").textContent = "Choose an invitation to open";
+  $("gateDate").textContent = "Choose an invitation to open"; $("gateVenue").remove();
   $("gCal").remove(); $("gMap").remove(); $("wbBox").remove(); LAST = null;
 }
 // Welcome back: guest has replied before

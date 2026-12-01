@@ -956,9 +956,9 @@ if (CLOSED) showClosed();
 if (EV === "both"){
   const R = C.reception, q = "?g=" + encodeURIComponent(code);
   $("goW").href = new URL("./" + q, document.baseURI).href; $("goR").href = new URL("reception/" + q, document.baseURI).href;
-  $("goWd").textContent = WED.dateText; $("goRd").textContent = R.dateText;
+  $("goWd").remove(); $("goRd").remove();   // no event details before the invitation is opened
   $("openBtn").hidden = true; $("bothBox").hidden = false;
-  $("gateDate").textContent = "Our wedding & reception"; $("gateVenue").textContent = "Choose an invitation to open";
+  $("gateDate").textContent = "Choose an invitation to open"; $("gateVenue").remove();
   $("gCal").remove(); $("gMap").remove(); $("wbBox").remove(); LAST = null;
 }
 // Welcome back: guest has replied before
