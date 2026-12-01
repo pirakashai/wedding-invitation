@@ -145,6 +145,11 @@ a{color:inherit}
 .wb-mini svg{width:26px;height:26px;color:var(--gold)}
 .gico{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:rgba(251,244,230,.95);color:var(--maroon);align-items:center;justify-content:center;flex:none}
 .gico svg{width:16px;height:16px}
+.gico{position:relative}
+.gico::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--gold);animation:tapRing 2.4s ease-out infinite;pointer-events:none}
+#gMap::after{animation-delay:.4s}
+@keyframes tapRing{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tapring::after{animation:none!important}}
 .gico[hidden]{display:none}
 #wbBox .row{margin-top:10px!important;flex-direction:column;align-items:center;gap:8px}
 #wbBox .btn{min-width:220px;justify-content:center;padding:11px 22px}
@@ -659,12 +664,10 @@ if (API){
   } catch(e){}
   $("openBtn").disabled = false; $("openBtn").textContent = "Open invitation";
 }
+$("gateFor").hidden = true; $("gateCaps").hidden = true;   // no guest name or label outside; it shows inside
 if (G0){
-  $("gateFor").textContent = G0.name;
   $("guestName").textContent = "Dear " + G0.name;
 } else {
-  $("gateCaps").textContent = "You are invited";
-  $("gateFor").hidden = true;
   $("guestName").textContent = "Dear family & friends";
   $("nameWrap").hidden = false;
 }
@@ -960,7 +963,7 @@ if (EV === "both"){
 }
 // Welcome back: guest has replied before
 if (G0 && LAST){
-  $("gateCaps").textContent = "Welcome back"; $("gate").classList.add("wb");
+  $("gateCaps").textContent = "Welcome back"; $("gateCaps").hidden = false; $("gate").classList.add("wb");
   $("openBtn").hidden = true; $("wbBox").hidden = false;
   $("wbReply").textContent = replyText(LAST);
   $("gCal").hidden = $("gMap").hidden = LAST.attending !== "yes";

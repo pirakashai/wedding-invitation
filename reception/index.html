@@ -123,6 +123,11 @@ a{color:inherit}
 .rc-wbline{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;color:var(--ink-soft);margin:3px 0;text-shadow:0 0 8px #fff}
 .rc-icobtn{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--gold-l);align-items:center;justify-content:center;flex:none}
 .rc-icobtn img{width:30px;height:30px;object-fit:contain}
+.rc-icobtn{position:relative}
+.rc-icobtn::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--gold-l);animation:tapRing 2.4s ease-out infinite;pointer-events:none}
+#rcWbVenue .rc-icobtn::after{animation-delay:.4s}
+@keyframes tapRing{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tapring::after{animation:none!important}}
 .rc-mini{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
 .rc-minicd{display:flex;gap:12px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .rc-minicd b{display:block;font-weight:400;font-size:22px;color:var(--ink);letter-spacing:0}
@@ -486,8 +491,9 @@ const timeText = `${(hh % 12) || 12}${mm ? "." + String(mm).padStart(2, "0") : "
 $("rcWbDateT").textContent = `${dayName} ${d0.getDate()} ${month.split(" ")[0]}, ${timeText}`;
 $("rcWbVenueT").textContent = `${C.venue.name}, ${C.venue.area}`;
 $("rcVname").textContent = C.venue.name; $("rcVarea").textContent = C.venue.area;
-if (G0){ $("rcFor").textContent = G0.name; $("rcDear").textContent = "Dear " + G0.name; }
-else { $("rcCaps").textContent = "You are invited"; $("rcFor").hidden = true; $("rcDear").textContent = "Dear family & friends"; $("rcNameWrap").hidden = false; }
+$("rcFor").hidden = true; $("rcCaps").hidden = true;   // no guest name or label outside; it shows inside on the "Dear" page
+if (G0){ $("rcDear").textContent = "Dear " + G0.name; }
+else { $("rcDear").textContent = "Dear family & friends"; $("rcNameWrap").hidden = false; }
 
 const fmt = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g, "");
 const CAL_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE"
@@ -706,7 +712,7 @@ if (PRIOR && (PRIOR.status === "Attending" || PRIOR.status === "Declined")){
 } else if (!API){ try { const s = JSON.parse(localStorage.getItem("rsvp-r" + code) || "null"); if (s) showDone(s); } catch(e){} }
 if (CLOSED) showClosed();
 if (G0 && LAST){
-  $("rcCaps").textContent = "Welcome back";
+  $("rcCaps").textContent = "Welcome back"; $("rcCaps").hidden = false;
   $("rcOpen").hidden = true; $("rcWb").hidden = false;
   $("rcWbInfo").hidden = false; $("rcGate").classList.add("wb");
   $("rcWbReply").textContent = replyText(LAST); $("rcReplyIco").src = replyIcon(LAST);
