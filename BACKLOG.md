@@ -53,5 +53,16 @@ Added 1 Dec 2026.
   Leave exits; Stay keeps you there.
 - The X / close button of the app or browser closes straight away, with no question.
 - Unsaved edits in a guest's screen: Back asks "Discard changes?" before closing it.
-- Optional, same idea for the invitation: Back goes to the previous invitation page instead of
-  leaving, and on the first page it leaves normally (no question for guests).
+- The invitation keeps its current navigation (no Back change there).
+
+## Invitation: page-turn on every forward move, with a page-turn sound
+Added 1 Dec 2026.
+- Swipe up uses the same page-turn effect as swipe right-to-left (today it lifts the page away).
+  Tapping the arrow, the mouse wheel and keyboard arrows also turn the page.
+- A short, soft paper page-turn sound plays with every turn.
+  - Made in the browser with Web Audio (a quick filtered "rustle"), so no sound file to load and
+    nothing copyrighted. A recorded free-to-use (CC0) page-turn sound is an alternative if the made
+    one doesn't sound real enough.
+  - Quieter than the song, and it plays under it.
+  - The music button also mutes the page sound, so a guest who turns music off gets silence.
+  - Going back to a previous page: a lighter, shorter sound (or none).
