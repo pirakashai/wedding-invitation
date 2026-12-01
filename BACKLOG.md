@@ -78,3 +78,23 @@ Added 1 Dec 2026.
 - Keep "Change my reply" and "View invitation" as they are.
 - Tighten the text block so more of the painting shows: smaller gaps, text kept in the calm middle area,
   "Welcome back" no longer running over the temple.
+
+## Wedding invitation: page turn freezes on iPhone, then jumps to the next page (no smooth turn, no sound)
+Added 1 Dec 2026. Reported on iPhone (opened from WhatsApp). Not fixed yet.
+- What happens: on swipe (sideways or up), the page sits still, then the next page suddenly appears. No turning
+  motion and no page sound.
+- Checked in a desktop test browser (Chromium): the turn does run there (the page rotates over 0.8 s), so the
+  problem is specific to iPhone / Safari (WebKit), which is what WhatsApp's viewer uses.
+- Likely causes, to confirm on a real iPhone:
+  1. Each page is a full-screen scrolling box (overflow-y:auto) with a large background picture. Safari has to
+     build a new layer for that picture before it can rotate it in 3D, which takes long enough that the turn is
+     over before it shows: hence "stuck, then jump". Fix: pre-build the layer (will-change:transform on pages)
+     and turn a lightweight snapshot of the page instead of the scrolling box.
+  2. The turn rotates past 90 degrees without backface-visibility:hidden, so on Safari the back of the page can
+     flash or be skipped. Fix: add backface-visibility:hidden and end the turn at about -95 degrees with a fade.
+  3. The section's own fade/slide transition and the turn animation both act on the same page; on Safari they
+     can cancel each other. Fix: switch off the section transition while the turn animation runs.
+  4. Sound: the page sound uses Web Audio, which an iPhone mutes when the silent switch is on (the song is not
+     muted the same way). Check with the silent switch off first. If it still fails, resume the audio engine on
+     every swipe (Safari can suspend it after the first tap).
+- The reception uses the same method, so check it on the iPhone at the same time and apply the same fix to both.

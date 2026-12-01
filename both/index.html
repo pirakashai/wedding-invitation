@@ -390,8 +390,8 @@ textarea{min-height:48px;resize:vertical}
     <div class="mono" id="gateMono"></div>
   </div>
   <div class="gmono" id="gateMono2"></div>
-  <div class="caps" id="gateCaps">Specially for</div>
-  <div class="for" id="gateFor"></div>
+  <div class="caps" id="gateCaps" hidden>Welcome back</div>
+  <div class="for" id="gateFor" hidden></div>
   <h1 id="gateNames"></h1>
   <div class="gline"><span id="gateDate"></span><a class="gico" id="gCal" data-cal target="_blank" rel="noopener" aria-label="Add to calendar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div>
   <div class="gline gvenue"><span id="gateVenue"></span><a class="gico" id="gMap" data-map target="_blank" rel="noopener" aria-label="Get directions" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a></div>
@@ -650,7 +650,8 @@ if (I.thanks){ const i=$("thanksImg"); i.src=I.thanks; i.hidden=false; }
 const monoHtml = C.monogram.split("♥").map(x=>`<span>${x.trim()}</span>`).join('<span class="mh">♥</span>');
 $("gateMono").innerHTML = monoHtml; $("gateMono2").innerHTML = monoHtml;
 $("gateNames").textContent = `${C.bride.en} & ${C.groom.en}`;
-$("gateDate").textContent = C.dateText; $("gateVenue").textContent = `${C.venue.name}, ${C.venue.area.split(",")[0]}`;
+if (EV === "both"){ $("gateDate").textContent = "Select your invitation"; $("gateVenue").remove(); }
+else { $("gateDate").textContent = C.dateText; $("gateVenue").textContent = `${C.venue.name}, ${C.venue.area.split(",")[0]}`; }
 $("groomN").textContent = C.bride.en; $("groomF").textContent = C.bride.full; $("groomT").textContent = C.bride.ta;
 $("brideN").textContent = C.groom.en; $("brideF").textContent = C.groom.full; $("brideT").textContent = C.groom.ta;
 $("dateText").textContent = C.dateText; $("muhurText").textContent = C.muhurthamText;
@@ -671,6 +672,12 @@ try {
 } catch(e){}
 const API = window.WEDDING_API || "";
 let G0 = C.guests[code] || null, PRIOR = null, CLOSED = null;
+// Both-events chooser: show the two buttons straight away (nothing about the events is shown)
+if (EV === "both"){
+  const q0 = "?g=" + encodeURIComponent(code);
+  $("goW").href = new URL("./" + q0, document.baseURI).href; $("goR").href = new URL("reception/" + q0, document.baseURI).href;
+  $("openBtn").hidden = true; $("bothBox").hidden = false;
+}
 if (API){
   $("openBtn").disabled = true; $("openBtn").textContent = "Loading…";
   try {
@@ -1002,8 +1009,7 @@ if (EV === "both"){
   $("goW").addEventListener("click", e => openDoors(e, $("goW").href, "#7a1d2c"));
   $("goR").addEventListener("click", e => openDoors(e, $("goR").href, "#efe8f7"));   // no event details before the invitation is opened
   $("openBtn").hidden = true; $("bothBox").hidden = false;
-  $("gateDate").textContent = "Select your invitation"; $("gateVenue").remove();
-  $("gCal").remove(); $("gMap").remove(); $("wbBox").remove(); LAST = null;
+  $("gCal").remove(); $("wbBox").remove(); LAST = null;
 }
 // Welcome back: guest has replied before
 if (G0 && LAST){
