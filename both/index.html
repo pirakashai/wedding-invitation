@@ -7,11 +7,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shageepana & Pirakash · Wedding & Reception</title>
-<meta name="description" content="Tap to open your personal invitation 💌">
+<meta name="description" content="Tap to open your personal invitation">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shageepana & Pirakash">
 <meta property="og:title" content="Shageepana & Pirakash · Wedding & Reception">
-<meta property="og:description" content="Tap to open your personal invitation 💌">
+<meta property="og:description" content="Tap to open your personal invitation">
 <meta property="og:url" content="https://pirakashai.github.io/wedding-invitation/both/">
 <meta property="og:image" content="https://pirakashai.github.io/wedding-invitation/images/og-both.jpg">
 <meta property="og:image:secure_url" content="https://pirakashai.github.io/wedding-invitation/images/og-both.jpg">
@@ -137,8 +137,15 @@ a{color:inherit}
 .medal-wrap{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 #gate h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(22px,6vw,30px);color:var(--maroon);letter-spacing:.06em}
 #gate .sub{color:var(--muted);font-style:italic;margin:6px 0 26px}
-.gline{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-style:italic;margin-top:4px;font-size:18px}
+.gline{display:none;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-style:italic;margin-top:4px;font-size:18px}
 .gvenue{font-size:16px;margin-bottom:16px}
+#gate.wb .gline,body.both #gate .gline{display:flex}
+#gate h1{margin-bottom:18px}
+#gate.wb h1{margin-bottom:6px}
+.wb-mini{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wb-mini b{display:block;font-weight:400;font-size:22px;color:var(--maroon);letter-spacing:0}
+.wb-mini span{display:flex;flex-direction:column;align-items:center;min-width:46px;text-shadow:0 0 6px #fff,0 0 10px #fff}
+.wb-mini svg{width:26px;height:26px;color:var(--gold)}
 .gico{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:rgba(251,244,230,.95);color:var(--maroon);align-items:center;justify-content:center;flex:none}
 .gico svg{width:16px;height:16px}
 .gico[hidden]{display:none}
@@ -371,6 +378,7 @@ textarea{min-height:48px;resize:vertical}
       <button class="btn ghost" id="wbView" type="button">View invitation</button>
     </div>
     <p class="wb-note" id="wbNote" hidden>Replies have closed. To change anything, please contact us directly.</p>
+    <div class="wb-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg><span><b id="mcD">0</b>days</span><span><b id="mcH">0</b>hours</span><span><b id="mcM">0</b>mins</span></div>
   </div>
   
 </div>
@@ -510,7 +518,7 @@ textarea{min-height:48px;resize:vertical}
   <!-- 9. Thanks -->
   <section id="thanks">
     <div class="frame"></div>
-    <div class="namaste reveal" id="namaste">🙏</div>
+    <div class="namaste reveal" id="namaste"></div>
     <h2 class="reveal d1">Thank you</h2>
     <p class="reveal d2" style="font-style:italic;color:var(--muted);max-width:320px">We look forward to celebrating this blessed day with you.</p>
     <div class="script reveal d3" style="font-size:38px;color:var(--maroon);margin-top:14px" id="thanksNames"></div>
@@ -702,6 +710,7 @@ function tick(){
   const s = Math.floor(ms/1000);
   $("cdD").textContent = Math.floor(s/86400); $("cdH").textContent = Math.floor(s%86400/3600);
   $("cdM").textContent = Math.floor(s%3600/60); $("cdS").textContent = s%60;
+  if ($("mcD")){ $("mcD").textContent = Math.floor(s/86400); $("mcH").textContent = Math.floor(s%86400/3600); $("mcM").textContent = Math.floor(s%3600/60); }
 }
 tick(); setInterval(tick, 1000);
 
@@ -856,7 +865,7 @@ $("wbChange").onclick = () => { editReply(); openInv("rsvp"); };
 if (CLOSED === null) CLOSED = !!C.rsvpBy && new Date() > new Date(C.rsvpBy + "T23:59:59+05:30");
 $("rsvpBy").textContent = "Kindly reply by " + C.rsvpByText;
 let LAST = null;
-const replyText = d => d.attending === "yes" ? "You're blessing us in person 🙏" : "Your blessings reach us from afar 🙏";
+const replyText = d => d.attending === "yes" ? "You're blessing us in person" : "Your blessings reach us from afar";
 const digitsOf = p => p.replace(/[^\d]/g,"");
 function showClosed(){
   $("rsvpForm").style.display = "none"; $("rsvpDone").style.display = "none"; $("rsvpBy").hidden = true;
@@ -920,8 +929,8 @@ function showDone(d){
   $("doneTitle").textContent = d.attending === "yes" ? "See you there" : "Thank you";
   $("doneLinks").hidden = d.attending !== "yes";
   $("doneMsg").textContent = (d.attending === "yes"
-    ? "You're blessing us in person 🙏 We can't wait to celebrate with you."
-    : "Your blessings reach us from afar 🙏 Thank you for being with us in spirit.")
+    ? "You're blessing us in person. We can't wait to celebrate with you."
+    : "Your blessings reach us from afar. Thank you for being with us in spirit.")
     + (API ? "" : " (Preview: replies will reach us once the portal is connected.)");
   if (d.attending === "yes") petals(18);
   if (typeof cur !== "undefined" && pages[cur] && pages[cur].id === "rsvp") $("nextBtn").classList.add("show");
@@ -954,7 +963,7 @@ if (EV === "both"){
 }
 // Welcome back: guest has replied before
 if (G0 && LAST){
-  $("gateCaps").textContent = "Welcome back";
+  $("gateCaps").textContent = "Welcome back"; $("gate").classList.add("wb");
   $("openBtn").hidden = true; $("wbBox").hidden = false;
   $("wbReply").textContent = replyText(LAST);
   $("gCal").hidden = $("gMap").hidden = LAST.attending !== "yes";

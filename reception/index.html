@@ -5,11 +5,11 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shageepana & Pirakash · Reception Invitation</title>
-<meta name="description" content="Tap to open your personal invitation 💌">
+<meta name="description" content="Tap to open your personal invitation">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shageepana & Pirakash">
 <meta property="og:title" content="Shageepana & Pirakash · Reception Invitation">
-<meta property="og:description" content="Tap to open your personal invitation 💌">
+<meta property="og:description" content="Tap to open your personal invitation">
 <meta property="og:url" content="https://pirakashai.github.io/wedding-invitation/reception/">
 <meta property="og:image" content="https://pirakashai.github.io/wedding-invitation/reception/images/og-reception-1.jpg">
 <meta property="og:image:secure_url" content="https://pirakashai.github.io/wedding-invitation/reception/images/og-reception-1.jpg">
@@ -117,6 +117,27 @@ a{color:inherit}
 .rc-ico{display:inline-flex;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold-l);background:#fff;color:var(--gold);align-items:center;justify-content:center;flex:none}
 .rc-ico svg{width:15px;height:15px}
 #rcWb .rc-btn{min-width:220px}
+.rc-icon{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 4px}
+.rc-icon.sm{width:40px;height:40px;margin:0}
+.rc-wbreply{display:flex;flex-direction:column;align-items:center;margin:0 0 6px;font-style:italic;font-size:19px;text-shadow:0 0 8px #fff}
+.rc-wbline{display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;color:var(--ink-soft);margin:3px 0;text-shadow:0 0 8px #fff}
+.rc-icobtn{display:inline-flex;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--gold-l);align-items:center;justify-content:center;flex:none}
+.rc-icobtn img{width:30px;height:30px;object-fit:contain}
+.rc-mini{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.rc-minicd{display:flex;gap:12px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.rc-minicd b{display:block;font-weight:400;font-size:22px;color:var(--ink);letter-spacing:0}
+.rc-dear{font-family:"Great Vibes",cursive;font-size:44px;line-height:1.15;margin:4px 0 10px;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff)}
+.rc-ring.big{width:min(70vw,270px)}
+#rcGate.wb .rc-ring{width:min(30vw,118px);margin:2px 0 8px}
+#rcGate.wb .rc-ring .mono{font-size:34px}
+#rcGate.wb .rc-names{font-size:clamp(32px,9vw,40px);margin-bottom:8px!important}
+#rcGate.wb .rc-names .amp{display:inline;font-size:.7em}
+#rcGate.wb .rc-icon{width:52px;height:52px}
+#rcGate.wb .rc-icon.sm{width:34px;height:34px}
+#rcGate.wb .rc-row{margin-top:10px}
+#rcGate.wb .rc-btn{min-height:40px;padding:9px 22px}
+.rc-minicd span{display:flex;flex-direction:column;align-items:center}
+#rcMusic img{width:32px;height:32px;object-fit:contain}
 #rcWbReply{font-style:italic;font-size:19px}
 
 /* ---------- Pages ---------- */
@@ -178,9 +199,10 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
 #rcDots i.on{background:var(--gold);width:16px;border-radius:4px}
 #rcBack{position:fixed;left:16px;bottom:calc(18px + var(--safe-b));z-index:41;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold-l);background:rgba(255,255,255,.9);color:var(--gold);display:none;align-items:center;justify-content:center;cursor:pointer}
 #rcBack.show{display:flex}
-#rcBack svg,#rcMusic svg{width:18px;height:18px}
+#rcBack svg{width:18px;height:18px}
 #rcMusic{position:fixed;right:16px;top:calc(14px + env(safe-area-inset-top,0px));z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold-l);background:rgba(255,255,255,.9);color:var(--gold);display:flex;align-items:center;justify-content:center;cursor:pointer}
-#rcMusic.playing svg{animation:rcSpin 6s linear infinite}
+#rcMusic.playing img{animation:rcPulseIco 2s ease-in-out infinite}
+@keyframes rcPulseIco{50%{transform:scale(1.12)}}
 @keyframes rcSpin{to{transform:rotate(360deg)}}
 #rcToast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;font-size:15px;opacity:0;transition:all .4s;z-index:70;pointer-events:none}
 #rcToast.show{opacity:1;transform:translateX(-50%)}
@@ -228,19 +250,21 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
     <div class="rc-glow"></div>
     <div class="rc-caps" id="rcCaps">Specially for</div>
     <div class="rc-for" id="rcFor"></div>
-    <div class="rc-ring"><div class="ph" id="rcRing"><span class="mono">S &amp; P</span></div></div>
-    <div class="rc-names" id="rcNames"></div>
-    <div class="rc-month" id="rcMonth"></div>
-    <div class="rc-when"><span id="rcDay"></span><b id="rcDate"></b><span id="rcAt"></span></div>
-    <div class="rc-venue"><span id="rcVenue"></span><a class="rc-ico" id="rcMap" data-map target="_blank" rel="noopener" aria-label="Get directions" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a><a class="rc-ico" id="rcCalIco" data-cal target="_blank" rel="noopener" aria-label="Add to calendar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a></div>
+    <div class="rc-ring"><div class="ph"><span class="mono">S &amp; P</span></div></div>
+    <div class="rc-names" id="rcNames" style="margin-bottom:16px"></div>
+    <div id="rcWbInfo" hidden>
+      <div class="rc-wbreply"><img class="rc-icon" id="rcReplyIco" alt=""><span id="rcWbReply"></span></div>
+      <div class="rc-wbline" id="rcWbDate"><a class="rc-icobtn" data-cal target="_blank" rel="noopener" aria-label="Add to calendar"><img src="reception/images/icons/calendar.png" alt=""></a><span id="rcWbDateT"></span></div>
+      <div class="rc-wbline" id="rcWbVenue"><a class="rc-icobtn" data-map target="_blank" rel="noopener" aria-label="Get directions"><img src="reception/images/icons/location.png" alt=""></a><span id="rcWbVenueT"></span></div>
+    </div>
     <button class="rc-btn rc-pulse" id="rcOpen" type="button">Open invitation</button>
     <div id="rcWb" hidden>
-      <p id="rcWbReply"></p>
       <div class="rc-row" style="flex-direction:column;align-items:center">
         <button class="rc-btn" id="rcWbChange" type="button">Change my reply</button>
         <button class="rc-btn ghost" id="rcWbView" type="button">View invitation</button>
       </div>
       <p class="rc-soft" id="rcWbNote" hidden style="margin-top:10px;font-size:16px">Replies have closed. To change anything, please contact us directly.</p>
+      <div class="rc-mini"><img class="rc-icon sm" src="reception/images/icons/time.png" alt=""><div class="rc-minicd"><span><b id="mcD">0</b>days</span><span><b id="mcH">0</b>hours</span><span><b id="mcM">0</b>mins</span></div></div>
     </div>
   </div>
 </div>
@@ -249,25 +273,28 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
   <div id="rcArtDraw"><div class="rc-names" id="rcArtNames" style="position:relative;z-index:2"></div><div class="rc-caps" style="position:relative;z-index:2;margin-top:10px">Wedding reception</div></div></div>
 
 <main>
-  <!-- 1. The couple -->
-  <section id="couple"><div class="rc-paper"></div><div class="rc-page">
-    <div class="rc-caps reveal">Wedding reception</div>
-    <p class="reveal d1" id="rcDear" style="font-size:22px;margin-top:8px"></p>
-    <div class="rc-ring reveal d1" style="margin-top:14px"><div class="ph" id="rcRing2"><span class="mono">S &amp; P</span></div></div>
-    <p class="rc-soft reveal d2">Together with our families,<br>we would love you to join us<br>for an evening of dinner, music and celebration</p>
-    <div class="rc-names reveal d3" id="rcNames2" style="margin-top:10px"></div>
+  <!-- 2. Invitation -->
+  <section id="invite"><div class="rc-paper"></div><div class="rc-page">
+    <div class="rc-caps reveal">Reception invitation</div>
+    <div class="rc-line reveal d1"></div>
+    <div class="rc-dear reveal d1" id="rcDear"></div>
+    <p class="rc-soft reveal d2">With the blessings of the Almighty and our families,<br>we joyfully invite you<br>to celebrate our wedding reception</p>
   </div></section>
 
-  <!-- 2. Date and countdown -->
-  <section id="when"><div class="rc-paper"></div><div class="rc-page">
+  <!-- 3. The couple -->
+  <section id="couple"><div class="rc-paper"></div><div class="rc-page">
+    <div class="rc-ring big reveal"><div class="ph" id="rcRing2"><span class="mono">S &amp; P</span></div></div>
+    <div class="rc-names reveal d2" id="rcNames2" style="margin-top:18px"></div>
+  </div></section>
+
+  <!-- 4. Date -->
+  <section id="date"><div class="rc-paper"></div><div class="rc-page">
     <div class="rc-caps reveal">Save the evening</div>
-    <h2 class="reveal d1">See you there</h2>
+    <h2 class="reveal d1">The date</h2>
     <div class="rc-month reveal d1" id="rcMonth2"></div>
-    <div class="rc-when reveal d1"><span id="rcDay2"></span><b id="rcDate2"></b><span id="rcAt2"></span></div>
-    <div class="rc-line reveal d2"></div>
-    <div class="rc-caps reveal d2">Counting down</div>
-    <div class="rc-cd reveal d2"><div><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">0</b><span>Hours</span></div><div><b id="cdM">0</b><span>Mins</span></div><div><b id="cdS">0</b><span>Secs</span></div></div>
-    <p class="rc-soft reveal d3" id="cdNote">Your time is chosen just for you, so we can welcome everyone properly.</p>
+    <div class="rc-when reveal d2"><span id="rcDay2"></span><b id="rcDate2"></b><span id="rcAt2"></span></div>
+    <img class="rc-icon reveal d3" src="reception/images/icons/time.png" alt="" style="margin-top:18px">
+    <p class="rc-soft reveal d3">Your time is chosen just for you,<br>so we can welcome everyone properly.</p>
   </div></section>
 
   <!-- 3. Venue -->
@@ -278,6 +305,14 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
     <div class="rc-vname reveal d2" id="rcVname"></div>
     <p class="rc-soft reveal d2" id="rcVarea"></p>
     <div class="rc-row reveal d3"><a class="rc-btn" data-map target="_blank" rel="noopener">Get directions</a><a class="rc-btn ghost" data-cal target="_blank" rel="noopener">Add to calendar</a></div>
+  </div></section>
+
+  <!-- 6. Countdown -->
+  <section id="countdown"><div class="rc-paper"></div><div class="rc-page">
+    <img class="rc-icon reveal" src="reception/images/icons/time.png" alt="">
+    <div class="rc-caps reveal d1">Counting down to the reception</div>
+    <div class="rc-cd reveal d2"><div><b id="cdD">0</b><span>Days</span></div><div><b id="cdH">0</b><span>Hours</span></div><div><b id="cdM">0</b><span>Mins</span></div><div><b id="cdS">0</b><span>Secs</span></div></div>
+    <p class="rc-soft reveal d3" id="cdNote">Your presence is our greatest blessing.</p>
   </div></section>
 
   <!-- 4. RSVP -->
@@ -309,7 +344,7 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
       <div class="rc-cards" id="rcClosedCards" style="margin:14px auto 0"></div>
     </div>
     <div id="rcDone">
-      <p class="rc-soft" id="rcDoneMsg" style="margin:6px auto 0"></p>
+      <img class="rc-icon" id="rcDoneIco" alt=""><p class="rc-soft" id="rcDoneMsg" style="margin:6px auto 0"></p>
       <div class="rc-row" id="rcDoneLinks"><a class="rc-btn" data-cal target="_blank" rel="noopener">Add to calendar</a><a class="rc-btn ghost" data-map target="_blank" rel="noopener">Get directions</a></div>
       <div class="rc-row"><button class="rc-btn ghost" type="button" id="rcEdit">Change my reply</button></div>
     </div>
@@ -333,7 +368,7 @@ main section.turn-out{visibility:visible;opacity:0;transform-origin:left center;
   </div></section>
 </main>
 
-<button id="rcMusic" type="button" aria-label="Play or pause music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+<button id="rcMusic" type="button" aria-label="Play or pause music"><img src="reception/images/icons/music.png" alt=""></button>
 <div id="rcNav" hidden>
   <button id="rcNext" type="button" aria-label="Next page"><span id="rcSwipe">Swipe</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
   <div id="rcDots"></div>
@@ -366,8 +401,10 @@ const use = (id, w) => `<svg viewBox="${{sSprig:"-6 -44 32 48",sLav:"-6 -36 12 3
 // Item: [kind, left %, top %, size px, rotate deg]
 const SCATTER = {
   gate:    [["bf",80,15,30,15],["bird",16,12,30,-8],["bird",24,9,20,-4],["sprig",6,46,34,-12],["lav",90,40,22,14],["fl",12,62,18,0],["fl2",88,60,16,0],["leaf",86,72,14,40],["bf",14,84,22,-15],["sprig",92,86,30,200]],
+  invite:  [["bf",84,14,26,12],["sprig",8,26,32,-10],["fl",88,74,16,0],["lav",8,72,22,-10]],
+  countdown:[["bird",20,12,28,-6],["bird",28,9,18,-2],["fl2",86,20,16,0],["bf",84,72,24,-10],["sprig",10,80,30,-20]],
   couple:  [["bf",84,12,26,12],["sprig",8,30,32,-10],["fl",90,34,16,0],["lav",6,70,22,-10],["fl2",14,80,14,0],["bird",72,8,24,6],["leaf",88,66,14,30]],
-  when:    [["bird",20,10,28,-6],["bird",28,7,18,-2],["lav",88,22,24,12],["fl",8,40,16,0],["bf",86,70,26,-10],["sprig",10,82,30,-20]],
+  date:    [["bird",20,10,28,-6],["bird",28,7,18,-2],["lav",88,22,24,12],["fl",8,40,16,0],["bf",86,70,26,-10],["sprig",10,82,30,-20]],
   venue:   [["bf",12,14,24,-12],["fl2",88,18,16,0],["sprig",92,48,30,190],["lav",6,58,22,-8],["bird",76,86,24,8]],
   rsvp:    [["fl",8,8,16,0],["bf",88,8,22,14],["leaf",6,40,14,-30],["lav",94,46,20,10]],
   contact: [["bird",80,10,28,6],["bird",72,6,18,2],["sprig",8,18,30,-12],["fl2",90,74,16,0],["bf",12,80,24,-10]],
@@ -398,7 +435,7 @@ document.querySelectorAll("main section").forEach(s => decorate(s.querySelector(
 const I = {}, imgOk = src => new Promise(res => { if (!src) return res(false); const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; });
 const loadPics = Promise.all(Object.entries(C.images || {}).map(async ([k, v]) => { if (await imgOk(v)) I[k] = v; })).then(() => {
   if (I.background) document.querySelectorAll(".rc-paper").forEach(p => { p.classList.add("has-img"); p.style.backgroundImage = `radial-gradient(ellipse 75% 62% at 50% 50%,rgba(255,255,255,.88) 0%,rgba(255,255,255,.7) 55%,rgba(255,255,255,.15) 100%),url("${I.background}")`; });
-  if (I.couple) ["rcRing", "rcRing2"].forEach(id => $(id).innerHTML = `<img src="${I.couple}" alt="Shageepana and Pirakash">`);
+  if (I.couple) ["rcRing2"].forEach(id => $(id).innerHTML = `<img src="${I.couple}" alt="Shageepana and Pirakash">`);
   if (I.venue){ $("rcVenueImg").src = I.venue; $("rcVenueImg").hidden = false; }
   if (I.thanks || I.couple){ $("rcThImg").src = I.thanks || I.couple; $("rcThImg").hidden = false; }
   try { setArt(cur >= 0 ? pages[cur] : null); } catch(e){}
@@ -442,11 +479,12 @@ const dayName = d0.toLocaleDateString("en-GB", { weekday: "long", timeZone: "Asi
 const month = d0.toLocaleDateString("en-GB", { month: "long", timeZone: "Asia/Colombo" }) + " " + d0.getFullYear();
 const [hh, mm] = TIME.split(":").map(Number);
 const timeText = `${(hh % 12) || 12}${mm ? "." + String(mm).padStart(2, "0") : ""} ${hh < 12 ? "am" : "pm"}`;
-[["rcDay","rcDate","rcAt","rcMonth"],["rcDay2","rcDate2","rcAt2","rcMonth2"]].forEach(([a,b,c,m]) => {
+[["rcDay2","rcDate2","rcAt2","rcMonth2"]].forEach(([a,b,c,m]) => {
   $(a).textContent = dayName; $(b).textContent = d0.getDate(); $(c).textContent = "at " + timeText; $(m).textContent = month;
 });
 ["rcNames","rcNames2","rcNames3","rcArtNames"].forEach(id => $(id).innerHTML = names);
-$("rcVenue").textContent = `${C.venue.name}, ${C.venue.area}`;
+$("rcWbDateT").textContent = `${dayName} ${d0.getDate()} ${month.split(" ")[0]}, ${timeText}`;
+$("rcWbVenueT").textContent = `${C.venue.name}, ${C.venue.area}`;
 $("rcVname").textContent = C.venue.name; $("rcVarea").textContent = C.venue.area;
 if (G0){ $("rcFor").textContent = G0.name; $("rcDear").textContent = "Dear " + G0.name; }
 else { $("rcCaps").textContent = "You are invited"; $("rcFor").hidden = true; $("rcDear").textContent = "Dear family & friends"; $("rcNameWrap").hidden = false; }
@@ -472,6 +510,7 @@ function tick(){
   const s = Math.floor(ms / 1000);
   $("cdD").textContent = Math.floor(s / 86400); $("cdH").textContent = Math.floor(s % 86400 / 3600);
   $("cdM").textContent = Math.floor(s % 3600 / 60); $("cdS").textContent = s % 60;
+  if ($("mcD")){ $("mcD").textContent = Math.floor(s / 86400); $("mcH").textContent = Math.floor(s % 86400 / 3600); $("mcM").textContent = Math.floor(s % 3600 / 60); }
 }
 tick(); setInterval(tick, 1000);
 
@@ -569,7 +608,7 @@ $("rcBack").onclick = () => go(cur - 1);
 let artFlip = false, artNow = "";
 function setArt(p){
   const id = p ? p.id : "gate";
-  const src = { couple: I.couple, when: I.background, venue: I.venue, rsvp: I.background, contact: I.couple, thanks: I.thanks || I.couple }[id] || I.background || I.couple;
+  const src = { invite: I.background, couple: I.couple, date: I.background, countdown: I.couple, venue: I.venue, rsvp: I.background, contact: I.couple, thanks: I.thanks || I.couple }[id] || I.background || I.couple;
   $("rcArtDraw").hidden = !!src;
   if (!src || src === artNow) return;
   artNow = src; artFlip = !artFlip;
@@ -593,7 +632,8 @@ $("rcWbChange").onclick = () => { editReply(); openInv("rsvp"); };
 if (CLOSED === null) CLOSED = !!C.rsvpBy && new Date() > new Date(C.rsvpBy + "T23:59:59+05:30");
 $("rcBy").textContent = "Kindly reply by " + C.rsvpByText;
 let LAST = null;
-const replyText = d => d.attending === "yes" ? "You're blessing us in person 🙏" : "Your blessings reach us from afar 🙏";
+const replyText = d => d.attending === "yes" ? "You're blessing us in person" : "Your blessings reach us from afar";
+const replyIcon = d => "reception/images/icons/" + (d.attending === "yes" ? "attending" : "not-attending") + ".png";
 function showClosed(){
   $("rcForm").style.display = "none"; $("rcDone").style.display = "none"; $("rcBy").hidden = true;
   $("rcClosed").hidden = false; $("rcRsvpIntro").hidden = true; $("rcRsvpH").textContent = "Let's talk";
@@ -644,7 +684,8 @@ function showDone(d){
   $("rcEdit").hidden = !!CLOSED;
   $("rcRsvpH").textContent = d.attending === "yes" ? "See you there" : "Thank you";
   $("rcDoneLinks").hidden = d.attending !== "yes";
-  $("rcDoneMsg").textContent = (d.attending === "yes" ? `You're blessing us in person 🙏 We can't wait to celebrate with you at ${timeText}.` : "Your blessings reach us from afar 🙏 Thank you for being with us in spirit.")
+  $("rcDoneIco").src = replyIcon(d);
+  $("rcDoneMsg").textContent = (d.attending === "yes" ? `You're blessing us in person. We can't wait to celebrate with you at ${timeText}.` : "Your blessings reach us from afar. Thank you for being with us in spirit.")
     + (API ? "" : " (Preview: replies will reach us once the portal is connected.)");
   if (d.attending === "yes" && cur >= 0) petals(16);
   if (cur >= 0 && pages[cur].id === "rsvp") $("rcNext").classList.add("show");
@@ -667,8 +708,9 @@ if (CLOSED) showClosed();
 if (G0 && LAST){
   $("rcCaps").textContent = "Welcome back";
   $("rcOpen").hidden = true; $("rcWb").hidden = false;
-  $("rcWbReply").textContent = replyText(LAST);
-  $("rcMap").hidden = $("rcCalIco").hidden = LAST.attending !== "yes";
+  $("rcWbInfo").hidden = false; $("rcGate").classList.add("wb");
+  $("rcWbReply").textContent = replyText(LAST); $("rcReplyIco").src = replyIcon(LAST);
+  $("rcWbDate").hidden = $("rcWbVenue").hidden = LAST.attending !== "yes";
   if (CLOSED){ $("rcWbChange").hidden = true; $("rcWbNote").hidden = false; }
 }
 await loadPics.catch(() => {}); setArt(cur >= 0 ? pages[cur] : null);

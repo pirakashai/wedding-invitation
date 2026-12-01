@@ -282,7 +282,7 @@ function waText(g){
     .replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
 }
 function remText(g){
-  const t = DATA.settings.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
+  const t = DATA.settings.waReminder || "Hi {name}, just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
   return evFix(t, g).replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(deadlineOf(g)) || DATA.settings.rsvpByText || "");
 }
 const remUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(remText(g));
@@ -359,7 +359,7 @@ function renderOverview(){
   $("physCard").onclick = () => navTo({ tab: "cards", sub: "physical" });
   $("noPhCard").onclick = () => navTo({ tab: "cards", sub: "nophone" });
   const pend = DATA.guests.filter(g => status(g, ev).k === "pending");
-  $("pendList").innerHTML = pend.length ? pend.map(rowHtml).join("") : `<div class="empty">No one is waiting. 🎉</div>`;
+  $("pendList").innerHTML = pend.length ? pend.map(rowHtml).join("") : `<div class="empty">No one is waiting.</div>`;
   bindRows($("pendList"));
 }
 
@@ -519,7 +519,7 @@ function renderNoPhone(){
       <div class="n"><b>${esc(g.name)}</b><small>${esc(g.group)} · ${esc(g.invitedTo)}</small>${chToggle(g)}</div>
       </div>`).join("") + `</div>`;
   });
-  if (!all.length) h += `<div class="empty">Everyone invited has a number. 🎉</div>`;
+  if (!all.length) h += `<div class="empty">Everyone invited has a number.</div>`;
   $("main").innerHTML = h;
   bindCardSeg();
   bindCh($("main"), renderNoPhone);
@@ -805,7 +805,7 @@ function renderSettings(){
       <p class="sub">You can still give one guest a different time in their details.</p>
       <label class="f">Groups (one per line)</label><textarea id="s_groups">${esc(groups().join("\n"))}</textarea>
       <label class="f">WhatsApp message · {name}, {link} and {rsvpBy} fill in automatically</label><textarea id="s_wa" style="min-height:260px">${esc(s.waTemplate)}</textarea>
-      <label class="f">Reminder message · same {name}, {link} and {rsvpBy}</label><textarea id="s_rem" style="min-height:110px">${esc(s.waReminder || "Hi {name} 🌸 Just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash")}</textarea>
+      <label class="f">Reminder message · same {name}, {link} and {rsvpBy}</label><textarea id="s_rem" style="min-height:110px">${esc(s.waReminder || "Hi {name}, just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash")}</textarea>
       <div class="err" id="sErr"></div>
       <div class="actions"><button class="btn p" id="sSave" type="button">Save settings</button></div>
     </div>
