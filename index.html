@@ -144,7 +144,7 @@ a{color:inherit}
 #gate.wb h1{margin-bottom:6px}
 #gate:not(.wb) h1{display:none}
 #gate:not(.wb) .gmono,#gate:not(.wb) .medal-wrap{margin-bottom:26px}
-.wb-mini{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wb-mini{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 6px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .wb-mini b{display:block;font-weight:400;font-size:22px;color:var(--maroon);letter-spacing:0}
 .wb-mini span{display:flex;flex-direction:column;align-items:center;min-width:46px;text-shadow:0 0 6px #fff,0 0 10px #fff}
 .wb-mini svg{width:26px;height:26px;color:var(--gold)}
@@ -435,13 +435,13 @@ textarea{min-height:48px;resize:vertical}
   </div>
   <div id="wbBox" hidden>
     <p class="wb-reply" id="wbReply"></p>
+    <div class="wb-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg><span><b id="mcD">0</b>days</span><span><b id="mcH">0</b>hours</span><span><b id="mcM">0</b>mins</span><span><b id="mcS">0</b>secs</span></div>
     <div class="row" style="margin-top:14px">
       <button class="btn" id="wbChange" type="button">Change my reply</button>
       <button class="btn ghost" id="wbView" type="button">View invitation</button>
     </div>
     <div class="row" style="margin-top:6px"><a class="btn xlink" data-xlink hidden>Open the reception invitation</a></div>
     <p class="wb-note" id="wbNote" hidden>Replies have closed. To change anything, please contact us directly.</p>
-    <div class="wb-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg><span><b id="mcD">0</b>days</span><span><b id="mcH">0</b>hours</span><span><b id="mcM">0</b>mins</span></div>
   </div>
   
 </div>
@@ -788,7 +788,7 @@ function tick(){
   const s = Math.floor(ms/1000);
   $("cdD").textContent = Math.floor(s/86400); $("cdH").textContent = Math.floor(s%86400/3600);
   $("cdM").textContent = Math.floor(s%3600/60); $("cdS").textContent = s%60;
-  if ($("mcD")){ $("mcD").textContent = Math.floor(s/86400); $("mcH").textContent = Math.floor(s%86400/3600); $("mcM").textContent = Math.floor(s%3600/60); }
+  if ($("mcD")){ $("mcD").textContent = Math.floor(s/86400); $("mcH").textContent = Math.floor(s%86400/3600); $("mcM").textContent = Math.floor(s%3600/60); $("mcS").textContent = String(s%60).padStart(2,"0"); }
 }
 tick(); setInterval(tick, 1000);
 
@@ -1074,6 +1074,7 @@ if (G0 && LAST){
   $("openBtn").hidden = true; $("wbBox").hidden = false;
   $("wbReply").textContent = replyText(LAST);
   $("gCal").hidden = $("gMap").hidden = LAST.attending !== "yes";
+  if (LAST.attending !== "yes") { $("gateDate").closest(".gline").hidden = true; $("gateVenue").closest(".gline").hidden = true; }
   if (CLOSED){ $("wbChange").hidden = true; $("wbNote").hidden = false; }
 }
 })();
