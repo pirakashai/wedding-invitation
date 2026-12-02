@@ -117,3 +117,18 @@ Added and done 1 Dec 2026. Only for guests invited to both events; nobody else e
 ## (Done) Opening screens: painting first, then the text and buttons fade in
 Added and done 1 Dec 2026. Wedding, reception and both-events opening screens wait until the background
 painting has loaded, pause about 1 second, then fade the monogram and buttons in (at most 6 s on a slow connection).
+
+## Batch from 2 Dec 2026 (discussed, not built)
+1. Script headings clipped (both invitations): the "P" of S heart P on opening screens on first load; the top of
+   the "S" in Shageepana on the reception couple page; the "T" of "The date" on the reception date page.
+   Cause: script letters reach outside the space the font reserves, and the first measurement uses a fallback font.
+   Fix: extra padding around script headings and re-measure once the script font has loaded; move the couple
+   names on the reception a little lower.
+2. Wedding timeline: replace "8.00 am Guests arrive" with "7.45 am Rituals begin" (note: keep or drop "Welcome with nadhaswaram"? ask).
+3. Wedding RSVP: the pinned Send reply covers the wish box. Fix: compact meal counters (two slim rows) so the form
+   fits; the button only pins on very small phones.
+4. After a guest has replied, do not ask "Will you join us?" again (RSVP page and thank-you page, both invitations):
+   - Coming: "See you there!" / "We can't wait to celebrate with you" + Add to calendar, Get directions, Change my reply.
+   - Not coming: "We'll miss you" / "If plans change, even a little, we'd love to have you with us. You can change
+     your reply any time." + Change my reply.
+5. Wedding calendar entry: 7.45 am to 11.00 am (or 8.00 to 11.00, user to choose) instead of the one-hour muhurtham slot.
