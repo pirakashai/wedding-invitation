@@ -1,0 +1,39 @@
+# Keeps invitation songs small so they start playing quickly on phones.
+# Whenever an MP3 is added or changed in music/ (for example from the portal's "Upload song"),
+# this cuts it to the first 90 seconds with a soft fade, removes cover pictures, and saves it at 96 kbps.
+# Songs that are already short and small are left alone, so it never runs twice on the same song.
+name: Trim invitation songs
+on:
+  push:
+    branches: [main]
+    paths: ["music/**.mp3"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  trim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Cut long songs to 90 seconds
+        run: |
+          changed=0
+          for f in music/*.mp3; do
+            dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+            size=$(stat -c%s "$f")
+            if [ "${dur:-0}" -gt 95 ] || [ "$size" -gt 1300000 ]; then
+              ffmpeg -v error -y -i "$f" -t 90 -vn -af "afade=t=in:st=0:d=1,afade=t=out:st=86:d=4" -ac 2 -b:a 96k -map_metadata -1 "/tmp/t.mp3"
+              mv /tmp/t.mp3 "$f"; echo "Trimmed $f"; changed=1
+            fi
+          done
+          echo "changed=$changed" >> "$GITHUB_ENV"
+      - name: Save the trimmed songs
+        if: env.changed == '1'
+        run: |
+          git config user.name "Song trimmer"
+          git config user.email "actions@users.noreply.github.com"
+          git add music/*.mp3
+          git commit -m "Trim songs to 90 seconds"
+          git push
