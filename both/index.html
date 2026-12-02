@@ -211,6 +211,15 @@ section::before,section::after{content:"";flex:1 1 0}
 #nextBtn.show{opacity:1;transform:none;visibility:visible}
 #nextBtn{border:0;background:none;color:var(--maroon);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 18px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 #nextBtn svg{width:30px;height:30px;animation:bob 1.4s ease-in-out infinite}
+/* Next-page hint: a folded page corner in the bottom-right with a ↖ arrow (the page turns right to left) */
+#nextBtn{position:fixed!important;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:96px;height:92px;padding:0!important;display:block!important;color:var(--maroon)}
+#nextBtn .pc{position:absolute;right:0;bottom:0;width:46px;height:46px;transform-origin:100% 100%;animation:pcLift 3.2s ease-in-out infinite}
+#nextBtn .pc::before{content:"";position:absolute;inset:0;clip-path:polygon(100% 0,0 100%,100% 100%);background:linear-gradient(315deg,#d8c7a6 0%,#f5ecdc 55%,#fff 100%);filter:drop-shadow(-2px -2px 3px rgba(0,0,0,.18))}
+#nextBtn svg{position:absolute;right:38px;bottom:38px;width:30px!important;height:30px!important;animation:pcNudge 3.2s ease-in-out infinite!important}
+#nextBtn span{position:absolute;right:4px;bottom:54px;white-space:nowrap}
+@keyframes pcLift{0%,60%,100%{transform:scale(1)}72%{transform:scale(1.45)}84%{transform:scale(1.1)}}
+@keyframes pcNudge{0%,60%,100%{transform:translate(0,0)}72%{transform:translate(-5px,-5px)}84%{transform:translate(-1px,-1px)}}
+
 #swipeHint{color:var(--gold)}
 main{perspective:1800px}
 section{-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform,opacity}
@@ -580,7 +589,7 @@ textarea{min-height:48px;resize:vertical}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
 </button>
 <div id="nav" hidden>
-  <button id="nextBtn" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg><span id="swipeHint">Swipe up</span></button>
+  <button id="nextBtn" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 17L8 8M8 8h7M8 8v7"/></svg><span id="swipeHint">Swipe</span><i class="pc" aria-hidden="true"></i></button>
   <div id="dots"></div>
 </div>
 <button id="backBtn" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>

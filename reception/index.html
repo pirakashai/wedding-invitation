@@ -216,6 +216,16 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
 #rcNext{pointer-events:auto;display:flex;flex-direction:column;align-items:center;background:none;border:0;color:var(--gold);cursor:pointer;opacity:0;transition:opacity .6s;font-family:Marcellus,serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 #rcNext.show{opacity:1;animation:rcBounce 2s ease-in-out infinite}
 #rcNext svg{width:30px;height:30px}
+/* Next-page hint: a folded page corner in the bottom-right with a ↖ arrow (the page turns right to left) */
+#rcNext{position:fixed!important;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:96px;height:92px;padding:0!important;display:block!important;color:var(--gold)}
+#rcNext .pc{position:absolute;right:0;bottom:0;width:46px;height:46px;transform-origin:100% 100%;animation:pcLift 3.2s ease-in-out infinite}
+#rcNext .pc::before{content:"";position:absolute;inset:0;clip-path:polygon(100% 0,0 100%,100% 100%);background:linear-gradient(315deg,#cdbfe6 0%,#f4effa 55%,#fff 100%);filter:drop-shadow(-2px -2px 3px rgba(0,0,0,.18))}
+#rcNext svg{position:absolute;right:38px;bottom:38px;width:30px!important;height:30px!important;animation:pcNudge 3.2s ease-in-out infinite!important}
+#rcNext span{position:absolute;right:4px;bottom:54px;white-space:nowrap}
+@keyframes pcLift{0%,60%,100%{transform:scale(1)}72%{transform:scale(1.45)}84%{transform:scale(1.1)}}
+@keyframes pcNudge{0%,60%,100%{transform:translate(0,0)}72%{transform:translate(-5px,-5px)}84%{transform:translate(-1px,-1px)}}
+#rcNext.show{animation:none}
+
 @keyframes rcBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 #rcDots{display:flex;gap:7px}
 #rcDots i{width:6px;height:6px;border-radius:50%;background:var(--lilac-d);transition:all .3s}
@@ -400,7 +410,7 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
 
 <button id="rcMusic" type="button" aria-label="Play or pause music"><img src="reception/images/icons/music.png" alt=""></button>
 <div id="rcNav" hidden>
-  <button id="rcNext" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg><span id="rcSwipe">Swipe up</span></button>
+  <button id="rcNext" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 17L8 8M8 8h7M8 8v7"/></svg><span id="rcSwipe">Swipe</span><i class="pc" aria-hidden="true"></i></button>
   <div id="rcDots"></div>
 </div>
 <button id="rcBack" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></button>
