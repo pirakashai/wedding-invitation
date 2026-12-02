@@ -132,3 +132,8 @@ painting has loaded, pause about 1 second, then fade the monogram and buttons in
    - Not coming: "We'll miss you" / "If plans change, even a little, we'd love to have you with us. You can change
      your reply any time." + Change my reply.
 5. Wedding calendar entry: 7.45 am to 11.00 am (or 8.00 to 11.00, user to choose) instead of the one-hour muhurtham slot.
+6. "Join us at" (reception venue page): the "J" is clipped. Same fix as item 1.
+7. Not-coming wording, both invitations: replace "Thank you for being with us in spirit" (sounds like a farewell).
+   Options: A "Thank you for your love and blessings. We'll miss you, and we'll carry your wishes with us on the day."
+   B "Thank you for your warm wishes. You'll be in our hearts on our special day."
+   C "Thank you for letting us know. We'll miss you, and we hope to celebrate with you soon." (user to choose)
