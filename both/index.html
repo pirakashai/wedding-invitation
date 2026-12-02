@@ -48,8 +48,8 @@ const CONFIG = {
   timeline: [
     { time: "8.00 am",  title: "Guests arrive",       note: "Welcome with nadhaswaram" },
     { time: "9.25 am",  title: "Muhurtham",            note: "Thaali kattu within the auspicious time" },
-    { time: "10.30 am", title: "Blessings & photos",   note: "Come and bless the couple" },
-    { time: "12.00 pm", title: "Wedding lunch",         note: "Traditional virunthu" }
+    { time: "9.45 am",  title: "Blessings & photos",   note: "Come and bless the couple" },
+    { time: "10.00 am", title: "Kalyaana Saapaadu",     note: "Traditional virunthu" }
   ],
 
   contacts: [
@@ -317,6 +317,8 @@ textarea{min-height:48px;resize:vertical}
 #rsvp .choice{margin-bottom:8px}
 #rsvp{padding-top:44px;padding-bottom:64px}
 #rsvp h2{font-size:40px}
+/* Send reply always stays on screen while the form is scrolled */
+#rsvp .sendrow{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:3;padding:10px 12px;margin-left:-12px;margin-right:-12px;border-radius:30px;background:linear-gradient(rgba(251,246,238,0),rgba(251,246,238,.95) 35%)}
 .err{color:#a3262f;font-size:15px;min-height:20px;margin-top:6px}
 #rsvpDone{display:none;max-width:320px}
 #wbBox{position:relative}
@@ -536,7 +538,7 @@ textarea{min-height:48px;resize:vertical}
       <span class="fl">A wish for the couple (optional)</span>
       <textarea id="rMsg" placeholder="Wishing you a lifetime of happiness"></textarea>
       <div class="err" id="rErr"></div>
-      <div class="row" style="margin-top:6px;flex-wrap:nowrap"><button class="btn" type="submit" id="rBtn">Send reply</button><a href="#" class="btn ghost" id="rLater">Later →</a></div>
+      <div class="row sendrow" style="margin-top:6px;flex-wrap:nowrap"><button class="btn" type="submit" id="rBtn">Send reply</button><a href="#" class="btn ghost" id="rLater">Later →</a></div>
     </form>
     <div id="rsvpClosed" hidden>
       <p class="closed-msg">Our reply date has passed. Apologies for the inconvenience. Please let us know directly, and we'll gladly take care of it.</p>
