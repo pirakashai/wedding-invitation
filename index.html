@@ -34,6 +34,8 @@ const CONFIG = {
   dateText: "Friday, 22 January 2027",
   muhurthamStart: "2027-01-22T09:25:00+05:30",
   muhurthamEnd:   "2027-01-22T10:25:00+05:30",
+  calStart: "2027-01-22T08:00:00+05:30",   // calendar entry for guests
+  calEnd:   "2027-01-22T11:00:00+05:30",
   muhurthamText: "9.25 am – 10.25 am",
 
   venue: {
@@ -43,7 +45,7 @@ const CONFIG = {
   },
 
   timeline: [
-    { time: "8.00 am",  title: "Guests arrive",       note: "Welcome with nadhaswaram" },
+    { time: "7.45 am",  title: "Rituals begin",       note: "Poojas and sacred ceremonies" },
     { time: "9.25 am",  title: "Muhurtham",            note: "Thaali kattu within the auspicious time" },
     { time: "9.45 am",  title: "Blessings & photos",   note: "Come and bless the couple" },
     { time: "10.00 am", title: "Kalyaana Saapaadu",     note: "Traditional virunthu" }
@@ -120,7 +122,7 @@ html,body{height:100%}
 body{background:var(--cream);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden}
 .ta{font-family:"Noto Serif Tamil",serif}
-.script{font-family:"Great Vibes",cursive;font-weight:400}
+.script{padding:.15em .35em;font-family:"Great Vibes",cursive;font-weight:400}
 .caps{font-family:Marcellus,serif;letter-spacing:.22em;text-transform:uppercase;font-size:12.5px;color:var(--gold)}
 a{color:inherit}
 
@@ -131,7 +133,7 @@ a{color:inherit}
 #gate.hide{opacity:0;transform:scale(1.06);pointer-events:none}
 #gate .thoranam{position:absolute;top:0;left:0;right:0}
 #gate .medal{width:min(68vw,300px);animation:spin 90s linear infinite}
-#gate .mono{position:absolute;font-family:"Great Vibes",cursive;font-size:clamp(44px,13vw,64px);color:var(--maroon)}
+#gate .mono{position:absolute;padding:.15em .35em;font-family:"Great Vibes",cursive;font-size:clamp(44px,13vw,64px);color:var(--maroon)}
 .medal-wrap{position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 #gate h1{font-family:Marcellus,serif;font-weight:400;font-size:clamp(22px,6vw,30px);color:var(--maroon);letter-spacing:.06em}
 #gate .sub{color:var(--muted);font-style:italic;margin:6px 0 26px}
@@ -192,7 +194,7 @@ body.both #gate.gf > :not(.gf-door){opacity:0;transition:opacity .25s ease}
 #gate.has-img .thoranam{display:none}
 #gate.has-img::before{content:"";position:absolute;left:50%;top:50%;width:150%;height:72%;transform:translate(-50%,-48%);background:radial-gradient(ellipse at center,rgba(251,244,230,.92) 0%,rgba(251,244,230,.75) 38%,rgba(251,244,230,0) 68%)}
 #gate.has-img .gmono{display:block}
-.gmono{display:none;font-family:"Great Vibes",cursive;font-size:56px;color:var(--maroon);line-height:1;margin-bottom:10px}
+.gmono{padding:.15em .35em;display:none;font-family:"Great Vibes",cursive;font-size:56px;color:var(--maroon);line-height:1;margin-bottom:10px}
 #gate > *{position:relative}
 
 /* ---------- Sections ---------- */
@@ -233,7 +235,7 @@ section.lift-out{z-index:5;opacity:1!important;visibility:visible!important;anim
 #backBtn.show{display:flex}
 #backBtn svg{width:20px;height:20px}
 .nopass{max-width:300px;color:var(--muted);font-style:italic;margin-top:8px}
-.for{font-family:"Great Vibes",cursive;font-size:34px;color:var(--maroon);margin:2px 0 10px;line-height:1.2}
+.for{padding:.15em .35em;font-family:"Great Vibes",cursive;font-size:34px;color:var(--maroon);margin:2px 0 10px;line-height:1.2}
 .total{font-family:Marcellus,serif;font-size:14px;letter-spacing:.06em;color:var(--maroon);text-align:center;margin:4px 0 6px}
 .by{font-family:Marcellus,serif;font-size:13px;letter-spacing:.12em;color:var(--gold);margin-top:8px}
 section .frame{position:absolute;inset:14px;border:1px solid rgba(184,134,47,.45);pointer-events:none}
@@ -241,7 +243,7 @@ section .frame::after{content:"";position:absolute;inset:5px;border:1px solid rg
 .corner{position:absolute;width:74px;height:74px;pointer-events:none}.corner svg{width:100%;height:100%;display:block}
 .corner.k-tl{top:8px;left:8px}.corner.k-tr{top:8px;right:8px;transform:scaleX(-1)}
 .corner.k-bl{bottom:8px;left:8px;transform:scaleY(-1)}.corner.k-br{bottom:8px;right:8px;transform:scale(-1)}
-h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:52px;line-height:1.1;color:var(--maroon);margin:8px 0 6px}
+h2{padding:.15em .35em;font-family:"Great Vibes",cursive;font-weight:400;font-size:52px;line-height:1.1;color:var(--maroon);margin:8px 0 6px}
 .divider{width:180px;margin:12px auto}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease, transform 1s ease}
 .reveal.in{opacity:1;transform:none}
@@ -254,7 +256,7 @@ h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:52px;line-height:
 .lamp{width:92px;margin-top:22px}
 
 /* Invite */
-.guest{font-family:"Great Vibes",cursive;font-size:44px;color:var(--maroon);margin:10px 0;line-height:1.2}
+.guest{padding:.15em .35em;font-family:"Great Vibes",cursive;font-size:44px;color:var(--maroon);margin:10px 0;line-height:1.2}
 .names{margin:6px 0}
 #invite .guest{font-size:46px;margin:10px 0}
 #couple{padding-top:44px;padding-bottom:100px}
@@ -262,7 +264,7 @@ h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:52px;line-height:
 #couple .names .amp{font-size:28px;margin:0}
 #couple .names .full{font-size:11.5px}
 
-.names .n{font-family:"Great Vibes",cursive;font-size:50px;color:var(--maroon);line-height:1.15}
+.names .n{padding:.15em .35em;font-family:"Great Vibes",cursive;font-size:50px;color:var(--maroon);line-height:1.15}
 .names .full{font-family:Marcellus,serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .names .amp{font-family:"Great Vibes",cursive;font-size:36px;color:var(--gold);margin:4px 0}
 .names .tan{font-family:"Noto Serif Tamil",serif;font-size:17px;color:var(--maroon-d)}
@@ -316,15 +318,23 @@ input[type=text],textarea{width:100%;border:1px solid rgba(184,134,47,.5);border
 textarea{min-height:48px;resize:vertical}
 #countWrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #countWrap .fl,#countWrap .total{grid-column:1/-1}
-#countWrap .counter{flex-direction:column;gap:4px;padding:8px 6px;margin:0}
+#countWrap .counter{flex-direction:row;gap:6px;padding:4px 10px;margin:0}
 #countWrap .counter span{font-size:16px}
+#countWrap{display:flex!important;flex-direction:column;gap:6px}
+#countWrap .counter button{width:32px;height:32px;font-size:18px}
+#rsvp textarea{min-height:48px}
 #countWrap[hidden]{display:none!important}
 #rsvp h2{margin:2px 0}
 #rsvp .choice{margin-bottom:8px}
 #rsvp{padding-top:44px;padding-bottom:64px}
 #rsvp h2{font-size:40px}
 /* Send reply always stays on screen while the form is scrolled */
-#rsvp .sendrow{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:3;padding:10px 12px;margin-left:-12px;margin-right:-12px;border-radius:30px;background:linear-gradient(rgba(251,246,238,0),rgba(251,246,238,.95) 35%)}
+#rsvp .sendrow{margin-top:10px!important;position:sticky;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:3;padding:8px 12px;margin-left:-12px;margin-right:-12px;border-radius:30px;background:rgba(251,246,238,.96)}
+#rsvp{padding-top:30px!important}
+#rsvp h2{font-size:36px!important;margin:0!important}
+#rsvpIntro{font-size:16px;line-height:1.3;margin:2px 0}
+#rsvp .by{margin:4px 0 6px}
+#rsvp .fl,#rsvp label.fl{margin-top:8px}
 .err{color:#a3262f;font-size:15px;min-height:20px;margin-top:6px}
 #rsvpDone{display:none;max-width:320px}
 #wbBox{position:relative}
@@ -574,7 +584,7 @@ textarea{min-height:48px;resize:vertical}
     <div class="frame"></div>
     <div class="namaste reveal" id="namaste"></div>
     <h2 class="reveal d1">Thank you</h2>
-    <p class="reveal d2" style="font-style:italic;color:var(--muted);max-width:320px">We look forward to celebrating this blessed day with you.</p>
+    <p class="reveal d2" id="thanksMsg" style="font-style:italic;color:var(--muted);max-width:320px">We look forward to celebrating this blessed day with you.</p>
     <div class="script reveal d3" style="font-size:38px;color:var(--maroon);margin-top:14px" id="thanksNames"></div>
     <img class="thanks-img reveal d4" id="thanksImg" alt="" hidden>
     <div style="width:200px;margin-top:22px" class="reveal d4" data-art="divider"></div>
@@ -756,7 +766,7 @@ const MAX = (G0 && G0.max) || 10;
 const fmt = s => new Date(s).toISOString().replace(/[-:]|\.\d{3}/g,"");
 const CAL_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE"
   + "&text=" + encodeURIComponent(`${EV === "r" ? "Wedding reception" : "Wedding"} of ${C.bride.en} & ${C.groom.en}`)
-  + "&dates=" + fmt(C.muhurthamStart) + "/" + fmt(C.muhurthamEnd)
+  + "&dates=" + fmt(C.calStart || C.muhurthamStart) + "/" + fmt(C.calEnd || C.muhurthamEnd)
   + "&location=" + encodeURIComponent(`${C.venue.name}, ${C.venue.area}`)
   + "&details=" + encodeURIComponent(`Muhurtham ${C.muhurthamText}`);
 
@@ -999,17 +1009,20 @@ function showDone(d){
   form.style.display = "none"; $("rsvpDone").style.display = "block"; $("rsvpBy").hidden = true;
   $("rsvpIntro").hidden = true;
   $("rEdit").hidden = !!CLOSED;
-  $("doneTitle").textContent = d.attending === "yes" ? "See you there" : "Thank you";
+  $("rsvpH").textContent = d.attending === "yes" ? "See you there!" : "We'll miss you";
+  $("doneTitle").hidden = true;
+  $("thanksMsg").textContent = d.attending === "yes" ? "We can't wait to celebrate with you." : "Thank you for your love and blessings. We'll carry your wishes with us on the day.";
   $("doneLinks").hidden = d.attending !== "yes";
   $("doneMsg").textContent = (d.attending === "yes"
-    ? "You're blessing us in person. We can't wait to celebrate with you."
-    : "Your blessings reach us from afar. Thank you for being with us in spirit.")
+    ? "We can't wait to celebrate with you."
+    : "Thank you for your love and blessings. We'll carry your wishes with us on the day. If plans change, even a little, we'd love to have you with us. You can change your reply any time.")
     + (API ? "" : " (Preview: replies will reach us once the portal is connected.)");
   if (d.attending === "yes") petals(18);
   if (typeof cur !== "undefined" && pages[cur] && pages[cur].id === "rsvp") $("nextBtn").classList.add("show");
 }
 $("rLater").onclick = e => { e.preventDefault(); go(cur + 1, "turn"); };
 function editReply(){
+  $("rsvpH").textContent = "Will you join us?";
   form.style.display = "block"; $("rsvpDone").style.display = "none"; $("rsvpBy").hidden = false; $("rsvpIntro").hidden = false;
   if (LAST){
     form.querySelector(`input[name=att][value=${LAST.attending}]`).checked = true;

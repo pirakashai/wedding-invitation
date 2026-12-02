@@ -67,7 +67,7 @@ const CONFIG = {
 html,body{height:100%}
 body{background:#efe9f6;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
 a{color:inherit}
-.rc-script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
+.rc-script{padding:.15em .35em;font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
 .rc-caps{text-shadow:0 0 6px #fff,0 0 12px #fff,0 0 18px #fff;font-family:Marcellus,serif;letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:var(--ink-soft)}
 .rc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c99a2e;background:linear-gradient(100deg,#b8862b,#d9b444 45%,#e8c860 55%,#c49a32);color:#fff;text-shadow:0 1px 1px rgba(110,75,10,.45);
   font-family:Marcellus,serif;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;padding:12px 26px;border-radius:40px;cursor:pointer;text-decoration:none;min-height:44px}
@@ -107,8 +107,8 @@ a{color:inherit}
 .rc-ring::after{content:"";position:absolute;inset:-13px;border-radius:50%;border:1.2px solid rgba(226,189,69,.85)}
 .rc-ring .ph{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#fff 0%,var(--lilac) 70%);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .rc-ring img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;-webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);mask-image:radial-gradient(circle,#000 58%,transparent 72%)}
-.rc-ring .mono{font-family:"Great Vibes",cursive;font-size:52px;color:var(--gold)}
-.rc-names{padding:0 .3em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(40px,11.5vw,52px);line-height:1.05}
+.rc-ring .mono{padding:.15em .35em;font-family:"Great Vibes",cursive;font-size:52px;color:var(--gold)}
+.rc-names{padding:.15em .35em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(40px,11.5vw,52px);line-height:1.05}
 .rc-names .amp{display:block;font-size:.6em;line-height:1.2}
 .rc-when{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 4px;font-family:Marcellus,serif;letter-spacing:.12em;font-size:12.5px;text-transform:uppercase}
 .rc-when b{font-weight:400;font-size:38px;line-height:1;padding:0 12px;border-left:1.4px solid var(--ink);border-right:1.4px solid var(--ink);letter-spacing:0}
@@ -132,7 +132,7 @@ a{color:inherit}
 .rc-mini{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
 .rc-minicd{display:flex;gap:12px;font-family:Marcellus,serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .rc-minicd b{display:block;font-weight:400;font-size:22px;color:var(--ink);letter-spacing:0}
-.rc-dear{padding:0 .3em;font-family:"Great Vibes",cursive;font-size:44px;line-height:1.15;margin:4px 0 10px;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff)}
+.rc-dear{padding:.15em .35em;font-family:"Great Vibes",cursive;font-size:44px;line-height:1.15;margin:4px 0 10px;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff)}
 .rc-ring.big{width:min(70vw,270px)}
 #rcGate.wb .rc-ring{width:min(30vw,118px);margin:2px 0 8px}
 #rcGate.wb .rc-ring .mono{font-size:34px}
@@ -158,7 +158,7 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
 @-webkit-keyframes rcTurn{0%{-webkit-transform:perspective(1400px) rotateY(0);opacity:1}100%{-webkit-transform:perspective(1400px) rotateY(-95deg);opacity:0}}
 @keyframes rcTurn{0%{transform:perspective(1400px) rotateY(0);opacity:1}100%{transform:perspective(1400px) rotateY(-95deg);opacity:0}}
 .rc-page{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 28px calc(110px + var(--safe-b));z-index:2}
-.rc-page h2{padding:0 .3em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:46px;line-height:1.1;margin:6px 0 8px}
+.rc-page h2{padding:.15em .35em;background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 1px 0 rgba(120,85,20,.25));font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold);font-size:46px;line-height:1.1;margin:6px 0 8px}
 .rc-page p{max-width:330px}
 .rc-soft{font-style:italic;color:var(--ink-soft);text-shadow:0 0 8px #fff,0 0 14px #fff}
 .rc-line{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent);margin:14px auto}
@@ -324,7 +324,7 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
   <!-- 3. The couple -->
   <section id="couple"><div class="rc-paper"></div><div class="rc-page">
     <div class="rc-ring big reveal"><div class="ph" id="rcRing2"><span class="mono">S &amp; P</span></div></div>
-    <div class="rc-names reveal d2" id="rcNames2" style="margin-top:18px"></div>
+    <div class="rc-names reveal d2" id="rcNames2" style="margin-top:30px"></div>
   </div></section>
 
   <!-- 4. Date -->
@@ -400,7 +400,7 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
   <!-- 6. Thank you -->
   <section id="thanks"><div class="rc-paper"></div><div class="rc-page">
     <h2 class="reveal" style="font-size:58px">Thank you</h2>
-    <p class="rc-soft reveal d1">We look forward to celebrating this beautiful evening with you.</p>
+    <p class="rc-soft reveal d1" id="rcThanksMsg">We look forward to celebrating this beautiful evening with you.</p>
     <img class="rc-thimg reveal d2" id="rcThImg" alt="" hidden>
     <div class="rc-line reveal d2"></div>
     <div class="rc-names reveal d3" id="rcNames3" style="font-size:40px"></div>
@@ -754,10 +754,11 @@ function showDone(d){
   LAST = d;
   form.style.display = "none"; $("rcDone").style.display = "block"; $("rcBy").hidden = true; $("rcRsvpIntro").hidden = true;
   $("rcEdit").hidden = !!CLOSED;
-  $("rcRsvpH").textContent = d.attending === "yes" ? "See you there" : "Thank you";
+  $("rcRsvpH").textContent = d.attending === "yes" ? "See you there!" : "We'll miss you";
+  $("rcThanksMsg").textContent = d.attending === "yes" ? "We can't wait to celebrate with you." : "Thank you for your love and blessings. We'll carry your wishes with us on the day.";
   $("rcDoneLinks").hidden = d.attending !== "yes";
   $("rcDoneIco").src = replyIcon(d);
-  $("rcDoneMsg").textContent = (d.attending === "yes" ? `You're blessing us in person. We can't wait to celebrate with you at ${timeText}.` : "Your blessings reach us from afar. Thank you for being with us in spirit.")
+  $("rcDoneMsg").textContent = (d.attending === "yes" ? `We can't wait to celebrate with you at ${timeText}.` : "Thank you for your love and blessings. We'll carry your wishes with us on the day. If plans change, even a little, we'd love to have you with us. You can change your reply any time.")
     + (API ? "" : " (Preview: replies will reach us once the portal is connected.)");
   if (d.attending === "yes" && cur >= 0) petals(16);
   if (cur >= 0 && pages[cur].id === "rsvp") $("rcNext").classList.add("show");

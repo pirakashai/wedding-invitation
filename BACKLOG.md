@@ -118,7 +118,8 @@ Added and done 1 Dec 2026. Only for guests invited to both events; nobody else e
 Added and done 1 Dec 2026. Wedding, reception and both-events opening screens wait until the background
 painting has loaded, pause about 1 second, then fade the monogram and buttons in (at most 6 s on a slow connection).
 
-## Batch from 2 Dec 2026 (discussed, not built)
+## (Done) Batch from 2 Dec 2026
+Built 2 Dec 2026 with the choices: calendar 8.00 to 11.00; 7.45 am note "Poojas and sacred ceremonies"; not-coming wording A.
 1. Script headings clipped (both invitations): the "P" of S heart P on opening screens on first load; the top of
    the "S" in Shageepana on the reception couple page; the "T" of "The date" on the reception date page.
    Cause: script letters reach outside the space the font reserves, and the first measurement uses a fallback font.
