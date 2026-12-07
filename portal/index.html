@@ -774,9 +774,32 @@ async function loadSongs(id, cur){
 }
 
 /* ---------- Settings ---------- */
+const setSeg = () => `<div class="seg" id="setSeg" style="margin:14px 0 4px;display:flex;width:100%"><button data-ss="main" class="${ui.sset!=="preview"?"on":""}" style="flex:1">Settings</button><button data-ss="preview" class="${ui.sset==="preview"?"on":""}" style="flex:1">Preview</button></div>`;
+function bindSetSeg(){ document.querySelectorAll("#setSeg button").forEach(b => b.onclick = () => { if (ui.sset === b.dataset.ss) return; ui.sset = b.dataset.ss; render(); window.scrollTo(0, 0); }); }
+/* Preview: open every kind of invitation with a made-up guest. Nothing is saved. */
+function renderPreview(){
+  const base = (DATA.settings.siteUrl || "https://pirakashai.github.io/wedding-invitation/").replace(/\/?$/, "/");
+  const states = [["pending", "Not replied"], ["yes", "Replied: coming"], ["no", "Replied: not coming"]];
+  const url = (path, pv, inv, t) => base + path + "?pv=" + pv + "&inv=" + inv + (t ? "&t=" + encodeURIComponent(t) : "");
+  const btns = (path, inv, t) => states.map(([pv, l]) => `<a class="btn" style="flex:1;min-width:150px;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(url(path, pv, inv, t))}">${l}</a>`).join("");
+  const rt = ui.pvTime || rDefaultTime();
+  $("main").innerHTML = setSeg() + `
+    <p class="sub" style="margin:10px 2px 4px">Opens the real invitation with a made-up guest, "Preview Guest". Replies in a preview are never saved, so your guest list and counts stay clean. Not replied shows the opening screen first; replied shows the Welcome back screen.</p>
+    <div class="card"><h3 style="margin:0 0 10px;font-size:16px;font-weight:500;color:var(--m)">Wedding only</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${btns("", "Wedding")}</div></div>
+    <div class="card"><h3 style="margin:0 0 10px;font-size:16px;font-weight:500;color:#6b4fa0">Reception only</h3>
+      <label class="f" style="margin-top:0">Start time shown</label><select id="pvTime" style="margin-bottom:10px">${rTimeOpts(rt)}</select>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${btns("reception/", "Reception", rt)}</div></div>
+    <div class="card"><h3 style="margin:0 0 4px;font-size:16px;font-weight:500;color:var(--m)">Both events</h3>
+      <p class="sub" style="margin:0 0 10px">Opens the "Select your invitation" page. Both invitations then use the same reply state. The reception uses the time above.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${btns("both/", "Both", rt)}</div></div>`;
+  bindSetSeg();
+  $("pvTime").onchange = e => { ui.pvTime = e.target.value; renderPreview(); };
+}
 function renderSettings(){
+  if (ui.sset === "preview") return renderPreview();
   const s = DATA.settings;
-  $("main").innerHTML = `
+  $("main").innerHTML = setSeg() + `
     <h2>Settings</h2>
     <div class="card">
       <label class="f">This phone is used by</label>
@@ -819,7 +842,7 @@ function renderSettings(){
     <div class="card" style="white-space:pre-wrap;font-size:14px" id="waPrev"></div>
     <div class="actions" style="margin:22px 0"><button class="btn danger" id="logout" type="button">Sign out of this device</button></div>`;
   const prev = () => { const t = { name: "Kamala Aunty", code: "abc123" }; const old = DATA.settings.waTemplate; DATA.settings.waTemplate = $("s_wa").value; $("waPrev").textContent = waText(t); DATA.settings.waTemplate = old; };
-  prev(); $("s_wa").oninput = prev;
+  prev(); $("s_wa").oninput = prev; bindSetSeg();
   loadSongs(); loadSongs("s_rsong", DATA.settings.r_song || "");
   $("sSave").onclick = async () => {
     const by = $("s_by").value;

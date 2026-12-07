@@ -3,6 +3,7 @@
 Changes agreed but not built yet.
 
 ## Done
+- Settings > Preview: open every invitation type and reply state with a made-up guest, nothing saved — 7 Dec 2026
 - Bride's name first (S ♥ P, Shageepana & Pirakash) — 30 Nov 2026
 
 ## (Done) Bride's name first (Tamil custom)

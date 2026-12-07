@@ -714,11 +714,27 @@ try {
   code = new URLSearchParams(location.search).get("g") || "";
   if (!code && location.hash.startsWith("#g-")) code = location.hash.slice(3);
 } catch(e){}
+// Preview mode (from the portal's Settings > Preview): ?pv=pending|yes|no&inv=Wedding|Reception|Both&t=HH:MM
+// Uses a made-up guest and never sends a reply.
+const PVQ = new URLSearchParams(location.search), PV = /^(pending|yes|no)$/.test(PVQ.get("pv") || "") ? PVQ.get("pv") : "";
+if (PV) code = "";
+const QS = () => PV ? location.search : "?g=" + encodeURIComponent(code);
+function pvData(j){
+  j = (j && j.ok) ? j : { ok: true, settings: (j && j.settings) || {} };
+  j.settings = j.settings || {};
+  const st = PV === "yes" ? { status: "Attending", veg: 1, nonveg: 1, message: "" } : PV === "no" ? { status: "Declined", veg: 0, nonveg: 0, message: "" } : { status: "Pending" };
+  const inv = PVQ.get("inv") || { w: "Wedding", r: "Reception", both: "Both" }[EV];
+  j.guest = { name: "Preview Guest", max: 4, invitedTo: inv, wedding: st, reception: st };
+  const t = PVQ.get("t") || "";
+  if (/^\d{1,2}:\d{2}$/.test(t)){ j.settings.reception = Object.assign({}, j.settings.reception || {}, { time: t }); }
+  return j;
+}
+if (PV){ try { const b = document.createElement("div"); b.textContent = "Preview · not saved"; b.style.cssText = "position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(0,0,0,.62);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none;letter-spacing:.3px;white-space:nowrap"; document.body.appendChild(b); } catch(e){} }
 const API = window.WEDDING_API || "";
 let G0 = C.guests[code] || null, PRIOR = null, CLOSED = null;
 // Both-events chooser: show the two buttons straight away (nothing about the events is shown)
 if (EV === "both"){
-  const q0 = "?g=" + encodeURIComponent(code);
+  const q0 = QS();
   $("goW").href = new URL("./" + q0, document.baseURI).href; $("goR").href = new URL("reception/" + q0, document.baseURI).href;
   $("openBtn").hidden = true; $("bothBox").hidden = false;
 }
@@ -726,7 +742,7 @@ if (API){
   $("openBtn").disabled = true; $("openBtn").textContent = "Loading…";
   try {
     const r = await fetch(API + "?action=guest&code=" + encodeURIComponent(code));
-    const j = await r.json();
+    let j = await r.json(); if (PV) j = pvData(j);
     if (j.ok){
       if (j.settings && j.settings.rsvpBy){ C.rsvpBy = j.settings.rsvpBy; C.rsvpByText = j.settings.rsvpByText || C.rsvpByText; }
       if (j.settings && typeof j.settings.closed === "boolean") CLOSED = j.settings.closed;
@@ -736,7 +752,7 @@ if (API){
         // Always show what the portal says this guest is invited to
         const want = { Wedding: "w", Reception: "r", Both: "both" }[j.guest.invitedTo];
         const okHere = want === EV || (want === "both" && EV !== "both");
-        if (want && !okHere){ location.replace(new URL({ w: "./", r: "reception/", both: "both/" }[want] + "?g=" + encodeURIComponent(code), document.baseURI).href); return; }
+        if (want && !okHere){ location.replace(new URL({ w: "./", r: "reception/", both: "both/" }[want] + QS(), document.baseURI).href); return; }
       }
     }
   } catch(e){}
@@ -993,7 +1009,7 @@ form.addEventListener("submit", async ev => {
   const data = { code, name: nm, attending: att, veg: yes?cnt.veg:0, nonveg: yes?cnt.nv:0, total: yes?cnt.veg+cnt.nv:0, message: $("rMsg").value.trim(), at: new Date().toISOString() };
   $("rBtn").textContent = "Sending…"; $("rBtn").disabled = true;
   let err = "";
-  if (API){
+  if (API && !PV){
     try {
       const r = await fetch(API, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(Object.assign({ action:"rsvp", event: EV === "r" ? "reception" : "wedding" }, data)) });
       const j = await r.json(); if (!j.ok){ if (j.closed){ CLOSED = true; showClosed(); $("rBtn").textContent = "Send reply"; $("rBtn").disabled = false; $("nextBtn").classList.add("show"); return; } err = j.error || "Couldn't send."; }
@@ -1001,7 +1017,7 @@ form.addEventListener("submit", async ev => {
   }
   $("rBtn").textContent = "Send reply"; $("rBtn").disabled = false;
   if (err){ $("rErr").textContent = err; return; }
-  try { localStorage.setItem("rsvp-" + EV + code, JSON.stringify(data)); } catch(e){}
+  if (!PV) try { localStorage.setItem("rsvp-" + EV + code, JSON.stringify(data)); } catch(e){}
   showDone(data);
 });
 function showDone(d){
@@ -1040,7 +1056,7 @@ if (PRIOR && (PRIOR.status === "Attending" || PRIOR.status === "Declined")){
 }
 if (CLOSED) showClosed();
 if (EV === "both"){
-  const R = C.reception, q = "?g=" + encodeURIComponent(code);
+  const R = C.reception, q = QS();
   $("goW").href = new URL("./" + q, document.baseURI).href; $("goR").href = new URL("reception/" + q, document.baseURI).href;
   $("goWd").remove(); $("goRd").remove();
   // Gatefold: the card splits and opens like two doors, then the chosen invitation loads
@@ -1065,7 +1081,7 @@ if (EV === "both"){
 }
 // Guests invited to both events: link across to the reception (never shown to anyone else)
 if (EV === "w" && G0 && G0.invitedTo === "Both"){
-  const xr = new URL("reception/?g=" + encodeURIComponent(code), document.baseURI).href;
+  const xr = new URL("reception/" + QS(), document.baseURI).href;
   document.querySelectorAll("[data-xlink]").forEach(a => { a.href = xr; a.hidden = false; });
 }
 // Welcome back: guest has replied before

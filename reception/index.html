@@ -491,13 +491,29 @@ const loadPics = Promise.all(Object.entries(C.images || {}).map(async ([k, v]) =
 /* ---------- Guest and settings from the portal ---------- */
 let code = "";
 try { code = new URLSearchParams(location.search).get("g") || ""; if (!code && location.hash.startsWith("#g-")) code = location.hash.slice(3); } catch(e){}
+// Preview mode (from the portal's Settings > Preview): ?pv=pending|yes|no&inv=Wedding|Reception|Both&t=HH:MM
+// Uses a made-up guest and never sends a reply.
+const PVQ = new URLSearchParams(location.search), PV = /^(pending|yes|no)$/.test(PVQ.get("pv") || "") ? PVQ.get("pv") : "";
+if (PV) code = "";
+const QS = () => PV ? location.search : "?g=" + encodeURIComponent(code);
+function pvData(j){
+  j = (j && j.ok) ? j : { ok: true, settings: (j && j.settings) || {} };
+  j.settings = j.settings || {};
+  const st = PV === "yes" ? { status: "Attending", veg: 1, nonveg: 1, message: "" } : PV === "no" ? { status: "Declined", veg: 0, nonveg: 0, message: "" } : { status: "Pending" };
+  const inv = PVQ.get("inv") || "Reception";
+  j.guest = { name: "Preview Guest", max: 4, invitedTo: inv, wedding: st, reception: st };
+  const t = PVQ.get("t") || "";
+  if (/^\d{1,2}:\d{2}$/.test(t)){ j.settings.reception = Object.assign({}, j.settings.reception || {}, { time: t }); }
+  return j;
+}
+if (PV){ try { const b = document.createElement("div"); b.textContent = "Preview · not saved"; b.style.cssText = "position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(0,0,0,.62);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none;letter-spacing:.3px;white-space:nowrap"; document.body.appendChild(b); } catch(e){} }
 const API = window.WEDDING_API || "";
 let G0 = null, PRIOR = null, CLOSED = null, TIME = C.defaultTime;
 if (API){
   $("rcOpen").disabled = true; $("rcOpen").textContent = "Loading…";
   try {
     const r = await fetch(API + "?action=guest&code=" + encodeURIComponent(code));
-    const j = await r.json();
+    let j = await r.json(); if (PV) j = pvData(j);
     if (j.ok){
       const R = (j.settings && j.settings.reception) || null;
       if (R){
@@ -510,7 +526,7 @@ if (API){
       if (j.guest){
         G0 = { name: j.guest.name, max: j.guest.max, invitedTo: j.guest.invitedTo }; PRIOR = j.guest.reception;
         const want = { Wedding: "w", Reception: "r", Both: "both" }[j.guest.invitedTo];
-        if (want === "w"){ location.replace(new URL("./?g=" + encodeURIComponent(code), document.baseURI).href); return; }
+        if (want === "w"){ location.replace(new URL("./" + QS(), document.baseURI).href); return; }
       }
     }
   } catch(e){}
@@ -741,7 +757,7 @@ form.addEventListener("submit", async ev => {
   const data = { code, name: nm, attending: att, veg: yes ? cnt.veg : 0, nonveg: yes ? cnt.nv : 0, total: yes ? cnt.veg + cnt.nv : 0, message: $("rcMsg").value.trim(), at: new Date().toISOString() };
   $("rcSend").textContent = "Sending…"; $("rcSend").disabled = true;
   let err = "";
-  if (API){
+  if (API && !PV){
     try {
       const r = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: "rsvp", event: "reception" }, data)) });
       const j = await r.json();
@@ -750,7 +766,7 @@ form.addEventListener("submit", async ev => {
   }
   $("rcSend").textContent = "Send reply"; $("rcSend").disabled = false;
   if (err){ $("rcErr").textContent = err; return; }
-  try { localStorage.setItem("rsvp-r" + code, JSON.stringify(data)); } catch(e){}
+  if (!PV) try { localStorage.setItem("rsvp-r" + code, JSON.stringify(data)); } catch(e){}
   showDone(data);
 });
 function showDone(d){
@@ -783,7 +799,7 @@ if (PRIOR && (PRIOR.status === "Attending" || PRIOR.status === "Declined")){
 if (CLOSED) showClosed();
 // Guests invited to both events: link across to the wedding (never shown to anyone else)
 if (G0 && G0.invitedTo === "Both"){
-  const xw = new URL("./?g=" + encodeURIComponent(code), document.baseURI).href;
+  const xw = new URL("./" + QS(), document.baseURI).href;
   document.querySelectorAll("[data-xlink]").forEach(a => { a.href = xw; a.hidden = false; });
 }
 if (G0 && LAST){
