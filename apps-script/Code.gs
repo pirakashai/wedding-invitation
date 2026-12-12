@@ -208,7 +208,9 @@ function guestInfo_(code) {
   const row = code ? findRow_(code) : -1;
   const g = row > 0 ? rowToObj_(row) : null;
   const d = deadlineFor_(g, s);
-  const settings = { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.song || '', reception: receptionSettings_(g, s) };
+  // weddingDesign: active wedding invitation design ("1" Classic, "2" Our Journey). Anything else means 1.
+  const design = String(s.weddingDesign || '').trim() === '2' ? '2' : '1';
+  const settings = { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.song || '', weddingDesign: design, reception: receptionSettings_(g, s) };
   if (!g) return { ok: true, guest: null, settings };
   const rep = ev => (g[ev + '_status'] === 'Attending' || g[ev + '_status'] === 'Declined')
     ? { status: g[ev + '_status'], veg: Number(g[ev + '_veg']) || 0, nonveg: Number(g[ev + '_nonveg']) || 0, message: g[ev + '_message'] } : null;
