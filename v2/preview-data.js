@@ -1,0 +1,69 @@
+/* =========================================================================
+   Invitation 2 — SAFE PREVIEW DATA (synthetic guests only)
+   Loaded only when the link has ?demo=<scenario>. In that mode the page never
+   contacts the live Apps Script: guest lookups and replies are answered here,
+   and replies are kept in this browser tab only (sessionStorage).
+   No real guest names, codes or numbers appear in this file.
+   ========================================================================= */
+(function (root) {
+  "use strict";
+  const pending = { status: "Pending" };
+  const yes = { status: "Attending", veg: 2, nonveg: 1, message: "So happy for you both!" };
+  const no = { status: "Declined", veg: 0, nonveg: 0, message: "Blessings from afar." };
+  const S = (o) => Object.assign({ rsvpBy: "2026-12-29", rsvpByText: "29 December 2026", closed: false, song: "Oru-Venal-Puzhayil.mp3", weddingDesign: "2",
+    reception: { rsvpBy: "2026-12-29", rsvpByText: "29 December 2026", closed: false, song: "", time: "18:00" } }, o || {});
+  const G = (o) => Object.assign({ name: "Test Guest Kamala", max: 4, invitedTo: "Wedding", wedding: null, reception: null }, o);
+
+  /* scenario: { guest, settings, delay (ms), fail (network error), serverClosed (reply refused as closed) } */
+  const SCENARIOS = {
+    pending:        { label: "Invited guest, not replied", guest: G({}) },
+    longname:       { label: "Very long name", guest: G({ name: "Test Guest Thiruchelvam Kanagasabapathy Ponnambalam and Family", max: 6 }) },
+    attending:      { label: "Returning guest, coming", guest: G({ wedding: yes }) },
+    declined:       { label: "Returning guest, not coming", guest: G({ wedding: no }) },
+    max1:           { label: "Allowance of 1 person", guest: G({ name: "Test Guest Single", max: 1 }) },
+    colleague:      { label: "Colleague (group date 22 Dec)", guest: G({ name: "Test Colleague" }), settings: { rsvpBy: "2026-12-22", rsvpByText: "22 December 2026" } },
+    personal:       { label: "Guest with own reply-by date", guest: G({ name: "Test Guest Own Date" }), settings: { rsvpBy: "2027-01-05", rsvpByText: "5 January 2027" } },
+    closed:         { label: "Replies closed, not replied", guest: G({}), settings: { rsvpBy: "2026-12-01", rsvpByText: "1 December 2026", closed: true } },
+    closedreplied:  { label: "Replies closed, had replied", guest: G({ wedding: yes }), settings: { rsvpBy: "2026-12-01", rsvpByText: "1 December 2026", closed: true } },
+    serverclosed:   { label: "Server closes replies on send", guest: G({}), serverClosed: true },
+    generic:        { label: "Generic link (no guest code)", guest: null },
+    both:           { label: "Invited to both events", guest: G({ name: "Test Guest Both", invitedTo: "Both" }) },
+    reception:      { label: "Reception only (moves to reception)", guest: G({ name: "Test Guest Reception", invitedTo: "Reception" }) },
+    notinvited:     { label: "Not invited", guest: G({ name: "Test Guest Not Invited", invitedTo: "Not invited" }) },
+    design1:        { label: "Active design is Invitation 1", guest: G({}), settings: { weddingDesign: "1" } },
+    slow:           { label: "Slow connection (4 s)", guest: G({}), delay: 4000 },
+    error:          { label: "Network error", guest: G({}), fail: true },
+    sendfail:       { label: "Reply fails to send", guest: G({}), sendFail: true }
+  };
+
+  function store(id) { try { return JSON.parse(sessionStorage.getItem("v2demo-" + id) || "null"); } catch (e) { return null; } }
+  function keep(id, v) { try { sessionStorage.setItem("v2demo-" + id, JSON.stringify(v)); } catch (e) {} }
+
+  function api(id) {
+    const sc = SCENARIOS[id] || SCENARIOS.pending;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    return {
+      kind: "demo", scenario: id, label: sc.label,
+      async guest() {
+        await wait(sc.delay || 250);
+        if (sc.fail) throw new Error("Simulated network error");
+        const g = sc.guest ? JSON.parse(JSON.stringify(sc.guest)) : null;
+        const saved = store(id);
+        if (g && saved) g.wedding = saved;
+        return { ok: true, guest: g, settings: S(sc.settings) };
+      },
+      async rsvp(p) {
+        await wait(600);
+        if (sc.sendFail) throw new Error("Simulated network error");
+        if (sc.serverClosed || (sc.settings && sc.settings.closed)) return { ok: false, closed: true, error: "Replies have closed" };
+        const max = sc.guest ? (Number(sc.guest.max) || 1) : 10;
+        const isYes = p.attending === "yes";
+        if (isYes && p.veg + p.nonveg === 0) return { ok: false, error: "Add the number of meals" };
+        if (p.veg + p.nonveg > max) return { ok: false, error: "If more of you are coming, please call us" };
+        if (sc.guest) keep(id, { status: isYes ? "Attending" : "Declined", veg: p.veg, nonveg: p.nonveg, message: p.message });
+        return { ok: true, demo: true };
+      }
+    };
+  }
+  root.V2Demo = { api: api, SCENARIOS: SCENARIOS, reset: id => { try { sessionStorage.removeItem("v2demo-" + id); } catch (e) {} } };
+})(window);
