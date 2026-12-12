@@ -90,9 +90,19 @@ label{display:grid;gap:5px;min-width:0;font-size:.9rem;font-weight:550}label>*{f
 textarea{resize:vertical;min-height:85px}
 .list{padding:0;overflow:hidden}
 .list>.title{padding:18px 23px}
-.item{display:grid;grid-template-columns:2fr 1fr 1fr 1.15fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 22px;font-size:.9rem}
+.item{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,20fr) minmax(0,22fr) minmax(0,16fr) minmax(112px,12fr);align-items:center;gap:14px;border-top:1px solid var(--line);padding:12px 22px;font-size:.9rem}
 .item>*{min-width:0;overflow-wrap:anywhere}
-.item .act{justify-self:end;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.item .act{justify-self:end;display:flex;flex-direction:column;gap:6px;align-items:stretch;width:100%;max-width:150px}
+.item .act .btn,.item .act button{white-space:nowrap;padding:7px 10px}
+.item.head .act{text-align:right;display:block}
+.item .tag{white-space:normal;overflow-wrap:normal;word-break:normal;max-width:100%;line-height:1.3}
+.tag.custom,.item .tag.custom{white-space:nowrap}
+.dst{font-weight:550}.dst small{font-weight:400}
+.rl{display:block;margin-top:3px}.rl:first-child{margin-top:0}
+.chw{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chsel{width:auto;max-width:100%;font-size:.8rem;padding:4px 26px 4px 9px;border-radius:8px;background-position:right 6px center}
+.tag.custom{background:var(--peb);color:var(--pe);font-size:.72rem;padding:2px 8px;white-space:nowrap}
+.lbl-m{display:none}
 .who{text-align:left;justify-content:flex-start;padding:3px;font-weight:600;white-space:normal;color:inherit}
 .who small{margin-top:2px;font-weight:400}
 .head{background:#fbfafc;color:#796d85;font-size:.82rem;font-weight:550}
@@ -149,10 +159,14 @@ b,span,p,h2{overflow-wrap:anywhere}
 /* breakpoints from the approved reference */
 @media(max-width:1250px){.stats,.split{gap:12px}.stat{padding:16px 12px}.quick button{padding:12px 7px;gap:6px}.panel:not(.list){padding:18px}.quick{gap:8px}.hero{padding:26px}.stat .tile{width:35px;height:35px}}
 @media(max-width:1080px){aside{display:none}aside.open{display:flex;box-shadow:0 0 0 100vw #27153565}.mini{display:flex}header,main{margin:0}.push{margin-top:12px}}
+@media(max-width:900px){
+  .item{grid-template-columns:minmax(0,1fr);padding:14px 16px;gap:8px}.item.head:not([style]){display:none}
+  .item .c2,.item .c3,.item .c4{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:start;font-size:.88rem}
+  .lbl-m{display:block;color:var(--muted);font-size:.8rem;padding-top:2px}
+  .item .act{justify-self:stretch;flex-direction:row;flex-wrap:wrap;max-width:none;justify-content:flex-start;padding-left:calc(7.5em + 8px)}
+  .item .act .btn,.item .act button{flex:0 1 auto}
+}
 @media(max-width:840px){.stats,.fields{grid-template-columns:1fr 1fr}.split,.split.even{grid-template-columns:1fr}
-  .item{grid-template-columns:1fr auto;padding:12px 14px;gap:4px 10px}.head{display:none}.item .who{grid-column:1/-1}
-  .item .c2,.item .c3,.item .c4{grid-column:1;font-size:.84rem}.item .act{grid-column:2;grid-row:2/5;align-self:center}
-  .item .c2 small,.item .c3 small,.item .c4 small{display:inline;margin-left:4px}
   .art{width:39%}.hero h1{font-size:1.9rem}.search{max-width:none}header{gap:8px}.chart{margin:18px 0}.hero .row{max-width:66%}.stat{padding:14px}.stat strong{font-size:1.65rem}
   .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
   .bnav button{flex-direction:column;gap:2px;padding:6px 2px;font-size:.72rem;font-weight:550;color:#6b6178;border-radius:10px}
@@ -612,9 +626,9 @@ function report(list, ev){
 
 /* ---------- Guests, Send, RSVPs, Physical cards ---------- */
 const PAGE_ST = {
-  guests: [["All","All"],["unsent","Not sent"],["pending","No reply"],["yes","Coming"],["no","Not coming"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"],["Undecided","Undecided"]],
+  guests: [["All","All"],["unsent","Not sent"],["pending","Awaiting response"],["yes","Attending"],["no","Declined"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"],["Undecided","Undecided"]],
   send:   [["All","All"],["tosend","To send"],["remind","Sent, no reply"],["sent","Sent"],["nophone","Needs a number"]],
-  rsvps:  [["All","All"],["yes","Coming"],["no","Not coming"],["pending","Awaiting reply"],["unsent","Not sent yet"]],
+  rsvps:  [["All","All"],["yes","Attending"],["no","Declined"],["pending","Awaiting response"],["unsent","Awaiting invitation"]],
   cards:  []
 };
 const HIDDEN_ST = { dist: "Distributed", notdist: "Not distributed", ch_wa: "WhatsApp only", ch_card: "Card only", ch_both: "WhatsApp and card", ch_none: "Not distributed yet" };
@@ -698,7 +712,7 @@ function renderList(){
       const l = list.filter(g => g.side === side); if (!l.length) return;
       html += `<div class="item head" style="display:block"><b>${esc(side)}</b> · ${l.length}</div>` + l.map(g => rowHtml(g, page)).join("");
     });
-    html = list.length ? html : `<div class="empty">${ui.cardSub === "nophone" ? "Everyone invited has a number." : ui.cardSub === "given" ? "No cards given yet." : "No cards to give."}</div>`;
+    html = list.length ? `<div class="item head"><span>Guest</span><span>Invitation</span><span>${ui.cardSub === "nophone" ? "How to invite" : "Card"}</span><span>Address</span><span class="act">Actions</span></div>` + html : `<div class="empty">${ui.cardSub === "nophone" ? "Everyone invited has a number." : ui.cardSub === "given" ? "No cards given yet." : "No cards to give."}</div>`;
   } else html = table(list.slice(0, ui.limit), page);
   if (page !== "cards" && list.length > ui.limit) html += `<div class="title" style="justify-content:center"><button type="button" class="outline" data-act="more">Show ${Math.min(30, list.length - ui.limit)} more · ${list.length - ui.limit} left</button></div>`;
   $("rows").innerHTML = html;
@@ -708,29 +722,39 @@ function renderList(){
 function table(rows, page){
   if (!rows.length) return `<div class="empty">No matching guests.</div>`;
   const third = page === "cards" ? "Address" : page === "send" ? "Reply by" : "Reply";
-  return `<div class="item head"><span>Guest</span><span>Invitation</span><span>${page === "cards" ? "Card" : "Distribution"}</span><span>${third}</span><span></span></div>` + rows.map(g => rowHtml(g, page)).join("");
+  return `<div class="item head"><span>Guest</span><span>Invitation</span><span>${page === "cards" ? "Card" : "Distribution"}</span><span>${third}</span><span class="act">Actions</span></div>` + rows.map(g => rowHtml(g, page)).join("");
+}
+/* Distribution status (how the invitation reached them) */
+function distStatus(g){
+  const parts = [];
+  const wa = eff(g) !== "Physical only";
+  if (g.sentAt) parts.push("Sent");
+  else if (wa) parts.push(g.phone ? "Not sent" : "Needs number");
+  if (needsCard(g)) parts.push(g.physicalSentAt ? "Card given" : "Card to give");
+  return parts.join(" · ") || "Not sent";
 }
 function distText(g){
-  const parts = [];
-  if (g.sentAt) parts.push(`WhatsApp${g.sentBy ? `<small>by ${esc(g.sentBy)} · ${esc(fmtStamp(g.sentAt))}</small>` : `<small>${esc(fmtStamp(g.sentAt))}</small>`}`);
-  if (needsCard(g)) parts.push(g.physicalSentAt ? `Card given${g.cardBy ? `<small>by ${esc(g.cardBy)}</small>` : ""}` : `Card to give`);
-  if (!parts.length) return g.phone ? "Not sent" : "No number";
-  return parts.join("<br>");
+  const who = [];
+  if (g.sentAt) who.push(`WhatsApp${g.sentBy ? " by " + esc(g.sentBy) : ""} · ${esc(fmtStamp(g.sentAt))}`);
+  if (g.physicalSentAt) who.push(`Card${g.cardBy ? " by " + esc(g.cardBy) : ""} · ${esc(fmtStamp(g.physicalSentAt))}`);
+  return `<span class="dst">${esc(distStatus(g))}${who.map(w => `<small>${w}</small>`).join("")}</span>`;
 }
+/* Reply status (the RSVP), worded separately from distribution. Rules unchanged: only the labels differ. */
+const REPLY = { unsent: ["Awaiting invitation","neutral"], nonum: ["Awaiting invitation","neutral"], pending: ["Awaiting response","peach"], yes: ["Attending","mint"], no: ["Declined","rose"] };
+function replyTag(s){ const r = REPLY[s.k]; return r ? `<span class="tag ${r[1]}">${r[0]}</span>` : `<span class="tag neutral">${esc(s.label)}</span>`; }
 function replyCell(g, sc){
   const evs = evsOf(g, sc);
   if (!evs.length) return `<span class="tag neutral">${esc(status(g, "w").label)}</span>`;
+  const meals = ev => g[ev+"_status"] === "Attending" ? `<small>${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg</small>` : "";
   if (evs.length === 2){
     const a = status(g, "w"), b = status(g, "r");
-    if (a.k !== b.k) return `<span class="tag ${a.cls}">W · ${esc(a.label)}</span> <span class="tag ${b.cls}">R · ${esc(b.label)}</span>`;
+    if (a.k !== b.k || a.k === "yes") return `<span class="rl"><small>Wedding</small>${replyTag(a)}${meals("w")}</span><span class="rl"><small>Reception</small>${replyTag(b)}${meals("r")}</span>`;
   }
-  const s = summary(g, sc);
-  const meals = evs.filter(ev => g[ev+"_status"] === "Attending").map(ev => `${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg`);
-  return `<span class="tag ${s.cls}">${esc(s.label)}</span>${meals.length ? `<small>${esc(meals[0])}</small>` : ""}`;
+  return replyTag(status(g, evs[0])) + meals(evs[0]);
 }
 function chToggle(g){
   const cur = CH[eff(g)];
-  return `<span class="cht">${["WhatsApp","Physical","Both"].map(c => `<button type="button" data-ch="${c}" data-cc="${esc(g.code)}" class="${cur===c?"on":""}" aria-pressed="${cur===c}">${c}</button>`).join("")}${isCustom(g) ? `<span class="custom">custom</span>` : ""}</span>`;
+  return `<span class="chw"><select class="chsel" data-chsel="${esc(g.code)}" aria-label="How to invite ${esc(g.name)}">${["WhatsApp","Physical","Both"].map(c => `<option ${cur===c?"selected":""}>${c}</option>`).join("")}</select>${isCustom(g) ? `<span class="tag custom" title="Different from the group default">Custom</span>` : ""}</span>`;
 }
 function actionFor(g, page, sc){
   const c = esc(g.code);
@@ -752,15 +776,18 @@ function rowHtml(g, page){
   const c = esc(g.code);
   const who = `<button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>`;
   const inv = `${evTag(g)}<small>up to ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
-  let c3, c4;
+  let c3, c4, l3 = "Distribution", l4 = "Reply";
   if (page === "cards"){
-    c3 = ui.cardSub === "nophone" ? `${esc(CH[eff(g)])}${chToggle(g)}` : `${g.physicalSentAt ? `<span class="ok">Given</span><small>${g.cardBy ? "by " + esc(g.cardBy) + " · " : ""}${esc(fmtStamp(g.physicalSentAt))}</small>` : "To give"}<small>${eff(g) === "Physical only" ? "card only" : "WhatsApp + card"}</small>${chToggle(g)}`;
+    l3 = ui.cardSub === "nophone" ? "How to invite" : "Card"; l4 = "Address";
+    c3 = ui.cardSub === "nophone" ? `<span class="dst">${esc(distStatus(g))}</span>${chToggle(g)}` : `<span class="dst">${g.physicalSentAt ? `<span class="ok">Given</span><small>${g.cardBy ? "by " + esc(g.cardBy) + " · " : ""}${esc(fmtStamp(g.physicalSentAt))}</small>` : "To give"}<small>${eff(g) === "Physical only" ? "Card only" : "WhatsApp + card"}</small></span>${chToggle(g)}`;
     c4 = esc(g.address || "No address yet");
   } else {
-    c3 = distText(g) + (page === "guests" ? `<br>${chToggle(g)}` : "");
-    c4 = page === "send" ? `${esc(fmtShort(msgDeadline(g)))}<small>${g.sentAt ? summary(g, sc).label : ""}</small>` : replyCell(g, sc);
+    c3 = distText(g) + (page === "guests" || page === "send" ? chToggle(g) : "");
+    if (page === "send"){ l4 = "Reply by"; c4 = `${esc(fmtShort(msgDeadline(g)))}${g.sentAt ? replyCell(g, sc).replace(/^/, "<br>") : ""}`; }
+    else c4 = replyCell(g, sc);
   }
-  return `<div class="item${page === "cards" && g.physicalSentAt ? " given" : ""}">${who}<span class="c2">${inv}</span><span class="c3">${c3}</span><span class="c4">${c4}</span><span class="act">${actionFor(g, page, sc)}</span></div>`;
+  const cell = (cls, l, html) => `<span class="${cls}"><span class="lbl-m">${l}</span><span>${html}</span></span>`;
+  return `<div class="item${page === "cards" && g.physicalSentAt ? " given" : ""}">${who}${cell("c2", "Invitation", inv)}${cell("c3", l3, c3)}${cell("c4", l4, c4)}<span class="act">${actionFor(g, page, sc)}</span></div>`;
 }
 
 /* ---------- Actions that save (same payloads as the current portal) ---------- */
@@ -825,7 +852,7 @@ function profile(code){
   const evBlock = ev => {
     const s = status(g, ev), name = ev === "w" ? "Wedding" : "Reception";
     const by = ev === "w" ? deadlineOf(g) : rDeadlineOf(g);
-    return `<div class="info"><div class="between"><b>${name}${ev === "r" ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</b><span class="tag ${s.cls}">${esc(s.label)}</span></div>
+    return `<div class="info"><div class="between"><b>${name}${ev === "r" ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</b>${replyTag(s)}</div>
       <small>Reply by ${esc(fmtShort(by) || "not set")}${g[ev+"_status"] === "Attending" ? ` · ${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg` : ""}${g[ev+"_source"] ? ` · from ${g[ev+"_source"] === "guest" ? "guest's RSVP" : esc(g[ev+"_source"])}` : ""}${g[ev+"_at"] ? " · " + esc(fmtStamp(g[ev+"_at"])) : ""}</small>
       ${g[ev+"_message"] ? `<p style="margin-top:6px">Wish: “${esc(g[ev+"_message"])}”</p>` : ""}</div>`;
   };
@@ -835,7 +862,7 @@ function profile(code){
   <div class="grid" style="gap:14px">
     <div class="wrap" style="gap:8px">${evTag(g)}<span class="tag neutral">up to ${num(g.max) || 1} people</span>${g.side === "Shared" ? `<span class="tag neutral">Shared</span>` : ""}</div>
     <div><small>WhatsApp number</small>${g.phone ? `<b>${esc(fmtPhone(g.phone))}</b>` : `<b>No number</b>`}</div>
-    <div><small>How to invite</small>${chToggle(g)}${g.physicalSentAt ? `<small>Card given ${esc(fmtStamp(g.physicalSentAt))}${g.cardBy ? " by " + esc(g.cardBy) : ""}</small>` : ""}${g.sentAt ? `<small>WhatsApp sent ${esc(fmtStamp(g.sentAt))}${g.sentBy ? " by " + esc(g.sentBy) : ""}</small>` : ""}</div>
+    <div><small>Distribution</small><b>${esc(distStatus(g))}</b>${chToggle(g)}${g.physicalSentAt ? `<small>Card given ${esc(fmtStamp(g.physicalSentAt))}${g.cardBy ? " by " + esc(g.cardBy) : ""}</small>` : ""}${g.sentAt ? `<small>WhatsApp sent ${esc(fmtStamp(g.sentAt))}${g.sentBy ? " by " + esc(g.sentBy) : ""}</small>` : ""}</div>
     ${g.address || d ? `<div><small>Address</small><p>${esc(g.address || (g.lat ? g.lat + ", " + g.lng : ""))}</p>${d ? `<a class="btn link" href="${esc(d)}" target="_blank" rel="noopener">Directions</a>` : ""}</div>` : ""}
     ${g.notes ? `<div><small>Notes</small><p>${esc(g.notes)}</p></div>` : ""}
     ${evs.length ? `<div>${evs.map(evBlock).join("")}</div>` : `<div class="warn">Not invited to anything yet. Edit the guest and choose Wedding, Reception or Both.</div>`}
@@ -1318,6 +1345,7 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("change", e => {
+  if (e.target.dataset && e.target.dataset.chsel){ setChannel(e.target.dataset.chsel, e.target.value); return; }
   const f = e.target.dataset && e.target.dataset.fl;
   if (f){ ui[f] = e.target.value; ui.limit = 30; renderList(); }
 });
