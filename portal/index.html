@@ -432,7 +432,7 @@ const isCustom = g => !!CH[g.physical];
 const eff = g => isCustom(g) ? g.physical : groupDefault(g);
 /* Per-event status, exactly as the current portal works it out */
 function status(g, ev){
-  if (!invited(g, ev)) return { k: "na", label: g.invitedTo === "Undecided" ? "Undecided" : "Not invited", cls: "neutral" };
+  if (!invited(g, ev)) return { k: "na", label: "Not invited", cls: "neutral" };
   const s = g[ev+"_status"];
   if (s === "Attending") return { k: "yes", label: "Coming", cls: "mint" };
   if (s === "Declined") return { k: "no", label: "Not coming", cls: "rose" };
@@ -475,7 +475,7 @@ const link = g => (DATA.settings.siteUrl || "").replace(/\/?$/, "/") + (EVPATH[g
 const EVWORD = { Wedding: "our wedding", Reception: "our wedding reception", Both: "our wedding and reception" };
 const evFix = (t, g) => t.replaceAll("{event}", EVWORD[g.invitedTo] || "our wedding").replace(/our wedding(?! reception| and reception)/, EVWORD[g.invitedTo] || "our wedding");
 const evCls = g => g.invitedTo === "Reception" ? "evr" : g.invitedTo === "Both" ? "evb" : g.invitedTo === "Wedding" ? "evw" : "neutral";
-const evName = g => g.invitedTo === "Both" ? "Wedding + Reception" : g.invitedTo || "Undecided";
+const evName = g => g.invitedTo === "Both" ? "Wedding + Reception" : ["Wedding","Reception"].includes(g.invitedTo) ? g.invitedTo : "Not invited";
 const evTag = g => `<span class="tag ${evCls(g)}">${esc(evName(g))}</span>`;
 const DEF_REM = "Hi {name}, just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
 function waText(g){
@@ -489,7 +489,8 @@ function remText(g){
 const remUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(remText(g));
 const waUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(waText(g));
 const needsCard = g => eff(g) === "Physical only" || eff(g) === "WhatsApp and physical";
-const notInvitedAtAll = g => g.invitedTo === "Undecided";
+const INV_OPTS = ["Wedding","Reception","Both","Not invited"];
+const notInvitedAtAll = g => !["Wedding","Reception","Both"].includes(g.invitedTo);
 const SIDES = ["Pirakash","Shageepana","Shared"];
 const fmtPhone = p => { const d = normPhone(p); return d ? "+" + d : ""; };
 const dirUrl = g => g.lat && g.lng ? `https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}` : (g.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.address)}` : "");
@@ -607,7 +608,6 @@ function renderOverview(){
   <section class="hero"><div class="eyebrow">Shageepana &amp; Pirakash</div><h1>Invitation overview</h1>
     <div class="row">${icon("date")}Wedding 22 January · Reception 23 January 2027${days > 0 ? ` &nbsp;·&nbsp; ${days} days to go` : ""}</div>${art()}</section>
   <div class="between wrap"><div>${scopeSeg(sc, "scope")}</div><small>${sc === "all" ? "Each invitation is counted once, even if invited to both events." : "Only invitations to the " + EV_LABEL[sc].toLowerCase() + "."}</small></div>
-  ${und ? `<button type="button" class="warn" data-f='${esc(JSON.stringify({ page: "guests", side: "All", status: "Undecided" }))}' style="text-align:left;justify-content:flex-start;white-space:normal;display:block;width:100%"><b>${und} guest${und===1?"":"s"} not invited to anything yet.</b> Marked Undecided. Choose Wedding, Reception or Both.</button>` : ""}
   <div class="stats">
     ${stat("Total invitations", d.inv, `households · up to ${d.upto} people`, "cards", "", { page: "guests", side: "All" })}
     ${stat("Distributed", d.dist, `invitations · ${pc}% of total`, "send", "blue", { page: "guests", side: "All", status: "dist" })}
@@ -616,7 +616,7 @@ function renderOverview(){
   </div>
   <div class="stats sec">
     ${stat("Not distributed", d.notDist, "invitations still to send", "send", "", { page: "send", status: "tosend" })}
-    ${stat("Undecided", und, "guests, no event chosen", "help", "amber", { page: "guests", side: "All", status: "Undecided" })}
+    ${stat("Not invited", und, "guests not invited to either event", "help", "", { page: "guests", side: "All", status: "notinv" })}
     ${stat("No phone number", d.nonum, "invitations", "phone", "rose", { page: "cards", cardSub: "nophone" })}
     ${stat("Cards to give", d.cardsDue, `${d.cardsGiven} given already`, "cards", "", { page: "cards", cardSub: "give" })}
   </div>
@@ -659,7 +659,7 @@ function report(list, ev){
 
 /* ---------- Guests, Send, RSVPs, Physical cards ---------- */
 const PAGE_ST = {
-  guests: [["All","All"],["unsent","Not sent"],["pending","Awaiting response"],["yes","Attending"],["no","Declined"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"],["Undecided","Undecided"]],
+  guests: [["All","All"],["unsent","Not sent"],["pending","Awaiting response"],["yes","Attending"],["no","Declined"],["nophone","No phone number"],["physical","Physical invitations"],["notinv","Not invited"]],
   send:   [["All","All"],["tosend","To send"],["remind","Sent, no reply"],["sent","Sent"],["nophone","Needs a number"]],
   rsvps:  [["All","All"],["yes","Attending"],["no","Declined"],["pending","Awaiting response"],["unsent","Awaiting invitation"]],
   cards:  []
@@ -682,7 +682,7 @@ function stMatch(g, st, sc){
   if (st === "All") return true;
   const k = summary(g, sc).k;
   switch (st){
-    case "Undecided": return g.invitedTo === "Undecided";
+    case "notinv": return notInvitedAtAll(g);
     case "nophone": return !g.phone;
     case "physical": return needsCard(g);
     case "dist": return distributed(g);
@@ -702,8 +702,8 @@ function filtered(){
   const q = ui.q.trim().toLowerCase(), qd = q.replace(/\D/g,"");
   return pageBase(page).filter(g =>
     (ui.side === "All" || g.side === ui.side)
-    && (sc === "all" || page === "cards" || invited(g, sc) || (page === "guests" && ["Undecided","na"].includes(ui.status)))
-    && (!ui.group || g.group === ui.group) && (!ui.inv || g.invitedTo === ui.inv) && (!ui.ch || CH[eff(g)] === ui.ch)
+    && (sc === "all" || page === "cards" || invited(g, sc) || (page === "guests" && ["notinv","na"].includes(ui.status)))
+    && (!ui.group || g.group === ui.group) && (!ui.inv || (ui.inv === "Not invited" ? notInvitedAtAll(g) : g.invitedTo === ui.inv)) && (!ui.ch || CH[eff(g)] === ui.ch)
     && stMatch(g, ui.status, sc)
     && (!q || String(g.name).toLowerCase().includes(q) || (qd.length > 3 && normPhone(g.phone).includes(qd)) || String(g.address || "").toLowerCase().includes(q))
   ).sort((a,b) => page === "cards" ? String(a.side+a.group+a.name).localeCompare(String(b.side+b.group+b.name)) : String(a.name).localeCompare(String(b.name)));
@@ -728,7 +728,7 @@ function renderDirectory(){
   <section class="panel grid" style="gap:12px">
     <div class="wrap filters">
       <select data-fl="group" aria-label="Group">${opt(allGroups(), ui.group, "All groups")}</select>
-      <select data-fl="inv" aria-label="Invitation">${opt(["Wedding","Reception","Both","Undecided"], ui.inv, "All invitations")}</select>
+      <select data-fl="inv" aria-label="Invitation">${opt(INV_OPTS, ui.inv, "All invitations")}</select>
       <select data-fl="ch" aria-label="How to invite">${opt(["WhatsApp","Physical","Both"], ui.ch, "All channels")}</select>
     </div>
     ${chips.length ? `<div class="chips">${chips.map(([k,l]) => `<button type="button" data-st="${k}" class="${ui.status===k?"on":""}">${l}</button>`).join("")}</div>` : ""}
@@ -1097,7 +1097,7 @@ function openEditor(g0){
       <label class="full">Name (as shown on the invitation)<input type="text" id="e_name" value="${esc(g.name)}" placeholder="Kamala Aunty & family" maxlength="120"></label>
       <label>Side<select id="e_side">${opt(["Pirakash","Shageepana","Shared","Unlisted"].filter(x=>x!=="Unlisted"||g.side==="Unlisted"), g.side)}</select></label>
       <label>Group<select id="e_group">${opt(grs, g.group)}</select></label>
-      <label>Invited to<select id="e_inv">${opt(["Wedding","Reception","Both","Undecided"], g.invitedTo)}</select></label>
+      <label>Invited to<select id="e_inv">${opt(INV_OPTS, notInvitedAtAll(g) ? "Not invited" : g.invitedTo)}</select></label>
       <label>Up to people<input type="number" inputmode="numeric" min="1" id="e_max" value="${num(g.max)||1}"></label>
       <label>WhatsApp number<input type="tel" id="e_phone" value="${esc(g.phone)}" placeholder="077 123 4567"></label>
       <label>How to invite<select id="e_phys"><option value="" ${isCustom(g)?"":"selected"}>Group default (${CH[groupDefault(g)]})</option>${["No","Physical only","WhatsApp and physical"].map(v => `<option value="${v}" ${g.physical===v?"selected":""}>${CH[v]}${v==="No"?" only":v==="Physical only"?" only":" (WhatsApp + card)"}</option>`).join("")}</select></label>
@@ -1269,7 +1269,7 @@ function renderFamilyPage(){
 function drawFamilies(){
   if (!$("rows") || !ui._famPage) return render();
   const sideOk = g => ui.side === "All" || g.side === ui.side;
-  const scopeOk = g => ui.scope === "all" || invited(g, ui.scope) || g.invitedTo === "Undecided";
+  const scopeOk = g => ui.scope === "all" || invited(g, ui.scope) || notInvitedAtAll(g);
   const q = ui.q.trim();
   let html = "", shown = 0;
   const fams = famSorted().filter(f => (!ui.group || f.group === ui.group) && (ui.side === "All" || f.side === ui.side));
