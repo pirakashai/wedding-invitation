@@ -21,7 +21,7 @@
 /* Safety net: if this page can't start, send the guest to Invitation 1 with the same link.
    Preview links (?demo=…) stay here so problems can be seen. */
 (function(){
-  var q = new URLSearchParams(location.search), demo = q.get("demo");
+  var q = new URLSearchParams(location.search), demo = q.get("demo") || (location.hash || "").indexOf("#demo-") === 0;
   window.V2FAIL = function(why){
     if (window.V2READY || demo || window.V2LEFT) return;
     window.V2LEFT = true;

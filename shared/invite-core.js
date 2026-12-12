@@ -20,7 +20,9 @@
     if (!code && (loc.hash || "").startsWith("#g-")) code = loc.hash.slice(3);
     const pv = /^(pending|yes|no)$/.test(q.get("pv") || "") ? q.get("pv") : "";
     if (pv) code = "";
-    return { code: code, pv: pv, inv: q.get("inv") || "", t: q.get("t") || "", d: q.get("d") || "", demo: q.get("demo") || "", search: loc.search || "" };
+    // test guests: ?demo=NAME, or #demo-NAME where a host keeps only the #part (e.g. a shared preview page)
+    const demo = q.get("demo") || ((loc.hash || "").startsWith("#demo-") ? loc.hash.slice(6) : "");
+    return { code: code, pv: pv, inv: q.get("inv") || "", t: q.get("t") || "", d: q.get("d") || "", demo: demo, search: loc.search || "" };
   };
   /* Query string that carries the guest (or the preview) to another invitation page */
   Core.qs = function (link) {
