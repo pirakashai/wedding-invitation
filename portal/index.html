@@ -4,155 +4,258 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Wedding portal · Shageepana & Pirakash</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff">
+<title>Invitation portal · Shageepana & Pirakash</title>
 <script src="../config.js"></script>
 <style>
-:root{--m:#7a1d2c;--m2:#5a1420;--g:#b8862f;--bg:#f7f3ee;--card:#fff;--line:#e8dfd4;--ink:#2b211c;--mut:#7d6f66;
-  --ok:#2f6b1e;--okb:#e6f2dc;--no:#9b2727;--nob:#fbe7e7;--pe:#7a5306;--peb:#fbefd6;--ns:#4b5563;--nsb:#eef0f3}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 [hidden]{display:none!important}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;padding-bottom:env(safe-area-inset-bottom,0px)}
-button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
-header{background:var(--m);color:#fff;padding:10px 0 0;position:sticky;top:0;z-index:20}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
-header .t{font-family:"Great Vibes",cursive;font-size:28px;line-height:1}
-header .s{font-size:12px;opacity:.8}
-.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;text-decoration:none;color:var(--ink)}
-.btn.p{background:var(--m);border-color:var(--m);color:#fff}
-.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
-.btn.wa.evw{background:#7a1d2c;border-color:#7a1d2c}.btn.wa.evr{background:#6b3fa0;border-color:#6b3fa0}.btn.wa.evb{background:linear-gradient(90deg,#7a1d2c 50%,#6b3fa0 50%);border-color:#6b3fa0}
-.evtag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;vertical-align:2px;margin-left:4px}
-.evtag.evw{background:#f6e3e6;color:#7a1d2c}.evtag.evr{background:#eee5f8;color:#6b3fa0}.evtag.evb{background:linear-gradient(90deg,#f6e3e6 50%,#eee5f8 50%);color:#4a2a5c}
-.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
-.btn.danger{color:var(--no);border-color:#efc9c9}
-.btn:disabled{opacity:.55}
-h2{font-size:18px;font-weight:600;margin:18px 0 10px}
-h3{font-size:15px;font-weight:600;margin:14px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:640px){.grid.g4{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat span{font-size:12.5px;color:var(--mut)}
-.stat b{display:block;font-size:24px;font-weight:600;margin-top:2px}
-.stat small{color:var(--mut);font-size:12px}
-.seg{display:inline-flex;background:#ece4da;border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:7px 14px;border-radius:8px;cursor:pointer;font-weight:500;font-size:14px;color:var(--mut)}
-.seg button.on{background:#fff;color:var(--m);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--m);border-color:var(--m);color:#fff}
-.chip i{font-style:normal;opacity:.7;margin-left:4px}
-input[type=text],input[type=tel],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
-textarea{min-height:90px;resize:vertical}
-label.f{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px;font-weight:500}
-.list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid var(--line);cursor:pointer}
-.row:first-child{border-top:0}
-.row:active{background:#faf6f1}
-.row .n{flex:1;min-width:0}
-.row .n b{font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .n small{color:var(--mut);font-size:12.5px}
-.badge{font-size:11.5px;font-weight:500;padding:3px 8px;border-radius:20px;white-space:nowrap}
-.b-ok{background:var(--okb);color:var(--ok)}.b-no{background:var(--nob);color:var(--no)}
-.b-pe{background:var(--peb);color:var(--pe)}.b-ns{background:var(--nsb);color:var(--ns)}
-.empty{padding:24px;text-align:center;color:var(--mut)}
-nav.tabs{background:var(--m);margin-top:8px}
-nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-nav.tabs button{border:0;background:none;padding:9px 2px 10px;cursor:pointer;font-size:13px;color:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;gap:5px;border-bottom:3px solid transparent}
-nav.tabs button svg{width:17px;height:17px}
-nav.tabs button.on{color:#fff;font-weight:600;border-bottom-color:#fff}
-#sideSeg{position:sticky;z-index:15;top:var(--hh,100px);box-shadow:0 6px 8px -6px rgba(0,0,0,.15)}
-.panel{position:fixed;inset:0;background:rgba(30,15,10,.4);z-index:40;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px 28px}
-.sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.sheet .top b{font-size:17px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.warn{background:var(--peb);border:1px solid #f0d49a;color:var(--pe);border-radius:12px;padding:12px;margin-top:12px;font-size:14px}
-.err{color:var(--no);font-size:14px;margin-top:8px;min-height:18px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th,.tbl td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
-.tbl th{font-weight:500;color:var(--mut);font-size:12.5px;border-top:0}
-.tbl td.r,.tbl th.r{text-align:right}
-#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#faf9fc;color:#32263e;font:16px/1.45 'Segoe UI',system-ui,-apple-system,Arial,sans-serif;--p:#7149a0;--line:#e9e4ed;--soft:#f1ebfc;--muted:#73697e;--ok:#237963;--okb:#e3f5ee;--no:#a52c45;--nob:#fae8ee;--pe:#ab681d;--peb:#fff1de}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,.btn{border:0;background:none;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;font-size:.9rem;font-weight:550;transition:.16s;text-decoration:none;color:inherit;white-space:nowrap}
+button:hover,.btn:hover{background:#f2edf8;color:#623692}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,.btn:focus-visible,input:focus,select:focus,textarea:focus{outline:2px solid #9669c7;outline-offset:1px}
+.primary{background:var(--p);color:#fff}.primary:hover{background:#56327f;color:#fff}
+.outline{border:1px solid #ded6e7;background:#fff}
+.link{color:var(--p);padding:6px}
+.danger{color:var(--no)}.danger.outline{border-color:#efc9d3}
+.sm{padding:7px 11px;font-size:.85rem;border-radius:9px}
+.row,.between,.wrap,.title,header,.who{display:flex;align-items:center;gap:12px}
+.between,.title{justify-content:space-between}.wrap,.title{flex-wrap:wrap}
+.grid,.stats,.split,.fields{display:grid;gap:18px}
+.stats{grid-template-columns:repeat(4,1fr)}.split{grid-template-columns:1.22fr 1fr}.split.even{grid-template-columns:1fr 1fr}
+.fields{grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+aside{position:fixed;inset:0 auto 0 0;width:232px;background:#fff;border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;overflow:auto;z-index:30}
+.brand{text-align:center;font:1.3rem Georgia,serif;color:#46295e;margin:0 0 30px}
+.logo{font:italic 2.65rem Georgia,serif;letter-spacing:-3px;color:#71449b;margin-bottom:6px}.logo em{font-size:.68em;color:#b58a54;margin:0 4px}
+.meta,small{color:var(--muted);font:400 .84rem/1.5 'Segoe UI',system-ui,Arial,sans-serif;display:block}
+.brand small{margin-top:7px}
+.eyebrow{color:#83758f;letter-spacing:1.5px;font-size:.76rem;font-weight:650;text-transform:uppercase}
+aside .eyebrow{padding:0 14px;margin:0 0 10px}
+aside nav button{width:100%;justify-content:flex-start;padding:12px 15px;gap:14px;margin:2px 0;color:#5e546b;font-size:.96rem;font-weight:500}
+aside nav button.active,.active{background:var(--soft);color:#693d9c;font-weight:650}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0;width:100%}
+.push{margin-top:auto;padding:16px 6px 0}
+.avatar,.tile{flex:none;display:grid;place-items:center;background:#efe7fa;color:#70479c;border-radius:50%;width:39px;height:39px;font-size:.88rem;font-weight:600}
+.tile{border-radius:12px;width:42px;height:42px}.tile svg.i{width:22px;height:22px}
+header,main{margin-left:232px}
+header{background:#fff;height:74px;border-bottom:1px solid var(--line);padding:0 3.3%;gap:14px;position:sticky;top:0;z-index:20}
+.search{flex:1;max-width:420px;position:relative}
+.search input{padding-left:42px;background:#faf9fc}
+.search svg{position:absolute;left:14px;top:12px;color:#82758f}
+.hdr-r{margin-left:auto;display:flex;gap:10px;align-items:center}
+.badge{background:#f5effd;color:#71449b;border-radius:30px;padding:7px 13px;font-size:.86rem;display:flex;align-items:center;gap:7px}
+.badge svg.i{width:16px;height:16px}
+.hdr-r .badge{min-height:40px;min-width:40px;justify-content:center}
+main{padding:28px 3.3% 50px}
+#view{max-width:1350px;margin:auto;gap:22px}#view>*{min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal 2.4rem/1.18 Georgia,serif;color:#3e2656}h2{font-size:1.5rem}h3{font-size:1rem}
+p{color:#695e75;font-size:.95rem}h1+p,h2+p,h3+p{margin-top:6px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:linear-gradient(110deg,#f1ebfb,#e9ddf9 65%,#e5d7f4);padding:30px 34px}
+.hero h1{font-size:clamp(2rem,3.2vw,3rem);margin:9px 0 16px}
+.hero .eyebrow{color:#77528e}
+.hero .row{font-size:.96rem;color:#59426b;flex-wrap:wrap;gap:9px}
+.art{position:absolute;height:101%;width:44%;right:0;top:-1%;z-index:-1}
+.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:23px;min-width:0;box-shadow:0 3px 7px #4f286304}
+.stat{display:grid;grid-template-columns:1fr auto;text-align:left;gap:1px;padding:18px 20px;align-items:center;justify-content:stretch;white-space:normal;font-weight:400;color:inherit}
+.stat strong{font-size:2rem;line-height:1.2;font-weight:600;letter-spacing:-1px}
+.stat .tile{grid-row:1/4;grid-column:2}
+.stat>span:first-child{color:#685e73;font-size:.9rem;font-weight:500;margin-bottom:6px}
+.stat small{grid-column:1}
+.stats.sec .stat strong{font-size:1.6rem}
+.mint{background:#e3f5ee;color:#237963}.peach{background:#fff1de;color:#ab681d}.blue{background:#e8efff;color:#486ab2}.rose{background:#fae8ee;color:#ac4b70}.amber{background:#fff6dc;color:#8a6400}
+.ring{position:relative;border-radius:50%;width:min(45%,186px);aspect-ratio:1;display:grid;place-items:center;flex:none}
+.ring div{width:78%;height:78%;background:#fff;border-radius:50%;display:grid;align-content:center;text-align:center}
+.ring b{font-size:1.85rem;letter-spacing:-1px}
+.chart{justify-content:space-around;gap:7%;margin:24px 0 6px}
+.legend{flex:1;gap:6px;font-size:.92rem}
+.legend button{justify-content:space-between;padding:8px 8px;font-weight:400;width:100%}
+.dot{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:9px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.quick button{padding:14px 12px;justify-content:flex-start;border:1px solid var(--line);font-size:.9rem;text-align:left;white-space:normal}
+.quick .tile{width:32px;height:32px;border-radius:9px}.quick .tile svg{width:18px;height:18px}
+.quick button:hover,button.stat:hover{border-color:#cdb7e1;background:#fbf9ff}
+.mini{display:none}
+input,select,textarea{max-width:100%;min-width:0;width:100%;border:1px solid #ded8e5;border-radius:9px;background:#fff;padding:10px 12px;font-size:1rem}
+input[type=checkbox]{width:auto}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%23735a87' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") right 10px center no-repeat;padding-right:32px}
+.wrap select,.between select{width:auto;max-width:100%;font-size:.9rem}
+.filters select{flex:1;min-width:142px}
+label{display:grid;gap:5px;min-width:0;font-size:.9rem;font-weight:550}label>*{font-weight:400}
+textarea{resize:vertical;min-height:85px}
+.list{padding:0;overflow:hidden}
+.list>.title{padding:18px 23px}
+.item{display:grid;grid-template-columns:2fr 1fr 1fr 1.15fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 22px;font-size:.9rem}
+.item>*{min-width:0;overflow-wrap:anywhere}
+.item .act{justify-self:end;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.who{text-align:left;justify-content:flex-start;padding:3px;font-weight:600;white-space:normal;color:inherit}
+.who small{margin-top:2px;font-weight:400}
+.head{background:#fbfafc;color:#796d85;font-size:.82rem;font-weight:550}
+.tag{display:inline-block;width:fit-content;border-radius:20px;padding:4px 10px;font-size:.82rem;font-weight:550;white-space:nowrap}
+.neutral{background:#f0eef3;color:#645c71}
+.evw{background:#fae8ee;color:#ac4b70}.evr{background:#e8efff;color:#486ab2}.evb{background:linear-gradient(90deg,#fae8ee 50%,#e8efff 50%);color:#5a3d78}
+.note{padding:14px 16px;border-radius:10px;background:var(--soft);font-size:.92rem;color:#62467e;overflow-wrap:anywhere}
+.warn{padding:14px 16px;border-radius:10px;background:#fff6dc;border:1px solid #f0d49a;color:#7a5306;font-size:.92rem}
+.empty{text-align:center;padding:36px 20px;color:var(--muted)}
+.info{padding:12px 0;border-bottom:1px solid var(--line)}
+.info:last-child{border-bottom:0}
+details summary{cursor:pointer;font-weight:550}details[open] summary{margin-bottom:12px}
+b,span,p,h2{overflow-wrap:anywhere}
+.seg{display:inline-flex;background:#f0ebf6;border-radius:11px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{padding:7px 13px;border-radius:9px;font-size:.88rem;font-weight:500;color:#5e546b;flex:none}
+.seg button.on{background:#fff;color:#693d9c;font-weight:650;box-shadow:0 1px 2px #3e265620}
+.seg button small{display:inline;margin-left:5px;font-size:.78rem}
+.seg.fill{display:flex;width:100%}.seg.fill button{flex:1}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chips button{border:1px solid #ded6e7;background:#fff;border-radius:20px;padding:6px 12px;font-size:.85rem;font-weight:500}
+.chips button.on{background:var(--soft);border-color:#cdb7e1;color:#693d9c;font-weight:650}
+.chips button i{font-style:normal;opacity:.7;margin-left:2px}
+.cht{display:inline-flex;gap:3px;margin-top:5px;flex-wrap:nowrap;align-items:center}
+.cht button{border:1px solid #e3dcea;background:#fff;border-radius:14px;padding:2px 9px;font-size:.75rem;font-weight:500;color:var(--muted)}
+.cht button.on{background:#4a3360;border-color:#4a3360;color:#fff}
+.cht .custom{font-size:.72rem;color:var(--pe);margin-left:3px}
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th,.tbl td{text-align:left;padding:7px 6px;border-top:1px solid var(--line)}
+.tbl th{font-weight:550;color:#796d85;font-size:.8rem;border-top:0}
+.tbl .r{text-align:right}
+.tblw{overflow-x:auto}
+.bignum{font:600 2.1rem/1.1 'Segoe UI',system-ui,sans-serif;letter-spacing:-1px;color:#3e2656}
+.kv{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}.kv div{min-width:84px}.kv b{display:block;font-size:1.25rem}
+.given{background:#f3fbf7}
+.ok{color:var(--ok)}.bad{color:var(--no)}.pend{color:var(--pe)}
+/* overlays */
+.ov{position:fixed;inset:0;background:#25133468;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.box{background:#fff;border-radius:18px;width:min(620px,96vw);max-height:92dvh;overflow:auto;padding:24px;overscroll-behavior:contain}
+.box>.title{margin-bottom:16px;flex-wrap:nowrap}
+.box>.title h2{font-size:1.45rem}
+#ask{z-index:60}#ask .box{width:min(380px,94vw)}
+.err{color:#962742;font-size:.92rem;min-height:1px}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:11px 20px;background:#412957;color:#fff;border-radius:12px;z-index:70;font-size:.92rem;max-width:90vw;text-align:center;pointer-events:none;transition:opacity .25s;opacity:0}
 #toast.show{opacity:1}
-.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login .card{width:100%;max-width:360px;text-align:center;padding:28px 22px}
-.login .t{font-family:"Great Vibes",cursive;font-size:40px;color:var(--m)}
-.sub{color:var(--mut);font-size:13.5px}
-.toolbar{display:flex;gap:8px;align-items:center;margin:12px 0 8px}
-.toolbar input{flex:1}
-.loading{opacity:.6;pointer-events:none}
-.loc-r{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:#fff;padding:8px 6px;cursor:pointer}
-.loc-r b{display:block;font-weight:500;font-size:14px}.loc-r small{color:var(--mut);font-size:12px}
-button.stat{font:inherit;color:inherit}
-.cht{display:flex;gap:4px;margin-top:6px;align-items:center;flex-wrap:wrap}
-.cht button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 9px;font-size:12px;cursor:pointer;color:var(--mut)}
-.cht button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.cht .custom{font-size:11px;color:var(--pe);margin-left:4px}
-#s_gc select{padding:6px 8px;font-size:13px}
+.loading main{opacity:.6;pointer-events:none}
+.loc-r{display:block;width:100%;text-align:left;border-top:1px solid var(--line);border-radius:0;background:#fff;padding:8px 6px;white-space:normal}
+.loc-r b{display:block;font-weight:550;font-size:.9rem}
+.login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#f6f1fd,#faf9fc 60%)}
+.login .panel{width:100%;max-width:380px;text-align:center;padding:34px 26px}
+.login form{display:grid;gap:12px;margin-top:20px}
+.login .chk{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:400;color:var(--muted);font-size:.9rem}
+.bnav{display:none}
+/* breakpoints from the approved reference */
+@media(max-width:1250px){.stats,.split{gap:12px}.stat{padding:16px 12px}.quick button{padding:12px 7px;gap:6px}.panel:not(.list){padding:18px}.quick{gap:8px}.hero{padding:26px}.stat .tile{width:35px;height:35px}}
+@media(max-width:1080px){aside{display:none}aside.open{display:flex;box-shadow:0 0 0 100vw #27153565}.mini{display:flex}header,main{margin:0}.push{margin-top:12px}}
+@media(max-width:840px){.stats,.fields{grid-template-columns:1fr 1fr}.split,.split.even{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr auto;padding:12px 14px;gap:4px 10px}.head{display:none}.item .who{grid-column:1/-1}
+  .item .c2,.item .c3,.item .c4{grid-column:1;font-size:.84rem}.item .act{grid-column:2;grid-row:2/5;align-self:center}
+  .item .c2 small,.item .c3 small,.item .c4 small{display:inline;margin-left:4px}
+  .art{width:39%}.hero h1{font-size:1.9rem}.search{max-width:none}header{gap:8px}.chart{margin:18px 0}.hero .row{max-width:66%}.stat{padding:14px}.stat strong{font-size:1.65rem}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+  .bnav button{flex-direction:column;gap:2px;padding:6px 2px;font-size:.72rem;font-weight:550;color:#6b6178;border-radius:10px}
+  .bnav button.active{background:var(--soft);color:#693d9c}
+  main{padding-bottom:96px}#toast{bottom:84px}
+  .ov{align-items:flex-end;padding:0}.box{width:100%;max-width:640px;border-radius:18px 18px 0 0;max-height:94dvh;padding:18px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+  #ask{align-items:center;padding:16px}#ask .box{border-radius:16px}
+}
+@media(max-width:540px){header{height:60px;gap:6px;padding:0 9px}.hdr-r .lbl{display:none}.hdr-r{gap:6px}header .primary{padding:10px 11px}
+  .search input{font-size:1rem;padding-left:34px}.search svg{left:9px}.badge{padding:6px 8px}
+  .hero{padding:19px 16px}.hero .eyebrow{font-size:.72rem}.hero h1{font-size:1.7rem;max-width:62%;margin-bottom:14px}.art{width:50%;right:-7%;top:-4%}.hero .row{max-width:100%;font-size:.85rem;gap:4px}
+  .stats{gap:9px}.stat{padding:12px;grid-template-columns:1fr auto}.stat>span:first-child{grid-column:1/-1;font-size:.85rem;margin-bottom:2px}.stat .tile{grid-row:2/4;width:31px;height:31px}.stat .tile svg{width:18px;height:18px}.stat strong{font-size:1.5rem}.stats.sec .stat strong{font-size:1.35rem}
+  main{padding:14px 12px 96px}#view{gap:14px}h1{font-size:1.9rem}h2{font-size:1.3rem}
+  .legend,.quick button{font-size:.85rem}.quick button{padding:11px 7px}.fields{grid-template-columns:1fr}
+  .tag{font-size:.78rem;padding:3px 8px}.panel:not(.list){padding:15px}.list>.title{padding:14px}.between{gap:6px}.ring b{font-size:1.5rem}
+  .filters select{min-width:calc(50% - 6px)}.filters{gap:8px}.title{gap:7px}.item small{font-size:.8rem}
+}
+@media(max-width:540px){
+  .hero .row svg{display:none}
+  .title>div>p{display:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -15px;padding:0 15px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+  .filters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}.filters select{min-width:0;font-size:.82rem;padding:8px 24px 8px 8px;background-position:right 5px center}
+  .seg.fill button{padding:6px 2px;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2}.seg.fill button small{margin:0}
+  .seg:not(.fill) button{padding:7px 11px}
+}
+@media(max-width:370px){.quick{grid-template-columns:1fr}.between{flex-wrap:wrap}.hero .row{font-size:.8rem}}
 </style>
 </head>
 <body>
 
-<!-- Login -->
+<!-- Sign in -->
 <div class="login" id="loginView">
-  <div class="card">
-    <div class="t">S ♥ P</div>
-    <p class="sub" style="margin:4px 0 18px">Wedding portal</p>
+  <div class="panel">
+    <div class="logo">S<em>&amp;</em>P</div>
+    <div style="font:1.25rem Georgia,serif;color:#46295e">Shageepana &amp; Pirakash</div>
+    <small style="margin-top:4px">Invitation portal</small>
     <form id="loginForm">
-      <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
-      <label style="display:flex;gap:8px;align-items:center;justify-content:center;margin:12px 0;font-size:14px;color:var(--mut)"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
-      <button class="btn p" style="width:100%;justify-content:center" type="submit" id="loginBtn">Sign in</button>
-      <div class="err" id="loginErr"></div>
+      <input type="password" id="pw" placeholder="Password" autocomplete="current-password" aria-label="Password">
+      <label class="chk"><input type="checkbox" id="remember" checked> Keep me signed in on this device</label>
+      <button class="primary" type="submit" id="loginBtn">Sign in</button>
+      <button class="outline" type="button" id="retryBtn" hidden>Try again</button>
+      <div class="err" id="loginErr" role="alert"></div>
     </form>
   </div>
 </div>
 
-<!-- App -->
+<!-- Portal -->
 <div id="app" hidden>
-  <header><div class="wrap">
-    <div><div class="t">Shageepana & Pirakash</div><div class="s" id="hdrSub">Wedding · 22 January 2027</div></div>
-    <button class="btn sm" id="refreshBtn" type="button" aria-label="Refresh">↻</button>
-  </div>
-  <nav class="tabs"><div class="wrap">
-    <button data-tab="overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4h6v4h-6zM4 20h6v-4H4z"/></svg>Overview</button>
-    <button data-tab="guests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.8.2 4.8 2 5.5 5"/></svg>Guests</button>
-    <button data-tab="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg>Cards</button>
-    <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7h.1a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Settings</button>
-  </div></nav>
-  </header>
-  <main class="wrap" id="main"></main>
+  <aside id="side"></aside>
+  <header id="bar"></header>
+  <main><div id="view" class="grid"></div></main>
+  <nav class="bnav" id="bnav"></nav>
 </div>
 
-<div class="panel" id="panel" hidden><div class="sheet" id="sheet"></div></div>
-<div class="panel" id="dlg" hidden style="align-items:center;z-index:50"><div class="sheet" style="border-radius:16px;max-width:360px;margin:16px" id="dlgBox"></div></div>
-<div id="toast"></div>
+<div class="ov" id="modal" hidden><div class="box" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="ask" hidden><div class="box" id="abox" role="alertdialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
 
 <script>
 (function(){
+"use strict";
 const API = window.WEDDING_API || "";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let PW = "", DATA = { guests: [], settings: {} };
 let WHO = ""; try { WHO = localStorage.getItem("wwho") || ""; } catch(e){}
 let SIDE0 = ""; try { SIDE0 = localStorage.getItem("wside") || ""; } catch(e){}
-const ui = { tab: "overview", side: SIDE0 || WHO || "Shageepana", sub: "physical", event: "w", group: "All", filter: "All", q: "" };
+const ui = { page: "overview", side: SIDE0 || WHO || "All", scope: "all", status: "All", group: "", inv: "", ch: "", q: "", limit: 30, cardSub: "give", pvTime: "" };
 
-/* ---------- API ---------- */
+/* ---------- Icons ---------- */
+const PATHS = {overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',guests:'M15 21v-2a6 5 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7 M18 15q4 1 4 6',send:'M2 10L22 2l-8 20-3-9z M11 13L22 2',rsvps:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 6-6',cards:'M2 5h20v14H2z M2 6l10 7L22 6',slots:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2',settings:'M4 6h9m4 0h3M4 12h3m4 0h9M4 18h9m4 0h3M17 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',preview:'M2 12Q12-4 22 12Q12 28 2 12 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',plus:'M12 4v16M4 12h16',menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M5 19L19 5',date:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',bell:'M4 17h16q-2-2-2-8a6 6 0 0 0-12 0q0 6-2 8 M10 21h4',refresh:'M20 11a8 8 0 0 0-14.6-4.4L4 8 M4 4v4h4 M4 13a8 8 0 0 0 14.6 4.4L20 16 M20 20v-4h-4',phone:'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18 M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7 M12 17h.01',more:'M5 12h.01M12 12h.01M19 12h.01'};
+const icon = k => `<svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="${PATHS[k]}"/></svg>`;
+const tile = (i, c) => `<span class="tile ${c || ""}">${icon(i)}</span>`;
+function art(){
+  const sprig=(x,y,a,s,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0 Q-9 -75 0 -155" stroke="#738870" fill="none" stroke-width="1.6"/>${Array.from({length:20},(_,j)=>{const t=j%2?1:-1;return `<g transform="translate(${-4+j/6} ${-18-j*7}) scale(${t} 1) rotate(${j<9?52-j*2:34-j})"><path d="M0 0Q-11 -16 0 -${j<9?42:18}Q10 -10 0 0" fill="${j<9?['#819884','#b3bfa3','#738b76'][j%3]:c}" opacity=".93"/>${j>8?'<ellipse cy="-14" rx="3" ry="7" fill="#c6b1ed"/>':''}</g>`}).join('')}</g>`;
+  return `<svg class="art" viewBox="0 0 450 220" aria-hidden="true"><defs><linearGradient id="env" x2=".25" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#e5cfc0"/></linearGradient><linearGradient id="flap" x2=".6" y2="1"><stop stop-color="#fffdf4"/><stop offset="1" stop-color="#f1e5d9"/></linearGradient><radialGradient id="seal" cx=".3" cy=".24" r=".83"><stop stop-color="#fff0b9"/><stop offset=".6" stop-color="#cb9553"/><stop offset="1" stop-color="#946130"/></radialGradient><filter id="sh" x="-50%" width="200%" y="-50%" height="220%"><feDropShadow dx="1" dy="7" stdDeviation="6" flood-color="#553565" flood-opacity=".24"/></filter></defs>
+${[[-74,.95],[-54,1.05],[-38,1],[-23,.93],[-5,.85],[32,1],[47,1.13],[62,1.14],[79,1],[91,.86]].map(([a,s],i)=>sprig(a<0?171:282,169,a,s,['#8360a8','#9e83cb','#73519e'][i%3])).join('')}
+<g filter="url(#sh)" transform="rotate(-9 224 118)"><rect x="117" y="48" width="211" height="140" rx="5" fill="url(#env)"/><path d="M117 186L216 100Q223 94 230 100L328 186Q328 188 322 188H122Z" fill="url(#flap)" stroke="#d7c1aa"/><path d="M118 50L213 139Q222 148 232 139L327 50" fill="#896147" opacity=".23"/><path d="M117 51Q117 48 121 48H324Q328 48 328 51L231 132Q223 139 215 132Z" fill="url(#flap)" stroke="#d9c2ad"/><path d="M119 49L223 131L326 49" stroke="#cfad76" fill="none"/><circle cx="223" cy="125" r="23" fill="url(#seal)" stroke="#be8648" stroke-width="2"/><circle cx="223" cy="125" r="18" fill="none" stroke="#ffdb90" stroke-width="2"/><path d="M223 135Q203 120 215 117Q220 116 223 122Q229 112 234 120Q236 126 223 135" fill="#ad753d" stroke="#ffe4a7"/></g>
+${[[49,52],[388,37],[343,195],[26,141],[98,172],[331,19],[423,92]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0-8Q1 0 6 0Q1 0 0 8Q-1 0-6 0Q-1 0 0-8" fill="#c39651"/>`).join('')}</svg>`;
+}
+
+/* ---------- API (unchanged contract) ---------- */
 async function call(action, extra){
   if (!API) throw new Error("The portal isn't connected yet. Add the Apps Script URL to config.js.");
-  const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action, pw: PW }, extra || {})) });
-  const j = await res.json();
-  if (!j.ok) throw new Error(j.error || "Something went wrong");
+  let res;
+  try {
+    res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action, pw: PW }, extra || {})) });
+  } catch(e){ throw new Error("Couldn't reach the portal. Check your connection and try again."); }
+  let j;
+  try { j = await res.json(); } catch(e){ throw new Error("The portal sent an unexpected answer. Try again in a moment."); }
+  if (!j.ok){
+    if (j.error === "Wrong password" && action !== "login" && !$("app").hidden){ signOut("You were signed out. Sign in again."); }
+    throw new Error(j.error || "Something went wrong");
+  }
   return j;
 }
-let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2400); }
+let tt; function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
+function signOut(msg){
+  try { localStorage.removeItem("wpw"); sessionStorage.removeItem("wpw"); } catch(e){}
+  PW = ""; $("app").hidden = true; $("loginView").hidden = false; $("retryBtn").hidden = true; $("loginErr").textContent = msg || "";
+}
 
-/* ---------- Login ---------- */
+/* ---------- Sign in ---------- */
 try { PW = localStorage.getItem("wpw") || sessionStorage.getItem("wpw") || ""; } catch(e){}
 $("loginForm").onsubmit = async e => {
   e.preventDefault(); $("loginErr").textContent = "";
@@ -161,87 +264,115 @@ $("loginForm").onsubmit = async e => {
   try {
     await call("login");
     try { ($("remember").checked ? localStorage : sessionStorage).setItem("wpw", PW); } catch(e){}
+    $("pw").value = "";
     await start();
   } catch(err){ $("loginErr").textContent = err.message === "Wrong password" ? "That password isn't right." : err.message; }
   $("loginBtn").disabled = false; $("loginBtn").textContent = "Sign in";
 };
+$("retryBtn").onclick = () => { $("loginErr").textContent = ""; autoStart(); };
 async function start(){
   await load();
   $("loginView").hidden = true; $("app").hidden = false;
   history.replaceState({ root: 1 }, ""); history.pushState(viewState(), "");
-  render(); setHH();
+  shell(); render();
   if (!WHO) askWho();
 }
-/* ---------- Small dialog ---------- */
+function autoStart(){
+  $("retryBtn").disabled = true;
+  start().catch(err => {
+    if (err.message === "Wrong password"){ signOut(""); return; }
+    $("loginErr").textContent = err.message + " Your sign-in is kept."; $("retryBtn").hidden = false;
+  }).finally(() => { $("retryBtn").disabled = false; });
+}
+async function load(){ const j = await call("list"); DATA.guests = j.guests || []; DATA.settings = j.settings || {}; }
+
+/* ---------- Small dialog (returns the index of the button pressed) ---------- */
+let ASK_RES = null;
 function dlg(text, buttons){
   return new Promise(res => {
-    $("dlgBox").innerHTML = `<p style="font-size:16px;margin:4px 0 14px">${text}</p><div style="display:grid;gap:8px">${buttons.map((b,i) => `<button class="btn ${i===0?"p":""}" data-i="${i}" type="button" style="justify-content:center">${esc(b)}</button>`).join("")}</div>`;
-    $("dlg").hidden = false;
-    $("dlgBox").querySelectorAll("[data-i]").forEach(x => x.onclick = () => { $("dlg").hidden = true; res(+x.dataset.i); });
+    if (ASK_RES) ASK_RES(-1);
+    ASK_RES = res;
+    $("abox").innerHTML = `<p style="font-size:1.02rem;color:#32263e;margin:2px 0 16px">${text}</p><div class="grid" style="gap:8px">${buttons.map((b,i) => `<button class="${i===0?"primary":"outline"}" data-i="${i}" type="button">${esc(b)}</button>`).join("")}</div>`;
+    $("ask").hidden = false;
+    $("abox").querySelectorAll("[data-i]").forEach(x => x.onclick = () => closeAsk(+x.dataset.i));
   });
 }
+function closeAsk(i){ $("ask").hidden = true; const r = ASK_RES; ASK_RES = null; if (r) r(i); }
+$("ask").addEventListener("click", e => { if (e.target === $("ask")) closeAsk(-1); });
 async function askWho(){
   const i = await dlg("Who is using this phone? Invitations you send are marked with your name, so you don't both send the same one.", ["Shageepana", "Pirakash"]);
+  if (i < 0) return;
   WHO = i === 0 ? "Shageepana" : "Pirakash";
   try { localStorage.setItem("wwho", WHO); } catch(e){}
-  if (!SIDE0){ ui.side = WHO; }
-  render();
+  if (!SIDE0) ui.side = WHO;
+  shell(); render();
 }
 
-/* ---------- Back button: every screen is a history step ---------- */
-let IGNORE_POP = false, PANEL_DIRTY = false;
-const viewState = () => ({ tab: ui.tab, side: ui.side, sub: ui.sub });
-function setHH(){ const h=document.querySelector("header"); if(h) document.documentElement.style.setProperty("--hh",(h.offsetHeight-1)+"px"); }
-addEventListener("resize",setHH);
-function setTabButtons(){ setHH(); document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x.dataset.tab === ui.tab)); }
-function navTo(patch){
-  Object.assign(ui, patch);
-  if (patch.side){ try { localStorage.setItem("wside", patch.side); } catch(e){} }
+/* ---------- Back button: every page and window is a history step ---------- */
+let IGNORE_POP = false, MODAL_DIRTY = false;
+const viewState = () => ({ page: ui.page, side: ui.side, status: ui.status, scope: ui.scope, cardSub: ui.cardSub });
+function navTo(page, patch){
+  closeMenu();
+  Object.assign(ui, { page, status: "All", group: "", inv: "", ch: "", limit: 30 }, patch || {});
+  if (!patch || patch.q === undefined) ui.q = "";
+  const s = $("search"); if (s && s.value !== ui.q) s.value = ui.q;
   history.pushState(viewState(), "");
-  setTabButtons(); render(); scrollTo(0,0);
+  shell(); render(); scrollTo(0, 0);
 }
-function showPanel(){
-  $("panel").hidden = false; document.body.style.overflow = "hidden"; PANEL_DIRTY = false;
-  history.pushState(Object.assign(viewState(), { panel: 1 }), "");
+function showModal(html){
+  $("mbox").innerHTML = html; $("mbox").scrollTop = 0;
+  const wasOpen = !$("modal").hidden;
+  $("modal").hidden = false; document.body.style.overflow = "hidden"; MODAL_DIRTY = false;
+  if (!wasOpen) history.pushState(Object.assign(viewState(), { modal: 1 }), "");
 }
-function hidePanel(fromPop){
-  if ($("panel").hidden) return;
-  $("panel").hidden = true; document.body.style.overflow = ""; PANEL_DIRTY = false;
-  if (!fromPop && history.state && history.state.panel){ IGNORE_POP = true; history.back(); }
+function hideModal(fromPop){
+  if ($("modal").hidden) return;
+  $("modal").hidden = true; document.body.style.overflow = ""; MODAL_DIRTY = false; $("mbox").innerHTML = "";
+  if (!fromPop && history.state && history.state.modal){ IGNORE_POP = true; history.back(); }
 }
+async function tryCloseModal(){
+  if (MODAL_DIRTY){ const i = await dlg("Discard your changes to this guest?", ["Keep editing", "Discard"]); if (i !== 1) return; }
+  hideModal();
+}
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) tryCloseModal(); });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("ask").hidden) closeAsk(-1); else if (!$("modal").hidden) tryCloseModal(); else closeMenu();
+});
 window.addEventListener("popstate", async e => {
   if (IGNORE_POP){ IGNORE_POP = false; return; }
-  if (!$("dlg").hidden){ $("dlg").hidden = true; }
-  if (!$("panel").hidden){
-    if (PANEL_DIRTY){
+  if (!$("ask").hidden) closeAsk(-1);
+  closeMenu();
+  if (!$("modal").hidden){
+    if (MODAL_DIRTY){
       const i = await dlg("Discard your changes to this guest?", ["Keep editing", "Discard"]);
-      if (i === 0){ history.pushState(Object.assign(viewState(), { panel: 1 }), ""); return; }
+      if (i !== 1){ history.pushState(Object.assign(viewState(), { modal: 1 }), ""); return; }
     }
-    hidePanel(true); return;
+    hideModal(true); return;
   }
   const st = e.state;
   if (!st || st.root){
-    if (ui.tab !== "overview"){ ui.tab = "overview"; history.pushState(viewState(), ""); setTabButtons(); render(); return; }
+    if (ui.page !== "overview"){ ui.page = "overview"; history.pushState(viewState(), ""); shell(); render(); return; }
     const i = await dlg("Leave the wedding portal?", ["Stay", "Leave"]);
-    if (i === 0) history.pushState(viewState(), "");
+    if (i !== 1) history.pushState(viewState(), "");
     else { IGNORE_POP = true; history.back(); }
     return;
   }
-  Object.assign(ui, { tab: st.tab, side: st.side || ui.side, sub: st.sub || ui.sub });
-  setTabButtons(); render();
+  Object.assign(ui, { page: st.page || "overview", side: st.side || ui.side, status: st.status || "All", scope: st.scope || "all", cardSub: st.cardSub || "give", limit: 30 });
+  shell(); render();
 });
-async function load(){
-  const j = await call("list"); DATA.guests = j.guests; DATA.settings = j.settings;
+async function refresh(){
+  document.body.classList.add("loading");
+  try { await load(); render(); toast("Updated"); } catch(e){ toast(e.message); }
+  document.body.classList.remove("loading");
 }
-if (PW) start().catch(() => { PW = ""; try{ localStorage.removeItem("wpw"); sessionStorage.removeItem("wpw"); }catch(e){} });
-$("refreshBtn").onclick = async () => { document.body.classList.add("loading"); try { await load(); render(); toast("Updated"); } catch(e){ toast(e.message); } document.body.classList.remove("loading"); };
 
-/* ---------- Helpers ---------- */
+/* ---------- Production helpers (rules unchanged) ---------- */
 const groups = () => String(DATA.settings.groups || "").split("|").map(s=>s.trim()).filter(Boolean);
+const allGroups = () => { const g = groups(); DATA.guests.forEach(x => { if (x.group && !g.includes(x.group)) g.push(x.group); }); return g; };
 const invited = (g, ev) => g.invitedTo === "Both" || g.invitedTo === (ev === "w" ? "Wedding" : "Reception");
 const num = v => parseInt(v, 10) || 0;
 const normPhone = p => { let d = String(p||"").replace(/\D/g,""); if (d.startsWith("0")) d = "94" + d.slice(1); if (d.length === 9) d = "94" + d; return d; };
-/* Invitation channel: guest's own choice, else the group default */
 const CH = { "No": "WhatsApp", "Physical only": "Physical", "WhatsApp and physical": "Both" };
 const CH_VAL = { WhatsApp: "No", Physical: "Physical only", Both: "WhatsApp and physical" };
 const DEFAULT_GC = { hasNumber: "WhatsApp", noNumber: "Needs number" };
@@ -253,25 +384,41 @@ function groupDefault(g){
 }
 const isCustom = g => !!CH[g.physical];
 const eff = g => isCustom(g) ? g.physical : groupDefault(g);
+/* Per-event status, exactly as the current portal works it out */
 function status(g, ev){
-  ev = ev || ui.event;
-  if (!invited(g, ev)) return { k: "na", label: g.invitedTo === "Undecided" ? "Undecided" : "Not invited", cls: "b-ns" };
+  if (!invited(g, ev)) return { k: "na", label: g.invitedTo === "Undecided" ? "Undecided" : "Not invited", cls: "neutral" };
   const s = g[ev+"_status"];
-  if (s === "Attending") return { k: "yes", label: "Coming", cls: "b-ok" };
-  if (s === "Declined") return { k: "no", label: "Not coming", cls: "b-no" };
+  if (s === "Attending") return { k: "yes", label: "Coming", cls: "mint" };
+  if (s === "Declined") return { k: "no", label: "Not coming", cls: "rose" };
   if (!g.phone && eff(g) === "Physical only"){
-    if (!g.physicalSentAt) return { k: "unsent", label: "Card to give", cls: "b-ns" };
-    return { k: "pending", label: "No reply", cls: "b-pe" };
+    if (!g.physicalSentAt) return { k: "unsent", label: "Card to give", cls: "neutral" };
+    return { k: "pending", label: "No reply", cls: "peach" };
   }
-  if (!g.phone) return { k: "nonum", label: "Needs number", cls: "b-ns" };
-  if (!g.sentAt) return { k: "unsent", label: "Not sent", cls: "b-ns" };
-  return { k: "pending", label: "No reply", cls: "b-pe" };
+  if (!g.phone) return { k: "nonum", label: "Needs number", cls: "neutral" };
+  if (!g.sentAt) return { k: "unsent", label: "Not sent", cls: "neutral" };
+  return { k: "pending", label: "No reply", cls: "peach" };
 }
+/* One status per invitation across the events in scope (new, for "All events").
+   Built only from the per-event statuses above, so no rule changes. */
+const evsOf = (g, scope) => ["w","r"].filter(ev => invited(g, ev) && (scope === "all" || scope === ev));
+function summary(g, scope){
+  scope = scope || "all";
+  if (scope !== "all") return status(g, scope);
+  const ks = evsOf(g, "all").map(ev => status(g, ev));
+  if (!ks.length) return status(g, "w");
+  const by = k => ks.find(s => s.k === k);
+  if (by("pending")) return Object.assign({}, by("pending"), { label: ks.some(s => s.k === "yes" || s.k === "no") ? "Partly replied" : "No reply" });
+  if (by("unsent")) return by("unsent");
+  if (by("nonum")) return by("nonum");
+  if (by("yes")) return ks.length > 1 && by("no") ? Object.assign({}, by("yes"), { label: "Coming (one event)" }) : by("yes");
+  return by("no");
+}
+const distributed = g => !!(g.sentAt || g.physicalSentAt);
 const groupDates = () => { try { return JSON.parse(DATA.settings.groupDeadlines || "{}"); } catch(e){ return {}; } };
 const fmtDate = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+const fmtShort = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+const fmtStamp = t => { const d = new Date(t); return isNaN(d) ? "" : d.toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); };
 const deadlineOf = g => (g && g.rsvpBy) || (g && groupDates()[g.group]) || DATA.settings.rsvpBy || "";
-// Reply-by date used in WhatsApp messages: reception-only guests get the reception date,
-// guests invited to both get the earlier of the two. Always read from the current settings.
 const rDeadlineOf = g => (g && g.rsvpBy) || DATA.settings.r_rsvpBy || DATA.settings.rsvpBy || "";
 const msgDeadline = g => g.invitedTo === "Reception" ? rDeadlineOf(g)
   : g.invitedTo === "Both" ? [deadlineOf(g), rDeadlineOf(g)].filter(Boolean).sort()[0] || ""
@@ -281,176 +428,342 @@ const EVPATH = { Reception: "reception/", Both: "both/" };
 const link = g => (DATA.settings.siteUrl || "").replace(/\/?$/, "/") + (EVPATH[g.invitedTo] || "") + "?g=" + g.code;
 const EVWORD = { Wedding: "our wedding", Reception: "our wedding reception", Both: "our wedding and reception" };
 const evFix = (t, g) => t.replaceAll("{event}", EVWORD[g.invitedTo] || "our wedding").replace(/our wedding(?! reception| and reception)/, EVWORD[g.invitedTo] || "our wedding");
-const evCls = g => g.invitedTo === "Reception" ? "evr" : g.invitedTo === "Both" ? "evb" : "evw";
-const evTag = g => ["Wedding","Reception","Both"].includes(g.invitedTo) ? `<span class="evtag ${evCls(g)}">${g.invitedTo === "Both" ? "Wedding + Reception" : g.invitedTo}</span>` : "";
+const evCls = g => g.invitedTo === "Reception" ? "evr" : g.invitedTo === "Both" ? "evb" : g.invitedTo === "Wedding" ? "evw" : "neutral";
+const evName = g => g.invitedTo === "Both" ? "Wedding + Reception" : g.invitedTo || "Undecided";
+const evTag = g => `<span class="tag ${evCls(g)}">${esc(evName(g))}</span>`;
+const DEF_REM = "Hi {name}, just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
 function waText(g){
   return evFix(String(DATA.settings.waTemplate || "Dear {name}, {link}"), g)
     .replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(msgDeadline(g)) || DATA.settings.rsvpByText || "");
 }
 function remText(g){
-  const t = DATA.settings.waReminder || "Hi {name}, just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash";
+  const t = DATA.settings.waReminder || DEF_REM;
   return evFix(t, g).replaceAll("{name}", g.name).replaceAll("{link}", link(g)).replaceAll("{rsvpBy}", fmtDate(msgDeadline(g)) || DATA.settings.rsvpByText || "");
 }
 const remUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(remText(g));
 const waUrl = g => "https://wa.me/" + normPhone(g.phone) + "?text=" + encodeURIComponent(waText(g));
-function sideMatch(g, side){ return g.side === side || g.side === "Shared"; }
 const needsCard = g => eff(g) === "Physical only" || eff(g) === "WhatsApp and physical";
 const notInvitedAtAll = g => g.invitedTo === "Undecided";
 const SIDES = ["Pirakash","Shageepana","Shared"];
 const fmtPhone = p => { const d = normPhone(p); return d ? "+" + d : ""; };
 const dirUrl = g => g.lat && g.lng ? `https://www.google.com/maps/dir/?api=1&destination=${g.lat},${g.lng}` : (g.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g.address)}` : "");
+const byCode = c => DATA.guests.find(g => g.code === c);
+const initials = n => String(n || "").replace(/[^A-Za-z஀-௿ ]/g, " ").trim().split(/\s+/).slice(0,2).map(x => x[0] || "").join("").toUpperCase() || "?";
+/* Reception start times */
+const R_TIMES = [["17:00","5.00 pm"],["18:00","6.00 pm"],["19:00","7.00 pm"]];
+const rGroupTimes = () => { try { return JSON.parse(DATA.settings.r_groupTimes || "{}"); } catch(e){ return {}; } };
+const rDefaultTime = () => String(DATA.settings.r_defaultTime || "18:00").replace("'", "");
+const rTimeLabel = t => (R_TIMES.find(x => x[0] === t) || [t, t])[1];
+const rTimeOf = g => (g && g.r_time) || (g && rGroupTimes()[g.group]) || rDefaultTime();
+const rTimeOpts = (cur, emptyLabel) => (emptyLabel !== undefined ? `<option value="">${esc(emptyLabel)}</option>` : "") + R_TIMES.map(([v,l]) => `<option value="${v}" ${cur===v?"selected":""}>${l}</option>`).join("");
+const EV_LABEL = { all: "All events", w: "Wedding", r: "Reception" };
 
-/* ---------- Tabs ---------- */
-document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
-  if (ui.tab === b.dataset.tab) return;
-  navTo({ tab: b.dataset.tab, group: "All", filter: "All", q: "" });
-});
+/* ---------- Shell: sidebar, header, phone tab bar ---------- */
+const PAGES = [["overview","Overview"],["guests","Guests"],["send","Send invitations"],["rsvps","RSVPs"],["cards","Physical cards"],["slots","Reception slots"],["preview","Preview invitation"],["settings","Settings"]];
+function shell(){
+  $("side").innerHTML = `<div class="brand"><div class="logo">S<em>&amp;</em>P</div>Invitation Portal<small>Wedding 22 January · Reception 23 January 2027</small></div>
+    <div class="eyebrow">Workspace</div>
+    <nav>${PAGES.map(([k,l],i) => (i===6?"<hr>":"") + `<button type="button" data-go="${k}" class="${ui.page===k?"active":""}">${icon(k)}${l}</button>`).join("")}</nav>
+    <div class="push"><hr><div class="row" style="gap:10px"><span class="avatar">${esc((WHO||"?")[0])}</span><div style="min-width:0;flex:1"><b>${esc(WHO || "Not set")}</b><small>Using this device · <button type="button" class="link" data-act="who" style="padding:0;font-size:inherit">Change</button></small></div></div></div>`;
+  if (!$("search")){
+    $("bar").innerHTML = `<button type="button" class="mini" data-act="menu" aria-label="Menu">${icon("menu")}</button>
+      <div class="search">${icon("search")}<input id="search" type="search" aria-label="Search guests" placeholder="Search name or number" autocomplete="off"></div>
+      <div class="hdr-r"><button type="button" class="badge" data-act="refresh" title="Load the latest guest list">${icon("refresh")}<span class="lbl">Refresh</span></button>
+      <button type="button" class="primary" data-act="add">${icon("plus")}<span class="lbl">Add guest</span></button></div>`;
+    $("search").addEventListener("input", e => searchFor(e.target.value));
+  }
+  const bn = [["overview","Overview","overview"],["guests","Guests","guests"],["send","Send","send"],["rsvps","RSVPs","rsvps"]];
+  const inMore = !bn.some(b => b[0] === ui.page);
+  $("bnav").innerHTML = bn.map(([k,l,i]) => `<button type="button" data-go="${k}" class="${ui.page===k?"active":""}">${icon(i)}${l}</button>`).join("")
+    + `<button type="button" data-act="menu" class="${inMore?"active":""}">${icon("menu")}More</button>`;
+}
+function closeMenu(){ $("side").classList.remove("open"); }
+let sT;
+function searchFor(v){
+  ui.q = v; ui.limit = 30;
+  if (!["guests","send","rsvps","cards"].includes(ui.page)){
+    ui.side = "All"; ui.status = "All"; ui.group = ""; ui.inv = ""; ui.ch = ""; ui.page = "guests";
+    history.pushState(viewState(), ""); shell(); render(); return;
+  }
+  clearTimeout(sT); sT = setTimeout(renderList, 120);
+}
 function render(){
-  if (ui.tab === "overview") renderOverview();
-  else if (ui.tab === "settings") renderSettings();
-  else if (ui.tab === "cards") (ui.sub === "nophone" ? renderNoPhone() : renderPhysical());
-  else renderSide(ui.side);
+  const p = ui.page;
+  document.title = (PAGES.find(x => x[0] === p) || ["","Portal"])[1] + " · Shageepana & Pirakash";
+  if (p === "overview") renderOverview();
+  else if (p === "settings") renderSettings();
+  else if (p === "slots") renderSlots();
+  else if (p === "preview") renderPreview();
+  else renderDirectory();
 }
-function evSeg(){
-  return `<div class="seg" id="evSeg"><button data-ev="w" class="${ui.event==="w"?"on":""}">Wedding</button><button data-ev="r" class="${ui.event==="r"?"on":""}">Reception</button></div>`;
-}
-function bindSeg(){ document.querySelectorAll("#evSeg button").forEach(b => b.onclick = () => { ui.event = b.dataset.ev; render(); }); }
+const scopeSeg = (cur, act) => `<div class="seg" role="tablist">${["all","w","r"].map(k => `<button type="button" data-${act}="${k}" class="${cur===k?"on":""}">${EV_LABEL[k]}</button>`).join("")}</div>`;
 
-/* ---------- Overview ---------- */
-function totals(list, ev){
-  const t = { guests:0, people:0, yes:0, no:0, pend:0, unsent:0, nonum:0, veg:0, nv:0, replied:0 };
+/* ---------- Dashboard numbers ----------
+   Invitation counts are households (one row = one invitation). People counts are meal numbers from replies.
+   Every invitation in scope falls in exactly one of: Coming, Not coming, Awaiting reply, Not distributed. */
+function evTotals(list, ev){
+  const t = { inv:0, upto:0, yes:0, yesInv:0, no:0, pend:0, unsent:0, nonum:0, veg:0, nv:0 };
   list.forEach(g => {
     if (!invited(g, ev)) return;
-    const s = status(g, ev).k; t.guests++; t.people += num(g.max) || 1;
-    if (s === "yes"){ t.replied++; t.yes += num(g[ev+"_veg"]) + num(g[ev+"_nonveg"]); t.veg += num(g[ev+"_veg"]); t.nv += num(g[ev+"_nonveg"]); }
-    else if (s === "no"){ t.replied++; t.no++; }
+    const s = status(g, ev).k; t.inv++; t.upto += num(g.max) || 1;
+    if (s === "yes"){ t.yesInv++; t.veg += num(g[ev+"_veg"]); t.nv += num(g[ev+"_nonveg"]); }
+    else if (s === "no") t.no++;
     else { t.pend++; if (s === "unsent") t.unsent++; if (s === "nonum") t.nonum++; }
   });
+  t.yes = t.veg + t.nv;
   return t;
 }
-function renderOverview(){
-  const ev = ui.event, t = totals(DATA.guests, ev);
-  const daysLeft = DATA.settings.rsvpBy ? Math.ceil((new Date(DATA.settings.rsvpBy + "T23:59:59+05:30") - new Date())/864e5) : null;
-  const sides = ["Pirakash","Shageepana","Shared"].concat(DATA.guests.some(g=>g.side==="Unlisted")?["Unlisted"]:[]);
-  let rows = "";
-  sides.forEach(s => { const x = totals(DATA.guests.filter(g=>g.side===s), ev); if (x.guests) rows += `<tr><td>${esc(s)}</td><td class="r">${x.guests}</td><td class="r">${x.yes}</td><td class="r">${x.veg}</td><td class="r">${x.nv}</td><td class="r">${x.pend}</td></tr>`; });
-  let grows = "";
-  groups().concat(["Replied without a personal link"]).forEach(gr => { const x = totals(DATA.guests.filter(g=>g.group===gr), ev); if (x.guests) grows += `<tr><td>${esc(gr)}</td><td class="r">${x.guests}</td><td class="r">${x.people}</td><td class="r">${x.yes}</td><td class="r">${x.pend}</td></tr>`; });
-  $("main").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">${evSeg()}
-      <span class="sub">${daysLeft === null ? "" : daysLeft >= 0 ? daysLeft + " days to reply date" : "Reply date passed"}</span></div>
-    ${DATA.guests.some(notInvitedAtAll) ? `<button class="stat" id="undecCard" type="button" style="margin-top:12px;width:100%;text-align:left;border-color:#e0b25c;background:#fff8e8;cursor:pointer"><span>⚠ Not invited to anything yet ›</span><b style="color:#9a6a12">${DATA.guests.filter(notInvitedAtAll).length}</b><small>guests marked Undecided. Choose Wedding, Reception or Both.</small></button>` : ""}
-    <div class="grid g4" style="margin-top:12px">
-      <div class="stat"><span>Invitations</span><b>${t.guests}</b><small>up to ${t.people} people</small></div>
-      <div class="stat"><span>Coming</span><b style="color:var(--ok)">${t.yes}</b><small>people, from ${t.replied - t.no} replies</small></div>
-      <div class="stat"><span>Not coming</span><b style="color:var(--no)">${t.no}</b><small>invitations</small></div>
-      <div class="stat"><span>Waiting for reply</span><b style="color:var(--pe)">${t.pend}</b><small>${t.unsent} not sent · ${t.nonum} need number</small></div>
-    </div>
-    <div class="grid" style="margin-top:10px">
-      <button class="stat" id="physCard" type="button" style="text-align:left;cursor:pointer"><span>Physical invitations ›</span><b>${DATA.guests.filter(g=>needsCard(g)&&!notInvitedAtAll(g)&&!g.physicalSentAt).length}</b><small>to give · ${DATA.guests.filter(g=>needsCard(g)&&!notInvitedAtAll(g)&&g.physicalSentAt).length} given</small></button>
-      <button class="stat" id="noPhCard" type="button" style="text-align:left;cursor:pointer"><span>No phone number ›</span><b>${DATA.guests.filter(g=>!g.phone&&!notInvitedAtAll(g)).length}</b><small>${DATA.guests.filter(g=>!g.phone&&!notInvitedAtAll(g)&&eff(g)==="Physical only").length} physical only</small></button>
-    </div>
-    <h2>Meals</h2>
-    <div class="grid"><div class="stat"><span>Vegetarian</span><b>${t.veg}</b></div><div class="stat"><span>Non-vegetarian</span><b>${t.nv}</b></div></div>
-    <p class="sub" style="margin-top:8px">From replies so far. ${t.pend} invitations haven't replied yet.</p>
-    <h2>By side</h2>
-    <div class="card" style="padding:6px 10px"><table class="tbl"><tr><th>Side</th><th class="r">Invites</th><th class="r">Coming</th><th class="r">Veg</th><th class="r">Non-veg</th><th class="r">Waiting</th></tr>${rows || `<tr><td colspan="6" class="sub">No invitations yet</td></tr>`}</table></div>
-    <h2>By group</h2>
-    <div class="card" style="padding:6px 10px"><table class="tbl"><tr><th>Group</th><th class="r">Invites</th><th class="r">Up to</th><th class="r">Coming</th><th class="r">Waiting</th></tr>${grows || `<tr><td colspan="5" class="sub">No invitations yet</td></tr>`}</table></div>
-    <h2>Waiting for a reply</h2>
-    <p class="sub" style="margin-bottom:8px">Invitations sent but not answered. Tap WhatsApp to send a gentle reminder.</p>
-    <div class="list" id="pendList"></div>`;
-  bindSeg();
-  if ($("undecCard")) $("undecCard").onclick = () => navTo({ tab: "guests", side: "All", filter: "Undecided", group: "All", q: "" });
-  $("physCard").onclick = () => navTo({ tab: "cards", sub: "physical" });
-  $("noPhCard").onclick = () => navTo({ tab: "cards", sub: "nophone" });
-  const pend = DATA.guests.filter(g => status(g, ev).k === "pending");
-  $("pendList").innerHTML = pend.length ? pend.map(rowHtml).join("") : `<div class="empty">No one is waiting.</div>`;
-  bindRows($("pendList"));
+function dash(scope){
+  const rows = DATA.guests.filter(g => evsOf(g, scope).length);
+  const d = { rows, inv: rows.length, upto: 0, dist: 0, wa: 0, card: 0, both: 0, none: 0, people: 0, veg: 0, nv: 0, coming: 0, declined: 0, awaiting: 0, notDist: 0, nonum: 0, cardsDue: 0, cardsGiven: 0, mixed: 0 };
+  rows.forEach(g => {
+    d.upto += num(g.max) || 1;
+    if (g.sentAt && g.physicalSentAt) d.both++; else if (g.sentAt) d.wa++; else if (g.physicalSentAt) d.card++; else d.none++;
+    const evs = evsOf(g, scope);
+    // People coming: for "All events", the larger of the two events per household, so nobody is counted twice
+    let best = 0, bv = 0, bn = 0;
+    evs.forEach(ev => { if (g[ev+"_status"] === "Attending"){ const p = num(g[ev+"_veg"]) + num(g[ev+"_nonveg"]); if (p > best){ best = p; bv = num(g[ev+"_veg"]); bn = num(g[ev+"_nonveg"]); } } });
+    d.people += best; d.veg += bv; d.nv += bn;
+    const s = summary(g, scope).k;
+    if (s === "pending") d.awaiting++;
+    else if (s === "unsent" || s === "nonum") d.notDist++;
+    else if (s === "yes") d.coming++;
+    else if (s === "no") d.declined++;
+    if (!g.phone) d.nonum++;
+    if (needsCard(g)){ if (g.physicalSentAt) d.cardsGiven++; else d.cardsDue++; }
+    if (distributed(g) && (s === "unsent" || s === "nonum")) d.mixed++;
+  });
+  d.dist = d.wa + d.card + d.both;
+  return d;
+}
+function slotStats(){
+  const rows = DATA.guests.filter(g => invited(g, "r"));
+  const times = R_TIMES.map(x => x[0]);
+  rows.forEach(g => { const t = rTimeOf(g); if (!times.includes(t)) times.push(t); });
+  return times.map(t => { const b = rows.filter(g => rTimeOf(g) === t); const x = evTotals(b, "r"); return { t, inv: x.inv, upto: x.upto, yes: x.yes, pend: x.pend }; });
 }
 
-/* ---------- Side view ---------- */
-const SIDE_TABS = ["Shageepana","Pirakash","Shared","All"];
-function sideSeg(){
-  const n = s => s === "All" ? DATA.guests.length : DATA.guests.filter(g => g.side === s).length;
-  return `<div class="seg" id="sideSeg" style="margin-top:14px;display:flex;width:100%">${SIDE_TABS.map(s => `<button data-side="${s}" class="${ui.side===s?"on":""}" style="flex:1;padding:8px 4px">${s}<span class="sub" style="display:block;font-size:11px">${n(s)}</span></button>`).join("")}</div>`;
+/* ---------- Overview ---------- */
+function stat(label, value, sub, ic, cls, go){
+  return `<button type="button" class="stat" ${go ? `data-f='${esc(JSON.stringify(go))}'` : "disabled style='opacity:1;cursor:default'"}><span>${label}</span>${tile(ic, cls)}<strong>${value}</strong><small>${sub}</small></button>`;
 }
-function renderSide(side){
-  const base = side === "All" ? DATA.guests.slice() : DATA.guests.filter(g => g.side === side);
-  const gl = ["All"].concat(groups());
-  const counts = {}; base.forEach(g => counts[g.group] = (counts[g.group]||0) + 1);
-  const filters = [["All","All"],["unsent","Not sent"],["pending","No reply"],["yes","Coming"],["no","Not coming"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"],["Undecided","Undecided"]];
-  $("main").innerHTML = sideSeg() + `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">${evSeg()}
-      <button class="btn p sm" id="addBtn" type="button">+ Add guest</button></div>
-    <div class="toolbar"><input type="text" id="q" placeholder="Search name or number" value="${esc(ui.q)}"></div>
-    <div class="chips" id="gChips">${gl.map(x => `<button class="chip ${ui.group===x?"on":""}" data-g="${esc(x)}">${esc(x)}<i>${x==="All"?base.length:(counts[x]||0)}</i></button>`).join("")}</div>
-    <div class="chips" id="fChips">${filters.map(([k,l]) => `<button class="chip ${ui.filter===k?"on":""}" data-f="${k}">${l}</button>`).join("")}</div>
-    <div class="sub" id="cnt" style="margin:2px 0 8px"></div>
-    <div class="list" id="gList"></div>`;
-  bindSeg();
-  document.querySelectorAll("#sideSeg button").forEach(b => b.onclick = () => { if (ui.side !== b.dataset.side) navTo({ side: b.dataset.side, group: "All", filter: "All", q: "" }); });
-  $("addBtn").onclick = () => openEditor({ side: side === "All" ? (WHO || "Shageepana") : side, group: ui.group !== "All" ? ui.group : (groups()[0]||""), invitedTo: ui.event === "r" ? "Reception" : "Wedding", max: num(DATA.settings.defaultMax) || 2 });
-  $("q").oninput = e => { ui.q = e.target.value; drawList(base); };
-  document.querySelectorAll("#gChips .chip").forEach(b => b.onclick = () => { ui.group = b.dataset.g; renderSide(side); });
-  document.querySelectorAll("#fChips .chip").forEach(b => b.onclick = () => { ui.filter = b.dataset.f; renderSide(side); });
-  drawList(base);
+function renderOverview(){
+  const sc = ui.scope, d = dash(sc);
+  const und = DATA.guests.filter(notInvitedAtAll).length;
+  const days = Math.ceil((new Date("2027-01-22T00:00:00+05:30") - new Date()) / 864e5);
+  const pc = d.inv ? Math.round(100 * d.dist / d.inv) : 0;
+  const segs = [["WhatsApp only","#8155b1",d.wa,"ch_wa"],["Card only","#d6a4be",d.card,"ch_card"],["WhatsApp and card","#e8be80",d.both,"ch_both"],["Not distributed yet","#ece7f4",d.none,"ch_none"]];
+  let end = 0; const grad = segs.map(([l,c,v]) => `${c} ${end}% ${(end += 100 * v / (d.inv || 1))}%`).join(",");
+  const evs = sc === "all" ? ["w","r"] : [sc];
+  const pend = DATA.guests.filter(g => summary(g, sc).k === "pending" && evsOf(g, sc).length).sort((a,b) => String(a.sentAt || a.physicalSentAt).localeCompare(String(b.sentAt || b.physicalSentAt)));
+  const gd = groupDates();
+  $("view").innerHTML = `
+  <section class="hero"><div class="eyebrow">Shageepana &amp; Pirakash</div><h1>Invitation overview</h1>
+    <div class="row">${icon("date")}Wedding 22 January · Reception 23 January 2027${days > 0 ? ` &nbsp;·&nbsp; ${days} days to go` : ""}</div>${art()}</section>
+  <div class="between wrap"><div>${scopeSeg(sc, "scope")}</div><small>${sc === "all" ? "Each invitation is counted once, even if invited to both events." : "Only invitations to the " + EV_LABEL[sc].toLowerCase() + "."}</small></div>
+  ${und ? `<button type="button" class="warn" data-f='${esc(JSON.stringify({ page: "guests", side: "All", status: "Undecided" }))}' style="text-align:left;justify-content:flex-start;white-space:normal;display:block;width:100%"><b>${und} guest${und===1?"":"s"} not invited to anything yet.</b> Marked Undecided. Choose Wedding, Reception or Both.</button>` : ""}
+  <div class="stats">
+    ${stat("Total invitations", d.inv, `households · up to ${d.upto} people`, "cards", "", { page: "guests", side: "All" })}
+    ${stat("Distributed", d.dist, `invitations · ${pc}% of total`, "send", "blue", { page: "guests", side: "All", status: "dist" })}
+    ${stat("Confirmed guests", d.people, `people · ${d.veg} veg · ${d.nv} non-veg`, "guests", "mint", { page: "rsvps", status: "yes" })}
+    ${stat("Awaiting reply", d.awaiting, "invitations sent, no reply", "bell", "peach", { page: "rsvps", status: "pending" })}
+  </div>
+  <div class="stats sec">
+    ${stat("Not distributed", d.notDist, "invitations still to send", "send", "", { page: "send", status: "tosend" })}
+    ${stat("Undecided", und, "guests, no event chosen", "help", "amber", { page: "guests", side: "All", status: "Undecided" })}
+    ${stat("No phone number", d.nonum, "invitations", "phone", "rose", { page: "cards", cardSub: "nophone" })}
+    ${stat("Cards to give", d.cardsDue, `${d.cardsGiven} given already`, "cards", "", { page: "cards", cardSub: "give" })}
+  </div>
+  <div class="split">
+    <section class="panel"><div class="between"><h2>Distribution</h2><small>${EV_LABEL[sc]}</small></div>
+      <div class="row chart"><div class="ring" style="background:conic-gradient(${grad})"><div><b>${pc}%</b><small>distributed</small></div></div>
+      <div class="grid legend">${segs.map(([l,c,v,f]) => `<button type="button" data-f='${esc(JSON.stringify({ page: "guests", side: "All", status: f }))}'><span><i class="dot" style="background:${c}"></i>${l}</span><b>${v}</b></button>`).join("")}</div></div>
+      <small>Invitations. A household that got both WhatsApp and a card is counted once.</small></section>
+    <section class="panel"><h2>Quick actions</h2><div class="quick">
+      ${[["Send invitations","send","","send",{}],["Record RSVP","rsvps","mint","rsvps",{}],["Physical cards","cards","rose","cards",{}],["Reception slots","slots","peach","slots",{}],["Reminders","bell","blue","send",{ status: "remind" }],["Preview invitation","preview","","preview",{}]].map(([l,i,c,p,f]) => `<button type="button" data-f='${esc(JSON.stringify(Object.assign({ page: p }, f)))}'>${tile(i,c)}${l}</button>`).join("")}
+    </div></section>
+  </div>
+  <div class="split even">${evs.map(ev => report(DATA.guests, ev)).join("")}</div>
+  <section class="panel list"><div class="title"><div><h2>Waiting for a reply</h2><small>Sent but not answered, oldest first. Tap Remind to send a gentle reminder.</small></div>
+    <button type="button" class="link" data-f='${esc(JSON.stringify({ page: "rsvps", status: "pending" }))}'>View all ${pend.length}</button></div>
+    ${table(pend.slice(0, 6), "overview")}</section>
+  <div class="split even">
+    <section class="panel"><div class="between"><h2>Reception slots</h2><button type="button" class="link" data-go="slots">Manage</button></div>
+      ${slotStats().map(s => `<div class="between info"><b>${esc(rTimeLabel(s.t))}</b><small style="text-align:right">${s.inv} invitations · up to ${s.upto} · ${s.yes} people coming</small></div>`).join("")}</section>
+    <section class="panel"><div class="between"><h2>Reply-by dates</h2><button type="button" class="link" data-go="settings">Change</button></div>
+      <div class="between info"><b>Wedding</b><span>${esc(fmtShort(DATA.settings.rsvpBy) || "Not set")}</span></div>
+      ${Object.keys(gd).map(k => `<div class="between info"><span>${esc(k)} <small style="display:inline">wedding</small></span><span>${esc(fmtShort(gd[k]))}</span></div>`).join("")}
+      <div class="between info"><b>Reception</b><span>${esc(fmtShort(DATA.settings.r_rsvpBy || DATA.settings.rsvpBy) || "Not set")}</span></div>
+      <small style="margin-top:8px">Replies close the day after the date. A date set on one guest overrides these. Group dates apply to the wedding only.</small></section>
+  </div>`;
 }
-function drawList(base){
+function report(list, ev){
+  const t = evTotals(list, ev), name = ev === "w" ? "Wedding" : "Reception";
+  const sides = SIDES.concat(list.some(g => g.side === "Unlisted") ? ["Unlisted"] : []);
+  const srows = sides.map(s => { const x = evTotals(list.filter(g => g.side === s), ev); return x.inv ? `<tr><td>${esc(s)}</td><td class="r">${x.inv}</td><td class="r">${x.yes}</td><td class="r">${x.veg}</td><td class="r">${x.nv}</td><td class="r">${x.pend}</td></tr>` : ""; }).join("");
+  const grows = allGroups().concat(["Replied without a personal link"]).filter((v,i,a) => a.indexOf(v) === i).map(gr => { const x = evTotals(list.filter(g => g.group === gr), ev); return x.inv ? `<tr><td>${esc(gr)}</td><td class="r">${x.inv}</td><td class="r">${x.upto}</td><td class="r">${x.yes}</td><td class="r">${x.pend}</td></tr>` : ""; }).join("");
+  return `<section class="panel"><div class="between"><h2>${name} attendance</h2><span class="tag ${ev==="w"?"evw":"evr"}">${t.inv} invitations</span></div>
+    <div class="kv"><div><small>People coming</small><b class="ok">${t.yes}</b></div><div><small>Vegetarian</small><b>${t.veg}</b></div><div><small>Non-vegetarian</small><b>${t.nv}</b></div><div><small>Invited, up to</small><b>${t.upto}</b></div></div>
+    <div class="info"><small>Invitations: ${t.yesInv} coming · ${t.no} not coming · ${t.pend - t.unsent - t.nonum} awaiting reply · ${t.unsent} not sent · ${t.nonum} need a number</small></div>
+    <details class="info"><summary>By side</summary><div class="tblw"><table class="tbl"><tr><th>Side</th><th class="r">Invites</th><th class="r">Coming</th><th class="r">Veg</th><th class="r">Non-veg</th><th class="r">Waiting</th></tr>${srows || `<tr><td colspan="6">No invitations yet</td></tr>`}</table></div></details>
+    <details class="info"><summary>By group</summary><div class="tblw"><table class="tbl"><tr><th>Group</th><th class="r">Invites</th><th class="r">Up to</th><th class="r">Coming</th><th class="r">Waiting</th></tr>${grows || `<tr><td colspan="5">No invitations yet</td></tr>`}</table></div></details>
+    <small>Coming and meals are people. Waiting counts invitations with no reply yet, sent or not.</small></section>`;
+}
+
+/* ---------- Guests, Send, RSVPs, Physical cards ---------- */
+const PAGE_ST = {
+  guests: [["All","All"],["unsent","Not sent"],["pending","No reply"],["yes","Coming"],["no","Not coming"],["nophone","No phone number"],["physical","Physical invitations"],["na","Not invited"],["Undecided","Undecided"]],
+  send:   [["All","All"],["tosend","To send"],["remind","Sent, no reply"],["sent","Sent"],["nophone","Needs a number"]],
+  rsvps:  [["All","All"],["yes","Coming"],["no","Not coming"],["pending","Awaiting reply"],["unsent","Not sent yet"]],
+  cards:  []
+};
+const HIDDEN_ST = { dist: "Distributed", notdist: "Not distributed", ch_wa: "WhatsApp only", ch_card: "Card only", ch_both: "WhatsApp and card", ch_none: "Not distributed yet" };
+const PAGE_INFO = {
+  guests: ["Guests", "Every household on the list, with event, contact and reply details."],
+  send: ["Send invitations", "Tap Send to open WhatsApp with the message ready. The guest is marked as sent with your name."],
+  rsvps: ["RSVPs", "Replies for each event. Record a reply a guest gave you by phone or in person."],
+  cards: ["Physical cards", "Everyone who gets a card in person, including guests who also got WhatsApp. Tap Mark as given when you hand it over."]
+};
+function pageBase(page){
+  const all = DATA.guests;
+  if (page === "send") return all.filter(g => !notInvitedAtAll(g) && (g.phone || eff(g) !== "Physical only"));
+  if (page === "rsvps") return all.filter(g => !notInvitedAtAll(g));
+  if (page === "cards") return ui.cardSub === "nophone" ? all.filter(g => !g.phone && !notInvitedAtAll(g)) : all.filter(g => needsCard(g) && !notInvitedAtAll(g) && (ui.cardSub === "given" ? !!g.physicalSentAt : !g.physicalSentAt));
+  return all.slice();
+}
+function stMatch(g, st, sc){
+  if (st === "All") return true;
+  const k = summary(g, sc).k;
+  switch (st){
+    case "Undecided": return g.invitedTo === "Undecided";
+    case "nophone": return !g.phone;
+    case "physical": return needsCard(g);
+    case "dist": return distributed(g);
+    case "notdist": return k === "unsent" || k === "nonum";
+    case "ch_wa": return !!g.sentAt && !g.physicalSentAt;
+    case "ch_card": return !g.sentAt && !!g.physicalSentAt;
+    case "ch_both": return !!g.sentAt && !!g.physicalSentAt;
+    case "ch_none": return !distributed(g);
+    case "tosend": return !!g.phone && !g.sentAt && (k === "unsent" || k === "pending");
+    case "remind": return !!g.phone && !!g.sentAt && k === "pending";
+    case "sent": return !!g.sentAt;
+    default: return k === st;
+  }
+}
+function filtered(){
+  const page = ui.page, sc = ui.scope;
   const q = ui.q.trim().toLowerCase(), qd = q.replace(/\D/g,"");
-  const list = base.filter(g => (ui.group === "All" || g.group === ui.group)
-    && (ui.filter === "All" || (ui.filter === "Undecided" ? g.invitedTo === "Undecided" : ui.filter === "nophone" ? !g.phone : ui.filter === "physical" ? needsCard(g) : status(g).k === ui.filter))
-    && (!q || String(g.name).toLowerCase().includes(q) || (qd.length > 3 && normPhone(g.phone).includes(qd))))
-    .sort((a,b) => String(a.name).localeCompare(String(b.name)));
-  $("cnt").textContent = `${list.length} guest${list.length===1?"":"s"}`;
-  $("gList").innerHTML = list.length ? list.map(rowHtml).join("") : `<div class="empty">No guests here yet.</div>`;
-  bindRows($("gList"));
+  return pageBase(page).filter(g =>
+    (ui.side === "All" || g.side === ui.side)
+    && (sc === "all" || page === "cards" || invited(g, sc) || (page === "guests" && ["Undecided","na"].includes(ui.status)))
+    && (!ui.group || g.group === ui.group) && (!ui.inv || g.invitedTo === ui.inv) && (!ui.ch || CH[eff(g)] === ui.ch)
+    && stMatch(g, ui.status, sc)
+    && (!q || String(g.name).toLowerCase().includes(q) || (qd.length > 3 && normPhone(g.phone).includes(qd)) || String(g.address || "").toLowerCase().includes(q))
+  ).sort((a,b) => page === "cards" ? String(a.side+a.group+a.name).localeCompare(String(b.side+b.group+b.name)) : String(a.name).localeCompare(String(b.name)));
 }
-function rowHtml(g){
-  const s = status(g), ev = ui.event;
-  const meals = (s.k === "yes" ? `${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg` : `${esc(g.group)} · up to ${num(g.max)||1}${g.side==="Shared"?" · Shared":""}`)
-    + (needsCard(g) ? (g.physicalSentAt ? " · card given" : " · card") : "")
-    + (g.sentAt && g.sentBy ? ` · sent by ${esc(g.sentBy)}` : "");
-  const canSend = g.phone && invited(g, ev) && (s.k === "unsent" || s.k === "pending");
-  return `<div class="row" data-code="${esc(g.code)}"><div class="n"><b>${esc(g.name)}</b> ${evTag(g)}<small>${meals}</small>${chToggle(g)}</div>
-    ${canSend ? (s.k === "pending"
-      ? `<button class="btn wa sm ${evCls(g)}" data-remind="${esc(g.code)}" type="button">Remind</button>`
-      : `<a class="btn wa sm ${evCls(g)}" data-wa="${esc(g.code)}" href="${esc(waUrl(g))}" target="_blank" rel="noopener">Send</a>`) : ""}
-    <span class="badge ${s.cls}">${s.label}</span></div>`;
+function sideSeg(){
+  const base = pageBase(ui.page);
+  const n = s => s === "All" ? base.length : base.filter(g => g.side === s).length;
+  const list = ["Shageepana","Pirakash","Shared","All"].concat(DATA.guests.some(g => g.side === "Unlisted") ? ["Unlisted"] : []);
+  return `<div class="seg fill" role="tablist" aria-label="Side">${list.map(s => `<button type="button" data-side="${s}" class="${ui.side===s?"on":""}">${s}<small>${n(s)}</small></button>`).join("")}</div>`;
+}
+function renderDirectory(){
+  const page = ui.page, [title, sub] = PAGE_INFO[page];
+  const chips = PAGE_ST[page].slice();
+  if (HIDDEN_ST[ui.status]) chips.push([ui.status, HIDDEN_ST[ui.status]]);
+  const opt = (arr, cur, all) => `<option value="">${all}</option>` + arr.map(v => `<option ${v===cur?"selected":""}>${esc(v)}</option>`).join("");
+  $("view").innerHTML = `
+  <div class="title"><div><h1>${title}</h1><p>${sub}</p></div>${page !== "cards" ? scopeSeg(ui.scope, "dscope") : ""}</div>
+  ${page === "cards" ? `<div class="seg fill">${[["give","To give"],["given","Given"],["nophone","No phone number"]].map(([k,l]) => `<button type="button" data-sub="${k}" class="${ui.cardSub===k?"on":""}">${l}</button>`).join("")}</div>` : ""}
+  ${sideSeg()}
+  <section class="panel grid" style="gap:12px">
+    <div class="wrap filters">
+      <select data-fl="group" aria-label="Group">${opt(allGroups(), ui.group, "All groups")}</select>
+      <select data-fl="inv" aria-label="Invitation">${opt(["Wedding","Reception","Both","Undecided"], ui.inv, "All invitations")}</select>
+      <select data-fl="ch" aria-label="How to invite">${opt(["WhatsApp","Physical","Both"], ui.ch, "All channels")}</select>
+    </div>
+    ${chips.length ? `<div class="chips">${chips.map(([k,l]) => `<button type="button" data-st="${k}" class="${ui.status===k?"on":""}">${l}</button>`).join("")}</div>` : ""}
+  </section>
+  <section class="panel list"><div class="title"><h2 id="cnt"></h2><button type="button" class="link" data-act="clear">Clear filters</button></div><div id="rows"></div></section>
+  ${page === "rsvps" ? `<div class="split even" id="rsvpRep"></div>` : ""}`;
+  renderList();
+}
+function renderList(){
+  if (!$("rows")) return render();
+  const list = filtered(), page = ui.page;
+  $("cnt").textContent = `${list.length} ${page === "cards" ? "card" : "invitation"}${list.length===1?"":"s"}`;
+  let html = "";
+  if (page === "cards"){
+    SIDES.concat(["Unlisted"]).forEach(side => {
+      const l = list.filter(g => g.side === side); if (!l.length) return;
+      html += `<div class="item head" style="display:block"><b>${esc(side)}</b> · ${l.length}</div>` + l.map(g => rowHtml(g, page)).join("");
+    });
+    html = list.length ? html : `<div class="empty">${ui.cardSub === "nophone" ? "Everyone invited has a number." : ui.cardSub === "given" ? "No cards given yet." : "No cards to give."}</div>`;
+  } else html = table(list.slice(0, ui.limit), page);
+  if (page !== "cards" && list.length > ui.limit) html += `<div class="title" style="justify-content:center"><button type="button" class="outline" data-act="more">Show ${Math.min(30, list.length - ui.limit)} more · ${list.length - ui.limit} left</button></div>`;
+  $("rows").innerHTML = html;
+  if (!list.length && ui.q && ui.side !== "All") $("rows").innerHTML += `<div class="title" style="justify-content:center"><button type="button" class="outline" data-side="All">Search all sides</button></div>`;
+  if ($("rsvpRep")) $("rsvpRep").innerHTML = (ui.scope === "all" ? ["w","r"] : [ui.scope]).map(ev => report(list, ev)).join("");
+}
+function table(rows, page){
+  if (!rows.length) return `<div class="empty">No matching guests.</div>`;
+  const third = page === "cards" ? "Address" : page === "send" ? "Reply by" : "Reply";
+  return `<div class="item head"><span>Guest</span><span>Invitation</span><span>${page === "cards" ? "Card" : "Distribution"}</span><span>${third}</span><span></span></div>` + rows.map(g => rowHtml(g, page)).join("");
+}
+function distText(g){
+  const parts = [];
+  if (g.sentAt) parts.push(`WhatsApp${g.sentBy ? `<small>by ${esc(g.sentBy)} · ${esc(fmtStamp(g.sentAt))}</small>` : `<small>${esc(fmtStamp(g.sentAt))}</small>`}`);
+  if (needsCard(g)) parts.push(g.physicalSentAt ? `Card given${g.cardBy ? `<small>by ${esc(g.cardBy)}</small>` : ""}` : `Card to give`);
+  if (!parts.length) return g.phone ? "Not sent" : "No number";
+  return parts.join("<br>");
+}
+function replyCell(g, sc){
+  const evs = evsOf(g, sc);
+  if (!evs.length) return `<span class="tag neutral">${esc(status(g, "w").label)}</span>`;
+  if (evs.length === 2){
+    const a = status(g, "w"), b = status(g, "r");
+    if (a.k !== b.k) return `<span class="tag ${a.cls}">W · ${esc(a.label)}</span> <span class="tag ${b.cls}">R · ${esc(b.label)}</span>`;
+  }
+  const s = summary(g, sc);
+  const meals = evs.filter(ev => g[ev+"_status"] === "Attending").map(ev => `${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg`);
+  return `<span class="tag ${s.cls}">${esc(s.label)}</span>${meals.length ? `<small>${esc(meals[0])}</small>` : ""}`;
 }
 function chToggle(g){
   const cur = CH[eff(g)];
-  return `<div class="cht">${["WhatsApp","Physical","Both"].map(c => `<button type="button" data-ch="${c}" data-cc="${esc(g.code)}" class="${cur===c?"on":""}">${c}</button>`).join("")}${isCustom(g) ? `<span class="custom">custom</span>` : ""}</div>`;
+  return `<span class="cht">${["WhatsApp","Physical","Both"].map(c => `<button type="button" data-ch="${c}" data-cc="${esc(g.code)}" class="${cur===c?"on":""}" aria-pressed="${cur===c}">${c}</button>`).join("")}${isCustom(g) ? `<span class="custom">custom</span>` : ""}</span>`;
 }
-function bindCh(root, after){
-  root.querySelectorAll("[data-ch]").forEach(b => b.onclick = async e => {
-    e.stopPropagation();
-    const g = DATA.guests.find(x => x.code === b.dataset.cc), val = CH_VAL[b.dataset.ch];
-    if (eff(g) === val && isCustom(g)) return;
-    g.physical = val; (after || render)();
-    try { const j = await call("save", { guest: { code: g.code, physical: val } }); Object.assign(g, j.guest); } catch(err){ toast(err.message); }
-  });
+function actionFor(g, page, sc){
+  const c = esc(g.code);
+  if (page === "rsvps") return `<button type="button" class="outline sm" data-reply="${c}">Record reply</button>`;
+  if (page === "cards"){
+    if (ui.cardSub === "nophone") return `<button type="button" class="outline sm" data-edit="${c}">Add number</button>`;
+    const d = dirUrl(g);
+    return (d ? `<a class="btn outline sm" href="${esc(d)}" target="_blank" rel="noopener">Directions</a>` : "") + `<button type="button" class="${g.physicalSentAt ? "outline" : "primary"} sm" data-give="${c}">${g.physicalSentAt ? "Undo" : "Mark as given"}</button>`;
+  }
+  const evs = evsOf(g, sc === "all" ? "all" : sc), s = summary(g, sc).k;
+  const canSend = g.phone && evs.length && (s === "unsent" || s === "pending");
+  if (canSend && g.sentAt && s === "pending") return `<button type="button" class="outline sm" data-remind="${c}">${icon("bell")}Remind</button>`;
+  if (canSend && !g.sentAt) return `<a class="btn primary sm" data-wa="${c}" href="${esc(waUrl(g))}" target="_blank" rel="noopener">${icon("send")}Send</a>`;
+  if (page === "send" && !g.phone) return `<button type="button" class="outline sm" data-edit="${c}">Add number</button>`;
+  return `<button type="button" class="outline sm" data-prof="${c}">View</button>`;
 }
-function bindRows(root){
-  bindCh(root);
-  root.querySelectorAll("[data-wa]").forEach(a => a.onclick = e => { e.stopPropagation(); markSent(a.dataset.wa); });
-  root.querySelectorAll("[data-remind]").forEach(b => b.onclick = e => { e.stopPropagation(); remindMenu(DATA.guests.find(g => g.code === b.dataset.remind)); });
-  root.querySelectorAll(".row").forEach(r => r.onclick = () => openEditor(DATA.guests.find(g => g.code === r.dataset.code)));
+function rowHtml(g, page){
+  const sc = page === "overview" ? ui.scope : page === "cards" ? "all" : ui.scope;
+  const c = esc(g.code);
+  const who = `<button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>`;
+  const inv = `${evTag(g)}<small>up to ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
+  let c3, c4;
+  if (page === "cards"){
+    c3 = ui.cardSub === "nophone" ? `${esc(CH[eff(g)])}${chToggle(g)}` : `${g.physicalSentAt ? `<span class="ok">Given</span><small>${g.cardBy ? "by " + esc(g.cardBy) + " · " : ""}${esc(fmtStamp(g.physicalSentAt))}</small>` : "To give"}<small>${eff(g) === "Physical only" ? "card only" : "WhatsApp + card"}</small>${chToggle(g)}`;
+    c4 = esc(g.address || "No address yet");
+  } else {
+    c3 = distText(g) + (page === "guests" ? `<br>${chToggle(g)}` : "");
+    c4 = page === "send" ? `${esc(fmtShort(msgDeadline(g)))}<small>${g.sentAt ? summary(g, sc).label : ""}</small>` : replyCell(g, sc);
+  }
+  return `<div class="item${page === "cards" && g.physicalSentAt ? " given" : ""}">${who}<span class="c2">${inv}</span><span class="c3">${c3}</span><span class="c4">${c4}</span><span class="act">${actionFor(g, page, sc)}</span></div>`;
 }
-function remindMenu(g){
-  $("sheet").innerHTML = `<div class="top"><b>${esc(g.name)}</b><button class="btn sm" id="rmX" type="button">Cancel</button></div>
-    <p class="sub">Sent ${g.sentAt ? new Date(g.sentAt).toLocaleDateString() : ""}${g.sentBy ? " by " + esc(g.sentBy) : ""} to ${esc(fmtPhone(g.phone))}. No reply yet.</p>
-    <div style="display:grid;gap:10px;margin-top:14px">
-      <a class="btn wa" id="rmSend" href="${esc(remUrl(g))}" target="_blank" rel="noopener" style="justify-content:center">Send reminder on WhatsApp</a>
-      <button class="btn" id="rmUnsend" type="button" style="justify-content:center">Mark as not sent</button>
-      <p class="sub">Use "Mark as not sent" if the invitation went to a wrong number. The Send button comes back.</p>
-    </div>`;
-  showPanel();
-  const close = () => hidePanel();
-  $("rmX").onclick = close; $("panel").onclick = e => { if (e.target === $("panel")) close(); };
-  $("rmSend").onclick = () => setTimeout(close, 300);
-  $("rmUnsend").onclick = () => { close(); markUnsent(g.code); };
-}
+
+/* ---------- Actions that save (same payloads as the current portal) ---------- */
 function replySummary(g){
   const parts = [];
   ["w","r"].forEach(ev => {
@@ -461,75 +774,130 @@ function replySummary(g){
   return parts.join(", ");
 }
 async function markUnsent(code){
-  const g = DATA.guests.find(x => x.code === code); if (!g) return;
+  const g = byCode(code); if (!g) return;
   const sum = replySummary(g);
-  if (sum){
-    const i = await dlg(`This also clears ${esc(g.name)}'s reply (${esc(sum)}). Continue?`, ["Clear reply and mark not sent", "Cancel"]);
-    if (i !== 0) return;
-  }
+  const i = sum ? await dlg(`This also clears ${esc(g.name)}'s reply (${esc(sum)}). Continue?`, ["Clear reply and mark not sent", "Cancel"])
+                : await dlg(`Mark the invitation to ${esc(g.name)} as not sent? The Send button comes back.`, ["Mark as not sent", "Cancel"]);
+  if (i !== 0) return;
   const patch = { code, sentAt: "", sentBy: "" };
   ["w","r"].forEach(ev => { if (invited(g, ev)) Object.assign(patch, { [ev+"_status"]: "Pending", [ev+"_veg"]: 0, [ev+"_nonveg"]: 0, [ev+"_message"]: "", [ev+"_source"]: "", [ev+"_at"]: "" }); });
-  Object.assign(g, patch); render();
-  try { const j = await call("save", { guest: patch }); Object.assign(g, j.guest); toast("Marked as not sent"); } catch(e){ toast(e.message); }
+  const old = Object.assign({}, g);
+  Object.assign(g, patch); rerender();
+  try { const j = await call("save", { guest: patch }); Object.assign(g, j.guest); toast("Marked as not sent"); } catch(e){ Object.assign(g, old); rerender(); toast(e.message); }
 }
 async function markSent(code){
-  const g = DATA.guests.find(x => x.code === code); if (!g || g.sentAt) return;
-  g.sentAt = new Date().toISOString(); g.sentBy = WHO; setTimeout(render, 400);
-  try { const j = await call("save", { guest: { code, sentAt: g.sentAt, sentBy: WHO } }); Object.assign(g, j.guest); } catch(e){ toast(e.message); }
+  const g = byCode(code); if (!g || g.sentAt) return;
+  g.sentAt = new Date().toISOString(); g.sentBy = WHO; setTimeout(rerender, 400);
+  try { const j = await call("save", { guest: { code, sentAt: g.sentAt, sentBy: WHO } }); Object.assign(g, j.guest); }
+  catch(e){ g.sentAt = ""; g.sentBy = ""; rerender(); toast("Not marked as sent: " + e.message); }
+}
+async function toggleCard(code){
+  const g = byCode(code); if (!g) return;
+  if (g.physicalSentAt){
+    const i = await dlg(`Undo the card handover for ${esc(g.name)}?`, ["Undo handover", "Cancel"]);
+    if (i !== 0) return;
+  }
+  const old = { physicalSentAt: g.physicalSentAt, cardBy: g.cardBy };
+  const val = g.physicalSentAt ? "" : new Date().toISOString();
+  g.physicalSentAt = val; g.cardBy = val ? WHO : ""; rerender();
+  try { const j = await call("save", { guest: { code: g.code, physicalSentAt: val, cardBy: g.cardBy } }); Object.assign(g, j.guest); toast(val ? "Card marked as given" : "Handover undone"); }
+  catch(err){ Object.assign(g, old); rerender(); toast(err.message); }
+}
+async function setChannel(code, c){
+  const g = byCode(code), val = CH_VAL[c];
+  if (!g || (eff(g) === val && isCustom(g))) return;
+  const old = g.physical; g.physical = val; rerender();
+  try { const j = await call("save", { guest: { code: g.code, physical: val } }); Object.assign(g, j.guest); }
+  catch(err){ g.physical = old; rerender(); toast(err.message); }
+}
+/* Re-draw the page, and the open guest window if there is one */
+let OPEN = null;
+function rerender(){
+  if (ui.page && !$("app").hidden){ if ($("rows") && ["guests","send","rsvps","cards"].includes(ui.page)) renderList(); else render(); }
+  if (!$("modal").hidden && OPEN && OPEN.type === "profile" && byCode(OPEN.code)) profile(OPEN.code);
 }
 
-/* ---------- Physical invitations (grouped by side) ---------- */
-function backBar(){
-  return `<div class="seg" id="cardSeg" style="margin:14px 0 8px;display:flex;width:100%"><button data-sub="physical" class="${ui.sub!=="nophone"?"on":""}" style="flex:1">Physical invitations</button><button data-sub="nophone" class="${ui.sub==="nophone"?"on":""}" style="flex:1">No phone number</button></div><button id="backOv" hidden></button>`;
+/* ---------- Guest profile ---------- */
+function profile(code){
+  const g = byCode(code); if (!g) return;
+  OPEN = { type: "profile", code };
+  const c = esc(code), d = dirUrl(g), evs = evsOf(g, "all");
+  const evBlock = ev => {
+    const s = status(g, ev), name = ev === "w" ? "Wedding" : "Reception";
+    const by = ev === "w" ? deadlineOf(g) : rDeadlineOf(g);
+    return `<div class="info"><div class="between"><b>${name}${ev === "r" ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</b><span class="tag ${s.cls}">${esc(s.label)}</span></div>
+      <small>Reply by ${esc(fmtShort(by) || "not set")}${g[ev+"_status"] === "Attending" ? ` · ${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg` : ""}${g[ev+"_source"] ? ` · from ${g[ev+"_source"] === "guest" ? "guest's RSVP" : esc(g[ev+"_source"])}` : ""}${g[ev+"_at"] ? " · " + esc(fmtStamp(g[ev+"_at"])) : ""}</small>
+      ${g[ev+"_message"] ? `<p style="margin-top:6px">Wish: “${esc(g[ev+"_message"])}”</p>` : ""}</div>`;
+  };
+  const pvT = invited(g, "r") ? "&t=" + encodeURIComponent(rTimeOf(g)) : "";
+  const pvUrl = (DATA.settings.siteUrl || "").replace(/\/?$/, "/") + (EVPATH[g.invitedTo] || "") + "?pv=pending&inv=" + encodeURIComponent(g.invitedTo) + pvT;
+  showModal(`<div class="title"><div style="min-width:0"><h2>${esc(g.name)}</h2><small>${esc(g.side)} · ${esc(g.group)}</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+  <div class="grid" style="gap:14px">
+    <div class="wrap" style="gap:8px">${evTag(g)}<span class="tag neutral">up to ${num(g.max) || 1} people</span>${g.side === "Shared" ? `<span class="tag neutral">Shared</span>` : ""}</div>
+    <div><small>WhatsApp number</small>${g.phone ? `<b>${esc(fmtPhone(g.phone))}</b>` : `<b>No number</b>`}</div>
+    <div><small>How to invite</small>${chToggle(g)}${g.physicalSentAt ? `<small>Card given ${esc(fmtStamp(g.physicalSentAt))}${g.cardBy ? " by " + esc(g.cardBy) : ""}</small>` : ""}${g.sentAt ? `<small>WhatsApp sent ${esc(fmtStamp(g.sentAt))}${g.sentBy ? " by " + esc(g.sentBy) : ""}</small>` : ""}</div>
+    ${g.address || d ? `<div><small>Address</small><p>${esc(g.address || (g.lat ? g.lat + ", " + g.lng : ""))}</p>${d ? `<a class="btn link" href="${esc(d)}" target="_blank" rel="noopener">Directions</a>` : ""}</div>` : ""}
+    ${g.notes ? `<div><small>Notes</small><p>${esc(g.notes)}</p></div>` : ""}
+    ${evs.length ? `<div>${evs.map(evBlock).join("")}</div>` : `<div class="warn">Not invited to anything yet. Edit the guest and choose Wedding, Reception or Both.</div>`}
+    ${evs.length ? `<div class="note">${esc(link(g))}<div class="wrap" style="gap:4px;margin-top:6px"><button type="button" class="link sm" data-copy="${c}">Copy link</button><a class="btn link sm" href="${esc(pvUrl)}" target="_blank" rel="noopener">Preview this kind of invitation</a></div></div>` : ""}
+    <div class="wrap" style="gap:8px">
+      <button type="button" class="primary" data-edit="${c}">Edit guest</button>
+      ${evs.length ? `<button type="button" class="outline" data-reply="${c}">Record reply</button>` : ""}
+      ${g.phone && evs.length && !g.sentAt ? `<a class="btn outline" data-wa="${c}" href="${esc(waUrl(g))}" target="_blank" rel="noopener">${icon("send")}Send on WhatsApp</a>` : ""}
+      ${g.phone && g.sentAt ? `<a class="btn outline" data-remsend="1" href="${esc(remUrl(g))}" target="_blank" rel="noopener">${icon("bell")}Send reminder</a>` : ""}
+      ${g.sentAt ? `<button type="button" class="outline" data-unsend="${c}">Mark as not sent</button>` : ""}
+      ${needsCard(g) && evs.length ? `<button type="button" class="outline" data-give="${c}">${g.physicalSentAt ? "Undo card handover" : "Mark card as given"}</button>` : ""}
+    </div>
+  </div>`);
 }
-function bindCardSeg(){ document.querySelectorAll("#cardSeg button").forEach(b => b.onclick = () => { if (ui.sub !== b.dataset.sub) navTo({ sub: b.dataset.sub }); }); }
-function renderPhysical(){
-  const all = DATA.guests.filter(g => needsCard(g) && !notInvitedAtAll(g));
-  let h = backBar("Physical invitations") + `<p class="sub">Everyone who gets a card in person, including guests who also got WhatsApp. Tap "Mark as given" when you hand it over.</p>`;
-  SIDES.forEach(side => {
-    const list = all.filter(g => g.side === side);
-    if (!list.length) return;
-    const todo = list.filter(g => !g.physicalSentAt).sort((a,b) => String(a.group+a.name).localeCompare(String(b.group+b.name)));
-    const done = list.filter(g => g.physicalSentAt).sort((a,b) => String(a.name).localeCompare(String(b.name)));
-    h += `<h3>${esc(side)} <span class="sub">· ${todo.length} to give · ${done.length} given</span></h3><div class="list">`;
-    todo.concat(done).forEach(g => {
-      const given = !!g.physicalSentAt, d = dirUrl(g);
-      h += `<div class="row" data-code="${esc(g.code)}" style="${given ? "background:var(--okb)" : ""}">
-        <div class="n"><b style="${given ? "color:var(--ok)" : ""}">${given ? "✓ " : ""}${esc(g.name)}</b>
-          <small>${esc(g.group)}${eff(g) === "Physical only" ? " · card only" : " · WhatsApp + card"}${given && g.cardBy ? " · given by " + esc(g.cardBy) : ""}${g.address ? " · " + esc(g.address) : ""}</small>${chToggle(g)}</div>
-        ${d ? `<a class="btn sm" href="${esc(d)}" target="_blank" rel="noopener" data-stop="1">Directions</a>` : ""}
-        <button class="btn sm ${given ? "" : "p"}" data-give="${esc(g.code)}" type="button">${given ? "Undo" : "Mark as given"}</button></div>`;
-    });
-    h += `</div>`;
-  });
-  if (!all.length) h += `<div class="empty">No physical invitations yet. Set "Physical invitation" in a guest's edit screen.</div>`;
-  $("main").innerHTML = h;
-  bindCardSeg();
-  document.querySelectorAll("[data-stop]").forEach(a => a.onclick = e => e.stopPropagation());
-  bindCh($("main"), renderPhysical);
-  document.querySelectorAll("[data-give]").forEach(b => b.onclick = async e => {
-    e.stopPropagation();
-    const g = DATA.guests.find(x => x.code === b.dataset.give); const val = g.physicalSentAt ? "" : new Date().toISOString();
-    g.physicalSentAt = val; g.cardBy = val ? WHO : ""; renderPhysical();
-    try { const j = await call("save", { guest: { code: g.code, physicalSentAt: val, cardBy: g.cardBy } }); Object.assign(g, j.guest); } catch(err){ toast(err.message); }
-  });
-  document.querySelectorAll("#main .row").forEach(r => r.onclick = () => openEditor(DATA.guests.find(g => g.code === r.dataset.code)));
+function remindMenu(code){
+  const g = byCode(code); if (!g) return;
+  OPEN = { type: "remind", code };
+  showModal(`<div class="title"><h2>${esc(g.name)}</h2><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+    <p>Sent ${g.sentAt ? esc(fmtStamp(g.sentAt)) : ""}${g.sentBy ? " by " + esc(g.sentBy) : ""} to ${esc(fmtPhone(g.phone))}. No reply yet.</p>
+    <div class="grid" style="gap:10px;margin-top:16px">
+      <a class="btn primary" data-remsend="1" href="${esc(remUrl(g))}" target="_blank" rel="noopener">${icon("bell")}Send reminder on WhatsApp</a>
+      <button type="button" class="outline" data-unsend="${esc(code)}">Mark as not sent</button>
+      <small>Use Mark as not sent if the invitation went to a wrong number. The Send button comes back.</small>
+    </div>`);
 }
-function renderNoPhone(){
-  const all = DATA.guests.filter(g => !g.phone && !notInvitedAtAll(g));
-  let h = backBar("No phone number") + `<p class="sub">Add a number, or tap Physical if you'll hand them a card.</p>`;
-  SIDES.forEach(side => {
-    const list = all.filter(g => g.side === side).sort((a,b) => String(a.group+a.name).localeCompare(String(b.group+b.name)));
-    if (!list.length) return;
-    h += `<h3>${esc(side)} <span class="sub">· ${list.length}</span></h3><div class="list">` + list.map(g => `<div class="row" data-code="${esc(g.code)}">
-      <div class="n"><b>${esc(g.name)}</b><small>${esc(g.group)} · ${esc(g.invitedTo)}</small>${chToggle(g)}</div>
-      </div>`).join("") + `</div>`;
-  });
-  if (!all.length) h += `<div class="empty">Everyone invited has a number.</div>`;
-  $("main").innerHTML = h;
-  bindCardSeg();
-  bindCh($("main"), renderNoPhone);
-  document.querySelectorAll("#main .row").forEach(r => r.onclick = () => openEditor(DATA.guests.find(g => g.code === r.dataset.code)));
+
+/* ---------- Record a reply (sends only the events that changed) ---------- */
+function replyForm(code){
+  const g = byCode(code); if (!g) return;
+  OPEN = { type: "reply", code };
+  const evs = evsOf(g, "all");
+  const blk = ev => `<div class="panel fields" style="padding:16px"><h3 class="full">${ev === "w" ? "Wedding" : "Reception"} <small style="display:inline">· reply by ${esc(fmtShort(ev === "w" ? deadlineOf(g) : rDeadlineOf(g)) || "not set")}${g[ev+"_source"] ? " · last from " + (g[ev+"_source"] === "guest" ? "guest's RSVP" : esc(g[ev+"_source"])) : ""}</small></h3>
+    <label class="full">Reply<select id="rs_${ev}">${["Pending","Attending","Declined"].map(v => `<option value="${v}" ${(g[ev+"_status"]||"Pending")===v?"selected":""}>${{Pending:"No reply yet",Attending:"Coming",Declined:"Not coming"}[v]}</option>`).join("")}</select></label>
+    <label>Vegetarian<input type="number" inputmode="numeric" min="0" id="rv_${ev}" value="${num(g[ev+"_veg"])}"></label>
+    <label>Non-vegetarian<input type="number" inputmode="numeric" min="0" id="rn_${ev}" value="${num(g[ev+"_nonveg"])}"></label>
+    ${g[ev+"_message"] ? `<small class="full">Wish: “${esc(g[ev+"_message"])}”</small>` : ""}</div>`;
+  showModal(`<div class="title"><div><h2>Record reply</h2><small>${esc(g.name)} · up to ${num(g.max) || 1} people</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+    <div class="grid" style="gap:12px">${evs.map(blk).join("")}<div class="err" id="rErr" role="alert"></div><button type="button" class="primary" id="rSave">Save reply</button></div>`);
+  $("mbox").oninput = () => { MODAL_DIRTY = true; };
+  $("rSave").onclick = async () => {
+    $("rErr").textContent = "";
+    const patch = { code }; let changed = false, over = [];
+    for (const ev of evs){
+      const st = $("rs_"+ev).value, veg = num($("rv_"+ev).value), nv = num($("rn_"+ev).value);
+      if (veg < 0 || nv < 0){ $("rErr").textContent = "Numbers can't be below zero."; return; }
+      if (st === "Attending" && veg + nv === 0){ $("rErr").textContent = "Add the veg and non-veg numbers for a guest who is coming."; return; }
+      const v2 = st === "Attending" ? veg : 0, n2 = st === "Attending" ? nv : 0;
+      if (st === "Attending" && v2 + n2 > (num(g.max) || 1)) over.push(`${ev === "w" ? "wedding" : "reception"} (${v2 + n2})`);
+      if (st !== (g[ev+"_status"]||"Pending") || v2 !== num(g[ev+"_veg"]) || n2 !== num(g[ev+"_nonveg"])){
+        changed = true;
+        Object.assign(patch, { [ev+"_status"]: st, [ev+"_veg"]: v2, [ev+"_nonveg"]: n2, [ev+"_source"]: "manual", [ev+"_at"]: new Date().toISOString() });
+      }
+    }
+    if (!changed){ hideModal(); toast("No changes"); return; }
+    if (over.length){
+      const i = await dlg(`That is more than the ${num(g.max) || 1} people invited for the ${over.join(" and ")}. Save anyway?`, ["Save anyway", "Go back"]);
+      if (i !== 0) return;
+    }
+    $("rSave").disabled = true; $("rSave").textContent = "Saving…";
+    try { const j = await call("save", { guest: patch }); Object.assign(g, j.guest); hideModal(); rerender(); toast("Reply saved"); }
+    catch(e){ $("rErr").textContent = e.message; $("rSave").disabled = false; $("rSave").textContent = "Save reply"; }
+  };
 }
 
 /* ---------- Location picker: Google (when a key is set) + OpenStreetMap ---------- */
@@ -613,15 +981,15 @@ function setupLocation(g){
             setPin(place.location.lat(), place.location.lng(), [place.displayName, place.formattedAddress].filter(Boolean).join(", "), "google");
           }));
         });
-        if (!gBox.children.length) gBox.innerHTML = `<p class="sub">No Google results</p>`;
-      } catch(e){ gBox.innerHTML = `<p class="sub">Google search isn't available. Check the key in Settings.</p>`; }
+        if (!gBox.children.length) gBox.innerHTML = `<p>No Google results</p>`;
+      } catch(e){ gBox.innerHTML = `<p>Google search isn't available. Check the key in Settings.</p>`; }
     }
     // Line 2: OpenStreetMap
     try {
       const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=lk&limit=5&q=${encodeURIComponent(q)}`);
       const j = await r.json();
       j.forEach(x => oBox.appendChild(resultBtn(x.name || x.display_name.split(",")[0], x.display_name, () => { gBox.innerHTML = ""; oBox.innerHTML = ""; setPin(x.lat, x.lon, x.display_name, "osm"); })));
-      if (!j.length) oBox.innerHTML = `<p class="sub">No OpenStreetMap results. Try the town name, then drag the pin.</p>`;
+      if (!j.length) oBox.innerHTML = `<p>No OpenStreetMap results. Try the town name, then drag the pin.</p>`;
     } catch(e){}
   }
   function parseLink(u){
@@ -637,75 +1005,77 @@ function setupLocation(g){
     else $("l_msg").textContent = "Couldn't read a location from that link.";
   };
   $("l_clear").onclick = () => { st.lat = st.lng = null; st.address = ""; st.src = ""; if (marker){ gmap ? marker.setMap(null) : map.removeLayer(marker); } updDir(); };
-  updDir(); initMap().catch(() => { $("l_map").innerHTML = `<p class="sub" style="padding:12px">The map couldn't load. Check your connection; search and links still work.</p>`; });
+  updDir();
+  let started = false;
+  const begin = () => { if (started) return; started = true; initMap().catch(() => { $("l_map").innerHTML = `<p style="padding:12px">The map couldn't load. Check your connection; search and links still work.</p>`; }); };
+  $("l_box").addEventListener("toggle", () => { if ($("l_box").open) begin(); });
+  if ($("l_box").open) begin();
   return () => ({ address: st.address, lat: st.lat ?? "", lng: st.lng ?? "", locSource: st.src });
 }
 
-/* ---------- Editor ---------- */
+
+/* ---------- Add or edit a guest ---------- */
 function openEditor(g0){
   const isNew = !g0.code, g = Object.assign({}, g0);
+  OPEN = { type: "edit", code: g.code || "" };
   const opt = (arr, v) => arr.map(x => `<option ${String(x)===String(v)?"selected":""}>${esc(x)}</option>`).join("");
+  const grs = groups().concat(groups().includes(g.group) || !g.group ? [] : [g.group]);
   const replyBlock = (ev, title) => `
-    <div class="card" style="margin-top:12px" id="rep_${ev}" ${invited(g,ev)?"":"hidden"}>
-      <b>${title} reply</b> <span class="sub" id="src_${ev}">${g[ev+"_source"] ? "· from " + (g[ev+"_source"]==="guest"?"guest's RSVP":g[ev+"_source"]) : ""}</span>
-      <label class="f">Status</label><select id="st_${ev}">${opt(["Pending","Attending","Declined"], g[ev+"_status"]||"Pending")}</select>
-      <div class="two"><div><label class="f">Veg</label><input type="number" min="0" id="veg_${ev}" value="${num(g[ev+"_veg"])}"></div>
-        <div><label class="f">Non-veg</label><input type="number" min="0" id="nv_${ev}" value="${num(g[ev+"_nonveg"])}"></div></div>
-      ${g[ev+"_message"] ? `<p class="sub" style="margin-top:8px">Wish: “${esc(g[ev+"_message"])}”</p>` : ""}
+    <div class="panel fields full" style="padding:16px" id="rep_${ev}" ${invited(g,ev)?"":"hidden"}>
+      <h3 class="full">${title} reply <small style="display:inline" id="src_${ev}">${g[ev+"_source"] ? "· from " + (g[ev+"_source"]==="guest"?"guest's RSVP":esc(g[ev+"_source"])) : ""}</small></h3>
+      <label class="full">Status<select id="st_${ev}">${["Pending","Attending","Declined"].map(v => `<option ${(g[ev+"_status"]||"Pending")===v?"selected":""}>${v}</option>`).join("")}</select></label>
+      <label>Veg<input type="number" inputmode="numeric" min="0" id="veg_${ev}" value="${num(g[ev+"_veg"])}"></label>
+      <label>Non-veg<input type="number" inputmode="numeric" min="0" id="nv_${ev}" value="${num(g[ev+"_nonveg"])}"></label>
+      ${g[ev+"_message"] ? `<small class="full">Wish: “${esc(g[ev+"_message"])}”</small>` : ""}
     </div>`;
-  $("sheet").innerHTML = `
-    <div class="top"><b>${isNew ? "Add guest" : "Edit guest"}</b><button class="btn sm" id="xBtn" type="button">Close</button></div>
-    <label class="f">Name (as shown on the invitation)</label><input type="text" id="e_name" value="${esc(g.name)}" placeholder="Kamala Aunty & family">
-    <div class="two">
-      <div><label class="f">Side</label><select id="e_side">${opt(["Pirakash","Shageepana","Shared","Unlisted"].filter(x=>x!=="Unlisted"||g.side==="Unlisted"), g.side)}</select></div>
-      <div><label class="f">Group</label><select id="e_group">${opt(groups().concat(groups().includes(g.group)||!g.group?[]:[g.group]), g.group)}</select></div>
-    </div>
-    <div class="two">
-      <div><label class="f">Invited to</label><select id="e_inv">${opt(["Wedding","Reception","Both","Undecided"], g.invitedTo)}</select></div>
-      <div><label class="f">Up to people</label><input type="number" min="1" id="e_max" value="${num(g.max)||1}"></div>
-    </div>
-    <label class="f">WhatsApp number</label><input type="tel" id="e_phone" value="${esc(g.phone)}" placeholder="077 123 4567">
-    <label class="f">How to invite</label><select id="e_phys"><option value="" ${isCustom(g)?"":"selected"}>Group default (${CH[groupDefault(g)]})</option>${["No","Physical only","WhatsApp and physical"].map(v => `<option value="${v}" ${g.physical===v?"selected":""}>${CH[v]}${v==="No"?" only":v==="Physical only"?" only":" (WhatsApp + card)"}</option>`).join("")}</select>
-    ${g.physicalSentAt ? `<p class="sub" style="margin-top:4px">Card given on ${new Date(g.physicalSentAt).toLocaleDateString()}</p>` : ""}
-    <label class="f">Notes</label><input type="text" id="e_notes" value="${esc(g.notes)}" placeholder="Optional">
-    <div class="card" style="margin-top:12px">
-      <b>Location</b>
-      <input type="text" id="l_q" placeholder="Search a place or address" style="margin-top:8px" autocomplete="off">
-      <div id="l_gline" hidden><div class="sub" style="margin:6px 0 2px">Google Maps</div><div id="l_gres"></div></div>
-      <div class="sub" style="margin:6px 0 2px">OpenStreetMap</div><div id="l_ores"></div>
-      <div id="l_map" style="height:220px;border-radius:10px;margin-top:8px;background:#eee"></div>
-      <p class="sub" style="margin-top:6px">Tap the map or drag the pin to the exact house.</p>
-      <input type="text" id="l_link" placeholder="Or paste a Google Maps link" style="margin-top:6px">
-      <div class="sub" id="l_msg"></div>
-      <p style="font-size:14px;margin-top:8px" id="l_addr"></p>
-      <div class="actions" style="margin-top:8px"><a class="btn sm" id="l_dir" target="_blank" rel="noopener" hidden>Directions</a><button class="btn sm" id="l_clear" type="button">Clear location</button></div>
-    </div>
-    <label class="f">Reply-by date for this guest (leave empty to use ${esc(deadlineLabel(g))})</label><input type="date" id="e_by" value="${esc(g.rsvpBy || "")}">
-    <label class="f">Reception start time for this guest (only if invited to the reception)</label><select id="e_rt">${rTimeOpts(g.r_time || "", "Group time (" + rTimeLabel(rTimeOf(Object.assign({}, g, { r_time: "" }))) + ")")}</select>
-    ${replyBlock("w","Wedding")}${replyBlock("r","Reception")}
-    <div id="dupBox"></div>
-    <div class="err" id="eErr"></div>
-    <div class="actions">
-      <button class="btn p" id="saveBtn" type="button">Save</button>
-      ${isNew ? "" : `<button class="btn" id="copyBtn" type="button">Copy link</button>
-      ${g.phone ? `<a class="btn wa ${evCls(g)}" id="waBtn" href="${esc(waUrl(g))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
-      <button class="btn danger" id="delBtn" type="button">Delete</button>`}
-    </div>
-    ${isNew ? "" : `<p class="sub" style="margin-top:12px">Link: ${esc(link(g))}${g.sentAt ? " · sent " + new Date(g.sentAt).toLocaleDateString() : ""}</p>`}
-    ${g.sentAt ? `<button class="btn sm" id="unsendBtn" type="button" style="margin-top:6px">Mark as not sent</button>` : ""}`;
-  showPanel();
-  const close = () => hidePanel();
-  $("xBtn").onclick = close; $("panel").onclick = e => { if (e.target === $("panel")) close(); };
-  $("sheet").oninput = () => { PANEL_DIRTY = true; };
+  showModal(`
+    <div class="title"><h2>${isNew ? "Add guest" : "Edit guest"}</h2><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+    <div class="fields">
+      <label class="full">Name (as shown on the invitation)<input type="text" id="e_name" value="${esc(g.name)}" placeholder="Kamala Aunty & family" maxlength="120"></label>
+      <label>Side<select id="e_side">${opt(["Pirakash","Shageepana","Shared","Unlisted"].filter(x=>x!=="Unlisted"||g.side==="Unlisted"), g.side)}</select></label>
+      <label>Group<select id="e_group">${opt(grs, g.group)}</select></label>
+      <label>Invited to<select id="e_inv">${opt(["Wedding","Reception","Both","Undecided"], g.invitedTo)}</select></label>
+      <label>Up to people<input type="number" inputmode="numeric" min="1" id="e_max" value="${num(g.max)||1}"></label>
+      <label>WhatsApp number<input type="tel" id="e_phone" value="${esc(g.phone)}" placeholder="077 123 4567"></label>
+      <label>How to invite<select id="e_phys"><option value="" ${isCustom(g)?"":"selected"}>Group default (${CH[groupDefault(g)]})</option>${["No","Physical only","WhatsApp and physical"].map(v => `<option value="${v}" ${g.physical===v?"selected":""}>${CH[v]}${v==="No"?" only":v==="Physical only"?" only":" (WhatsApp + card)"}</option>`).join("")}</select></label>
+      ${g.physicalSentAt ? `<small class="full">Card given on ${esc(new Date(g.physicalSentAt).toLocaleDateString())}</small>` : ""}
+      <label class="full">Notes<input type="text" id="e_notes" value="${esc(g.notes)}" placeholder="Optional"></label>
+      <details class="panel full" id="l_box" style="padding:14px" ${g.lat || g.address ? "" : ""}>
+        <summary>Location <small style="display:inline" id="l_sum">${esc(g.address ? "· " + g.address : g.lat ? "· pinned" : "· not set")}</small></summary>
+        <input type="text" id="l_q" placeholder="Search a place or address" autocomplete="off">
+        <div id="l_gline" hidden><small style="margin:6px 0 2px">Google Maps</small><div id="l_gres"></div></div>
+        <small style="margin:6px 0 2px">OpenStreetMap</small><div id="l_ores"></div>
+        <div id="l_map" style="height:220px;border-radius:10px;margin-top:8px;background:#eee"></div>
+        <small style="margin-top:6px">Tap the map or drag the pin to the exact house.</small>
+        <input type="text" id="l_link" placeholder="Or paste a Google Maps link" style="margin-top:6px">
+        <small id="l_msg"></small>
+        <p style="margin-top:8px" id="l_addr"></p>
+        <div class="wrap" style="gap:8px;margin-top:8px"><a class="btn outline sm" id="l_dir" target="_blank" rel="noopener" hidden>Directions</a><button class="outline sm" id="l_clear" type="button">Clear location</button></div>
+      </details>
+      <label class="full">Reply-by date for this guest <small>Leave empty to use ${esc(deadlineLabel(g))}. For the reception, empty uses the reception date.</small><input type="date" id="e_by" value="${esc(g.rsvpBy || "")}"></label>
+      <label class="full">Reception start time for this guest <small>Only if invited to the reception</small><select id="e_rt">${rTimeOpts(g.r_time || "", "Group time (" + rTimeLabel(rTimeOf(Object.assign({}, g, { r_time: "" }))) + ")")}</select></label>
+      ${replyBlock("w","Wedding")}${replyBlock("r","Reception")}
+      <div id="dupBox" class="full"></div>
+      <div class="err full" id="eErr" role="alert"></div>
+      <div class="wrap full" style="gap:8px">
+        <button class="primary" id="saveBtn" type="button">${isNew ? "Add guest" : "Save"}</button>
+        ${isNew ? "" : `<button class="outline" id="copyBtn" type="button">Copy link</button>
+        ${g.phone ? `<a class="btn outline" id="waBtn" href="${esc(waUrl(g))}" target="_blank" rel="noopener">${icon("send")}WhatsApp</a>` : ""}
+        <button class="outline danger" id="delBtn" type="button">Delete</button>`}
+      </div>
+      ${isNew ? "" : `<small class="full">Link: ${esc(link(g))}${g.sentAt ? " · sent " + esc(new Date(g.sentAt).toLocaleDateString()) : ""}</small>`}
+      ${g.sentAt ? `<div class="full"><button class="outline sm" id="unsendBtn" type="button">Mark as not sent</button></div>` : ""}
+    </div>`);
+  $("mbox").oninput = () => { MODAL_DIRTY = true; };
   const getLoc = setupLocation(g);
-  if ($("unsendBtn")) $("unsendBtn").onclick = () => { close(); markUnsent(g.code); };
-  $("e_inv").onchange = () => { const v = $("e_inv").value, t = {invitedTo:v}; $("rep_w").hidden = !invited(t,"w"); $("rep_r").hidden = !invited(t,"r"); };
+  if ($("unsendBtn")) $("unsendBtn").onclick = () => { hideModal(); markUnsent(g.code); };
+  $("e_inv").onchange = () => { const t = { invitedTo: $("e_inv").value }; $("rep_w").hidden = !invited(t,"w"); $("rep_r").hidden = !invited(t,"r"); };
   if (!isNew){
-    $("copyBtn").onclick = async () => { try { await navigator.clipboard.writeText(link(g)); toast("Link copied"); } catch(e){ toast(link(g)); } };
+    $("copyBtn").onclick = () => copyText(link(g), "Link copied");
     if ($("waBtn")) $("waBtn").onclick = () => markSent(g.code);
     $("delBtn").onclick = async () => {
       if ($("delBtn").dataset.sure !== "1"){ $("delBtn").dataset.sure = "1"; $("delBtn").textContent = "Tap again to delete"; return; }
-      try { await call("delete", { code: g.code }); DATA.guests = DATA.guests.filter(x => x.code !== g.code); close(); render(); toast("Deleted"); } catch(e){ $("eErr").textContent = e.message; }
+      try { await call("delete", { code: g.code }); DATA.guests = DATA.guests.filter(x => x.code !== g.code); hideModal(); render(); toast("Deleted"); } catch(e){ $("eErr").textContent = e.message; }
     };
   }
   let dupOk = false;
@@ -715,23 +1085,25 @@ function openEditor(g0){
       invitedTo: $("e_inv").value, max: Math.max(1, num($("e_max").value)), phone: $("e_phone").value.trim(), notes: $("e_notes").value.trim(), rsvpBy: $("e_by").value, r_time: $("e_rt").value, physical: $("e_phys").value };
     Object.assign(upd, getLoc());
     if (!upd.name){ $("eErr").textContent = "Enter a name."; return; }
-    ["w","r"].forEach(ev => {
-      if (!invited(upd, ev)) return;
+    for (const ev of ["w","r"]){
+      if (!invited(upd, ev)) continue;
       const st = $("st_"+ev).value, veg = num($("veg_"+ev).value), nv = num($("nv_"+ev).value);
-      const changed = st !== (g[ev+"_status"]||"Pending") || veg !== num(g[ev+"_veg"]) || nv !== num(g[ev+"_nonveg"]);
-      upd[ev+"_status"] = st; upd[ev+"_veg"] = st === "Attending" ? veg : 0; upd[ev+"_nonveg"] = st === "Attending" ? nv : 0;
-      if (changed){ upd[ev+"_source"] = "manual"; upd[ev+"_at"] = new Date().toISOString(); }
-    });
-    for (const ev of ["w","r"]) if (invited(upd,ev) && upd[ev+"_status"] === "Attending" && upd[ev+"_veg"] + upd[ev+"_nonveg"] === 0){ $("eErr").textContent = "Add the veg and non-veg numbers for a guest who is coming."; return; }
-    // Duplicate check (same number, or same name on the other side)
+      if (st === "Attending" && veg + nv === 0){ $("eErr").textContent = "Add the veg and non-veg numbers for a guest who is coming."; return; }
+      const v2 = st === "Attending" ? veg : 0, n2 = st === "Attending" ? nv : 0;
+      // Only send reply fields that changed here, so a newer reply from the guest is never overwritten
+      if (st !== (g[ev+"_status"]||"Pending") || v2 !== num(g[ev+"_veg"]) || n2 !== num(g[ev+"_nonveg"])){
+        Object.assign(upd, { [ev+"_status"]: st, [ev+"_veg"]: v2, [ev+"_nonveg"]: n2, [ev+"_source"]: "manual", [ev+"_at"]: new Date().toISOString() });
+      }
+    }
     if (!dupOk){
       const p = normPhone(upd.phone), nm = upd.name.toLowerCase();
       const d = DATA.guests.find(x => x.code !== upd.code && ((p.length >= 9 && normPhone(x.phone) === p) || (String(x.name).toLowerCase() === nm && x.side !== upd.side)));
       if (d){
         $("dupBox").innerHTML = `<div class="warn"><b>${esc(d.name)}</b> is already on ${esc(d.side)}'s list (${esc(d.group)})${p.length>=9 && normPhone(d.phone)===p ? " with the same number" : ""}.
-          <div class="actions" style="margin-top:10px"><button class="btn sm" id="mkShared" type="button">Use that guest, make it Shared</button><button class="btn sm" id="saveAny" type="button">Save as a separate guest</button></div></div>`;
+          <div class="wrap" style="gap:8px;margin-top:10px"><button class="outline sm" id="mkShared" type="button">Use that guest, make it Shared</button><button class="outline sm" id="saveAny" type="button">Save as a separate guest</button></div></div>`;
+        $("dupBox").scrollIntoView({ block: "nearest" });
         $("mkShared").onclick = async () => {
-          try { const j = await call("save", { guest: { code: d.code, side: "Shared" } }); Object.assign(d, j.guest); close(); render(); toast(d.name + " is now Shared"); } catch(e){ $("eErr").textContent = e.message; }
+          try { const j = await call("save", { guest: { code: d.code, side: "Shared" } }); Object.assign(d, j.guest); hideModal(); render(); toast(d.name + " is now Shared"); } catch(e){ $("eErr").textContent = e.message; }
         };
         $("saveAny").onclick = () => { dupOk = true; $("saveBtn").click(); };
         return;
@@ -742,25 +1114,65 @@ function openEditor(g0){
       const j = await call("save", { guest: upd });
       const i = DATA.guests.findIndex(x => x.code === j.guest.code);
       if (i >= 0) DATA.guests[i] = j.guest; else DATA.guests.push(j.guest);
-      close(); render(); toast(isNew ? "Guest added" : "Saved");
-      if (isNew) setTimeout(() => openEditor(j.guest), 150);
-    } catch(e){ $("eErr").textContent = e.message; $("saveBtn").disabled = false; $("saveBtn").textContent = "Save"; }
+      hideModal(); render(); toast(isNew ? "Guest added" : "Saved");
+      if (isNew) setTimeout(() => profile(j.guest.code), 150);
+    } catch(e){ $("eErr").textContent = e.message; $("saveBtn").disabled = false; $("saveBtn").textContent = isNew ? "Add guest" : "Save"; }
+  };
+}
+function newGuest(){
+  const side = ui.side !== "All" && ui.side !== "Unlisted" ? ui.side : (WHO || "Shageepana");
+  openEditor({ side, group: ui.group || (groups()[0] || ""), invitedTo: ui.inv || (ui.scope === "r" ? "Reception" : "Wedding"), max: num(DATA.settings.defaultMax) || 2 });
+}
+async function copyText(t, okMsg){ try { await navigator.clipboard.writeText(t); toast(okMsg || "Copied"); } catch(e){ toast(t); } }
+
+/* ---------- Reception slots ---------- */
+function renderSlots(){
+  const gt = rGroupTimes(), rg = DATA.guests.filter(g => invited(g, "r"));
+  const own = rg.filter(g => g.r_time).sort((a,b) => String(a.name).localeCompare(String(b.name)));
+  $("view").innerHTML = `
+  <div><h1>Reception slots</h1><p>Each reception guest sees one start time. A time set on the guest comes first, then the group time, then the default. Times are Sri Lanka time.</p></div>
+  <div class="stats" style="grid-template-columns:repeat(${Math.min(4, slotStats().length)},1fr)">${slotStats().map(s => `<section class="panel"><h2>${esc(rTimeLabel(s.t))}</h2><p>${s.inv} invitations · up to ${s.upto} people</p><p><b class="ok">${s.yes}</b> people coming · ${s.pend} waiting</p></section>`).join("")}</div>
+  <section class="panel grid" style="gap:12px"><div class="between"><h2>Group times</h2><label style="display:flex;align-items:center;gap:8px">Default<select id="sl_def" style="width:auto">${rTimeOpts(rDefaultTime())}</select></label></div>
+    ${allGroups().map(gr => { const n = rg.filter(g => g.group === gr).length; return `<div class="between info"><span><b>${esc(gr)}</b><small>${n} reception invitation${n===1?"":"s"}</small></span><select data-rgt="${esc(gr)}" style="width:auto;min-width:150px">${rTimeOpts(gt[gr] || "", "Default")}</select></div>`; }).join("")}
+    <div class="err" id="slErr" role="alert"></div>
+    <button type="button" class="primary" id="slSave">Save reception times</button>
+    <small>Only the default time and group times are saved here. Other settings are not touched.</small></section>
+  <section class="panel"><h2>Guests with their own time</h2><p>Set or remove a guest's own time in their details.</p>
+    <div class="wrap" style="gap:8px;margin-top:12px">${own.length ? own.map(g => `<button type="button" class="outline sm" data-edit="${esc(g.code)}">${esc(g.name)} · ${esc(rTimeLabel(g.r_time))}</button>`).join("") : `<small>None yet.</small>`}</div></section>`;
+  $("slSave").onclick = async () => {
+    $("slErr").textContent = "";
+    const def = $("sl_def").value;
+    const map = Object.fromEntries([...document.querySelectorAll("[data-rgt]")].filter(i => i.value).map(i => [i.dataset.rgt, i.value]));
+    const patch = {};
+    if (def !== rDefaultTime()) patch.r_defaultTime = def;
+    if (JSON.stringify(map) !== JSON.stringify(rGroupTimes())) patch.r_groupTimes = JSON.stringify(map);
+    if (!Object.keys(patch).length){ toast("No changes"); return; }
+    $("slSave").disabled = true;
+    try { const j = await call("settings", { settings: patch }); DATA.settings = j.settings; render(); toast("Reception times saved"); }
+    catch(e){ $("slErr").textContent = e.message; $("slSave").disabled = false; }
   };
 }
 
-/* ---------- Reception start times ---------- */
-const R_TIMES = [["17:00","5.00 pm"],["18:00","6.00 pm"],["19:00","7.00 pm"]];
-const rGroupTimes = () => { try { return JSON.parse(DATA.settings.r_groupTimes || "{}"); } catch(e){ return {}; } };
-const rDefaultTime = () => String(DATA.settings.r_defaultTime || "18:00").replace("'", "");
-const rTimeLabel = t => (R_TIMES.find(x => x[0] === t) || [t, t])[1];
-const rTimeOf = g => (g && g.r_time) || (g && rGroupTimes()[g.group]) || rDefaultTime();
-const rTimeOpts = (cur, emptyLabel) => (emptyLabel !== undefined ? `<option value="">${esc(emptyLabel)}</option>` : "") + R_TIMES.map(([v,l]) => `<option value="${v}" ${cur===v?"selected":""}>${l}</option>`).join("");
+/* ---------- Preview invitation: opens the real page with a made-up guest; nothing is saved ---------- */
+function renderPreview(){
+  const base = (DATA.settings.siteUrl || "https://pirakashai.github.io/wedding-invitation/").replace(/\/?$/, "/");
+  const states = [["pending", "Not replied"], ["yes", "Replied: coming"], ["no", "Replied: not coming"]];
+  const url = (path, pv, inv, t) => base + path + "?pv=" + pv + "&inv=" + inv + (t ? "&t=" + encodeURIComponent(t) : "");
+  const btns = (path, inv, t) => states.map(([pv, l]) => `<a class="btn outline" style="flex:1;min-width:150px" target="_blank" rel="noopener" href="${esc(url(path, pv, inv, t))}">${l}</a>`).join("");
+  const rt = ui.pvTime || rDefaultTime();
+  $("view").innerHTML = `
+  <div><h1>Preview invitation</h1><p>Opens the real invitation with a made-up guest, "Preview Guest". Replies in a preview are never saved, so the guest list and counts stay clean. Not replied shows the opening screen first; replied shows the Welcome back screen.</p></div>
+  <section class="panel grid" style="gap:12px"><h2>Wedding only</h2><div class="wrap" style="gap:8px">${btns("", "Wedding")}</div></section>
+  <section class="panel grid" style="gap:12px"><div class="between"><h2>Reception only</h2><label style="display:flex;align-items:center;gap:8px">Start time<select id="pvTime" style="width:auto">${rTimeOpts(rt)}</select></label></div><div class="wrap" style="gap:8px">${btns("reception/", "Reception", rt)}</div></section>
+  <section class="panel grid" style="gap:12px"><h2>Both events</h2><p>Opens the "Select your invitation" page. Both invitations then use the same reply state. The reception uses the time above.</p><div class="wrap" style="gap:8px">${btns("both/", "Both", rt)}</div></section>`;
+  $("pvTime").onchange = e => { ui.pvTime = e.target.value; renderPreview(); };
+}
 
 /* ---------- Songs (MP3 files in the repo's music folder) ---------- */
 const REPO = "pirakashai/wedding-invitation";
 async function loadSongs(id, cur){
   id = id || "s_song"; cur = cur === undefined ? (DATA.settings.song || "Oru-Venal-Puzhayil.mp3") : cur;
-  const sel = $(id);
+  const sel = $(id); if (!sel) return;
   let files = [];
   try {
     const ac = new AbortController(); setTimeout(() => ac.abort(), 6000);
@@ -770,96 +1182,83 @@ async function loadSongs(id, cur){
   if (!files.length && cur) files = [cur];
   if (cur && !files.includes(cur)) files.unshift(cur);
   const label = f => f.replace(/\.mp3$/i, "").replace(/[-_]+/g, " ");
+  if (!$(id)) return;
   sel.innerHTML = (id === "s_rsong" ? `<option value="" ${!cur?"selected":""}>Same as the wedding</option>` : "") + files.map(f => `<option value="${esc(f)}" ${f===cur?"selected":""}>${esc(label(f))}</option>`).join("");
 }
 
-/* ---------- Settings ---------- */
-const setSeg = () => `<div class="seg" id="setSeg" style="margin:14px 0 4px;display:flex;width:100%"><button data-ss="main" class="${ui.sset!=="preview"?"on":""}" style="flex:1">Settings</button><button data-ss="preview" class="${ui.sset==="preview"?"on":""}" style="flex:1">Preview</button></div>`;
-function bindSetSeg(){ document.querySelectorAll("#setSeg button").forEach(b => b.onclick = () => { if (ui.sset === b.dataset.ss) return; ui.sset = b.dataset.ss; render(); window.scrollTo(0, 0); }); }
-/* Preview: open every kind of invitation with a made-up guest. Nothing is saved. */
-function renderPreview(){
-  const base = (DATA.settings.siteUrl || "https://pirakashai.github.io/wedding-invitation/").replace(/\/?$/, "/");
-  const states = [["pending", "Not replied"], ["yes", "Replied: coming"], ["no", "Replied: not coming"]];
-  const url = (path, pv, inv, t) => base + path + "?pv=" + pv + "&inv=" + inv + (t ? "&t=" + encodeURIComponent(t) : "");
-  const btns = (path, inv, t) => states.map(([pv, l]) => `<a class="btn" style="flex:1;min-width:150px;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(url(path, pv, inv, t))}">${l}</a>`).join("");
-  const rt = ui.pvTime || rDefaultTime();
-  $("main").innerHTML = setSeg() + `
-    <p class="sub" style="margin:10px 2px 4px">Opens the real invitation with a made-up guest, "Preview Guest". Replies in a preview are never saved, so your guest list and counts stay clean. Not replied shows the opening screen first; replied shows the Welcome back screen.</p>
-    <div class="card"><h3 style="margin:0 0 10px;font-size:16px;font-weight:500;color:var(--m)">Wedding only</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${btns("", "Wedding")}</div></div>
-    <div class="card"><h3 style="margin:0 0 10px;font-size:16px;font-weight:500;color:#6b4fa0">Reception only</h3>
-      <label class="f" style="margin-top:0">Start time shown</label><select id="pvTime" style="margin-bottom:10px">${rTimeOpts(rt)}</select>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${btns("reception/", "Reception", rt)}</div></div>
-    <div class="card"><h3 style="margin:0 0 4px;font-size:16px;font-weight:500;color:var(--m)">Both events</h3>
-      <p class="sub" style="margin:0 0 10px">Opens the "Select your invitation" page. Both invitations then use the same reply state. The reception uses the time above.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">${btns("both/", "Both", rt)}</div></div>`;
-  bindSetSeg();
-  $("pvTime").onchange = e => { ui.pvTime = e.target.value; renderPreview(); };
-}
+/* ---------- Settings (saves only the settings you changed) ---------- */
+/* Group channels as the portal reads them: stored choice, or the default for groups with nothing stored */
+const groupChannelsEff = () => JSON.stringify(Object.fromEntries(groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return [gr, { hasNumber: c.hasNumber, noNumber: c.noNumber }]; })));
+const jsonEq = (a, b) => { try { return JSON.stringify(JSON.parse(a || "{}")) === JSON.stringify(JSON.parse(b || "{}")); } catch(e){ return a === b; } };
 function renderSettings(){
-  if (ui.sset === "preview") return renderPreview();
   const s = DATA.settings;
-  $("main").innerHTML = setSeg() + `
-    <h2>Settings</h2>
-    <div class="card">
-      <label class="f">This phone is used by</label>
-      <div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-weight:500">${esc(WHO || "Not set")}</b><button class="btn sm" id="s_who" type="button">Change</button></div>
-      <label class="f">Default reply-by date</label><input type="date" id="s_by" value="${esc(s.rsvpBy)}">
-      <label class="f">How to invite, per group</label>
-      <table class="tbl" id="s_gc"><tr><th>Group</th><th>Has a number</th><th>No number</th></tr>${groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return `<tr><td>${esc(gr)}</td>
-        <td><select data-gch="${esc(gr)}">${["WhatsApp","Physical","Both"].map(v => `<option ${c.hasNumber===v?"selected":""}>${v}</option>`).join("")}</select></td>
-        <td><select data-gcn="${esc(gr)}">${["Needs number","Physical"].map(v => `<option ${c.noNumber===v?"selected":""}>${v}</option>`).join("")}</select></td></tr>`; }).join("")}</table>
-      <p class="sub">Guests follow their group unless you change them one by one (marked "custom").</p>
-      <label class="f">Reply-by date per group · leave empty to use the default</label>
-      <div id="s_gd">${groups().map(gr => `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="flex:1;font-size:14px">${esc(gr)}</span><input type="date" data-gd="${esc(gr)}" value="${esc(groupDates()[gr] || "")}" style="width:170px"></div>`).join("")}</div>
-      <p class="sub">After a guest's date, their link still shows the invitation, but replying closes and they're asked to contact you. You can still enter their reply here.</p>
-      <label class="f">Default number of people per new invitation</label><input type="number" min="1" id="s_max" value="${esc(num(s.defaultMax) || 2)}">
-      <label class="f">Google Maps key (optional · turns on Google search in guest locations)</label><input type="text" id="s_gkey" value="${esc(s.googleMapsKey || "")}" placeholder="AIza…" autocomplete="off">
-      <label class="f">Invitation website address</label><input type="text" id="s_url" value="${esc(s.siteUrl)}">
-      <label class="f">Invitation song</label>
-      <div style="display:flex;gap:8px"><select id="s_song"><option value="">Loading songs…</option></select><button class="btn" id="s_play" type="button" style="white-space:nowrap">▶ Play</button></div>
-      <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="file" id="s_file" accept="audio/mpeg,.mp3" hidden><button class="btn" id="s_upBtn" type="button">⤒ Upload song</button><span class="sub" id="s_upMsg"></span></div>
-      <div id="s_gh" style="margin-top:10px" hidden>
-        <label class="f">GitHub key (needed once for uploading songs)</label>
-        <div style="display:flex;gap:8px"><input type="password" id="s_tok" placeholder="github_pat_…" autocomplete="off"><button class="btn" id="s_tokBtn" type="button">Save key</button></div>
-      </div>
-      <audio id="s_audio" preload="none"></audio>
-      <h3 style="margin:22px 0 4px;font-size:16px;font-weight:500;color:#6b4fa0">Reception</h3>
-      <label class="f">Reception reply-by date</label><input type="date" id="s_rby" value="${esc(s.r_rsvpBy || "2026-12-16")}">
-      <label class="f">Reception song</label>
-      <div style="display:flex;gap:8px"><select id="s_rsong"><option value="">Loading songs…</option></select></div>
-      <label class="f">Default start time (groups without a time)</label><select id="s_rdef">${rTimeOpts(rDefaultTime())}</select>
-      <label class="f">Start time per group · guests see only their own time</label>
-      <div id="s_rgt">${groups().map(gr => `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><span style="flex:1;font-size:14px">${esc(gr)}</span><select data-rgt="${esc(gr)}" style="width:170px">${rTimeOpts(rGroupTimes()[gr] || "", "Default")}</select></div>`).join("")}</div>
-      <p class="sub">You can still give one guest a different time in their details.</p>
-      <label class="f">Groups (one per line)</label><textarea id="s_groups">${esc(groups().join("\n"))}</textarea>
-      <label class="f">WhatsApp message · {name}, {link} and {rsvpBy} fill in automatically</label><textarea id="s_wa" style="min-height:260px">${esc(s.waTemplate)}</textarea>
-      <label class="f">Reminder message · same {name}, {link} and {rsvpBy}</label><textarea id="s_rem" style="min-height:110px">${esc(s.waReminder || "Hi {name}, just a gentle reminder to reply to our wedding invitation by {rsvpBy}. Your personal invitation: {link}\nWith love, Shageepana & Pirakash")}</textarea>
-      <div class="err" id="sErr"></div>
-      <div class="actions"><button class="btn p" id="sSave" type="button">Save settings</button></div>
-    </div>
-    <h2>Preview of the message</h2>
-    <div class="card" style="white-space:pre-wrap;font-size:14px" id="waPrev"></div>
-    <div class="actions" style="margin:22px 0"><button class="btn danger" id="logout" type="button">Sign out of this device</button></div>`;
+  $("view").innerHTML = `
+  <div><h1>Settings</h1><p>Changes apply to every invitation link straight away. Only the settings you change are saved.</p></div>
+  <section class="panel fields"><h2 class="full">This device</h2>
+    <div class="full between"><span><small>This phone is used by</small><b>${esc(WHO || "Not set")}</b></span><button class="outline sm" data-act="who" type="button">Change</button></div></section>
+  <section class="panel fields"><h2 class="full">Wedding invitations</h2>
+    <label>Default reply-by date<input type="date" id="s_by" value="${esc(s.rsvpBy)}"></label>
+    <label>Default number of people per new invitation<input type="number" inputmode="numeric" min="1" id="s_max" value="${esc(num(s.defaultMax) || 2)}"></label>
+    <div class="full"><b style="font-size:.9rem">Reply-by date per group</b><small>Leave empty to use the default. Group dates apply to the wedding only.</small>
+      <div id="s_gd" style="margin-top:8px">${groups().map(gr => `<div class="between info"><span>${esc(gr)}</span><input type="date" data-gd="${esc(gr)}" value="${esc(groupDates()[gr] || "")}" style="width:180px"></div>`).join("")}</div>
+      <small>After a guest's date, their link still shows the invitation, but replying closes and they're asked to contact you. You can still enter their reply here.</small></div>
+    <label>Invitation song<span class="row" style="gap:8px"><select id="s_song"><option value="">Loading songs…</option></select><button class="outline" id="s_play" type="button">Play</button></span></label>
+    <div><span class="row" style="gap:8px;margin-top:22px"><input type="file" id="s_file" accept="audio/mpeg,.mp3" hidden><button class="outline" id="s_upBtn" type="button">Upload song</button><small id="s_upMsg"></small></span></div>
+    <div class="full" id="s_gh" hidden><label>GitHub key (needed once for uploading songs)<span class="row" style="gap:8px"><input type="password" id="s_tok" placeholder="github_pat_…" autocomplete="off"><button class="outline" id="s_tokBtn" type="button">Save key</button></span></label></div>
+    <audio id="s_audio" preload="none"></audio></section>
+  <section class="panel fields"><h2 class="full">Reception</h2>
+    <label>Reception reply-by date<input type="date" id="s_rby" value="${esc(s.r_rsvpBy || "")}"></label>
+    <label>Reception song<select id="s_rsong"><option value="">Loading songs…</option></select></label>
+    <small class="full">Reception start times are on the <button type="button" class="link sm" data-go="slots" style="padding:0">Reception slots</button> page.</small></section>
+  <section class="panel fields"><h2 class="full">How to invite, per group</h2>
+    <div class="full tblw"><table class="tbl" id="s_gc"><tr><th>Group</th><th>Has a number</th><th>No number</th></tr>${groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return `<tr><td>${esc(gr)}</td>
+      <td><select data-gch="${esc(gr)}">${["WhatsApp","Physical","Both"].map(v => `<option ${c.hasNumber===v?"selected":""}>${v}</option>`).join("")}</select></td>
+      <td><select data-gcn="${esc(gr)}">${["Needs number","Physical"].map(v => `<option ${c.noNumber===v?"selected":""}>${v}</option>`).join("")}</select></td></tr>`; }).join("")}</table></div>
+    <small class="full">Guests follow their group unless you change them one by one (marked "custom").</small>
+    <label class="full">Groups (one per line)<textarea id="s_groups">${esc(groups().join("\n"))}</textarea></label></section>
+  <section class="panel fields"><h2 class="full">WhatsApp messages</h2>
+    <label class="full">WhatsApp message <small>{name}, {link} and {rsvpBy} fill in automatically</small><textarea id="s_wa" style="min-height:240px">${esc(s.waTemplate)}</textarea></label>
+    <label class="full">Reminder message <small>Same {name}, {link} and {rsvpBy}</small><textarea id="s_rem" style="min-height:110px">${esc(s.waReminder || DEF_REM)}</textarea></label>
+    <div class="full"><small>Preview of the message</small><div class="note" style="white-space:pre-wrap" id="waPrev"></div></div></section>
+  <section class="panel fields"><h2 class="full">Links and maps</h2>
+    <label class="full">Invitation website address<input type="text" id="s_url" value="${esc(s.siteUrl)}"></label>
+    <label class="full">Google Maps key <small>Optional. Turns on Google search in guest locations.</small><input type="text" id="s_gkey" value="${esc(s.googleMapsKey || "")}" placeholder="AIza…" autocomplete="off"></label></section>
+  <div class="err" id="sErr" role="alert"></div>
+  <div class="wrap" style="gap:10px"><button class="primary" id="sSave" type="button">Save settings</button><button class="outline danger" id="logout" type="button">Sign out of this device</button></div>`;
   const prev = () => { const t = { name: "Kamala Aunty", code: "abc123" }; const old = DATA.settings.waTemplate; DATA.settings.waTemplate = $("s_wa").value; $("waPrev").textContent = waText(t); DATA.settings.waTemplate = old; };
-  prev(); $("s_wa").oninput = prev; bindSetSeg();
+  prev(); $("s_wa").oninput = prev;
   loadSongs(); loadSongs("s_rsong", DATA.settings.r_song || "");
   $("sSave").onclick = async () => {
+    $("sErr").textContent = "";
     const by = $("s_by").value;
     const byText = by ? new Date(by + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
     const gr = $("s_groups").value.split("\n").map(x=>x.trim()).filter(Boolean).join("|");
+    const next = { rsvpBy: by, siteUrl: $("s_url").value.trim(),
+      groupChannels: JSON.stringify(Object.fromEntries(groups().map(gr => [gr, { hasNumber: document.querySelector(`[data-gch="${CSS.escape(gr)}"]`).value, noNumber: document.querySelector(`[data-gcn="${CSS.escape(gr)}"]`).value }]))),
+      googleMapsKey: $("s_gkey").value.trim(), waReminder: $("s_rem").value, groups: gr,
+      groupDeadlines: JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-gd]")].filter(i => i.value).map(i => [i.dataset.gd, i.value]))),
+      defaultMax: String(Math.max(1, num($("s_max").value))), r_rsvpBy: $("s_rby").value, waTemplate: $("s_wa").value };
+    const songsLoaded = !/Loading/.test($("s_song").textContent);
+    if (songsLoaded){ next.song = $("s_song").value; next.r_song = $("s_rsong").value; }
+    const patch = {};
+    Object.keys(next).forEach(k => {
+      const was = String(DATA.settings[k] ?? "");
+      if (k === "waReminder" && !DATA.settings.waReminder && next[k] === DEF_REM) return;
+      if (k === "groupChannels" ? groupChannelsEff() !== next[k] : k === "groupDeadlines" ? !jsonEq(was, next[k]) : was !== String(next[k])) patch[k] = next[k];
+    });
+    if ("rsvpBy" in patch) patch.rsvpByText = byText;
+    if (!Object.keys(patch).length){ toast("No changes"); return; }
     $("sSave").disabled = true;
-    try { const j = await call("settings", { settings: { rsvpBy: by, rsvpByText: byText, siteUrl: $("s_url").value.trim(), groupChannels: JSON.stringify(Object.fromEntries(groups().map(gr => [gr, { hasNumber: document.querySelector(`[data-gch="${CSS.escape(gr)}"]`).value, noNumber: document.querySelector(`[data-gcn="${CSS.escape(gr)}"]`).value }]))), googleMapsKey: $("s_gkey").value.trim(), waReminder: $("s_rem").value, groups: gr, groupDeadlines: JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-gd]")].filter(i => i.value).map(i => [i.dataset.gd, i.value]))), defaultMax: Math.max(1, num($("s_max").value)), song: $("s_song").value, r_rsvpBy: $("s_rby").value, r_song: $("s_rsong").value, r_defaultTime: $("s_rdef").value, r_groupTimes: JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-rgt]")].filter(i => i.value).map(i => [i.dataset.rgt, i.value]))), waTemplate: $("s_wa").value } }); DATA.settings = j.settings; toast("Settings saved"); }
-    catch(e){ $("sErr").textContent = e.message; }
-    $("sSave").disabled = false;
+    try { const j = await call("settings", { settings: patch }); DATA.settings = j.settings; toast("Settings saved"); renderSettings(); }
+    catch(e){ $("sErr").textContent = e.message; $("sSave").disabled = false; }
   };
   $("s_play").onclick = () => {
     const a = $("s_audio"), f = $("s_song").value; if (!f) return;
-    if (!a.paused && a.dataset.f === f){ a.pause(); $("s_play").textContent = "▶ Play"; return; }
+    if (!a.paused && a.dataset.f === f){ a.pause(); $("s_play").textContent = "Play"; return; }
     a.src = "../music/" + encodeURIComponent(f); a.dataset.f = f;
-    a.play().then(() => $("s_play").textContent = "❚❚ Pause").catch(() => toast("Couldn't play this file"));
+    a.play().then(() => $("s_play").textContent = "Pause").catch(() => toast("Couldn't play this file"));
   };
-  call("githubStatus").then(j => { $("s_gh").hidden = !!j.hasToken; }).catch(() => {});
+  call("githubStatus").then(j => { if ($("s_gh")) $("s_gh").hidden = !!j.hasToken; }).catch(() => {});
   $("s_tokBtn").onclick = async () => {
     $("sErr").textContent = ""; $("s_tokBtn").disabled = true;
     try { await call("setGithubToken", { token: $("s_tok").value }); $("s_tok").value = ""; $("s_gh").hidden = true; toast("GitHub key saved"); }
@@ -877,14 +1276,53 @@ function renderSettings(){
       const j = await call("uploadSong", { name: f.name, data: b64 });
       $("s_upMsg").textContent = "Uploaded. It appears in the list in about a minute.";
       DATA.settings.song = DATA.settings.song || j.file;
-      setTimeout(loadSongs, 60000);
+      setTimeout(() => loadSongs(), 60000);
     } catch(e){ $("sErr").textContent = e.message; $("s_upMsg").textContent = ""; if (/GitHub key/.test(e.message)) $("s_gh").hidden = false; }
     $("s_upBtn").disabled = false; $("s_file").value = "";
   };
-  $("s_song").onchange = () => { $("s_audio").pause(); $("s_play").textContent = "▶ Play"; };
-  $("s_who").onclick = () => askWho();
+  $("s_song").onchange = () => { $("s_audio").pause(); $("s_play").textContent = "Play"; };
   $("logout").onclick = () => { try{ localStorage.removeItem("wpw"); sessionStorage.removeItem("wpw"); }catch(e){} location.reload(); };
 }
+
+/* ---------- One click handler for the whole portal ---------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go],[data-act],[data-f],[data-scope],[data-dscope],[data-st],[data-side],[data-sub],[data-prof],[data-edit],[data-reply],[data-wa],[data-remind],[data-remsend],[data-unsend],[data-give],[data-ch],[data-copy]");
+  if (!t){ if (!e.target.closest("aside,.mini,[data-act=menu]")) closeMenu(); return; }
+  const d = t.dataset;
+  if (d.wa){ markSent(d.wa); return; }               // the link itself opens WhatsApp
+  if (d.remsend){ setTimeout(() => hideModal(), 300); return; }
+  if (t.tagName === "A") return;
+  if (d.go){ if (!$("modal").hidden) hideModal(); if (d.go === "send" || d.go === "rsvps") navTo(d.go, { scope: ui.scope }); else navTo(d.go); return; }
+  if (d.f){ const f = JSON.parse(d.f); const p = f.page; delete f.page; if (!$("modal").hidden) hideModal(); navTo(p, Object.assign({ side: "All", scope: p === "cards" ? "all" : ui.scope }, f)); return; }
+  if (d.scope){ ui.scope = d.scope; history.replaceState(viewState(), ""); render(); return; }
+  if (d.dscope){ ui.scope = d.dscope; ui.limit = 30; history.replaceState(viewState(), ""); render(); return; }
+  if (d.st){ ui.status = d.st; ui.limit = 30; history.replaceState(viewState(), ""); render(); return; }
+  if (d.side){ ui.side = d.side; ui.limit = 30; try { localStorage.setItem("wside", d.side); } catch(err){} history.replaceState(viewState(), ""); render(); return; }
+  if (d.sub){ if (ui.cardSub !== d.sub) navTo("cards", { cardSub: d.sub, side: ui.side, q: ui.q }); return; }
+  if (d.ch){ e.stopPropagation(); setChannel(d.cc, d.ch); return; }
+  if (d.prof){ profile(d.prof); return; }
+  if (d.edit){ const g = byCode(d.edit); if (g) openEditor(g); return; }
+  if (d.reply){ replyForm(d.reply); return; }
+  if (d.remind){ remindMenu(d.remind); return; }
+  if (d.unsend){ hideModal(); markUnsent(d.unsend); return; }
+  if (d.give){ toggleCard(d.give); return; }
+  if (d.copy){ const g = byCode(d.copy); if (g) copyText(link(g), "Link copied"); return; }
+  switch (d.act){
+    case "menu": e.stopPropagation(); $("side").classList.toggle("open"); return;
+    case "refresh": refresh(); return;
+    case "add": newGuest(); return;
+    case "who": closeMenu(); askWho(); return;
+    case "close": tryCloseModal(); return;
+    case "more": ui.limit += 30; renderList(); return;
+    case "clear": Object.assign(ui, { status: "All", group: "", inv: "", ch: "", q: "", limit: 30 }); $("search").value = ""; render(); return;
+  }
+});
+document.addEventListener("change", e => {
+  const f = e.target.dataset && e.target.dataset.fl;
+  if (f){ ui[f] = e.target.value; ui.limit = 30; renderList(); }
+});
+
+if (PW) autoStart();
 })();
 </script>
 </body>
