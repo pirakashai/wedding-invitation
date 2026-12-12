@@ -171,6 +171,16 @@ b,span,p,h2{overflow-wrap:anywhere}
 .fgrip{color:#b5a8c6;cursor:grab;letter-spacing:-3px;padding:0 6px 0 0;user-select:none}
 .fbtns{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}.fbtns .link{padding:4px 7px}
 .fsec{border-top:1px solid var(--line);padding:14px 22px;background:#f8f6fa;font-weight:650;color:#5e546b}.fsec small{font-weight:400}
+.ghead{grid-template-columns:34px minmax(0,1fr) minmax(140px,22%) minmax(112px,auto)}
+.fhead.done{background:#f6fbf8}
+.gbar{display:inline-block;vertical-align:middle;width:110px;max-width:60%;height:8px;border-radius:5px;background:#ece7f4;overflow:hidden}.gbar i{display:block;height:100%;background:var(--p);border-radius:5px}
+.fhead.done .gbar i{background:var(--ok)}
+.fname small+small{margin-top:0}
+.chkl{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;font-weight:500;color:#5e546b;white-space:normal;max-width:100%}.chkl input{width:auto;margin:0}
+.fmem.next{box-shadow:inset 3px 0 0 #486ab2;background:#f5f8ff}
+.gsum tr[data-gjump]{cursor:pointer}.gsum tr[data-gjump]:hover{background:#fbf9ff}.gsum td small{display:block}
+details[data-gsumd] summary{cursor:pointer;list-style:none;flex-wrap:wrap;gap:6px}details[data-gsumd] summary::-webkit-details-marker{display:none}
+.fsec .between{gap:8px}
 .dragging{opacity:.45}.dropover{outline:2px dashed var(--p);outline-offset:-3px;background:#f1ebfc!important}
 @media(max-width:1250px){.stats,.split{gap:12px}.stat{padding:16px 12px}.quick button{padding:12px 7px;gap:6px}.panel:not(.list){padding:18px}.quick{gap:8px}.hero{padding:26px}.stat .tile{width:35px;height:35px}}
 @media(max-width:1080px){aside{display:none}aside.open{display:flex;box-shadow:0 0 0 100vw #27153565}.mini{display:flex}header,main{margin:0}.push{margin-top:12px}}
@@ -184,6 +194,8 @@ b,span,p,h2{overflow-wrap:anywhere}
 @media(max-width:900px){
   .fhead{grid-template-columns:34px minmax(0,1fr);padding:14px 14px 14px 10px;gap:8px 10px;cursor:default}
   .fhead .fst,.fhead .fact{grid-column:2}
+  .ghead{grid-template-columns:34px minmax(0,1fr)}.ghead .fprog{grid-column:2}
+  .gsum th:nth-child(2),.gsum td:nth-child(2){display:none}
   .fact{flex-direction:row;flex-wrap:wrap;max-width:none;justify-self:start}
   .fbody{margin-left:10px}.fbar{padding:10px 14px 0 12px}.fbtns{margin-left:0;width:100%}
 }
@@ -213,6 +225,7 @@ b,span,p,h2{overflow-wrap:anywhere}
   .filters select{min-width:calc(50% - 6px)}.filters{gap:8px}.title{gap:7px}.item small{font-size:.8rem}
 }
 @media(max-width:540px){
+  .seg.org{display:flex;width:100%}.seg.org button{flex:1 1 auto;padding:7px 7px;font-size:.8rem}.title>.wrap{max-width:100%;min-width:0}
   .hero .row svg{display:none}
   .title>div>p{display:none}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -15px;padding:0 15px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
@@ -705,6 +718,7 @@ function filtered(){
     && (sc === "all" || page === "cards" || invited(g, sc) || (page === "guests" && ["notinv","na"].includes(ui.status)))
     && (!ui.group || g.group === ui.group) && (!ui.inv || (ui.inv === "Not invited" ? notInvitedAtAll(g) : g.invitedTo === ui.inv)) && (!ui.ch || CH[eff(g)] === ui.ch)
     && stMatch(g, ui.status, sc)
+    && (!(page === "guests" && window.FAM_ON && orgView() === "ind") || !famOf(g.code))
     && (!q || String(g.name).toLowerCase().includes(q) || (qd.length > 3 && normPhone(g.phone).includes(qd)) || String(g.address || "").toLowerCase().includes(q))
   ).sort((a,b) => page === "cards" ? String(a.side+a.group+a.name).localeCompare(String(b.side+b.group+b.name)) : String(a.name).localeCompare(String(b.name)));
 }
@@ -715,14 +729,14 @@ function sideSeg(){
   return `<div class="seg fill" role="tablist" aria-label="Side">${list.map(s => `<button type="button" data-side="${s}" class="${ui.side===s?"on":""}">${s}<small>${n(s)}</small></button>`).join("")}</div>`;
 }
 function renderDirectory(){
-  ui._famPage = false;
-  if (ui.page === "guests" && window.FAM_ON && famView()) return renderFamilyPage();
+  ui._famPage = "";
+  if (window.FAM_ON && groupMode()) return renderGroupPage(groupMode());
   const page = ui.page, [title, sub] = PAGE_INFO[page];
   const chips = PAGE_ST[page].slice();
   if (HIDDEN_ST[ui.status]) chips.push([ui.status, HIDDEN_ST[ui.status]]);
   const opt = (arr, cur, all) => `<option value="">${all}</option>` + arr.map(v => `<option ${v===cur?"selected":""}>${esc(v)}</option>`).join("");
   $("view").innerHTML = `
-  <div class="title"><div><h1>${title}</h1><p>${sub}</p></div><div class="wrap" style="gap:8px">${page === "guests" && window.FAM_ON ? viewSeg() : ""}${page !== "cards" ? scopeSeg(ui.scope, "dscope") : ""}</div></div>
+  <div class="title"><div><h1>${title}</h1><p>${sub}</p></div><div class="wrap" style="gap:8px">${page === "guests" && window.FAM_ON ? viewSeg() : page === "send" && window.FAM_ON ? sendSeg() : ""}${page !== "cards" ? scopeSeg(ui.scope, "dscope") : ""}</div></div>
   ${page === "cards" ? `<div class="seg fill">${[["give","To give"],["given","Given"],["nophone","No phone number"]].map(([k,l]) => `<button type="button" data-sub="${k}" class="${ui.cardSub===k?"on":""}">${l}</button>`).join("")}</div>` : ""}
   ${sideSeg()}
   <section class="panel grid" style="gap:12px">
@@ -738,7 +752,7 @@ function renderDirectory(){
   renderList();
 }
 function renderList(){
-  if (ui.page === "guests" && window.FAM_ON){ if (famView()) return drawFamilies(); if (ui._famPage) return render(); }
+  if (window.FAM_ON && (groupMode() || ui._famPage)) return groupMode() === ui._famPage ? drawGroups() : render();
   if (!$("rows")) return render();
   const list = filtered(), page = ui.page;
   $("cnt").textContent = `${list.length} ${page === "cards" ? "card" : "invitation"}${list.length===1?"":"s"}`;
@@ -810,7 +824,7 @@ function actionFor(g, page, sc){
 function rowHtml(g, page){
   const sc = page === "overview" ? ui.scope : page === "cards" ? "all" : ui.scope;
   const c = esc(g.code);
-  const who = `<button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>`;
+  const who = `<button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${window.FAM_ON && page !== "overview" && famOf(g.code) ? " · " + esc(famOf(g.code).name) : ""}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>`;
   const inv = `${evTag(g)}<small>up to ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
   let c3, c4, l3 = "Distribution", l4 = "Reply";
   if (page === "cards"){
@@ -1189,20 +1203,40 @@ function newGuest(){
   openEditor({ side, group: ui.group || (groups()[0] || ""), invitedTo: ui.inv || (ui.scope === "r" ? "Reception" : "Wedding"), max: num(DATA.settings.defaultMax) || 2 });
 }
 async function copyText(t, okMsg){ try { await navigator.clipboard.writeText(t); toast(okMsg || "Copied"); } catch(e){ toast(t); } }
-
-/* ================= Families (IP-UI-07, review preview) =================
-   A family groups existing guest records. Guests, codes, links and replies are untouched.
-   Entitlement = sum of members' own "up to". Coverage and extra messages never add people. */
+/* ================= Families and social groups (IP-UI-07, IP-UI-08) =================
+   A group (family or social) only groups existing guests. Guests, codes, links and replies are untouched.
+   Families: head, family card coverage, family reply. Social groups: organisation only, every member is independent.
+   A guest is in at most one group of either kind. */
 const FAM_GROUPS = ["Father's family", "Mother's family"];
-ui.view = ""; ui.famF = "all"; ui.open = new Set();
-const famView = () => ui.view ? ui.view === "fam" : (!ui.group || FAM_GROUPS.includes(ui.group));
+const LS = (k, d) => { try { return localStorage.getItem(k) || d; } catch(e){ return d; } };
+const LSset = (k, v) => { try { localStorage.setItem(k, v); } catch(e){} };
+ui.org = ""; ui.famF = "all"; ui.socF = "all"; ui.sort = LS("wp_gsort", "custom"); ui.sendOrg = LS("wp_sendorg", "group");
+ui.unsentOnly = LS("wp_unsent", "1") === "1"; ui.hideDone = LS("wp_hidedone", "") === "1"; ui.sel = new Set(); ui.lastSent = "";
+ui.open = new Set((() => { try { return JSON.parse(sessionStorage.getItem("wp_open") || "[]"); } catch(e){ return []; } })());
+const saveOpen = () => { try { sessionStorage.setItem("wp_open", JSON.stringify([...ui.open])); } catch(e){} };
+const isSoc = f => f && f.type === "social";
+const typeOf = f => isSoc(f) ? "social" : "family";
+const KIND = f => isSoc(f) ? "group" : "family";
+const orgView = () => ui.org || (ui.group && FAM_GROUPS.includes(ui.group) ? "fam" : ui.group === "Friends" ? "soc" : "all");
+const famView = () => ["fam","soc"].includes(orgView());
+function groupMode(){
+  if (!window.FAM_ON) return "";
+  if (ui.page === "guests" && famView()) return orgView();
+  if (ui.page === "send" && ui.sendOrg === "group") return "send";
+  return "";
+}
 const famById = id => DATA.families.find(f => f.id === id);
 const famOf = code => DATA.families.find(f => f.members.some(m => m.code === code));
 const famSorted = () => DATA.families.slice().sort((a,b) => (a.order||0) - (b.order||0));
 const PERSONAL = { required: "Personal invite needed", optional: "Personal invite optional", not: "No personal invite" };
 const REL_SUGGEST = ["Family head","Wife","Husband","Son","Daughter","Mother","Father","Grandmother","Grandfather","Sister","Brother","Relative"];
-function viewSeg(){ const f = famView(); return `<div class="seg" aria-label="View"><button type="button" data-fview="fam" class="${f?"on":""}">Families</button><button type="button" data-fview="ind" class="${f?"":"on"}">Individuals</button></div>`; }
-
+function viewSeg(){
+  const v = orgView();
+  return `<div class="seg org" aria-label="Organise by">${[["all","All guests"],["fam","Families"],["soc","Social groups"],["ind","Individuals"]].map(([k,l]) => `<button type="button" data-fview="${k}" class="${v===k?"on":""}">${l}</button>`).join("")}</div>`;
+}
+function sendSeg(){
+  return `<div class="seg" aria-label="Send by">${[["group","By group"],["list","List"]].map(([k,l]) => `<button type="button" data-sendorg="${k}" class="${ui.sendOrg===k?"on":""}">${l}</button>`).join("")}</div>`;
+}
 function famStats(f){
   const ms = f.members.map(m => Object.assign({ m }, { g: byCode(m.code) })).filter(x => x.g);
   const s = { n: ms.length, ent: { w: 0, r: 0 }, inv: { w: 0, r: 0 }, cov: { w: 0, r: 0 }, covered: 0, invited: 0, personalPending: 0, waSent: 0, waNeed: 0,
@@ -1250,54 +1284,6 @@ function famMatch(f, s){
     default: return true;
   }
 }
-function guestQ(g){
-  const q = ui.q.trim().toLowerCase(), qd = q.replace(/\D/g,"");
-  return !q || String(g.name).toLowerCase().includes(q) || (qd.length > 3 && normPhone(g.phone).includes(qd));
-}
-function renderFamilyPage(){
-  ui._famPage = true;
-  $("view").innerHTML = `
-  <div class="title"><div><h1>Guests</h1><p>Families group existing guests. Each guest keeps their own link, code and replies.</p></div><div class="wrap" style="gap:8px">${viewSeg()}${scopeSeg(ui.scope, "dscope")}</div></div>
-  ${sideSeg()}
-  <section class="panel grid" style="gap:12px">
-    <div class="wrap filters"><select data-fl="group" aria-label="Group">${`<option value="">All groups</option>` + allGroups().map(v => `<option ${v===ui.group?"selected":""}>${esc(v)}</option>`).join("")}</select></div>
-    <div class="chips">${FAM_FILTERS.map(([k,l]) => `<button type="button" data-famf="${k}" class="${ui.famF===k?"on":""}">${l}</button>`).join("")}</div>
-  </section>
-  <section class="panel list"><div class="title"><h2 id="cnt"></h2><div class="wrap" style="gap:6px"><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button><button type="button" class="primary sm" data-famact="new">New family</button></div></div><div id="rows"></div></section>`;
-  drawFamilies();
-}
-function drawFamilies(){
-  if (!$("rows") || !ui._famPage) return render();
-  const sideOk = g => ui.side === "All" || g.side === ui.side;
-  const scopeOk = g => ui.scope === "all" || invited(g, ui.scope) || notInvitedAtAll(g);
-  const q = ui.q.trim();
-  let html = "", shown = 0;
-  const fams = famSorted().filter(f => (!ui.group || f.group === ui.group) && (ui.side === "All" || f.side === ui.side));
-  if (ui.famF !== "unassigned"){
-    fams.forEach(f => {
-      const s = famStats(f);
-      if (!famMatch(f, s)) return;
-      const ms = f.members.map(m => ({ m, g: byCode(m.code) })).filter(x => x.g && scopeOk(x.g));
-      const hits = q ? ms.filter(x => guestQ(x.g)).map(x => x.g.code) : [];
-      if (q && !hits.length && !String(f.name).toLowerCase().includes(q.toLowerCase())) return;
-      const open = ui.open.has(f.id) || hits.length > 0;
-      shown++;
-      html += famHeader(f, s, open) + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${ms.map((x, i) => memberRow(f, x.m, x.g, i, ms.length, hits.includes(x.g.code))).join("") || `<div class="empty">No members yet. Use Manage to add guests.</div>`}</div>` : "");
-    });
-  }
-  // Guests in family groups who are not in any family yet
-  const famGroupGuests = DATA.guests.filter(g => FAM_GROUPS.includes(g.group) && !famOf(g.code) && sideOk(g) && scopeOk(g) && (!ui.group || g.group === ui.group) && guestQ(g));
-  if (["all","unassigned"].includes(ui.famF) && famGroupGuests.length){
-    html += `<div class="fsec" data-famdrop="">Family members not in a family yet · ${famGroupGuests.length}<small>Drag one onto a family, or use Move.</small></div>` + famGroupGuests.sort((a,b) => String(a.name).localeCompare(String(b.name))).map(g => memberRow(null, null, g, 0, 0, q && guestQ(g))).join("");
-  }
-  // Other groups keep their normal list
-  if (ui.famF === "all" && (!ui.group || !FAM_GROUPS.includes(ui.group))){
-    const others = DATA.guests.filter(g => !FAM_GROUPS.includes(g.group) && !famOf(g.code) && sideOk(g) && (ui.scope === "all" || invited(g, ui.scope)) && (!ui.group || g.group === ui.group) && guestQ(g)).sort((a,b) => String(a.name).localeCompare(String(b.name)));
-    if (others.length) html += `<div class="fsec">Other guests · ${others.length}<small>Friends, colleagues, teachers and neighbours, as before.</small></div>` + table(others.slice(0, ui.limit), "guests") + (others.length > ui.limit ? `<div class="title" style="justify-content:center"><button type="button" class="outline" data-act="more">Show ${Math.min(30, others.length - ui.limit)} more</button></div>` : "");
-  }
-  $("cnt").textContent = `${shown} famil${shown === 1 ? "y" : "ies"}`;
-  $("rows").innerHTML = html || `<div class="empty">No families match.</div>`;
-}
 function famHeader(f, s, open){
   const id = esc(f.id), head = s.head ? esc(s.head.name) : "no head set";
   const rsvp = ev => s.inv[ev] ? `${ev === "w" ? "W" : "R"} ${s.coming[ev]}/${s.ent[ev]}${s.src[ev] === "family" ? " (family reply)" : s.awaiting[ev] ? ` · ${s.awaiting[ev]} awaiting` : ""}` : "";
@@ -1312,118 +1298,277 @@ function famHeader(f, s, open){
     <div class="fact"><button type="button" class="outline sm" data-famman="${id}">Manage</button><button type="button" class="outline sm" data-famreply="${id}">Family reply</button></div>
   </div>`;
 }
-function memberRow(f, m, g, i, n, hit){
-  const c = esc(g.code), fid = f ? esc(f.id) : "";
+
+/* Distribution progress of any group: each eligible invitation counted once (WhatsApp and card don't add up). */
+function progStats(f){
+  const ms = f.members.map(m => ({ m, g: byCode(m.code) })).filter(x => x.g);
+  const covered = x => !isSoc(f) && f.cardAt && (invited(x.g,"w") && x.m.cw !== false || invited(x.g,"r") && x.m.cr !== false);
+  const elig = ms.filter(x => !notInvitedAtAll(x.g));
+  const dist = elig.filter(x => distributed(x.g) || covered(x)).length;
+  const s = { n: ms.length, elig: elig.length, dist, rem: elig.length - dist, notInv: ms.length - elig.length,
+    awaiting: elig.filter(x => summary(x.g, "all").k === "pending").length };
+  s.pct = s.elig ? Math.round(100 * s.dist / s.elig) : 0;
+  s.state = !s.elig ? "empty" : s.rem === 0 ? "done" : s.dist ? "partial" : "none";
+  return s;
+}
+const SOC_FILTERS = [["all","All groups"],["done","Completed"],["partial","Partly invited"],["none","None distributed"],["out","Invitations outstanding"],["rsvp","RSVPs outstanding"],["review","Needs review"],["individuals","Individuals without a group"]];
+function socMatch(f, s){
+  switch (ui.socF){
+    case "done": case "partial": case "none": return s.state === ui.socF;
+    case "out": return s.rem > 0;
+    case "rsvp": return s.awaiting > 0;
+    case "review": return f.review && f.review !== "confirmed";
+    default: return true;
+  }
+}
+const SORTS = [["orig","Original list order"],["custom","Custom order"],["az","A to Z"],["out","Most outstanding first"],["inc","Incomplete first"]];
+function sortGroups(list){
+  const st = new Map(list.map(f => [f.id, progStats(f)]));
+  const by = {
+    orig: (a,b) => (num(a.srcOrder) || 9999) - (num(b.srcOrder) || 9999) || (a.order||0) - (b.order||0),
+    custom: (a,b) => (a.order||0) - (b.order||0),
+    az: (a,b) => String(a.name).localeCompare(String(b.name)),
+    out: (a,b) => st.get(b.id).rem - st.get(a.id).rem || (a.order||0) - (b.order||0),
+    inc: (a,b) => (st.get(a.id).state === "done") - (st.get(b.id).state === "done") || st.get(a.id).pct - st.get(b.id).pct || (a.order||0) - (b.order||0)
+  }[ui.sort] || ((a,b) => (a.order||0) - (b.order||0));
+  return list.slice().sort(by);
+}
+function guestQ(g){
+  const q = ui.q.trim().toLowerCase(), qd = q.replace(/\D/g,"");
+  return !q || String(g.name).toLowerCase().includes(q) || (qd.length > 3 && normPhone(g.phone).includes(qd));
+}
+function renderGroupPage(mode){
+  ui._famPage = mode;
+  const fam = mode === "fam", send = mode === "send";
+  const chips = fam ? FAM_FILTERS.map(([k,l]) => `<button type="button" data-famf="${k}" class="${ui.famF===k?"on":""}">${l}</button>`).join("")
+    : SOC_FILTERS.filter(([k]) => !send || k !== "individuals").map(([k,l]) => `<button type="button" data-socf="${k}" class="${ui.socF===k?"on":""}">${l}</button>`).join("");
+  const title = send ? ["Send invitations", "Work through each family and group. Tap Send to open WhatsApp with the message ready; the guest is marked as sent with your name."]
+    : fam ? ["Guests", "Families group existing guests. Each guest keeps their own link, code and replies."]
+    : ["Guests", "Social groups organise friends and others into circles. Every member keeps their own invitation, link and reply."];
+  $("view").innerHTML = `
+  <div class="title"><div><h1>${title[0]}</h1><p>${title[1]}</p></div><div class="wrap" style="gap:8px">${send ? sendSeg() : viewSeg()}${scopeSeg(ui.scope, "dscope")}</div></div>
+  ${sideSeg()}
+  <section class="panel grid" style="gap:12px">
+    <div class="wrap filters"><select data-fl="group" aria-label="Category">${`<option value="">All categories</option>` + allGroups().map(v => `<option ${v===ui.group?"selected":""}>${esc(v)}</option>`).join("")}</select>
+      <select data-gsort aria-label="Sort groups">${SORTS.map(([k,l]) => `<option value="${k}" ${ui.sort===k?"selected":""}>${l}</option>`).join("")}</select>
+      ${send ? `<label class="chkl"><input type="checkbox" data-unsent ${ui.unsentOnly ? "checked" : ""}> Only show members still to send</label><label class="chkl"><input type="checkbox" data-hidedone ${ui.hideDone ? "checked" : ""}> Hide completed groups</label>` : ""}</div>
+    <div class="chips">${chips}</div>
+  </section>
+  ${send ? `<section class="panel" id="gsum"></section>` : ""}
+  <section class="panel list"><div class="title"><h2 id="cnt"></h2><div class="wrap" style="gap:6px"><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button>${send ? "" : `<button type="button" class="primary sm" data-famact="new" data-type="${fam ? "family" : "social"}">${fam ? "New family" : "New group"}</button>`}</div></div><div id="rows"></div></section>`;
+  drawGroups();
+}
+function drawGroups(){
+  const mode = groupMode();
+  if (!$("rows") || mode !== ui._famPage) return render();
+  const fam = mode === "fam", send = mode === "send";
+  const sideOk = g => ui.side === "All" || g.side === ui.side;
+  const scopeOk = g => ui.scope === "all" || invited(g, ui.scope) || (!send && notInvitedAtAll(g));
+  const sendable = new Set(send ? pageBase("send").map(g => g.code) : []);
+  const memberOk = g => send ? sendable.has(g.code) && scopeOk(g) && (!ui.unsentOnly || !g.sentAt) : scopeOk(g);
+  const q = ui.q.trim();
+  let html = "", shown = 0, sum = [];
+  const list = sortGroups(DATA.families.filter(f => (send || (fam ? !isSoc(f) : isSoc(f))) && (!ui.group || f.group === ui.group) && (ui.side === "All" || f.side === ui.side)));
+  const filt = fam ? ui.famF : ui.socF;
+  if (filt !== "unassigned" && filt !== "individuals"){
+    list.forEach(f => {
+      const fs = fam ? famStats(f) : null, ps = progStats(f);
+      if (fam ? !famMatch(f, fs) : !socMatch(f, ps)) return;
+      if (send && (!ps.elig || (ui.hideDone && ps.state === "done"))) return;
+      const ms = f.members.map(m => ({ m, g: byCode(m.code) })).filter(x => x.g && memberOk(x.g));
+      if (send && !ms.length && !ui.unsentOnly) return;
+      const hits = q ? ms.filter(x => guestQ(x.g)).map(x => x.g.code) : [];
+      if (q && !hits.length && !String(f.name).toLowerCase().includes(q.toLowerCase())) return;
+      const open = ui.open.has(f.id) || hits.length > 0;
+      shown++; if (send) sum.push([f, ps]);
+      const next = send ? nextOf(f, ms) : "";
+      const head = fam ? famHeader(f, fs, open) : progHeader(f, ps, open, send);
+      const body = ms.map((x, i) => memberRow(f, x.m, x.g, i, ms.length, hits.includes(x.g.code), send ? "send" : "guests", x.g.code === next)).join("")
+        || `<div class="empty">${send && ui.unsentOnly ? "Everyone in this group has been sent an invitation." : "No members yet. Use Manage to add guests."}</div>`;
+      html += head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}</div>` : "");
+    });
+  }
+  // Guests who are not in any group
+  const looseBase = DATA.guests.filter(g => !famOf(g.code) && sideOk(g) && (!ui.group || g.group === ui.group) && guestQ(g)
+    && (fam ? FAM_GROUPS.includes(g.group) && scopeOk(g) : send ? memberOk(g) : !FAM_GROUPS.includes(g.group) && scopeOk(g)))
+    .sort((a,b) => String(a.name).localeCompare(String(b.name)));
+  const showLoose = fam ? ["all","unassigned"].includes(ui.famF) : ["all","individuals"].includes(ui.socF);
+  if (showLoose && looseBase.length){
+    const lim = looseBase.slice(0, Math.max(ui.limit, 60));
+    const selBtn = !fam && !send ? `<button type="button" class="outline sm" data-gfromsel ${ui.sel.size ? "" : "disabled"}>New group from selected${ui.sel.size ? " (" + ui.sel.size + ")" : ""}</button>` : "";
+    html += `<div class="fsec" data-famdrop=""><div class="between wrap"><span>${fam ? "Family members not in a family yet" : send ? "Guests not in a family or group" : "Individual guests"} · ${looseBase.length}<small>${send ? "" : "Drag one onto a " + (fam ? "family" : "group") + ", or use Move."}</small></span>${selBtn}</div></div>`
+      + lim.map(g => memberRow(null, null, g, 0, 0, q && guestQ(g), send ? "send" : "guests", false, fam ? "family" : "social")).join("")
+      + (looseBase.length > lim.length ? `<div class="title" style="justify-content:center"><button type="button" class="outline" data-act="more">Show more · ${looseBase.length - lim.length} left</button></div>` : "");
+  }
+  if (send && $("gsum")) $("gsum").innerHTML = groupSummary(sum);
+  $("cnt").textContent = `${shown} ${fam ? (shown === 1 ? "family" : "families") : send ? (shown === 1 ? "family or group" : "families and groups") : (shown === 1 ? "group" : "groups")}`;
+  $("rows").innerHTML = html || `<div class="empty">${filt === "individuals" || filt === "unassigned" ? "Everyone is in a group." : "Nothing matches."}</div>`;
+}
+const drawFamilies = drawGroups;
+function nextOf(f, ms){
+  if (!ui.lastSent) return "";
+  const i = f.members.findIndex(m => m.code === ui.lastSent); if (i < 0) return "";
+  for (let k = 1; k <= f.members.length; k++){ const g = byCode(f.members[(i + k) % f.members.length].code); if (g && !g.sentAt && g.phone && !notInvitedAtAll(g) && ms.some(x => x.g === g)) return g.code; }
+  return "";
+}
+function groupSummary(sum){
+  if (!sum.length) return `<h2>Progress by group</h2><p class="empty" style="padding:12px">No families or groups to send to.</p>`;
+  const t = sum.reduce((a, [,s]) => ({ e: a.e + s.elig, d: a.d + s.dist }), { e: 0, d: 0 });
+  return `<details ${LS("wp_gsumopen","") === "1" ? "open" : ""} data-gsumd><summary class="between"><h2 style="display:inline">Progress by group</h2><small>${t.d} of ${t.e} invitations distributed in these groups</small></summary>
+    <div class="tblw"><table class="tbl gsum"><tr><th>Group</th><th class="r">Total</th><th class="r">Invited</th><th class="r">Remaining</th><th>Progress</th></tr>
+    ${sum.map(([f, s]) => `<tr data-gjump="${esc(f.id)}" tabindex="0"><td><b>${esc(f.name)}</b><small>${isSoc(f) ? "Group" : "Family"} · ${esc(f.group)}</small></td><td class="r">${s.elig}</td><td class="r">${s.dist}</td><td class="r">${s.rem}</td><td>${bar(s)}</td></tr>`).join("")}</table></div></details>`;
+}
+const bar = s => `<span class="gbar" role="img" aria-label="${s.pct}% distributed"><i style="width:${s.pct}%"></i></span><small style="display:inline;margin-left:6px">${s.state === "done" ? "Completed" : s.pct + "%"}</small>`;
+function progHeader(f, s, open, send){
+  const id = esc(f.id);
+  const line = `${s.n} guest${s.n===1?"":"s"} · ${s.dist} invited · ${s.state === "done" ? "none remaining" : s.rem + " remaining"}${s.elig && s.state !== "done" ? " · " + s.pct + "% completed" : ""}${s.notInv ? ` · ${s.notInv} not invited` : ""}`;
+  return `<div class="fhead ghead${open ? " open" : ""}${s.state === "done" ? " done" : ""}" draggable="${send ? "false" : "true"}" data-famid="${id}">
+    <button type="button" class="fchev" data-famtoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${open ? "&#9662;" : "&#9656;"}</button>
+    <div class="fname"><b>${esc(f.name)}</b><small>${line}</small><small>${isSoc(f) ? "Social group" : "Family"} · ${esc(f.side)} · ${esc(f.group)}${s.awaiting ? ` · ${s.awaiting} awaiting reply` : ""}</small>
+      ${f.review && f.review !== "confirmed" ? `<span class="tag ${f.review === "probable" ? "blue" : "amber"}">${f.review === "probable" ? "Probable" : "Needs review"}</span>` : ""}${s.state === "done" ? `<span class="tag mint">Completed</span>` : ""}</div>
+    <div class="fprog">${bar(s)}</div>
+    <div class="fact">${send ? "" : `<button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-grename="${id}">Rename</button>`}<button type="button" class="outline sm" data-famman="${id}">${send ? "Manage" : "More"}</button></div>
+  </div>`;
+}
+
+function memberRow(f, m, g, i, n, hit, page, isNext, looseType){
+  const c = esc(g.code), fid = f ? esc(f.id) : "", soc = f ? isSoc(f) : looseType === "social", send = page === "send";
   const cov = ev => {
     if (!invited(g, ev)) return `<span class="tag neutral">${ev === "w" ? "W" : "R"} not invited</span>`;
-    if (!f) return "";
     const on = (ev === "w" ? m.cw : m.cr) !== false, ok = on && (f.cardAt || distributed(g));
     return `<span class="tag ${ok ? "mint" : on ? "peach" : "neutral"}">${ev === "w" ? "W" : "R"} ${ok ? "covered" : on ? "to cover" : "excluded"}</span>`;
   };
+  const famTags = f && !soc ? `<span class="tag neutral">${esc(m.rel || (f.head === g.code ? "Family head" : "Member"))}</span>${cov("w")}${cov("r")}<span class="tag ${m.personal === "required" ? (g.sentAt ? "mint" : "peach") : "neutral"}">${m.personal === "required" ? (g.sentAt ? "Personal invite sent" : "Personal invite needed") : PERSONAL[m.personal || "optional"]}</span>` : "";
+  const looseTag = !f ? (soc && !send ? `<label class="chkl"><input type="checkbox" data-gsel="${c}" ${ui.sel.has(g.code) ? "checked" : ""}> Select</label>` : send ? "" : `<span class="tag amber">Not in a family</span>`) : "";
   const bar = `<div class="fbar">
-    <span class="fgrip" aria-hidden="true" title="Drag to move">&#8942;&#8942;</span>
-    ${f ? `<span class="tag neutral">${esc(m.rel || (f.head === g.code ? "Family head" : "Member"))}</span>${cov("w")}${cov("r")}<span class="tag ${m.personal === "required" ? (g.sentAt ? "mint" : "peach") : "neutral"}">${m.personal === "required" ? (g.sentAt ? "Personal invite sent" : "Personal invite needed") : PERSONAL[m.personal || "optional"]}</span>` : `<span class="tag amber">Not in a family</span>`}
-    <span class="fbtns">${f ? `<button type="button" class="link sm" data-fup="${fid}|${c}" ${i === 0 ? "disabled" : ""} aria-label="Move up">Up</button><button type="button" class="link sm" data-fdown="${fid}|${c}" ${i === n - 1 ? "disabled" : ""} aria-label="Move down">Down</button>` : ""}<button type="button" class="link sm" data-fmove="${c}">Move to family</button></span>
+    ${send ? "" : `<span class="fgrip" aria-hidden="true" title="Drag to move">&#8942;&#8942;</span>`}${famTags}${looseTag}${isNext ? `<span class="tag blue">Next to send</span>` : ""}
+    ${send ? "" : `<span class="fbtns">${f ? `<button type="button" class="link sm" data-fup="${fid}|${c}" ${i === 0 ? "disabled" : ""} aria-label="Move up">Up</button><button type="button" class="link sm" data-fdown="${fid}|${c}" ${i === n - 1 ? "disabled" : ""} aria-label="Move down">Down</button>` : ""}<button type="button" class="link sm" data-fmove="${c}" data-mtype="${f ? typeOf(f) : looseType || "social"}">${f ? (soc ? "Move to group" : "Move to family") : soc ? "Move to group" : "Move to family"}</button></span>`}
   </div>`;
-  return `<div class="fmem${f ? "" : " loose"}${hit ? " hit" : ""}" draggable="true" data-fcode="${c}">${bar}${rowHtml(g, "guests")}</div>`;
+  return `<div class="fmem${f ? "" : " loose"}${hit ? " hit" : ""}${isNext ? " next" : ""}" draggable="${send ? "false" : "true"}" data-fcode="${c}">${send && !famTags && !isNext ? "" : bar}${rowHtml(g, page)}</div>`;
 }
 
 /* ---------- Saving ---------- */
 async function famSave(f, msg){
-  try { const j = await call("familySave", { family: f }); const i = DATA.families.findIndex(x => x.id === j.family.id); if (i >= 0) DATA.families[i] = j.family; else DATA.families.push(j.family); if (msg) toast(msg); }
-  catch(e){ toast(e.message); try { const r = await call("families"); DATA.families = r.families || []; } catch(_){} }
+  try { const j = await call("familySave", { family: f }); const i = DATA.families.findIndex(x => x.id === j.family.id); if (i >= 0) DATA.families[i] = j.family; else DATA.families.push(j.family);
+    DATA.families.forEach(x => { if (x.id !== j.family.id) x.members = x.members.filter(m => !j.family.members.some(y => y.code === m.code)); });
+    if (msg) toast(msg); return j.family; }
+  catch(e){ toast(e.message); try { const r = await call("families"); DATA.families = r.families || []; } catch(_){} return null; }
 }
-async function famDelete(f){ try { await call("familyDelete", { id: f.id }); DATA.families = DATA.families.filter(x => x.id !== f.id); } catch(e){ toast(e.message); } }
-async function moveMember(code, toId, beforeCode){
+async function famDelete(f){ try { await call("familyDelete", { id: f.id }); DATA.families = DATA.families.filter(x => x.id !== f.id); ui.open.delete(f.id); saveOpen(); } catch(e){ toast(e.message); } }
+async function moveMember(code, toId, beforeCode, confirmed){
   const from = famOf(code), to = toId ? famById(toId) : null;
   if (from && to && from.id === to.id && !beforeCode) return;
+  const g = byCode(code), nm = g ? g.name : "Guest";
+  if (!confirmed && from && to && typeOf(from) !== typeOf(to)){
+    const i = await dlg(`Move ${esc(nm)} from the ${KIND(from)} ${esc(from.name)} to the ${KIND(to)} ${esc(to.name)}? ${isSoc(from) ? "" : "Family card coverage and the family reply no longer apply to them. "}Their own invitation, link and reply stay the same.`, ["Move", "Cancel"]);
+    if (i !== 0) return;
+  }
   let entry = { code, rel: "", personal: "optional", cw: true, cr: true };
-  if (from){ entry = from.members.find(m => m.code === code); from.members = from.members.filter(m => m.code !== code); if (from.head === code) from.head = from.members[0] ? from.members[0].code : ""; }
+  if (from){ const e0 = from.members.find(m => m.code === code); if (typeOf(from) === typeOf(to || from)) entry = e0; from.members = from.members.filter(m => m.code !== code); if (from.head === code) from.head = isSoc(from) ? "" : (from.members[0] ? from.members[0].code : ""); }
   if (to){
     const at = beforeCode ? to.members.findIndex(m => m.code === beforeCode) : -1;
     if (at >= 0) to.members.splice(at, 0, entry); else to.members.push(entry);
-    if (!to.head) to.head = code;
+    if (!to.head && !isSoc(to)) to.head = code;
   }
-  drawFamilies();
-  const g = byCode(code);
+  drawGroups();
   if (from && from !== to){ if (!from.members.length){ await famDelete(from); toast(`${from.name} had no members left and was dissolved`); } else await famSave(from); }
-  if (to) await famSave(to, `${g ? g.name : "Guest"} moved to ${to.name}`); else if (from) toast(`${g ? g.name : "Guest"} is now an independent guest`);
-  drawFamilies();
+  if (to) await famSave(to, `${nm} moved to ${to.name}`); else if (from) toast(`${nm} is now an individual guest`);
+  drawGroups();
 }
-async function addToFamily(code, fid){ await moveMember(code, fid); if (!$("modal").hidden) famManage(fid); }
-function newFamilyFor(g){
-  return { id: "", name: g ? g.name.replace(/\s*(&|and)\s*family$/i, "") + "'s family" : "New family", head: g ? g.code : "", side: g ? g.side : (ui.side !== "All" ? ui.side : WHO || "Pirakash"), group: g && FAM_GROUPS.includes(g.group) ? g.group : (ui.group || FAM_GROUPS[0]), order: DATA.families.length + 1, notes: "", cardAt: "", cardBy: "", review: "confirmed", reply: {}, members: g ? [{ code: g.code, rel: "Family head", personal: "optional", cw: true, cr: true }] : [] };
+async function addToFamily(code, fid){ await moveMember(code, fid, null, true); if (!$("modal").hidden) famManage(fid); }
+function newFamilyFor(g, type){
+  if (type === "social") return { id: "", type: "social", name: g ? String(g.name).replace(/,.*$/, "") + "'s Group" : "New group", head: "", side: g ? g.side : (ui.side !== "All" ? ui.side : WHO || "Pirakash"), group: g ? g.group : (ui.group || "Friends"), order: DATA.families.length + 1, notes: "", cardAt: "", cardBy: "", review: "confirmed", reply: {}, members: g ? [{ code: g.code, rel: "", personal: "optional", cw: true, cr: true }] : [] };
+  return { id: "", type: "family", name: g ? g.name.replace(/\s*(&|and)\s*family$/i, "") + "'s family" : "New family", head: g ? g.code : "", side: g ? g.side : (ui.side !== "All" ? ui.side : WHO || "Pirakash"), group: g && FAM_GROUPS.includes(g.group) ? g.group : (ui.group && FAM_GROUPS.includes(ui.group) ? ui.group : FAM_GROUPS[0]), order: DATA.families.length + 1, notes: "", cardAt: "", cardBy: "", review: "confirmed", reply: {}, members: g ? [{ code: g.code, rel: "Family head", personal: "optional", cw: true, cr: true }] : [] };
 }
 
-/* ---------- Move to family (works on phones, no dragging needed) ---------- */
-function famMoveDialog(code){
+/* ---------- Move to family or group (works on phones, no dragging needed) ---------- */
+function famMoveDialog(code, type){
   const g = byCode(code); if (!g) return;
-  const cur = famOf(code);
-  OPEN = { type: "fmove", code };
-  const list = q => famSorted().filter(f => !q || f.name.toLowerCase().includes(q.toLowerCase()) || f.members.some(m => { const x = byCode(m.code); return x && String(x.name).toLowerCase().includes(q.toLowerCase()); }));
-  const draw = q => list(q).map(f => `<button type="button" class="loc-r" data-fto="${esc(f.id)}" ${cur && cur.id === f.id ? "disabled" : ""}><b>${esc(f.name)}${cur && cur.id === f.id ? " (current)" : ""}</b><small>${esc(f.side)} · ${esc(f.group)} · ${f.members.length} members</small></button>`).join("") || `<p>No family matches.</p>`;
-  showModal(`<div class="title"><div><h2>Move ${esc(g.name)}</h2><small>${cur ? "Now in " + esc(cur.name) : "Not in a family"}</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
-    <div class="grid" style="gap:10px"><input type="search" id="fmq" placeholder="Search families or members" autocomplete="off">
+  const cur = famOf(code); type = type || (cur ? typeOf(cur) : "social");
+  OPEN = { type: "fmove", code, gtype: type };
+  const word = type === "social" ? "group" : "family";
+  const list = q => famSorted().filter(f => typeOf(f) === type || (q && q.length > 1)).filter(f => !q || f.name.toLowerCase().includes(q.toLowerCase()) || f.members.some(m => { const x = byCode(m.code); return x && String(x.name).toLowerCase().includes(q.toLowerCase()); }));
+  const draw = q => list(q).map(f => `<button type="button" class="loc-r" data-fto="${esc(f.id)}" ${cur && cur.id === f.id ? "disabled" : ""}><b>${esc(f.name)}${cur && cur.id === f.id ? " (current)" : ""}</b><small>${isSoc(f) ? "Social group" : "Family"} · ${esc(f.side)} · ${esc(f.group)} · ${f.members.length} members</small></button>`).join("") || `<p>No ${word} matches.</p>`;
+  showModal(`<div class="title"><div><h2>Move ${esc(g.name)}</h2><small>${cur ? "Now in " + esc(cur.name) : "Not in a family or group"}</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+    <div class="grid" style="gap:10px"><input type="search" id="fmq" placeholder="Search ${word === "group" ? "groups" : "families"} or members" autocomplete="off">
     <div id="fml" style="max-height:46dvh;overflow:auto;border:1px solid var(--line);border-radius:10px">${draw("")}</div>
-    <div class="wrap" style="gap:8px">${cur ? `<button type="button" class="outline" data-fto="">Make independent guest</button>` : ""}<button type="button" class="outline" data-fto="__new">Start a new family with ${esc(g.name)}</button></div>
-    <small>Moving changes only the family grouping. The guest's link, code, replies and numbers stay the same.</small></div>`);
+    <div class="wrap" style="gap:8px">${cur ? `<button type="button" class="outline" data-fto="">Make individual guest</button>` : ""}<button type="button" class="outline" data-fto="__new">Start a new ${word} with ${esc(g.name)}</button></div>
+    <small>Moving changes only the grouping. The guest's link, code, invitation, replies and numbers stay the same. Typing two or more letters also finds ${word === "group" ? "families" : "social groups"}.</small></div>`);
   $("fmq").oninput = e => { $("fml").innerHTML = draw(e.target.value); };
 }
 
-/* ---------- Manage a family ---------- */
-function famManage(fid, draft){
+/* ---------- Rename (social groups and families) ---------- */
+function renameDialog(fid){
+  const f = famById(fid); if (!f) return;
+  OPEN = { type: "frename", id: fid };
+  showModal(`<div class="title"><h2>Rename ${KIND(f)}</h2><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+    <div class="grid" style="gap:10px"><input type="text" id="rn_name" value="${esc(f.name)}" maxlength="80"><div class="err" id="rnErr" role="alert"></div><button type="button" class="primary" id="rn_save">Save name</button><small>Renaming keeps every member; the ${KIND(f)}'s id doesn't change.</small></div>`);
+  $("rn_name").focus(); $("rn_name").select();
+  const go = async () => { const v = $("rn_name").value.trim(); if (!v){ $("rnErr").textContent = "Give it a name."; return; } $("rn_save").disabled = true; f.name = v; await famSave(f, "Renamed"); hideModal(); drawGroups(); };
+  $("rn_save").onclick = go; $("rn_name").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+async function groupFromSelected(){
+  const codes = [...ui.sel].filter(c => byCode(c) && !famOf(c)); if (!codes.length) return;
+  const nf = newFamilyFor(byCode(codes[0]), "social"); nf.members = codes.map(c => ({ code: c, rel: "", personal: "optional", cw: true, cr: true }));
+  const made = await famSave(nf, `Created ${nf.name} with ${codes.length} guest${codes.length===1?"":"s"}`);
+  ui.sel.clear(); if (made){ ui.open.add(made.id); saveOpen(); } drawGroups();
+}
+
+/* ---------- Manage a family or social group ---------- */
+function famManage(fid, draft, type){
   const f0 = fid ? famById(fid) : null;
-  const f = draft || JSON.parse(JSON.stringify(f0 || newFamilyFor(null)));
+  const f = draft || JSON.parse(JSON.stringify(f0 || newFamilyFor(null, type)));
   OPEN = { type: "fman", id: fid || "" };
-  const s = famStats(f);
-  const free = DATA.guests.filter(g => !famOf(g.code) && !f.members.some(m => m.code === g.code) && g.invitedTo !== undefined).sort((a,b) => (FAM_GROUPS.includes(b.group) - FAM_GROUPS.includes(a.group)) || String(a.name).localeCompare(String(b.name)));
+  const soc = isSoc(f), W = soc ? "group" : "family", Wc = soc ? "Group" : "Family";
+  const s = famStats(f), ps = progStats(f);
+  const free = DATA.guests.filter(g => !famOf(g.code) && !f.members.some(m => m.code === g.code) && g.invitedTo !== undefined).sort((a,b) => (soc ? FAM_GROUPS.includes(a.group) - FAM_GROUPS.includes(b.group) : FAM_GROUPS.includes(b.group) - FAM_GROUPS.includes(a.group)) || String(a.name).localeCompare(String(b.name)));
   const mrow = (m, i) => { const g = byCode(m.code); if (!g) return ""; return `<tr>
     <td><input type="checkbox" data-fsel="${esc(m.code)}" aria-label="Select ${esc(g.name)}"></td>
     <td><b>${esc(g.name)}</b><small>up to ${num(g.max)||1} · ${esc(evName(g))}${g.sentAt ? " · WhatsApp sent" : ""}</small></td>
-    <td data-l="Relationship"><input type="text" list="frels" data-frel="${i}" value="${esc(m.rel || "")}" placeholder="Relationship" style="min-width:110px"></td>
+    ${soc ? "" : `<td data-l="Relationship"><input type="text" list="frels" data-frel="${i}" value="${esc(m.rel || "")}" placeholder="Relationship" style="min-width:110px"></td>
     <td data-l="Personal invite"><select data-fper="${i}">${Object.entries(PERSONAL).map(([k,l]) => `<option value="${k}" ${(m.personal||"optional")===k?"selected":""}>${l.replace("Personal invite ","").replace("No personal invite","Not needed")}</option>`).join("")}</select></td>
     <td class="r" data-l="Wedding covered"><input type="checkbox" data-fcw="${i}" ${m.cw !== false && invited(g,"w") ? "checked" : ""} ${invited(g,"w") ? "" : "disabled"} aria-label="Wedding covered"></td>
-    <td class="r" data-l="Reception covered"><input type="checkbox" data-fcr="${i}" ${m.cr !== false && invited(g,"r") ? "checked" : ""} ${invited(g,"r") ? "" : "disabled"} aria-label="Reception covered"></td>
+    <td class="r" data-l="Reception covered"><input type="checkbox" data-fcr="${i}" ${m.cr !== false && invited(g,"r") ? "checked" : ""} ${invited(g,"r") ? "" : "disabled"} aria-label="Reception covered"></td>`}
     <td class="fmb"><button type="button" class="link sm" data-fmup="${i}" ${i===0?"disabled":""}>Up</button><button type="button" class="link sm" data-fmrm="${i}">Remove</button></td></tr>`; };
-  showModal(`<div class="title"><div><h2>${fid ? "Manage family" : "New family"}</h2><small>${s.n} members · invited up to W ${s.ent.w} · R ${s.ent.r}</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+  showModal(`<div class="title"><div><h2>${fid ? "Manage " + W : "New " + W}</h2><small>${soc ? `${ps.n} members · ${ps.dist} invited · ${ps.rem} remaining` : `${s.n} members · invited up to W ${s.ent.w} · R ${s.ent.r}`}</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
   <datalist id="frels">${REL_SUGGEST.map(r => `<option value="${r}">`).join("")}</datalist>
   <div class="fields">
-    <label class="full">Family name<input type="text" id="fm_name" value="${esc(f.name)}"></label>
-    <label>Family head<select id="fm_head">${f.members.map(m => { const g = byCode(m.code); return g ? `<option value="${esc(m.code)}" ${f.head===m.code?"selected":""}>${esc(g.name)}</option>` : ""; }).join("") || `<option value="">Add a member first</option>`}</select></label>
+    <label class="full">${Wc} name<input type="text" id="fm_name" value="${esc(f.name)}"></label>
+    ${soc ? "" : `<label>Family head<select id="fm_head">${f.members.map(m => { const g = byCode(m.code); return g ? `<option value="${esc(m.code)}" ${f.head===m.code?"selected":""}>${esc(g.name)}</option>` : ""; }).join("") || `<option value="">Add a member first</option>`}</select></label>`}
     <label>Mapping<select id="fm_rev">${[["confirmed","Confirmed"],["probable","Probable"],["review","Needs review"]].map(([k,l]) => `<option value="${k}" ${f.review===k?"selected":""}>${l}</option>`).join("")}</select></label>
     <label>Side<select id="fm_side">${["Pirakash","Shageepana","Shared"].map(x => `<option ${f.side===x?"selected":""}>${x}</option>`).join("")}</select></label>
-    <label>Group<select id="fm_group">${allGroups().map(x => `<option ${f.group===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
-    <div class="full between panel" style="padding:12px"><span><b>Family card</b><small>${f.cardAt ? `Given to the head ${esc(fmtStamp(f.cardAt))}${f.cardBy ? " by " + esc(f.cardBy) : ""}` : "Not given yet. Giving it covers every ticked member below."}</small></span><button type="button" class="${f.cardAt ? "outline" : "primary"} sm" id="fm_card">${f.cardAt ? "Undo" : "Mark card as given"}</button></div>
-    <div class="full tblw"><table class="tbl fmt"><tr><th></th><th>Member</th><th>Relationship</th><th>Personal invite</th><th class="r">W covered</th><th class="r">R covered</th><th></th></tr>${f.members.map(mrow).join("") || `<tr><td colspan="7">No members yet.</td></tr>`}</table></div>
-    <small class="full">Covered means the family card counts as this member's invitation for that event. A member who isn't invited to an event can't be covered for it. Personal WhatsApp invitations never add to the number of people.</small>
-    <label class="full">Add an existing guest<span class="row" style="gap:8px"><input type="search" id="fm_q" placeholder="Search guests not in a family" autocomplete="off"><select id="fm_add" style="max-width:55%">${free.slice(0, 200).map(g => `<option value="${esc(g.code)}">${esc(g.name)} · ${esc(g.group)}</option>`).join("")}</select><button type="button" class="outline sm" id="fm_addb">Add</button></span></label>
-    <div class="full wrap" style="gap:8px">${fid ? `<button type="button" class="outline sm" id="fm_newm">Add a new guest to this family</button>` : ""}<button type="button" class="outline sm" id="fm_split">Move selected to a new family</button>
-      ${fid ? `<select id="fm_mergeto" style="width:auto"><option value="">Merge into…</option>${famSorted().filter(x => x.id !== fid).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select>` : ""}</div>
+    <label>Category<select id="fm_group">${allGroups().map(x => `<option ${f.group===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
+    ${soc ? `<div class="full note">A social group only organises guests. Each member keeps their own invitation, link, numbers and reply; sending to one never marks another.</div>` : `<div class="full between panel" style="padding:12px"><span><b>Family card</b><small>${f.cardAt ? `Given to the head ${esc(fmtStamp(f.cardAt))}${f.cardBy ? " by " + esc(f.cardBy) : ""}` : "Not given yet. Giving it covers every ticked member below."}</small></span><button type="button" class="${f.cardAt ? "outline" : "primary"} sm" id="fm_card">${f.cardAt ? "Undo" : "Mark card as given"}</button></div>`}
+    <div class="full tblw"><table class="tbl fmt"><tr><th></th><th>Member</th>${soc ? "" : `<th>Relationship</th><th>Personal invite</th><th class="r">W covered</th><th class="r">R covered</th>`}<th></th></tr>${f.members.map(mrow).join("") || `<tr><td colspan="7">No members yet.</td></tr>`}</table></div>
+    ${soc ? "" : `<small class="full">Covered means the family card counts as this member's invitation for that event. A member who isn't invited to an event can't be covered for it. Personal WhatsApp invitations never add to the number of people.</small>`}
+    <label class="full">Add an existing guest<span class="row" style="gap:8px"><input type="search" id="fm_q" placeholder="Search guests not in a family or group" autocomplete="off"><select id="fm_add" style="max-width:55%">${free.slice(0, 200).map(g => `<option value="${esc(g.code)}">${esc(g.name)} · ${esc(g.group)}</option>`).join("")}</select><button type="button" class="outline sm" id="fm_addb">Add</button></span></label>
+    <div class="full wrap" style="gap:8px">${fid ? `<button type="button" class="outline sm" id="fm_newm">Add a new guest to this ${W}</button>` : ""}<button type="button" class="outline sm" id="fm_split">Move selected to a new ${W}</button>
+      ${fid ? `<select id="fm_mergeto" style="width:auto"><option value="">Merge into…</option>${famSorted().filter(x => x.id !== fid && typeOf(x) === typeOf(f)).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select>` : ""}</div>
     <label class="full">Notes<textarea id="fm_notes" style="min-height:60px">${esc(f.notes || "")}</textarea></label>
-    ${s.conflicts.length ? `<div class="warn full">${s.conflicts.map(esc).join("<br>")}</div>` : ""}
+    ${!soc && s.conflicts.length ? `<div class="warn full">${s.conflicts.map(esc).join("<br>")}</div>` : ""}
     <div class="err full" id="fmErr" role="alert"></div>
-    <div class="full wrap" style="gap:8px"><button type="button" class="primary" id="fm_save">${fid ? "Save family" : "Create family"}</button>${fid ? `<button type="button" class="outline danger" id="fm_dis">Dissolve family</button>` : ""}</div>
+    <div class="full wrap" style="gap:8px"><button type="button" class="primary" id="fm_save">${fid ? "Save " + W : "Create " + W}</button>${fid ? `<button type="button" class="outline danger" id="fm_dis">Dissolve ${W}</button>` : ""}</div>
   </div>`);
   $("mbox").oninput = () => { MODAL_DIRTY = true; };
   const read = () => {
-    f.name = $("fm_name").value.trim(); f.head = $("fm_head").value; f.review = $("fm_rev").value; f.side = $("fm_side").value; f.group = $("fm_group").value; f.notes = $("fm_notes").value;
+    f.name = $("fm_name").value.trim(); f.head = $("fm_head") ? $("fm_head").value : ""; f.review = $("fm_rev").value; f.side = $("fm_side").value; f.group = $("fm_group").value; f.notes = $("fm_notes").value;
     f.members.forEach((m, i) => { const r = document.querySelector(`[data-frel="${i}"]`); if (!r) return; m.rel = r.value.trim(); m.personal = document.querySelector(`[data-fper="${i}"]`).value; m.cw = document.querySelector(`[data-fcw="${i}"]`).checked; m.cr = document.querySelector(`[data-fcr="${i}"]`).checked; });
   };
-  const redraw = () => { read(); famManage(fid, f); MODAL_DIRTY = true; };
+  const redraw = () => { read(); famManage(fid, f, type); MODAL_DIRTY = true; };
   $("fm_q").oninput = e => { const q = e.target.value.toLowerCase(); $("fm_add").innerHTML = free.filter(g => String(g.name).toLowerCase().includes(q)).slice(0, 200).map(g => `<option value="${esc(g.code)}">${esc(g.name)} · ${esc(g.group)}</option>`).join(""); };
-  $("fm_addb").onclick = () => { const c = $("fm_add").value; if (!c) return; read(); f.members.push({ code: c, rel: "", personal: "optional", cw: true, cr: true }); if (!f.head) f.head = c; famManage(fid, f); MODAL_DIRTY = true; };
-  $("fm_card").onclick = () => { read(); if (f.cardAt){ f.cardAt = ""; f.cardBy = ""; } else { f.cardAt = new Date().toISOString(); f.cardBy = WHO; } famManage(fid, f); MODAL_DIRTY = true; };
-  $("mbox").querySelectorAll("[data-fmup]").forEach(b => b.onclick = () => { read(); const i = +b.dataset.fmup; [f.members[i-1], f.members[i]] = [f.members[i], f.members[i-1]]; famManage(fid, f); MODAL_DIRTY = true; });
-  $("mbox").querySelectorAll("[data-fmrm]").forEach(b => b.onclick = () => { read(); const i = +b.dataset.fmrm; const [m] = f.members.splice(i, 1); if (f.head === m.code) f.head = f.members[0] ? f.members[0].code : ""; famManage(fid, f); MODAL_DIRTY = true; });
-  if ($("fm_newm")) $("fm_newm").onclick = () => { window.PENDING_FAM = fid; hideModal(); const h = byCode(f.head); openEditor({ side: f.side, group: f.group, invitedTo: h ? h.invitedTo : "Wedding", max: 1 }); };
+  $("fm_addb").onclick = () => { const c = $("fm_add").value; if (!c) return; read(); f.members.push({ code: c, rel: "", personal: "optional", cw: true, cr: true }); if (!f.head && !soc) f.head = c; famManage(fid, f, type); MODAL_DIRTY = true; };
+  if ($("fm_card")) $("fm_card").onclick = () => { read(); if (f.cardAt){ f.cardAt = ""; f.cardBy = ""; } else { f.cardAt = new Date().toISOString(); f.cardBy = WHO; } famManage(fid, f, type); MODAL_DIRTY = true; };
+  $("mbox").querySelectorAll("[data-fmup]").forEach(b => b.onclick = () => { read(); const i = +b.dataset.fmup; [f.members[i-1], f.members[i]] = [f.members[i], f.members[i-1]]; famManage(fid, f, type); MODAL_DIRTY = true; });
+  $("mbox").querySelectorAll("[data-fmrm]").forEach(b => b.onclick = () => { read(); const i = +b.dataset.fmrm; const [m] = f.members.splice(i, 1); if (f.head === m.code) f.head = !soc && f.members[0] ? f.members[0].code : ""; famManage(fid, f, type); MODAL_DIRTY = true; });
+  if ($("fm_newm")) $("fm_newm").onclick = () => { window.PENDING_FAM = fid; hideModal(); const h = byCode(f.head); openEditor({ side: f.side, group: f.group, invitedTo: h ? h.invitedTo : (soc ? "Wedding" : "Wedding"), max: 1 }); };
   $("fm_split").onclick = async () => {
     read(); const sel = [...document.querySelectorAll("[data-fsel]:checked")].map(x => x.dataset.fsel);
     if (!sel.length){ $("fmErr").textContent = "Tick the members to move first."; return; }
-    if (!fid){ $("fmErr").textContent = "Create the family first."; return; }
-    if (sel.length === f.members.length){ $("fmErr").textContent = "To move everyone, rename the family instead."; return; }
-    const nf = newFamilyFor(byCode(sel[0])); nf.members = f.members.filter(m => sel.includes(m.code)); nf.head = sel[0]; nf.side = f.side; nf.group = f.group;
-    f.members = f.members.filter(m => !sel.includes(m.code)); if (sel.includes(f.head)) f.head = f.members[0].code;
-    await famSave(f); await famSave(nf, `Split into ${nf.name}`); hideModal(); drawFamilies();
+    if (!fid){ $("fmErr").textContent = `Create the ${W} first.`; return; }
+    if (sel.length === f.members.length){ $("fmErr").textContent = `To move everyone, rename the ${W} instead.`; return; }
+    const nf = newFamilyFor(byCode(sel[0]), typeOf(f)); nf.members = f.members.filter(m => sel.includes(m.code)); nf.head = soc ? "" : sel[0]; nf.side = f.side; nf.group = f.group;
+    f.members = f.members.filter(m => !sel.includes(m.code)); if (!soc && sel.includes(f.head)) f.head = f.members[0].code;
+    await famSave(f); await famSave(nf, `Split into ${nf.name}`); hideModal(); drawGroups();
   };
   if ($("fm_mergeto")) $("fm_mergeto").onchange = async e => {
     const to = famById(e.target.value); if (!to) return;
@@ -1431,24 +1576,26 @@ function famManage(fid, draft){
     if (i !== 0){ e.target.value = ""; return; }
     read(); to.members = to.members.concat(f.members.filter(m => !to.members.some(x => x.code === m.code)));
     if (f.cardAt && !to.cardAt){ to.cardAt = f.cardAt; to.cardBy = f.cardBy; }
-    await famSave(to); await famDelete(f0); hideModal(); toast(`Merged into ${to.name}`); drawFamilies();
+    await famSave(to); await famDelete(f0); hideModal(); toast(`Merged into ${to.name}`); drawGroups();
   };
   if ($("fm_dis")) $("fm_dis").onclick = async () => {
-    const i = await dlg(`Dissolve ${esc(f.name)}? Its ${f.members.length} members become independent guests. No guest, reply or link is deleted.`, ["Dissolve", "Cancel"]);
+    const i = await dlg(`Dissolve ${esc(f.name)}? Its ${f.members.length} members become individual guests. No guest, reply or link is deleted.`, ["Dissolve", "Cancel"]);
     if (i !== 0) return;
-    await famDelete(f0); hideModal(); toast("Family dissolved"); drawFamilies();
+    await famDelete(f0); hideModal(); toast(`${Wc} dissolved`); drawGroups();
   };
   $("fm_save").onclick = async () => {
     read(); $("fmErr").textContent = "";
-    if (!f.name){ $("fmErr").textContent = "Give the family a name."; return; }
+    if (!f.name){ $("fmErr").textContent = `Give the ${W} a name.`; return; }
     if (!f.members.length){ $("fmErr").textContent = "Add at least one member."; return; }
     const taken = f.members.find(m => { const o = famOf(m.code); return o && o.id !== f.id; });
     if (taken){ $("fmErr").textContent = `${byCode(taken.code).name} is already in ${famOf(taken.code).name}. Move them first.`; return; }
-    if (!f.head || !f.members.some(m => m.code === f.head)) f.head = f.members[0].code;
+    if (!soc && (!f.head || !f.members.some(m => m.code === f.head))) f.head = f.members[0].code;
     $("fm_save").disabled = true;
-    await famSave(f, fid ? "Family saved" : "Family created"); MODAL_DIRTY = false; hideModal(); if (!fid){ const nf = DATA.families[DATA.families.length - 1]; if (nf) ui.open.add(nf.id); } drawFamilies();
+    const saved = await famSave(f, fid ? `${Wc} saved` : `${Wc} created`); MODAL_DIRTY = false; hideModal(); if (!fid && saved){ ui.open.add(saved.id); saveOpen(); } drawGroups();
   };
 }
+
+
 
 /* ---------- Family reply: kept on the family, because it doesn't say which members come ---------- */
 function famReply(fid){
@@ -1471,13 +1618,13 @@ function famReply(fid){
       if (st === "Attending" && v + n === 0){ $("frErr").textContent = "Add the veg and non-veg numbers for a family that is coming."; return; }
       r[ev] = st ? { status: st, veg: st === "Attending" ? v : 0, nonveg: st === "Attending" ? n : 0, at: new Date().toISOString(), by: WHO } : {};
     }
-    f.reply = r; await famSave(f, "Family reply saved"); hideModal(); drawFamilies();
+    f.reply = r; await famSave(f, "Family reply saved"); hideModal(); drawGroups();
   };
 }
 
 /* ---------- Overview panel ---------- */
 function famPanel(){
-  const all = DATA.families.map(f => [f, famStats(f)]);
+  const all = DATA.families.filter(f => !isSoc(f)).map(f => [f, famStats(f)]);
   const c = k => all.filter(([,s]) => s.state === k).length;
   const sum = fn => all.reduce((t, x) => t + fn(x), 0);
   const people = sum(([,s]) => s.invited), covered = sum(([,s]) => s.covered);
@@ -1489,39 +1636,57 @@ function famPanel(){
     <small>Families, invitation records, people and messages are counted separately. ${loose} family-group guest${loose===1?" is":"s are"} not in a family yet.${all.some(([,s]) => s.conflicts.length) ? ` <b>${all.filter(([,s]) => s.conflicts.length).length} with conflicting counts.</b>` : ""}</small></section>`;
 }
 
-/* ---------- Clicks, drag and drop ---------- */
+
+
+/* ---------- Clicks, changes, drag and drop ---------- */
 document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-fview],[data-famf],[data-famtoggle],[data-famact],[data-famman],[data-famreply],[data-fmove],[data-fto],[data-fup],[data-fdown],[data-famgo]");
+  const t = e.target.closest("[data-fview],[data-sendorg],[data-famf],[data-socf],[data-famtoggle],[data-famact],[data-famman],[data-famreply],[data-fmove],[data-fto],[data-fup],[data-fdown],[data-famgo],[data-gadd],[data-grename],[data-gfromsel],[data-gjump],[data-wa]");
   if (!t) return;
   const d = t.dataset;
-  if (d.fview){ ui.view = d.fview; ui.limit = 30; render(); return; }
-  if (d.famf){ ui.famF = d.famf; drawFamilies(); document.querySelectorAll("[data-famf]").forEach(b => b.classList.toggle("on", b.dataset.famf === ui.famF)); return; }
-  if (d.famtoggle){ ui.open.has(d.famtoggle) ? ui.open.delete(d.famtoggle) : ui.open.add(d.famtoggle); drawFamilies(); return; }
-  if (d.famact === "expand"){ DATA.families.forEach(f => ui.open.add(f.id)); drawFamilies(); return; }
-  if (d.famact === "collapse"){ ui.open.clear(); drawFamilies(); return; }
-  if (d.famact === "new"){ famManage(""); return; }
+  if (d.wa !== undefined){ ui.lastSent = d.wa; return; }   // the existing Send flow carries on; remember it to suggest the next guest
+  if (d.fview){ ui.org = d.fview; ui.limit = 30; ui.sel.clear(); render(); return; }
+  if (d.sendorg){ ui.sendOrg = d.sendorg; LSset("wp_sendorg", d.sendorg); ui.limit = 30; render(); return; }
+  if (d.famf){ ui.famF = d.famf; drawGroups(); document.querySelectorAll("[data-famf]").forEach(b => b.classList.toggle("on", b.dataset.famf === ui.famF)); return; }
+  if (d.socf){ ui.socF = d.socf; drawGroups(); document.querySelectorAll("[data-socf]").forEach(b => b.classList.toggle("on", b.dataset.socf === ui.socF)); return; }
+  if (d.famtoggle){ ui.open.has(d.famtoggle) ? ui.open.delete(d.famtoggle) : ui.open.add(d.famtoggle); saveOpen(); drawGroups(); return; }
+  if (d.famact === "expand"){ DATA.families.forEach(f => ui.open.add(f.id)); saveOpen(); drawGroups(); return; }
+  if (d.famact === "collapse"){ ui.open.clear(); saveOpen(); drawGroups(); return; }
+  if (d.famact === "new"){ famManage("", null, d.type || "family"); return; }
   if (d.famman){ famManage(d.famman); return; }
+  if (d.gadd){ famManage(d.gadd); setTimeout(() => $("fm_q") && $("fm_q").focus(), 50); return; }
+  if (d.grename){ renameDialog(d.grename); return; }
+  if (d.gfromsel !== undefined){ groupFromSelected(); return; }
+  if (d.gjump){ ui.open.add(d.gjump); saveOpen(); drawGroups(); const h = document.querySelector(`.fhead[data-famid="${CSS.escape(d.gjump)}"]`); if (h) h.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
   if (d.famreply){ famReply(d.famreply); return; }
-  if (d.fmove){ famMoveDialog(d.fmove); return; }
-  if (d.famgo){ navTo("guests", { side: "All", view: "fam", famF: d.famgo }); return; }
+  if (d.fmove){ famMoveDialog(d.fmove, d.mtype); return; }
+  if (d.famgo){ navTo("guests", { side: "All", famF: d.famgo }); ui.org = "fam"; render(); return; }
   if (d.fto !== undefined){
-    const code = OPEN && OPEN.code; hideModal(); if (!code) return;
-    if (d.fto === "__new"){ const g = byCode(code), from = famOf(code); if (from){ await moveMember(code, ""); } const nf = newFamilyFor(g); await famSave(nf, `New family: ${nf.name}`); const made = DATA.families[DATA.families.length - 1]; if (made) ui.open.add(made.id); drawFamilies(); return; }
-    if (d.fto) ui.open.add(d.fto);
+    const code = OPEN && OPEN.code, gtype = OPEN && OPEN.gtype; hideModal(); if (!code) return;
+    if (d.fto === "__new"){ const g = byCode(code), from = famOf(code); if (from) await moveMember(code, "", null, true); const made = await famSave(newFamilyFor(g, gtype), `New ${gtype === "social" ? "group" : "family"} for ${g.name}`); if (made){ ui.open.add(made.id); saveOpen(); } drawGroups(); return; }
+    if (d.fto){ ui.open.add(d.fto); saveOpen(); }
     await moveMember(code, d.fto); return;
   }
   if (d.fup || d.fdown){
     const [fid, code] = (d.fup || d.fdown).split("|"), f = famById(fid); if (!f) return;
     const i = f.members.findIndex(m => m.code === code), j = d.fup ? i - 1 : i + 1;
     if (j < 0 || j >= f.members.length) return;
-    [f.members[i], f.members[j]] = [f.members[j], f.members[i]]; drawFamilies(); await famSave(f); return;
+    [f.members[i], f.members[j]] = [f.members[j], f.members[i]]; drawGroups(); await famSave(f); return;
   }
 });
+document.addEventListener("change", e => {
+  const d = e.target.dataset || {};
+  if (d.gsel){ e.target.checked ? ui.sel.add(d.gsel) : ui.sel.delete(d.gsel); const b = document.querySelector("[data-gfromsel]"); if (b){ b.disabled = !ui.sel.size; b.textContent = "New group from selected" + (ui.sel.size ? ` (${ui.sel.size})` : ""); } return; }
+  if (d.gsort !== undefined){ ui.sort = e.target.value; LSset("wp_gsort", ui.sort); drawGroups(); return; }
+  if (d.unsent !== undefined){ ui.unsentOnly = e.target.checked; LSset("wp_unsent", ui.unsentOnly ? "1" : "0"); drawGroups(); return; }
+  if (d.hidedone !== undefined){ ui.hideDone = e.target.checked; LSset("wp_hidedone", ui.hideDone ? "1" : ""); drawGroups(); return; }
+});
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("[data-gsumd]")) LSset("wp_gsumopen", e.target.open ? "1" : ""); }, true);
+document.addEventListener("keydown", e => { const r = e.target.closest && e.target.closest("[data-gjump]"); if (r && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); r.click(); } });
 let DRAG = null;
 document.addEventListener("dragstart", e => {
   const m = e.target.closest && e.target.closest("[data-fcode]"), h = e.target.closest && e.target.closest("[data-famid]");
-  if (m){ DRAG = { code: m.dataset.fcode }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", m.dataset.fcode); m.classList.add("dragging"); }
-  else if (h){ DRAG = { fam: h.dataset.famid }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", h.dataset.famid); }
+  if (m && m.getAttribute("draggable") === "true"){ DRAG = { code: m.dataset.fcode }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", m.dataset.fcode); m.classList.add("dragging"); }
+  else if (h && h.getAttribute("draggable") === "true"){ DRAG = { fam: h.dataset.famid }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", h.dataset.famid); }
 });
 document.addEventListener("dragend", () => { DRAG = null; document.querySelectorAll(".dragging,.dropover").forEach(x => x.classList.remove("dragging","dropover")); });
 document.addEventListener("dragover", e => {
@@ -1538,11 +1703,13 @@ document.addEventListener("drop", async e => {
   if (drag.fam){
     if (!h || h.dataset.famid === drag.fam) return;
     const list = famSorted(), from = list.findIndex(f => f.id === drag.fam), to = list.findIndex(f => f.id === h.dataset.famid);
-    const [x] = list.splice(from, 1); list.splice(to, 0, x); list.forEach((f, i) => f.order = i + 1); drawFamilies();
-    try { await call("familyOrder", { ids: list.map(f => f.id) }); toast("Family order saved"); } catch(err){ toast(err.message); }
+    const [x] = list.splice(from, 1); list.splice(to, 0, x); list.forEach((f, i) => f.order = i + 1);
+    if (ui.sort !== "custom"){ ui.sort = "custom"; LSset("wp_gsort", "custom"); const s = document.querySelector("[data-gsort]"); if (s) s.value = "custom"; }
+    drawGroups();
+    try { await call("familyOrder", { ids: list.map(f => f.id) }); toast("Order saved"); } catch(err){ toast(err.message); }
     return;
   }
-  if (h){ ui.open.add(h.dataset.famid); await moveMember(drag.code, h.dataset.famid); return; }
+  if (h){ ui.open.add(h.dataset.famid); saveOpen(); await moveMember(drag.code, h.dataset.famid); return; }
   if (m && m.dataset.fcode !== drag.code){ const f = famOf(m.dataset.fcode); if (f){ await moveMember(drag.code, f.id, m.dataset.fcode); return; } }
   if (zone){ await moveMember(drag.code, zone.dataset.famdrop || ""); }
 });
@@ -1742,7 +1909,7 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   if (e.target.dataset && e.target.dataset.chsel){ setChannel(e.target.dataset.chsel, e.target.value); return; }
   const f = e.target.dataset && e.target.dataset.fl;
-  if (f){ ui[f] = e.target.value; ui.limit = 30; if (f === "group" && window.FAM_ON) ui.view = ""; renderList(); }
+  if (f){ ui[f] = e.target.value; ui.limit = 30; if (f === "group" && window.FAM_ON) ui.org = ""; renderList(); }
 });
 
 if (PW) autoStart();
