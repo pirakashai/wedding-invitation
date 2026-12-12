@@ -1234,7 +1234,6 @@ function famStats(f){
       s.coming[ev] = memberSum; s.src[ev] = memberSum ? "members" : "";
       s.awaiting[ev] = inv.filter(x => !["Attending","Declined"].includes(x.g[ev+"_status"])).length;
     }
-    if (s.coming[ev] > s.ent[ev]) s.conflicts.push(`${name}: ${s.coming[ev]} coming but only ${s.ent[ev]} invited`);
   });
   s.state = !s.invited ? "none" : s.covered === 0 ? "none" : s.cov.w === s.inv.w && s.cov.r === s.inv.r ? "full" : "partial";
   return s;
@@ -1470,7 +1469,6 @@ function famReply(fid){
     for (const ev of evs){
       const st = $("fr_s_"+ev).value, v = num($("fr_v_"+ev).value), n = num($("fr_n_"+ev).value);
       if (st === "Attending" && v + n === 0){ $("frErr").textContent = "Add the veg and non-veg numbers for a family that is coming."; return; }
-      if (st === "Attending" && v + n > s.ent[ev]){ const i = await dlg(`That is more than the ${s.ent[ev]} people invited. Save anyway? It will show as a conflict.`, ["Save anyway","Go back"]); if (i !== 0) return; }
       r[ev] = st ? { status: st, veg: st === "Attending" ? v : 0, nonveg: st === "Attending" ? n : 0, at: new Date().toISOString(), by: WHO } : {};
     }
     f.reply = r; await famSave(f, "Family reply saved"); hideModal(); drawFamilies();

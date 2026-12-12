@@ -37,6 +37,7 @@ function handle_(req) {
       else if (a === 'githubStatus') out = { ok: true, hasToken: !!PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN') };
       else if (a === 'uploadSong') out = uploadSong_(req.name, req.data);
       else if (a === 'resolveLink') out = resolveLink_(req.url);
+      else if (/^famil/.test(a)) out = families_(a, req);
       else throw new Error('Unknown action');
     }
   } catch (err) {
