@@ -266,3 +266,5 @@ body.paused *{animation-play-state:paused!important}
 
 #p03 .caption{margin-top:14px}
 #p10{padding-top:calc(var(--ft) * .78);padding-bottom:calc(var(--fb) * .8)}
+
+.wbdir{margin-left:6px;font:400 10.5px/1.2 Marcellus,serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:6px 0}

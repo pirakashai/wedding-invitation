@@ -556,7 +556,7 @@
   if (G0 && (LAST.w || LAST.r)) {
     gate.classList.add("returning");
     $("wb").hidden = false;
-    $("wbRows").innerHTML = EVS.map(e => `<div class="wbrow"><b>${esc(EVNAME[e])} · ${SHORT[e]}</b>${esc(LAST[e] ? replyText(LAST[e]) : CLOSED[e] ? T.closedShort : T.pending)}</div>`).join("");
+    $("wbRows").innerHTML = EVS.map(e => `<div class="wbrow"><b>${esc(EVNAME[e])} · ${SHORT[e]}</b>${esc(LAST[e] ? replyText(LAST[e]) : CLOSED[e] ? T.closedShort : T.pending)}${LAST[e] && LAST[e].attending === "yes" ? ` <a class="wbdir" href="${MAP[e]}" target="_blank" rel="noopener">${esc(T.directions)}</a>` : ""}</div>`).join("");
     $("openLbl").textContent = T.view;
     $("openBtn").classList.add("ghost");
     const canChange = EVS.some(e => !CLOSED[e]);
