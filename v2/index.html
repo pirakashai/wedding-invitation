@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding Invitation</title>
+<!-- Invitation 2 "Our Journey". Guests reach this page from their usual link when the portal's
+     active wedding design is Invitation 2. Nothing personal is shown before the invitation is opened,
+     so the sharing preview says only "Wedding Invitation". -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Tap to open your personal invitation">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wedding Invitation">
+<meta property="og:description" content="Tap to open your personal invitation">
+<meta name="theme-color" content="#7a1d2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/a05-a02-opening-poster.webp">
+<script>
+/* Safety net: if this page can't start, send the guest to Invitation 1 with the same link.
+   Preview links (?demo=…) stay here so problems can be seen. */
+(function(){
+  var q = new URLSearchParams(location.search), demo = q.get("demo") || (location.hash || "").indexOf("#demo-") === 0;
+  window.V2FAIL = function(why){
+    if (window.V2READY || demo || window.V2LEFT) return;
+    window.V2LEFT = true;
+    var g = q.get("g") || ((location.hash || "").indexOf("#g-") === 0 ? location.hash.slice(3) : "");
+    var keep = q.get("pv") ? location.search.slice(1) + "&" : "g=" + encodeURIComponent(g) + "&";
+    location.replace("../?" + keep + "d=1");
+  };
+  window.addEventListener("error", function(e){ if (!e.filename || e.filename.indexOf(location.origin) === 0) V2FAIL("error"); });
+  setTimeout(function(){ V2FAIL("timeout"); }, 20000);
+})();
+</script>
+<link rel="stylesheet" href="v2.css?v=2">
+<script src="../config.js" onerror="V2FAIL('config')"></script>
+<script src="../shared/invite-core.js?v=2" onerror="V2FAIL('core')"></script>
+<script src="content.js?v=2" onerror="V2FAIL('content')"></script>
+</head>
+<body class="gated">
+<div id="side" aria-hidden="true"></div>
+
+<!-- ================= P01 Opening ================= -->
+<div id="gate" role="dialog" aria-label="Wedding invitation, opening">
+  <div class="col">
+    <div class="ext top" aria-hidden="true"></div>
+    <div class="frame">
+      <img id="plate" alt="" src="assets/a05-a02-opening-poster.webp" fetchpriority="high">
+      <video id="gvid" class="bgv" muted playsinline loop preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <div class="gamb" id="gamb" aria-hidden="true"></div>
+      <div class="cq">
+      <div class="ringbox" id="ringbox" aria-hidden="true" hidden><img alt="" src="assets/a05-ring.webp"></div>
+      <img class="live gdiv" id="gdiv" alt="" src="assets/a05-divider.webp" aria-hidden="true" hidden>
+      <div class="live mono" aria-hidden="true"><span class="m1" data-mono="0"></span><span class="m2" data-mono="1"></span><span class="m3" data-mono="2"></span></div>
+      <h1 class="live gheading" id="gHeading"></h1>
+      <div class="wb" id="wb" hidden>
+        <div class="card">
+          <div class="caps" id="wbCaps"></div>
+          <p class="reply" id="wbReply"></p>
+          <div class="mini" id="wbMini"><span><b id="mcD">0</b>days</span><span><b id="mcH">0</b>hours</span><span><b id="mcM">0</b>mins</span><span><b id="mcS">0</b>secs</span></div>
+          <div class="when" id="wbWhen" hidden></div>
+        </div>
+      </div>
+      <div class="plaque" id="plaque" hidden></div>
+      <button class="openbtn" id="openBtn" type="button" disabled><span id="openLbl">Loading…</span><span class="arr" aria-hidden="true">→</span></button>
+      <div class="gsub" id="gsub">
+        <p class="gnote" id="netNote" hidden>We couldn't load your personal invitation. Check your connection. <button class="chip" id="retry" type="button" style="margin-top:6px">Try again</button></p>
+      </div>
+      </div>
+    </div>
+    <div class="ext bot" aria-hidden="true"></div>
+    <div class="wbact" id="wbAct" hidden><p class="gnote" id="wbNote" hidden></p><button class="chip" id="wbChange" type="button" hidden></button><a class="chip" data-xlink hidden></a></div>
+  </div>
+</div>
+
+<div class="tools">
+  <button id="music" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+  <div class="r"><button id="fsB" type="button" aria-pressed="false" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="skipB" type="button">Skip to details</button><button id="rsvpB" type="button">RSVP</button></div>
+</div>
+
+<main id="pages">
+  <!-- P02 Thirukkural 45 -->
+  <section class="pg" id="p02" aria-label="Blessing">
+    <div class="sacred"><div class="pillaiyar" lang="ta" data-t="p02.pillaiyar"></div><div class="caps" data-t="p02.sivamayam"></div></div>
+    <div class="kural"><div lang="ta"><span data-t="p02.kural1"></span><br><span data-t="p02.kural2"></span></div><div class="caps" data-t="p02.kuralRef"></div><p class="meaning" data-t="p02.meaning"></p></div>
+  </section>
+
+  <!-- P03 Personal welcome -->
+  <section class="pg" id="p03" aria-label="Invitation">
+    <div class="caps label" data-t="p03.label"></div>
+    <div class="greeting" id="greeting">
+      <div class="dear" data-t="p03.dear"></div>
+      <h2 class="guest" id="guestName"></h2>
+      <div class="message"><p style="margin:0" data-t="p03.message"></p></div>
+    </div>
+    <div class="children"><img alt="Pirakash as a child" src="assets/p03-child-pirakash.webp" loading="lazy" decoding="async"><img alt="Shageepana as a child" src="assets/p03-child-shageepana.webp" loading="lazy" decoding="async"></div>
+  </section>
+
+  <!-- P04 Three hours apart -->
+  <section class="pg" id="p04" aria-label="Our story began">
+    <header class="heading"><div class="caps" data-t="p04.caps"></div><h2 class="t" data-t="p04.title"></h2></header>
+    <div class="portraits">
+      <figure><img alt="Shageepana as a baby" src="assets/p04-shageepana.webp" loading="lazy" decoding="async"><figcaption><span data-t="p04.leftTime" style="display:inline;font:inherit;color:inherit"></span><span data-t="p04.leftDate"></span></figcaption></figure>
+      <figure><img alt="Pirakash as a baby" src="assets/p04-pirakash.webp" loading="lazy" decoding="async"><figcaption><span data-t="p04.rightTime" style="display:inline;font:inherit;color:inherit"></span><span data-t="p04.rightDate"></span></figcaption></figure>
+    </div>
+    <p class="caption" data-flow data-t="p04.caption"></p>
+  </section>
+
+  <!-- P05–P10 Story -->
+  <section class="pg" id="p05" aria-label="First meeting">
+    <header class="heading"><div class="caps" data-t="p05.caps"></div><h2 class="t" data-t="p05.title"></h2></header>
+    <figure class="picture"><img alt="Shageepana and Pirakash at their school quiz competition" src="assets/p05-quiz.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-flow data-t="p05.caption"></p>
+  </section>
+  <section class="pg" id="p06" aria-label="Head Prefects">
+    <header class="heading"><div class="caps" data-t="p06.caps"></div><h2 class="t" data-t="p06.title"></h2></header>
+    <figure class="picture"><img alt="Shageepana and Pirakash in their Head Prefect uniforms" src="assets/p06-prefects.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-flow data-t="p06.caption"></p>
+  </section>
+  <section class="pg" id="p07" aria-label="A/L studies">
+    <header class="heading"><div class="caps" data-t="p07.caps"></div><h2 class="t" data-t="p07.title"></h2></header>
+    <figure class="picture"><img alt="Shageepana and Pirakash studying together" src="assets/p07-studies.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-flow data-t="p07.caption"></p>
+  </section>
+  <section class="pg" id="p08" aria-label="Graduation">
+    <header class="heading"><div class="caps" data-t="p08.caps"></div><h2 class="t" data-t="p08.title"></h2></header>
+    <figure class="picture"><img alt="Shageepana and Pirakash in their graduation gowns" src="assets/p08-graduation.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-flow data-t="p08.caption"></p>
+  </section>
+  <section class="pg" id="p09" aria-label="Our professions">
+    <header class="heading"><div class="caps" data-t="p09.caps"></div><h2 class="t" data-t="p09.title"></h2></header>
+    <figure class="picture"><img alt="Shageepana as a doctor and Pirakash as an engineer" src="assets/p09-professions.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-flow data-t="p09.caption"></p>
+  </section>
+  <section class="pg" id="p10" aria-label="Our journey">
+    <header class="heading"><div class="caps" data-t="p10.caps"></div><h2 class="t" data-t="p10.title"></h2></header>
+    <figure class="picture"><img alt="Shageepana and Pirakash looking out over the ocean with intertwined rings" src="assets/p10-ocean-rings.webp" loading="lazy" decoding="async"></figure>
+    <div class="sig" data-flow><h3 data-t="p10.sub"></h3><p data-t="p10.list"></p></div>
+  </section>
+
+  <!-- P11 Couple -->
+  <section class="pg" id="p11" aria-label="Our wedding">
+    <header class="heading"><div class="caps" data-t="p11.caps"></div><h2 class="t" data-t="p11.title"></h2></header>
+    <figure class="picture"><img alt="Shageepana and Pirakash seated before the homam" src="assets/p11-couple-homam.webp" loading="lazy" decoding="async"></figure>
+    <div class="names" data-flow><div class="first" id="n1"></div><div class="full" id="n1f"></div><div class="amp">&amp;</div><div class="first" id="n2"></div><div class="full" id="n2f"></div></div>
+  </section>
+
+  <!-- P12 Date, calendar, countdown -->
+  <section class="pg" id="p12" aria-label="Save the date">
+    <div class="pvid" aria-hidden="true"><img alt="" src="assets/a05-a04-save-the-date-poster.webp" loading="lazy"><video id="dvid" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1"></video><img class="pdiv d1" alt="" src="assets/a05-p12-div1.webp"><img class="pdiv d2" alt="" src="assets/a05-p12-div2.webp"></div>
+    <header class="heading"><div class="caps" data-t="p12.caps"></div><h2 class="t" data-t="p12.title"></h2></header>
+    <div class="datepanel"><div class="datevalue" id="dateText"></div><div id="cal"></div><div class="caps muhur" data-t="p12.muhurtham"></div><div class="time" id="muhurText"></div></div>
+    <div class="countdown" data-flow><div class="caps" data-t="p12.countCaps"></div>
+      <div class="clock" role="timer" aria-label="Time until the muhurtham"><div><b id="cdD">00</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div><div><b id="cdM">00</b><span>Mins</span></div><div><b id="cdS">00</b><span>Secs</span></div></div>
+      <p id="cdNote" data-t="p12.countNote"></p></div>
+  </section>
+
+  <!-- P13 Venue -->
+  <section class="pg" id="p13" aria-label="The venue">
+    <header class="heading"><div class="caps" data-t="p13.caps"></div><h2 class="t" data-t="p13.title"></h2></header>
+    <figure class="picture"><img alt="Illustration of a beach wedding mandapam" src="assets/p13-venue.webp" loading="lazy" decoding="async"></figure>
+    <div class="venuecopy" data-flow><div class="vname" id="venueName"></div><p id="venueArea"></p></div>
+  </section>
+
+  <!-- P14 Programme -->
+  <section class="pg" id="p14" aria-label="Order of the day">
+    <header class="heading"><div class="caps" data-t="p14.caps"></div><h2 class="t" data-t="p14.title"></h2></header>
+    <div class="timeline" id="timeline" data-flow></div>
+  </section>
+
+  <!-- P15 Contacts -->
+  <section class="pg" id="p15" aria-label="Contact us">
+    <header class="heading"><div class="caps" data-t="p15.caps"></div><h2 class="t" data-t="p15.title"></h2></header>
+    <div class="panel" id="contactPanel"></div>
+    <p class="caption note" data-flow data-t="p15.note"></p>
+  </section>
+
+  <!-- P16 RSVP -->
+  <section class="pg" id="p16" aria-label="RSVP">
+    <header class="heading"><div class="caps" data-t="p16.caps"></div><h2 class="t" id="rsvpH"></h2></header>
+    <div class="formpanel" data-flow>
+      <div id="formState">
+        <p class="note" id="rsvpIntro" data-t="p16.intro"></p>
+        <div class="replyby" id="rsvpBy"></div>
+        <form id="rsvpForm" novalidate>
+          <div class="choice-row" role="radiogroup" aria-label="Will you attend?">
+            <label class="choice"><input type="radio" name="att" value="yes"><span id="lYes"></span></label>
+            <label class="choice"><input type="radio" name="att" value="no"><span id="lNo"></span></label>
+          </div>
+          <div id="meals" hidden>
+            <span class="fl" id="lMeals"></span>
+            <div class="meal"><span id="lVeg"></span><button type="button" data-c="veg" data-v="-1" aria-label="Fewer vegetarian">−</button><output id="veg" aria-live="polite">0</output><button type="button" data-c="veg" data-v="1" aria-label="More vegetarian">+</button></div>
+            <div class="meal"><span id="lNv"></span><button type="button" data-c="nv" data-v="-1" aria-label="Fewer non-vegetarian">−</button><output id="nv" aria-live="polite">0</output><button type="button" data-c="nv" data-v="1" aria-label="More non-vegetarian">+</button></div>
+            <div class="total" id="total" aria-live="polite"></div>
+          </div>
+          <div class="bottom">
+            <div id="nameWrap" hidden><label class="fl" for="rName" id="lName"></label><input class="field" type="text" id="rName" autocomplete="name"></div>
+            <label class="fl" for="rMsg" id="lWish"></label>
+            <textarea class="field" id="rMsg"></textarea>
+            <div class="err" id="rErr" role="alert"></div>
+            <div class="actions"><button class="btn" type="submit" id="rBtn"></button><button class="btn ghost" type="button" id="rLater"></button></div>
+          </div>
+        </form>
+      </div>
+      <div class="result" id="done" hidden>
+        <p class="msg" id="doneMsg"></p>
+        <div class="actions"><button class="btn ghost" type="button" id="rEdit"></button></div>
+      </div>
+      <div class="result" id="closed" hidden>
+        <p class="msg" id="closedMsg"></p>
+        <p class="prior" id="closedPrior" hidden></p>
+        <div id="closedCards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P17 Thank you -->
+  <section class="pg" id="p17" aria-label="Thank you">
+    <header class="heading"><h2 class="t" data-t="p17.title"></h2></header>
+    <figure class="picture vk"><img id="vkStatic" alt="Pirakash and Shageepana in traditional wedding attire, greeting with folded hands" src="assets/p17-vanakkam-still.webp" loading="lazy" decoding="async"><video id="vkAnim" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></figure>
+    <div class="caption" data-flow>
+      <p class="status" id="tyStatus" hidden></p>
+      <div id="thanksMsg"></div>
+      <div class="sign" id="thanksNames"></div>
+      <div class="actions"><button class="btn" type="button" id="tyRsvp" hidden></button><button class="btn ghost" type="button" id="tyEdit" hidden></button></div>
+      <div class="tylinks" id="tyLinks"><a data-cal target="_blank" rel="noopener" id="lCal"></a><span aria-hidden="true">·</span><a data-map target="_blank" rel="noopener" id="lMap"></a></div>
+      <div class="actions"><a class="btn ghost" data-xlink hidden></a></div>
+    </div>
+  </section>
+</main>
+
+<nav class="unav" aria-label="Turn the page">
+  <button id="prevB" class="arrow l" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="nextB" class="arrow r" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="hint l" id="hintL" aria-hidden="true"><i>‹</i><i>‹</i><i>‹</i></div>
+<div class="hint r" id="hintR" aria-hidden="true"><span>Swipe</span><i>›</i><i>›</i><i>›</i></div>
+<div id="amb" aria-hidden="true"></div>
+<button id="motionB" type="button" aria-pressed="false" hidden>Pause animation</button>
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" loop preload="none"></audio>
+
+<script src="v2.js?v=2" onerror="V2FAIL('app')"></script>
+</body>
+</html>

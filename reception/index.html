@@ -528,6 +528,9 @@ if (API){
         const want = { Wedding: "w", Reception: "r", Both: "both" }[j.guest.invitedTo];
         if (want === "w"){ location.replace(new URL("./" + QS(), document.baseURI).href); return; }
       }
+      // Reception Invitation 2 ("Our Journey", reception/v2/): only when the portal's active reception design is exactly "2".
+      // Same link, nothing to resend. Missing or any other value keeps this page. ?d=1 always keeps this page.
+      if (!PV && j.settings && String(j.settings.receptionDesign || "").trim() === "2" && PVQ.get("d") !== "1"){ location.replace(new URL("reception/v2/" + QS(), document.baseURI).href); return; }
     }
   } catch(e){}
   $("rcOpen").disabled = false; $("rcOpen").textContent = "Open invitation";

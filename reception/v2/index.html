@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reception Invitation</title>
+<!-- Reception Invitation 2 "Our Journey". Guests reach this page from their usual link when the portal's
+     active reception design is Invitation 2. Nothing personal is shown before the invitation is opened. -->
+<meta name="robots" content="noindex">
+<meta name="description" content="Tap to open your personal invitation">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reception Invitation">
+<meta property="og:description" content="Tap to open your personal invitation">
+<meta name="theme-color" content="#54224f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/opening-still.webp">
+<script>
+/* Safety net: if this page can't start, send the guest to Reception Invitation 1 with the same link.
+   Test guests (?demo=…) stay here so problems can be seen. */
+(function(){
+  var q = new URLSearchParams(location.search), demo = q.get("demo") || (location.hash || "").indexOf("#demo-") === 0;
+  window.R2FAIL = function(why){
+    if (window.R2READY || demo || window.R2LEFT) return;
+    window.R2LEFT = true;
+    var g = q.get("g") || ((location.hash || "").indexOf("#g-") === 0 ? location.hash.slice(3) : "");
+    var keep = q.get("pv") ? location.search.slice(1) + "&" : "g=" + encodeURIComponent(g) + "&";
+    location.replace("../?" + keep + "d=1");
+  };
+  window.addEventListener("error", function(e){ if (!e.filename || e.filename.indexOf(location.origin) === 0) R2FAIL("error"); });
+  setTimeout(function(){ R2FAIL("timeout"); }, 20000);
+})();
+</script>
+<link rel="stylesheet" href="r2.css?v=1">
+<script src="../../config.js" onerror="R2FAIL('config')"></script>
+<script src="../../shared/invite-core.js?v=2" onerror="R2FAIL('core')"></script>
+<script src="content.js?v=1" onerror="R2FAIL('content')"></script>
+</head>
+<body class="gated">
+<div id="side" aria-hidden="true"></div>
+
+<!-- ================= P01 Opening ================= -->
+<div id="gate" role="dialog" aria-label="Reception invitation, opening">
+  <img class="still" id="still" alt="" src="assets/opening-still.webp" fetchpriority="high">
+  <video class="motion" id="motion" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  <button class="mtoggle" id="mtoggle" type="button" aria-pressed="false" hidden>Pause animation</button>
+  <div class="arch">
+    <div class="mono" id="mono" aria-label="S and P"></div>
+    <div class="divider" aria-hidden="true"><span>◇</span></div>
+    <div class="caps" id="gHeading"></div>
+    <div class="wb" id="wb" hidden>
+      <div class="caps wbcaps" id="wbCaps"></div>
+      <p class="reply" id="wbReply"></p>
+      <div class="mini" id="wbMini" role="timer" aria-label="Time until the reception"><span><b id="mcD">0</b>days</span><span><b id="mcH">0</b>hours</span><span><b id="mcM">0</b>mins</span><span><b id="mcS">0</b>secs</span></div>
+      <div class="when" id="wbWhen" hidden></div>
+    </div>
+    <div class="gact">
+      <button class="openbtn" id="openBtn" type="button" disabled><span id="openLbl">Loading…</span></button>
+      <button class="openbtn ghost" id="wbChange" type="button" hidden></button>
+      <a class="openbtn ghost" data-xlink hidden></a>
+      <p class="gnote" id="wbNote" hidden></p>
+      <p class="gnote" id="netNote" hidden>We couldn't load your personal invitation. Check your connection. <button class="chip" id="retry" type="button">Try again</button></p>
+    </div>
+  </div>
+</div>
+
+<div class="tools">
+  <button id="music" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+  <div class="r"><button id="skipB" type="button">Skip to details</button><button id="rsvpB" type="button">RSVP</button></div>
+</div>
+
+<main id="pages">
+  <!-- P02 Personal greeting -->
+  <section class="pg" id="p02" aria-label="Invitation">
+    <div class="frame">
+      <div class="caps label" data-t="p02.label"></div>
+      <div class="greeting">
+        <div class="dear" data-t="p02.dear"></div>
+        <h2 class="guest" id="guestName"></h2>
+        <p class="message" data-t="p02.message"></p>
+      </div>
+      <div class="children"><img alt="Pirakash as a child" src="assets/child-pirakash.webp" decoding="async"><img alt="Shageepana as a child" src="assets/child-shageepana.webp" decoding="async"></div>
+    </div>
+  </section>
+
+  <!-- P03 Birth -->
+  <section class="pg" id="p03" aria-label="Our story began">
+    <div class="frame">
+      <header class="heading"><div class="caps" data-t="p03.caps"></div><h2 class="t" data-t="p03.title"></h2></header>
+      <div class="births">
+        <figure><img alt="Shageepana as a baby" src="assets/birth-shageepana.webp" loading="lazy" decoding="async"><figcaption><b data-t="p03.leftTime"></b><span data-t="p03.leftDate"></span></figcaption></figure>
+        <figure><img alt="Pirakash as a baby" src="assets/birth-pirakash.webp" loading="lazy" decoding="async"><figcaption><b data-t="p03.rightTime"></b><span data-t="p03.rightDate"></span></figcaption></figure>
+      </div>
+      <p class="caption" data-t="p03.caption"></p>
+    </div>
+  </section>
+
+  <!-- P04–P08 Story -->
+  <section class="pg story" id="p04" aria-label="First meeting"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p04.caps"></div><h2 class="t" data-t="p04.title"></h2></header>
+    <figure class="pic"><img alt="Shageepana and Pirakash at their school quiz competition" src="assets/quiz.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-t="p04.caption"></p></div>
+  </section>
+  <section class="pg story" id="p05" aria-label="Head Prefects"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p05.caps"></div><h2 class="t" data-t="p05.title"></h2></header>
+    <figure class="pic cut"><img alt="Shageepana and Pirakash in their Head Prefect blazers" src="assets/head-prefects.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-t="p05.caption"></p></div>
+  </section>
+  <section class="pg story" id="p06" aria-label="A/L studies"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p06.caps"></div><h2 class="t" data-t="p06.title"></h2></header>
+    <figure class="pic"><img alt="Shageepana and Pirakash studying together" src="assets/al-studies.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-t="p06.caption"></p></div>
+  </section>
+  <section class="pg story" id="p07" aria-label="Graduation"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p07.caps"></div><h2 class="t" data-t="p07.title"></h2></header>
+    <figure class="pic"><img alt="Shageepana and Pirakash in their graduation gowns" src="assets/graduation.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-t="p07.caption"></p></div>
+  </section>
+  <section class="pg story" id="p08" aria-label="Our professions"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p08.caps"></div><h2 class="t" data-t="p08.title"></h2></header>
+    <figure class="pic prof"><img alt="Shageepana as a doctor and Pirakash as an engineer" src="assets/professions.webp" loading="lazy" decoding="async"></figure>
+    <p class="caption" data-t="p08.caption"></p></div>
+  </section>
+
+  <!-- P09 Journey signature -->
+  <section class="pg story" id="p09" aria-label="Our journey"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p09.caps"></div><h2 class="t" data-t="p09.title"></h2></header>
+    <figure class="pic"><img alt="Two intertwined gold rings above the sea at sunset, and the couple sitting together" src="assets/forever.webp" loading="lazy" decoding="async"></figure>
+    <div class="sig"><h3 data-t="p09.sub"></h3><p data-t="p09.list"></p></div></div>
+  </section>
+
+  <!-- P10 Couple reveal -->
+  <section class="pg" id="p10" aria-label="Our reception"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p10.caps"></div><h2 class="t" data-t="p10.title"></h2></header>
+    <div class="divider" aria-hidden="true"><span>◇</span></div>
+    <figure class="ring"><img alt="Pirakash placing a ring on Shageepana's finger" src="assets/ring-exchange.webp" loading="lazy" decoding="async"></figure>
+    <div class="names"><span id="n1"></span><span class="amp">&amp;</span><span id="n2"></span></div></div>
+  </section>
+
+  <!-- P11 Date, time, countdown -->
+  <section class="pg" id="p11" aria-label="Save the date"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p11.caps"></div><h2 class="t" data-t="p11.title"></h2></header>
+    <div class="datepanel">
+      <div class="datevalue" id="dateText"></div>
+      <div id="cal"></div>
+      <div class="caps tcaps" data-t="p11.timeCaps"></div>
+      <div class="time" id="timeText"></div>
+    </div>
+    <div class="countdown"><div class="caps ccaps" data-t="p11.countCaps"></div>
+      <div class="clock" role="timer" aria-label="Time until the reception"><div><b id="cdD">00</b><span>Days</span></div><div><b id="cdH">00</b><span>Hours</span></div><div><b id="cdM">00</b><span>Mins</span></div><div><b id="cdS">00</b><span>Secs</span></div></div>
+      <p id="cdNote" data-t="p11.countNote"></p></div></div>
+  </section>
+
+  <!-- P12 Venue -->
+  <section class="pg" id="p12" aria-label="The venue"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p12.caps"></div><h2 class="t" data-t="p12.title"></h2></header>
+    <div class="vmark" id="vmark" aria-hidden="true"><span>◇</span></div>
+    <figure class="pic vimg" id="vimg" hidden><img alt="The reception venue" id="venueImg"></figure>
+    <div class="vname" id="venueName"></div>
+    <p class="varea" id="venueArea"></p></div>
+  </section>
+
+  <!-- P13 RSVP -->
+  <section class="pg" id="p13" aria-label="RSVP"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p13.caps"></div><h2 class="t" id="rsvpH"></h2></header>
+    <div class="formpanel">
+      <div id="formState">
+        <p class="note" id="rsvpIntro" data-t="p13.intro"></p>
+        <div class="replyby" id="rsvpBy"></div>
+        <form id="rsvpForm" novalidate>
+          <div class="choice-row" role="radiogroup" aria-label="Will you attend?">
+            <label class="choice"><input type="radio" name="att" value="yes"><span id="lYes"></span></label>
+            <label class="choice"><input type="radio" name="att" value="no"><span id="lNo"></span></label>
+          </div>
+          <div id="meals" hidden>
+            <span class="fl" id="lMeals"></span>
+            <div class="meal"><span id="lVeg"></span><button type="button" data-c="veg" data-v="-1" aria-label="Fewer vegetarian">−</button><output id="veg" aria-live="polite">0</output><button type="button" data-c="veg" data-v="1" aria-label="More vegetarian">+</button></div>
+            <div class="meal"><span id="lNv"></span><button type="button" data-c="nv" data-v="-1" aria-label="Fewer non-vegetarian">−</button><output id="nv" aria-live="polite">0</output><button type="button" data-c="nv" data-v="1" aria-label="More non-vegetarian">+</button></div>
+            <div class="total" id="total" aria-live="polite"></div>
+          </div>
+          <div id="nameWrap" hidden><label class="fl" for="rName" id="lName"></label><input class="field" type="text" id="rName" autocomplete="name" maxlength="120"></div>
+          <label class="fl" for="rMsg" id="lWish"></label>
+          <textarea class="field" id="rMsg" maxlength="500" rows="2"></textarea>
+          <div class="err" id="rErr" role="alert"></div>
+          <div class="actions"><button class="btn" type="submit" id="rBtn"></button><button class="btn ghost" type="button" id="rLater"></button></div>
+        </form>
+      </div>
+      <div class="result" id="done" hidden>
+        <p class="msg" id="doneMsg"></p>
+        <div class="actions"><button class="btn ghost" type="button" id="rEdit"></button></div>
+      </div>
+      <div class="result" id="closed" hidden>
+        <p class="msg" id="closedMsg"></p>
+        <p class="prior" id="closedPrior" hidden></p>
+        <div class="cards" id="closedCards"></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- P14 Contacts -->
+  <section class="pg" id="p14" aria-label="Contact us"><div class="frame">
+    <header class="heading"><div class="caps" data-t="p14.caps"></div><h2 class="t" data-t="p14.title"></h2></header>
+    <div class="cards" id="contactPanel"></div>
+    <p class="caption note" data-t="p14.note"></p></div>
+  </section>
+
+  <!-- P15 Thank you -->
+  <section class="pg" id="p15" aria-label="Thank you"><div class="frame">
+    <header class="heading"><h2 class="t big" data-t="p15.title"></h2></header>
+    <figure class="pic"><img alt="Two intertwined gold rings above the sea at sunset, and the couple sitting together" src="assets/forever.webp" loading="lazy" decoding="async"></figure>
+    <div class="tyc">
+      <p class="status" id="tyStatus" hidden></p>
+      <p class="caption" id="thanksMsg"></p>
+      <div class="sign" id="thanksNames"></div>
+      <div class="actions"><button class="btn" type="button" id="tyRsvp" hidden></button><button class="btn ghost" type="button" id="tyEdit" hidden></button></div>
+      <div class="tylinks" id="tyLinks" hidden><a data-cal target="_blank" rel="noopener" id="lCal"></a><span aria-hidden="true">·</span><a data-map target="_blank" rel="noopener" id="lMap"></a></div>
+      <div class="tylinks"><a data-xlink hidden></a></div>
+    </div></div>
+  </section>
+</main>
+
+<nav class="unav" aria-label="Turn the page">
+  <button id="prevB" class="arrow l" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="nextB" class="arrow r" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="hint l" id="hintL" aria-hidden="true"><i>‹</i><i>‹</i><i>‹</i></div>
+<div class="hint r" id="hintR" aria-hidden="true"><span>Swipe</span><i>›</i><i>›</i><i>›</i></div>
+<div id="decor" aria-hidden="true"><div class="border"></div><img class="tl" alt="" src="assets/decor-top-left.webp"><img class="tr" alt="" src="assets/decor-top-right.webp"><img class="bl" alt="" src="assets/decor-bottom-left.webp"><img class="br" alt="" src="assets/decor-bottom-right.webp"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" loop preload="none"></audio>
+
+<script src="r2.js?v=1" onerror="R2FAIL('app')"></script>
+</body>
+</html>

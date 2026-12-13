@@ -336,7 +336,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 let PW = "", DATA = { guests: [], settings: {} };
 let WHO = ""; try { WHO = localStorage.getItem("wwho") || ""; } catch(e){}
 let SIDE0 = ""; try { SIDE0 = localStorage.getItem("wside") || ""; } catch(e){}
-const ui = { page: "overview", side: SIDE0 || WHO || "All", scope: "all", status: "All", group: "", inv: "", ch: "", q: "", limit: 30, cardSub: "give", pvTime: "" };
+const ui = { page: "overview", side: SIDE0 || WHO || "All", scope: "all", status: "All", group: "", inv: "", ch: "", q: "", limit: 30, cardSub: "give", pvTime: "", sTab: "w" };
 
 /* ---------- Icons ---------- */
 const PATHS = {overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',guests:'M15 21v-2a6 5 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4a4 4 0 0 1 0 7 M18 15q4 1 4 6',send:'M2 10L22 2l-8 20-3-9z M11 13L22 2',rsvps:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 6-6',cards:'M2 5h20v14H2z M2 6l10 7L22 6',slots:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2',settings:'M4 6h9m4 0h3M4 12h3m4 0h9M4 18h9m4 0h3M17 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',preview:'M2 12Q12-4 22 12Q12 28 2 12 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',plus:'M12 4v16M4 12h16',menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M5 19L19 5',date:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',bell:'M4 17h16q-2-2-2-8a6 6 0 0 0-12 0q0 6-2 8 M10 21h4',refresh:'M20 11a8 8 0 0 0-14.6-4.4L4 8 M4 4v4h4 M4 13a8 8 0 0 0 14.6 4.4L20 16 M20 20v-4h-4',phone:'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18 M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7 M12 17h.01',more:'M5 12h.01M12 12h.01M19 12h.01'};
@@ -614,7 +614,7 @@ function render(){
   document.title = (PAGES.find(x => x[0] === p) || ["","Portal"])[1] + " · Shageepana & Pirakash";
   if (p === "overview") renderOverview();
   else if (p === "settings") renderSettings();
-  else if (p === "slots"){ ui.page = "settings"; shell(); renderSettings(); setTimeout(() => { const x = $("slots"); if (x) x.scrollIntoView({ block: "start" }); }, 60); }
+  else if (p === "slots"){ ui.page = "settings"; ui.sTab = "r"; shell(); renderSettings(); setTimeout(() => { const x = $("slots"); if (x) x.scrollIntoView({ block: "start" }); }, 60); }
   else if (p === "who") renderWho();
   else if (p === "preview") renderPreview();
   else renderDirectory();
@@ -2173,8 +2173,10 @@ function renderPreview(){
   const rt = ui.pvTime || rDefaultTime();
   $("view").innerHTML = `
   <div><h1>Preview invitation</h1><p>Opens the real invitation with a made-up guest, "Preview Guest". Replies in a preview are never saved, so the guest list and counts stay clean. Not replied shows the opening screen first; replied shows the Welcome back screen.</p></div>
-  <section class="panel grid" style="gap:12px"><h2>Wedding only</h2><div class="wrap" style="gap:8px">${btns("", "Wedding")}</div></section>
-  <section class="panel grid" style="gap:12px"><div class="between"><h2>Reception only</h2><label style="display:flex;align-items:center;gap:8px">Start time<select id="pvTime" style="width:auto">${rTimeOpts(rt)}</select></label></div><div class="wrap" style="gap:8px">${btns("reception/", "Reception", rt)}</div></section>
+  <section class="panel grid" style="gap:12px"><h2>Wedding only: Invitation 1 — Classic${activeDesign()==="1" ? " (active)" : ""}</h2><div class="wrap" style="gap:8px">${btns("", "Wedding").replaceAll("&amp;inv=Wedding", "&amp;inv=Wedding&amp;d=1")}</div></section>
+  <section class="panel grid" style="gap:12px"><h2>Wedding only: Invitation 2 — Our Journey${activeDesign()==="2" ? " (active)" : ""}</h2><p><a href="${esc(base + "v2/preview.html")}" target="_blank" rel="noopener">Test guests</a> try every situation, including sending a reply, without saving anything.</p><div class="wrap" style="gap:8px">${btns("v2/", "Wedding")}</div></section>
+  <section class="panel grid" style="gap:12px"><div class="between"><h2>Reception only: Reception Invitation 1${activeRDesign()==="1" ? " (active)" : ""}</h2><label style="display:flex;align-items:center;gap:8px">Start time<select id="pvTime" style="width:auto">${rTimeOpts(rt)}</select></label></div><div class="wrap" style="gap:8px">${btns("reception/", "Reception", rt).replaceAll("&amp;inv=Reception", "&amp;inv=Reception&amp;d=1")}</div></section>
+  <section class="panel grid" style="gap:12px"><h2>Reception only: Reception Invitation 2 — Our Journey${activeRDesign()==="2" ? " (active)" : ""}</h2><p><a href="${esc(base + "reception/v2/preview.html")}" target="_blank" rel="noopener">Test guests</a> try every situation, including sending a reply, without saving anything. Uses the start time above.</p><div class="wrap" style="gap:8px">${btns("reception/v2/", "Reception", rt)}</div></section>
   <section class="panel grid" style="gap:12px"><h2>Both events</h2><p>Opens the "Select your invitation" page. Both invitations then use the same reply state. The reception uses the time above.</p><div class="wrap" style="gap:8px">${btns("both/", "Both", rt)}</div></section>`;
   $("pvTime").onchange = e => { ui.pvTime = e.target.value; renderPreview(); };
 }
@@ -2197,6 +2199,88 @@ async function loadSongs(id, cur){
   sel.innerHTML = (id === "s_rsong" ? `<option value="" ${!cur?"selected":""}>Same as the wedding</option>` : "") + files.map(f => `<option value="${esc(f)}" ${f===cur?"selected":""}>${esc(label(f))}</option>`).join("");
 }
 
+/* ---------- Wedding invitation design (DI-01): which design guests see on their usual link ----------
+   Stored as the setting "weddingDesign" ("1" Classic, "2" Our Journey). Missing or anything else = Invitation 1.
+   Saved on its own with a confirmation, never by "Save settings". Reception-only guests always get the reception page. */
+const DESIGNS = [["1", "Invitation 1 — Classic", "", "The current invitation."], ["2", "Invitation 2 — Our Journey", "v2/", "17 pages: our story, then the wedding details and RSVP."]];
+const activeDesign = () => String(DATA.settings.weddingDesign || "").trim() === "2" ? "2" : "1";
+let DESIGN_SERVER = null;   // true once the server passes the design to the invitation (Apps Script update)
+const DESIGN_WAIT = "Switching to Invitation 2 needs the server update first. Until then every guest keeps Invitation 1.";
+function designPanel(){
+  const base = (DATA.settings.siteUrl || "https://pirakashai.github.io/wedding-invitation/").replace(/\/?$/, "/");
+  const act = activeDesign();
+  const pv = (k, st) => base + DESIGNS[k][2] + "?pv=" + st + "&inv=Wedding" + (DESIGNS[k][0] === "1" ? "&d=1" : "");
+  return `<section class="panel fields" id="designPanel"><div class="full between"><h2>Wedding invitation design</h2><span class="tag mint">Active: ${esc(DESIGNS[+act - 1][1])}</span></div>
+    <small class="full">Guests keep the same link. The active design is what wedding guests see when they open it, including the wedding side of "Both". Reception-only guests always get the reception invitation. Previews use "Preview Guest" and never save a reply.</small>
+    ${DESIGNS.map(([id, name, path, note], k) => `<div class="full panel" style="padding:12px 14px;box-shadow:none;border:1px solid ${id===act?"#9fd3b8":"#e7e0ef"}">
+      <div class="between"><span><b>${esc(name)}</b><small>${esc(note)}</small></span>${id===act ? `<span class="tag mint">Active</span>` : `<button type="button" class="outline sm" data-design="${id}">Make active</button>`}</div>
+      <div class="wrap" style="gap:6px;margin-top:8px"><small style="width:100%">Preview</small>${[["pending","Not replied"],["yes","Replied: coming"],["no","Replied: not coming"]].map(([st,l]) => `<a class="btn outline sm" target="_blank" rel="noopener" href="${esc(pv(k, st))}">${l}</a>`).join("")}${id === "2" ? `<a class="btn outline sm" target="_blank" rel="noopener" href="${esc(base + "v2/preview.html")}">Test guests</a>` : ""}</div></div>`).join("")}
+    <small class="full" id="designServer">${DESIGN_SERVER === false ? DESIGN_WAIT : DESIGN_SERVER ? "" : "Checking the server…"}</small></section>`;
+}
+async function checkDesignServer(){
+  if (DESIGN_SERVER === null && API){
+    try { const r = await fetch(API + "?action=guest&code="); const j = await r.json(); DESIGN_SERVER = !!(j && j.settings && "weddingDesign" in j.settings); }
+    catch(e){ DESIGN_SERVER = false; }
+  }
+  const el = $("designServer"); if (el) el.textContent = DESIGN_SERVER ? "" : DESIGN_WAIT;
+}
+function wireDesign(){
+  checkDesignServer();
+  document.querySelectorAll("[data-design]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.design, name = DESIGNS[+id - 1][1];
+    if (id === "2" && DESIGN_SERVER !== true){ toast("The server update is needed before Invitation 2 can be switched on"); return; }
+    const msg = id === "2"
+      ? `Make <b>${esc(name)}</b> the wedding invitation every guest sees?<br><br>Guests keep their link and nothing is resent. Reception-only guests are not affected. You can switch back to Invitation 1 at any time.`
+      : `Switch every wedding guest back to <b>${esc(name)}</b>?<br><br>Guests keep their link and nothing is resent.`;
+    const i = await dlg(msg, [id === "2" ? "Make Invitation 2 active" : "Switch back to Invitation 1", "Cancel"]);
+    if (i !== 0) return;
+    b.disabled = true;
+    try { const j = await call("settings", { settings: { weddingDesign: id } }); DATA.settings = j.settings; toast(name + " is now active"); renderSettings(); }
+    catch(e){ toast(e.message); b.disabled = false; }
+  });
+}
+
+/* ---------- Reception invitation design (DI-02): which reception design guests see on their usual link ----------
+   Stored as the setting "receptionDesign" ("1" Invitation 1, "2" Our Journey). Missing or anything else = Invitation 1.
+   Independent of the wedding design. Saved on its own with a confirmation, never by "Save settings". */
+const R_DESIGNS = [["1", "Reception Invitation 1", "reception/", "The current reception invitation."], ["2", "Reception Invitation 2 — Our Journey", "reception/v2/", "15 pages: our story, then the reception details and RSVP."]];
+const activeRDesign = () => String(DATA.settings.receptionDesign || "").trim() === "2" ? "2" : "1";
+let RDESIGN_SERVER = null;   // true once the server passes the reception design to the invitation (Apps Script update)
+const RDESIGN_WAIT = "Switching to Reception Invitation 2 needs the server update first. Until then every reception guest keeps Reception Invitation 1.";
+function rDesignPanel(){
+  const base = (DATA.settings.siteUrl || "https://pirakashai.github.io/wedding-invitation/").replace(/\/?$/, "/");
+  const act = activeRDesign();
+  const pv = (k, st) => base + R_DESIGNS[k][2] + "?pv=" + st + "&inv=Reception" + (R_DESIGNS[k][0] === "1" ? "&d=1" : "");
+  return `<section class="panel fields" id="rDesignPanel"><div class="full between"><h2>Reception invitation design</h2><span class="tag mint">Active: ${esc(R_DESIGNS[+act - 1][1])}</span></div>
+    <small class="full">Guests keep the same link. The active design is what reception guests see when they open it, including the reception side of "Both". It does not change the wedding invitation. Previews use "Preview Guest" and never save a reply.</small>
+    ${R_DESIGNS.map(([id, name, path, note], k) => `<div class="full panel" style="padding:12px 14px;box-shadow:none;border:1px solid ${id===act?"#9fd3b8":"#e7e0ef"}">
+      <div class="between"><span><b>${esc(name)}</b><small>${esc(note)}</small></span>${id===act ? `<span class="tag mint">Active</span>` : `<button type="button" class="outline sm" data-rdesign="${id}">Make active</button>`}</div>
+      <div class="wrap" style="gap:6px;margin-top:8px"><small style="width:100%">Preview</small>${[["pending","Not replied"],["yes","Replied: coming"],["no","Replied: not coming"]].map(([st,l]) => `<a class="btn outline sm" target="_blank" rel="noopener" href="${esc(pv(k, st))}">${l}</a>`).join("")}${id === "2" ? `<a class="btn outline sm" target="_blank" rel="noopener" href="${esc(base + "reception/v2/preview.html")}">Test guests</a>` : ""}</div></div>`).join("")}
+    <small class="full" id="rDesignServer">${RDESIGN_SERVER === false ? RDESIGN_WAIT : RDESIGN_SERVER ? "" : "Checking the server…"}</small></section>`;
+}
+async function checkRDesignServer(){
+  if (RDESIGN_SERVER === null && API){
+    try { const r = await fetch(API + "?action=guest&code="); const j = await r.json(); RDESIGN_SERVER = !!(j && j.settings && "receptionDesign" in j.settings); }
+    catch(e){ RDESIGN_SERVER = false; }
+  }
+  const el = $("rDesignServer"); if (el) el.textContent = RDESIGN_SERVER ? "" : RDESIGN_WAIT;
+}
+function wireRDesign(){
+  checkRDesignServer();
+  document.querySelectorAll("[data-rdesign]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.rdesign, name = R_DESIGNS[+id - 1][1];
+    if (id === "2" && RDESIGN_SERVER !== true){ toast("The server update is needed before Reception Invitation 2 can be switched on"); return; }
+    const msg = id === "2"
+      ? `Make <b>${esc(name)}</b> the reception invitation every reception guest sees?<br><br>Guests keep their link and nothing is resent. The wedding invitation is not affected. You can switch back to Reception Invitation 1 at any time.`
+      : `Switch every reception guest back to <b>${esc(name)}</b>?<br><br>Guests keep their link and nothing is resent.`;
+    const i = await dlg(msg, [id === "2" ? "Make Reception Invitation 2 active" : "Switch back to Reception Invitation 1", "Cancel"]);
+    if (i !== 0) return;
+    b.disabled = true;
+    try { const j = await call("settings", { settings: { receptionDesign: id } }); DATA.settings = j.settings; toast(name + " is now active"); renderSettings(); }
+    catch(e){ toast(e.message); b.disabled = false; }
+  });
+}
+
 /* ---------- Settings (saves only the settings you changed) ---------- */
 /* Group channels as the portal reads them: stored choice, or the default for groups with nothing stored */
 const groupChannelsEff = () => JSON.stringify(Object.fromEntries(groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return [gr, { hasNumber: c.hasNumber, noNumber: c.noNumber }]; })));
@@ -2205,8 +2289,9 @@ function renderSettings(){
   const s = DATA.settings;
   $("view").innerHTML = `
   <div><h1>Settings</h1><p>Changes apply to every invitation link straight away. Only the settings you change are saved.</p></div>
-  <section class="panel fields"><h2 class="full">This device</h2>
-    <div class="full between"><span><small>This phone is used by</small><b>${esc(WHO || "Not set")}</b></span><button class="outline sm" data-act="who" type="button">Change</button></div></section>
+  <div class="seg" role="tablist" aria-label="Settings sections">${[["w","Wedding"],["r","Reception"],["more","More"]].map(([k,l]) => `<button type="button" role="tab" data-stab="${k}" aria-selected="${ui.sTab===k}" class="${ui.sTab===k?"on":""}">${l}</button>`).join("")}</div>
+  <div data-sgrp="w" style="display:contents" ${ui.sTab==="w"?"":"hidden"}>
+  ${designPanel()}
   <section class="panel fields"><h2 class="full">Wedding invitations</h2>
     <label>Default reply-by date<input type="date" id="s_by" value="${esc(s.rsvpBy)}"></label>
     <label>Default number of people per new invitation<input type="number" inputmode="numeric" min="1" id="s_max" value="${esc(num(s.defaultMax) || 2)}"></label>
@@ -2217,10 +2302,17 @@ function renderSettings(){
     <div><span class="row" style="gap:8px;margin-top:22px"><input type="file" id="s_file" accept="audio/mpeg,.mp3" hidden><button class="outline" id="s_upBtn" type="button">Upload song</button><small id="s_upMsg"></small></span></div>
     <div class="full" id="s_gh" hidden><label>GitHub key (needed once for uploading songs)<span class="row" style="gap:8px"><input type="password" id="s_tok" placeholder="github_pat_…" autocomplete="off"><button class="outline" id="s_tokBtn" type="button">Save key</button></span></label></div>
     <audio id="s_audio" preload="none"></audio></section>
+  </div>
+  <div data-sgrp="r" style="display:contents" ${ui.sTab==="r"?"":"hidden"}>
+  ${rDesignPanel()}
   <section class="panel fields"><h2 class="full">Reception</h2>
     <label>Reception reply-by date<input type="date" id="s_rby" value="${esc(s.r_rsvpBy || "")}"></label>
     <label>Reception song<select id="s_rsong"><option value="">Loading songs…</option></select></label>
     <div class="full slotsin" id="slotsBox"></div></section>
+  </div>
+  <div data-sgrp="more" style="display:contents" ${ui.sTab==="more"?"":"hidden"}>
+  <section class="panel fields"><h2 class="full">This device</h2>
+    <div class="full between"><span><small>This phone is used by</small><b>${esc(WHO || "Not set")}</b></span><button class="outline sm" data-act="who" type="button">Change</button></div></section>
   <section class="panel fields"><h2 class="full">How to invite, per group</h2>
     <div class="full tblw"><table class="tbl" id="s_gc"><tr><th>Group</th><th>Has a number</th><th>No number</th></tr>${groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return `<tr><td>${esc(gr)}</td>
       <td><select data-gch="${esc(gr)}">${["WhatsApp","Physical","Both"].map(v => `<option ${c.hasNumber===v?"selected":""}>${v}</option>`).join("")}</select></td>
@@ -2234,10 +2326,18 @@ function renderSettings(){
   <section class="panel fields"><h2 class="full">Links and maps</h2>
     <label class="full">Invitation website address<input type="text" id="s_url" value="${esc(s.siteUrl)}"></label>
     <label class="full">Google Maps key <small>Optional. Turns on Google search in guest locations.</small><input type="text" id="s_gkey" value="${esc(s.googleMapsKey || "")}" placeholder="AIza…" autocomplete="off"></label></section>
+  </div>
   <div class="err" id="sErr" role="alert"></div>
   <div class="wrap" style="gap:10px"><button class="primary" id="sSave" type="button">Save settings</button><button class="outline danger" id="logout" type="button">Sign out of this device</button></div>`;
   const prev = () => { const t = { name: "Kamala Aunty", code: "abc123" }; const old = DATA.settings.waTemplate; DATA.settings.waTemplate = $("s_wa").value; $("waPrev").textContent = waText(t); DATA.settings.waTemplate = old; };
   prev(); $("s_wa").oninput = prev;
+  // Tabs only show and hide; nothing is redrawn, so unsaved edits in other tabs stay
+  document.querySelectorAll("[data-stab]").forEach(b => b.onclick = () => {
+    ui.sTab = b.dataset.stab;
+    document.querySelectorAll("[data-stab]").forEach(x => { const on = x.dataset.stab === ui.sTab; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+    document.querySelectorAll("[data-sgrp]").forEach(g => g.hidden = g.dataset.sgrp !== ui.sTab);
+  });
+  wireDesign(); wireRDesign();
   loadSongs(); loadSongs("s_rsong", DATA.settings.r_song || "");
   $("sSave").onclick = async () => {
     $("sErr").textContent = "";

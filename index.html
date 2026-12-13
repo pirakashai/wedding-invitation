@@ -754,6 +754,9 @@ if (API){
         const okHere = want === EV || (want === "both" && EV !== "both");
         if (want && !okHere){ location.replace(new URL({ w: "./", r: "reception/", both: "both/" }[want] + QS(), document.baseURI).href); return; }
       }
+      // Invitation 2 ("Our Journey", v2/): only when the portal's active wedding design is exactly "2".
+      // Same link, nothing to resend. Missing or any other value keeps this page. ?d=1 always keeps this page.
+      if (EV === "w" && !PV && j.settings && String(j.settings.weddingDesign || "").trim() === "2" && PVQ.get("d") !== "1"){ location.replace(new URL("v2/" + QS(), document.baseURI).href); return; }
     }
   } catch(e){}
   $("openBtn").disabled = false; $("openBtn").textContent = "Open invitation";
