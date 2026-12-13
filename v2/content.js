@@ -112,13 +112,13 @@ window.V2 = {
     "p14.caps": "On the day",
     "p14.title": "Order of the day",
 
-    "p15.caps": "RSVP",
-    "p15.title": "Will you join us?",
-    "p15.intro": "Kindly let us know, so we can prepare to welcome you.",
+    "p16.caps": "RSVP",
+    "p16.title": "Will you join us?",
+    "p16.intro": "Kindly let us know, so we can prepare to welcome you.",
 
-    "p16.caps": "We're here for you",
-    "p16.title": "How can we help you be with us?",
-    "p16.note": "Travel, a place to stay, anything at all, just message us.",
+    "p15.caps": "We're here for you",
+    "p15.title": "How can we help you be with us?",
+    "p15.note": "Travel, a place to stay, anything at all, just message us.",
 
     "p17.title": "Thank you",
     "p17.message": "We look forward to celebrating this blessed day with you."
@@ -144,6 +144,7 @@ window.V2 = {
     closed: "Our reply date has passed. Apologies for the inconvenience. Please let us know directly, and we'll gladly take care of it.",
     closedWb: "Replies have closed. To change anything, please contact us directly.",
     reception: "Open the reception invitation",
+    replyNow: "Reply now", yourReply: "Your reply",
     addCal: "Add to calendar", directions: "Get directions"
   },
 
@@ -152,6 +153,11 @@ window.V2 = {
     background: "assets/bg.webp",
     openingPlate: "assets/opening-plate.webp",
     openingTop: "assets/opening-top.webp",
-    openingBottom: "assets/opening-bottom.webp"
-  }
+    openingBottom: "assets/opening-bottom.webp",
+    // Moving Vanakkam (plays once on the thank-you page). Set to "" to show only the still picture.
+    vanakkamAnim: "assets/p17-vanakkam-anim.webp"
+  },
+
+  /* ---- Gentle movement: lamp flames, sea glints, birds, drifting petals. false = still pictures only. ---- */
+  motion: { ambient: true }
 };

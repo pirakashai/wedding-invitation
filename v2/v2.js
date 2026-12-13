@@ -26,10 +26,10 @@
   document.querySelector("#gate .ext.top").style.backgroundImage = `url("${V.images.openingTop}")`;
   document.querySelector("#gate .ext.bot").style.backgroundImage = `url("${V.images.openingBottom}")`;
   $("side").style.backgroundImage = `url("${V.images.openingPlate}")`;
-  [["lYes", T.yes], ["lNo", T.no], ["lMeals", T.meals], ["lVeg", T.veg], ["lNv", T.nonveg], ["lName", T.name], ["lWish", T.wish], ["rBtn", T.send], ["rLater", T.later], ["rEdit", T.change], ["lCal", T.addCal], ["lMap", T.directions], ["wbChange", T.change]]
+  [["lYes", T.yes], ["lNo", T.no], ["lMeals", T.meals], ["lVeg", T.veg], ["lNv", T.nonveg], ["lName", T.name], ["lWish", T.wish], ["rBtn", T.send], ["rLater", T.later], ["rEdit", T.change], ["lCal", T.addCal], ["lMap", T.directions], ["wbChange", T.change], ["tyEdit", T.change], ["tyRsvp", T.replyNow]]
     .forEach(([id, t]) => $(id).textContent = t);
   $("rName").placeholder = T.name; $("rMsg").placeholder = T.wishPh;
-  $("rsvpH").textContent = V.text["p15.title"];
+  $("rsvpH").textContent = V.text["p16.title"];
   document.querySelectorAll("[data-xlink]").forEach(a => a.textContent = T.reception);
 
   if (mode === "demo" || mode === "pv") {
@@ -95,9 +95,10 @@
   })();
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   $("timeline").innerHTML = W.timeline.map(t => `<div class="event"><time>${esc(t.time)}</time><div class="detail"><strong>${esc(t.title)}</strong><p>${esc(t.note)}</p></div></div>`).join("");
-  $("contactPanel").insertAdjacentHTML("beforeend", W.contacts.map((c, i) =>
-    `<div class="ccard${i ? " second" : ""}"><div class="cn">${esc(c.name)}</div><div class="cp">${esc(c.phone)}</div>
-     <div class="actions"><a class="btn ghost" href="${Core.tel(c.phone)}">Call</a><a class="btn ghost" href="${Core.wa(c.phone)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join(""));
+  // Both contacts side by side, between the two dividers, equally prominent
+  $("contactPanel").innerHTML = W.contacts.map(c =>
+    `<div class="ccard"><div class="cn">${esc(c.name)}</div><div class="cp">${esc(c.phone)}</div>
+     <div class="actions"><a class="btn ghost" href="${Core.tel(c.phone)}">Call</a><a class="btn ghost" href="${Core.wa(c.phone)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`).join("");
   const CAL = Core.calendarUrl(W, "Wedding");
   document.querySelectorAll("[data-cal]").forEach(a => a.href = CAL);
   document.querySelectorAll("[data-map]").forEach(a => a.href = W.venue.mapUrl);
@@ -119,15 +120,16 @@
 
   /* ---------- Toast, petals, music ---------- */
   let tt; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
-  function petals(n) {
-    if (reduced) return;
+  function petals(n, drift) {
+    if (reduced || document.hidden) return;
     for (let i = 0; i < n; i++) {
       const p = document.createElement("div"); p.className = "petal"; p.setAttribute("aria-hidden", "true");
       const sz = 10 + Math.random() * 12, col = ["#e58fa0", "#f3a6b5", "#e8912a", "#f5c26b"][i % 4];
       p.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 10 10"><path d="M5 0 C9 3 9 7 5 10 C1 7 1 3 5 0Z" fill="${col}"/></svg>`;
+      if (drift) p.classList.add("drift");
       p.style.left = Math.random() * 100 + "vw"; p.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
       p.style.setProperty("--r", (Math.random() * 540) + "deg"); p.style.animationDuration = (5 + Math.random() * 5) + "s";
-      p.style.animationDelay = (Math.random() * 2.5) + "s";
+      p.style.animationDelay = drift ? "0s" : (Math.random() * 2.5) + "s";
       document.body.appendChild(p); setTimeout(() => p.remove(), 13000);
     }
   }
@@ -143,14 +145,17 @@
   const N = pages.length + 1;                                           // 17 including the opening
   let cur = 0;                                                          // 0 = opening (P01), else page number
   const sec = n => pages[n - 2];
-  const onRsvpUnanswered = () => cur === 15 && $("done").hidden && $("closed").hidden;
+  const onRsvpUnanswered = () => cur === 16 && $("done").hidden && $("closed").hidden;
+  /* Swipe-first: no page numbers or progress. Arrows appear only after ~4 s without activity
+     (or when focused with the keyboard); swipe hints show on the first pages until the guest swipes. */
+  let swiped = false, idleT = 0;
   function controls() {
-    $("count").textContent = String(cur).padStart(2, "0") + " / " + N;
-    $("bar").firstElementChild.style.width = (cur / N * 100) + "%";
-    $("nextB").textContent = cur === N ? "Replay ↻" : "Next →";
-    $("nextB").hidden = onRsvpUnanswered();
+    $("nextB").hidden = onRsvpUnanswered() || cur >= N;
+    $("prevB").hidden = cur < 2;
+    const hint = cur >= 2 && cur <= 4 && !swiped;
+    $("hintR").hidden = !hint || $("nextB").hidden; $("hintL").hidden = !hint || cur === 2;
     $("skipB").hidden = cur >= 11 || cur === 2;
-    $("rsvpB").hidden = cur >= 15;
+    $("rsvpB").hidden = cur >= 16;
   }
   function fit(p) {
     // Grow the page so nothing overlaps the buttons at the bottom; it scrolls instead (no scrolling boxes inside).
@@ -163,7 +168,7 @@
     });
     if (p.id === "p03") need = Math.max(need, fitName());
     if (need > H) p.style.setProperty("--need", Math.ceil(need) + "px");
-    if (p.id === "p15") fitRsvp(p);
+    if (p.id === "p16") fitRsvp(p);
   }
   /* RSVP (as in V04): the answer and meals sit above the lower divider, the wish and buttons start below it.
      The page grows when they need more room. Cards in the "Let's talk" view never sit on the divider. */
@@ -201,22 +206,31 @@
     // keep the greeting between the label (16%) and the children (bottom 35%)
     return Math.max((h / 2 + 12) / .198, (h / 2 + 30) / .292);
   }
+  function wake() {
+    document.body.classList.remove("idle"); clearTimeout(idleT);
+    if (cur) idleT = setTimeout(() => document.body.classList.add("idle"), 4000);
+  }
+  ["touchstart", "keydown", "scroll", "wheel"].forEach(ev => addEventListener(ev, e => { if (!(e.target.closest && e.target.closest(".arrow"))) wake(); }, { passive: true }));
+  addEventListener("mousemove", () => { if (cur && matchMedia("(hover:hover)").matches) { document.body.classList.add("idle"); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.remove("idle"), 4000); } }, { passive: true });
   function show(n, back) {
     if (n < 1) n = 1;
     if (n > N) n = N;
     if (n === 1) { openGate(); return; }
-    pages.forEach(p => p.classList.remove("on"));
-    const p = sec(n); p.classList.add("on");
-    cur = n; scrollTo(0, 0); fit(p); controls();
+    pages.forEach(p => p.classList.remove("on", "back"));
+    const p = sec(n); p.classList.add("on"); if (back) p.classList.add("back");
+    if (n === N) startVanakkam();
+    p.prepend($("amb"));
+    wake();
+    cur = n; scrollTo(0, 0); fit(p); controls(); wake();
     const h = p.querySelector("h2,.guest"); if (h && !back) { h.setAttribute("tabindex", "-1"); }
     const nx = sec(n + 1); if (nx) nx.querySelectorAll("img[loading=lazy]").forEach(i => i.loading = "eager");
   }
   const canNext = () => !$("nextB").hidden;
   $("prevB").onclick = () => show(cur - 1, true);
-  $("nextB").onclick = () => { if (!canNext()) return; show(cur === N ? 1 : cur + 1); };
+  $("nextB").onclick = () => { if (!canNext() || cur >= N) return; show(cur + 1); };
   $("skipB").onclick = () => show(12);
-  $("rsvpB").onclick = () => show(15);
-  $("rLater").onclick = () => show(16);
+  $("rsvpB").onclick = () => show(16);
+  $("rLater").onclick = () => show(17);
   document.addEventListener("keydown", e => {
     if (!cur || e.target.closest("input,textarea,select")) return;
     if (e.key === "ArrowRight" && canNext() && cur < N) { e.preventDefault(); show(cur + 1); }
@@ -232,7 +246,22 @@
     if (sx == null) return;
     const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
     if (Date.now() - st > 800 || Math.abs(dx) < 50 || Math.abs(dx) < 1.2 * Math.abs(dy)) return;
-    if (dx < 0 && canNext() && cur < N) show(cur + 1); else if (dx > 0) show(cur - 1, true);
+    swiped = true;
+    if (dx < 0 && canNext() && cur < N) show(cur + 1); else if (dx > 0) show(cur - 1, true); else controls();
+  }, { passive: true });
+  /* Mouse wheel / trackpad: sideways turns the page; up/down scrolls, and turns the page only at the end of the page. */
+  let wAcc = 0, wLock = 0;
+  addEventListener("wheel", e => {
+    if (!cur || e.target.closest("form,textarea") || Date.now() < wLock) return;
+    const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = sideways ? e.deltaX : e.deltaY;
+    if (!sideways) {
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2, atTop = scrollY <= 0;
+      if ((d > 0 && !atEnd) || (d < 0 && !atTop)) { wAcc = 0; return; }
+    }
+    wAcc += d;
+    if (Math.abs(wAcc) < 120) return;
+    const fwd = wAcc > 0; wAcc = 0; wLock = Date.now() + 800;
+    if (fwd && canNext() && cur < N) show(cur + 1); else if (!fwd && cur > 2) show(cur - 1, true);
   }, { passive: true });
   addEventListener("resize", () => { if (cur > 1) fit(sec(cur)); });
   if (document.fonts) document.fonts.ready.then(() => { if (cur > 1) fit(sec(cur)); });
@@ -241,7 +270,7 @@
   const gate = $("gate");
   function openGate() {
     // back to the opening screen (Back on page 2, or Replay)
-    pages.forEach(p => p.classList.remove("on")); cur = 0;
+    pages.forEach(p => p.classList.remove("on")); cur = 0; document.body.classList.remove("idle"); clearTimeout(idleT);
     gate.hidden = false; gate.classList.remove("hide"); document.body.classList.add("gated"); scrollTo(0, 0);
     $("openBtn").focus({ preventScroll: true });
   }
@@ -274,13 +303,13 @@
     const yes = form.att.value === "yes";
     $("meals").hidden = !yes;
     if (!yes) { cnt.veg = 0; cnt.nv = 0; $("veg").textContent = 0; $("nv").textContent = 0; showTotal(); }
-    fit(sec(15));
+    fit(sec(16));
   });
   form.addEventListener("submit", async ev => {
     ev.preventDefault();
     const r = { attending: form.att.value, veg: cnt.veg, nonveg: cnt.nv, name: G0 ? G0.name : $("rName").value.trim(), message: $("rMsg").value.trim() };
     const bad = Core.checkReply(r, T);
-    if (bad) { $("rErr").textContent = bad; if (bad === T.errName) $("rName").focus(); fit(sec(15)); return; }
+    if (bad) { $("rErr").textContent = bad; if (bad === T.errName) $("rName").focus(); fit(sec(16)); return; }
     const payload = Core.rsvpPayload(EV, r, link.code);
     $("rBtn").textContent = T.sending; $("rBtn").disabled = true;
     let err = "";
@@ -294,24 +323,36 @@
       } catch (e) { err = T.errNet; }
     }
     $("rBtn").textContent = T.send; $("rBtn").disabled = false;
-    if (err) { $("rErr").textContent = err; fit(sec(15)); return; }
+    if (err) { $("rErr").textContent = err; fit(sec(16)); return; }
     const data = { code: payload.code, name: payload.name, attending: payload.attending, veg: payload.veg, nonveg: payload.nonveg, total: payload.total, message: payload.message, at: payload.at };
     if (SAVES) try { localStorage.setItem("rsvp-" + EV + link.code, JSON.stringify(data)); } catch (e) {}
     showDone(data);
+    show(17);
   });
   function showDone(d) {
     LAST = d;
     $("formState").hidden = true; $("closed").hidden = true; $("done").hidden = false;
     $("rEdit").hidden = !!CLOSED;
-    $("rsvpH").textContent = d.attending === "yes" ? T.doneYesTitle : T.doneNoTitle;
-    $("thanksMsg").textContent = d.attending === "yes" ? T.thanksYes : T.thanksNo;
-    $("doneLinks").hidden = d.attending !== "yes";
-    $("doneMsg").textContent = (d.attending === "yes" ? T.doneYes : T.doneNo) + (api ? "" : " (Preview: replies will reach us once the portal is connected.)");
-    if (d.attending === "yes" && cur === 15) petals(18);
-    if (cur) { controls(); fit(sec(15)); }
+    $("rsvpH").textContent = T.yourReply;
+    $("doneMsg").textContent = replyText(d) + ".";
+    thanks();
+    if (cur) { controls(); fit(sec(16)); }
   }
+  /* P17: thank you + RSVP confirmation in one place. Never says a reply was sent unless one was. */
+  function thanks() {
+    const d = LAST, yes = d && d.attending === "yes", no = d && d.attending === "no";
+    $("tyStatus").hidden = !d;
+    if (d) $("tyStatus").textContent = yes ? T.doneYesTitle : T.doneNoTitle;
+    $("thanksMsg").textContent = yes ? T.doneYes : no ? (CLOSED ? T.thanksNo : T.doneNo) : V.text["p17.message"];
+    $("tyEdit").hidden = !d || !!CLOSED;
+    $("tyRsvp").hidden = !!d || !!CLOSED;
+    $("tyLinks").hidden = !!no;
+    if (cur === N) fit(sec(N));
+  }
+  $("tyEdit").onclick = () => { editReply(); show(16, true); };
+  $("tyRsvp").onclick = () => show(16, true);
   function editReply() {
-    $("rsvpH").textContent = V.text["p15.title"];
+    $("rsvpH").textContent = V.text["p16.title"];
     $("formState").hidden = false; $("done").hidden = true;
     if (LAST) {
       form.querySelector(`input[name=att][value=${LAST.attending}]`).checked = true;
@@ -319,7 +360,7 @@
       $("meals").hidden = LAST.attending !== "yes";
       if (LAST.message) $("rMsg").value = LAST.message;
     }
-    if (cur) { controls(); fit(sec(15)); }
+    if (cur) { controls(); fit(sec(16)); }
   }
   $("rEdit").onclick = editReply;
   function showClosed() {
@@ -332,12 +373,14 @@
       return `<div class="ccard"><div class="cn">${esc(c.name)}</div><div class="cp">${esc(c.phone)}</div>
         <div class="actions"><a class="btn ghost" href="${Core.wa(c.phone, msg)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="${Core.tel(c.phone)}">Call</a></div></div>`;
     }).join("");
-    if (cur) { controls(); fit(sec(15)); }
+    thanks();
+    if (cur) { controls(); fit(sec(16)); }
   }
   const prior = Core.priorReply(PRIOR);
   if (prior) showDone(prior);
   else if (!api) { try { const saved = JSON.parse(localStorage.getItem("rsvp-" + EV + link.code) || "null"); if (saved) showDone(saved); } catch (e) {} }
   if (CLOSED) showClosed();
+  thanks();
 
   /* ---------- Opening screen state ---------- */
   if (G0 && LAST) {
@@ -347,13 +390,17 @@
       $("wbWhen").hidden = false;
       $("wbWhen").innerHTML = `${esc(W.dateText)} · <a href="${CAL}" target="_blank" rel="noopener">${esc(T.addCal)}</a><br>${esc(W.venue.name)} · <a href="${W.venue.mapUrl}" target="_blank" rel="noopener">${esc(T.directions)}</a>`;
     }
+    // Returning guest: "Welcome back" sits on the plaque, the buttons move down onto the sand
+    gate.classList.add("returning");
+    $("plaque").textContent = V.opening.welcomeBack; $("plaque").hidden = false; $("wbCaps").hidden = true;
     $("openLbl").textContent = T.view;
+    $("wbAct").hidden = false; $("wbNote").after($("openBtn"));
     $("wbChange").hidden = !!CLOSED;
-    $("wbChange").onclick = () => { editReply(); openInv(15); };
+    $("wbChange").onclick = () => { editReply(); openInv(16); };
     if (CLOSED) { $("wbNote").textContent = T.closedWb; $("wbNote").hidden = false; }
   } else {
     $("openLbl").textContent = V.opening.button;
-    document.querySelectorAll("#gsub [data-xlink]").forEach(a => a.hidden = true);   // the reception link shows inside
+    document.querySelectorAll("#wbAct [data-xlink]").forEach(a => a.hidden = true);   // the reception link shows inside
   }
   if (netErr) $("netNote").hidden = false;
   $("openBtn").disabled = false;
@@ -361,6 +408,44 @@
   const ready = () => setTimeout(() => gate.classList.add("ready"), reduced ? 0 : 400);
   if (plate.complete) ready(); else { plate.onload = ready; plate.onerror = ready; setTimeout(ready, 5000); }
 
+  /* ---------- Living illustration (CSS only; off with reduced motion; paused when hidden) ---------- */
+  function ambient() {
+    if (reduced || !V.motion || V.motion.ambient === false) return;
+    const ga = $("gamb");
+    // lamp flames on the opening artwork
+    [6.4, 8.0, 12.9, 14.5, 85.0, 86.6, 91.7, 93.3].forEach((x, i) => {
+      const f = document.createElement("i"); f.className = "flame"; f.style.left = x + "%"; f.style.top = "63.6%";
+      f.style.animationDelay = (-i * .37) + "s"; f.style.animationDuration = (1.6 + (i % 3) * .35) + "s"; ga.appendChild(f);
+    });
+    ga.insertAdjacentHTML("beforeend", '<i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i><i class="glint g4"></i><i class="shore"></i><i class="sea"></i>');
+    // occasional birds across the evening sky
+    const bird = () => {
+      if (document.hidden || gate.hidden) return;
+      const b = document.createElement("div"); b.className = "birds";
+      b.style.top = (52 + Math.random() * 4) + "%"; b.style.animationDuration = (16 + Math.random() * 6) + "s";
+      const dir = Math.random() < .5; if (dir) b.classList.add("rtl");
+      b.innerHTML = [0, 1, 2].slice(0, 2 + (Math.random() < .5)).map(k => `<svg viewBox="0 0 20 8" style="left:${k * 14}px;top:${(k % 2) * 7}px;animation-delay:${-k * .3}s"><path d="M1 6 Q5 1 10 5 Q15 1 19 6"/></svg>`).join("");
+      ga.appendChild(b); setTimeout(() => b.remove(), 24000);
+    };
+    setTimeout(bird, 2500); setInterval(bird, 19000);
+    // page sea shimmer
+    $("amb").innerHTML = '<i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i>';
+    // an occasional drifting petal
+    setInterval(() => { if (!document.hidden && !reduced) petals(1, true); }, 4200);
+  }
+  ambient();
+  document.addEventListener("visibilitychange", () => document.body.classList.toggle("paused", document.hidden));
+
+  /* Vanakkam: the moving cartoon plays once when P17 is first shown; the still picture stays as the fallback. */
+  function startVanakkam() {
+    const src = V.images.vanakkamAnim, a = $("vkAnim");
+    if (!src || reduced || startVanakkam.done) return;
+    startVanakkam.done = true;
+    a.onload = () => { a.hidden = false; requestAnimationFrame(() => sec(N).querySelector(".vk").classList.add("anim")); };
+    a.onerror = () => { a.hidden = true; };
+    a.src = src;
+  }
+
   // Testing hook (read-only): lets the automated checks see the state without touching anything.
-  window.V2STATE = () => ({ mode, page: cur, guest: G0, closed: CLOSED, last: LAST, design: Core.weddingDesign(S), max: MAX, rsvpByText: W.rsvpByText, music: W.music });
+  window.V2STATE = () => ({ mode, page: cur, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: Core.weddingDesign(S), max: MAX, rsvpByText: W.rsvpByText, music: W.music });
 })().catch(err => { console.error(err); if (window.V2FAIL) { window.V2READY = false; window.V2FAIL("start"); } });

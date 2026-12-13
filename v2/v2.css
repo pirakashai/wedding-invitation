@@ -40,7 +40,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* welcome back, shown in the sky / sea band of the plate */
 .wb{position:absolute;left:12%;right:12%;top:51.5%;text-align:center;opacity:0;transition:opacity .8s ease}
 #gate.ready .wb{opacity:1}
-.wb .card{display:inline-block;background:#fff8ecd9;border:1px solid #d5af6499;border-radius:14px;padding:6px 14px 8px;max-width:100%}
+.wb .card{display:inline-block;background:#fff8ec61;border:1px solid #d5af6466;border-radius:14px;padding:6px 14px 8px;max-width:100%;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#gate.returning .wb{top:53.5%}
+.wbact .gnote{flex-basis:100%;margin:0 auto;max-width:340px;background:#fffaf0b3}
+.wb .wbnote{font:italic 400 3.6cqw/1.25 "Cormorant Garamond",Georgia,serif;color:var(--maroon-d);margin:4px 0 0}
+/* "Welcome back" on the plaque; the buttons stand on the sand below */
+.plaque{position:absolute;left:30.5%;width:39%;top:75.55%;transform:translateY(-50%);text-align:center;color:#fbe9c8;font:400 3.3cqw/1 Marcellus,serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .8s ease}
+#gate.ready .plaque{opacity:1}
+#gate.returning .col{grid-template-rows:minmax(0,25fr) calc(var(--cw) * 1.40227) minmax(0,75fr)}
+#gate .col{position:relative}
+#gate .ext.bot{grid-row:3;grid-column:1}
+.wbact{grid-row:3;grid-column:1;align-self:center;position:relative;padding:6px 4% max(6px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;opacity:0;transition:opacity .8s ease;z-index:2}
+#gate.ready .wbact{opacity:1}
+.wbact .openbtn{position:static;width:auto;height:auto;min-height:44px;transform:none;padding:8px 18px;border:1px solid var(--gold);background:var(--maroon);color:#fff6e3;font:400 13px/1.2 Marcellus,serif;letter-spacing:.06em;opacity:1;box-shadow:0 2px 10px #56132033}
+.wbact .chip{min-height:44px;font-size:13px;background:#fffaf0cc}
 .wb .caps{font-size:2.5cqw;letter-spacing:.2em}
 .wb .reply{font:italic 400 4.3cqw/1.25 "Cormorant Garamond",Georgia,serif;color:var(--maroon);margin:2px 0}
 .wb .mini{display:flex;justify-content:center;gap:2.4cqw;font:400 2.4cqw/1.2 Marcellus,serif;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
@@ -55,7 +68,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* ================= Pages P02–P17 ================= */
 main{width:var(--col);margin:0 auto}
 .pg{position:relative;isolation:isolate;width:100%;min-height:max(100vh,790px,var(--need,0px));min-height:max(100svh,790px,var(--need,0px));background:var(--cream) url("assets/bg.webp") 0 0/100% 100% no-repeat;overflow:hidden;display:none}
-.pg.on{display:block;animation:appear .45s ease-out}
+.pg.on{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .heading{position:absolute;top:11.5%;left:22%;right:22%;height:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em .25em;margin:0}
@@ -153,65 +166,92 @@ h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em 
 #p14 .detail strong{font:400 17px/1.2 Marcellus,serif;color:var(--maroon);display:block;font-weight:400}
 #p14 .detail p{font:italic 400 16px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:4px 0 0}
 
-/* P15 RSVP: transparent and compact, no inner scrolling, the page grows instead */
-#p15 .heading{top:12%;height:14%;left:18%;right:18%}
-#p15 h2.t{font-size:36px;line-height:1.1;padding:.15em .35em}
-#p15 .formpanel{position:absolute;top:30.7%;left:11%;right:11%;text-align:center}
-#p15 .note{font:italic 400 17px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 auto 6px;max-width:300px}
-#p15 .replyby{font:400 12px/1.3 Marcellus,serif;color:var(--maroon);margin:7px 0 12px}
-#p15 .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#p15 .choice{display:flex;align-items:center;gap:5px;text-align:left;min-height:44px;padding:6px 7px;background:#ffffff45;border:1px solid var(--gold-l);border-radius:8px;font:400 17px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--maroon);cursor:pointer}
-#p15 .choice:has(input:checked){background:#ffffff80;border-color:var(--maroon)}
-#p15 .choice input{flex:0 0 auto;margin:0;accent-color:var(--maroon);width:18px;height:18px}
-#p15 .fl{display:block;font:400 10.5px/1.2 Marcellus,serif;text-transform:uppercase;letter-spacing:.12em;color:var(--maroon);margin:12px 0 7px}
-#p15 .meal{display:grid;grid-template-columns:minmax(0,1fr) 44px 30px 44px;gap:8px;align-items:center;margin:0 0 7px;text-align:left;font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-#p15 .meal button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--gold-l);background:#ffffff55;color:var(--maroon);font:400 20px/1 Marcellus,serif;cursor:pointer;touch-action:manipulation}
-#p15 .meal output{display:grid;place-items:center;font:400 19px/1 Marcellus,serif;color:var(--maroon);font-variant-numeric:tabular-nums}
-#p15 .total{font:400 10px/1.2 Marcellus,serif;color:var(--muted);text-align:right;letter-spacing:.06em}
-#p15 .total:empty{display:none}
-#p15 .bottom{margin-top:22px}
-#p15 #closed .ccard+.ccard{border-top:0}
-#p15 .bottom>.fl{margin:0 0 6px}
-#p15 .field{display:block;width:100%;min-height:44px;border:1px solid var(--gold-l);border-radius:7px;padding:6px 9px;background:#ffffff55;color:var(--ink);font:400 18px/1.2 "Cormorant Garamond",Georgia,serif}
-#p15 .field::placeholder{color:#8a6a55;opacity:1}
-#p15 textarea.field{height:44px;resize:none}
-#p15 #nameWrap{margin-bottom:9px}
-#p15 .err{margin:6px 0 0;font:400 15px/1.15 "Cormorant Garamond",Georgia,serif;color:#a3262f}
-#p15 .err:empty{display:none}
-#p15 .actions{margin-top:13px;gap:12px}
-#p15 .result{max-width:310px;margin:0 auto}
-#p15 .result .msg{font:italic 400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 0 10px}
-#p15 .result .actions{margin-top:8px}
-#p15 .prior{font:400 13px/1.3 Marcellus,serif;color:var(--maroon);margin:4px 0}
+/* P16 RSVP: transparent and compact, no inner scrolling, the page grows instead */
+#p16 .heading{top:12%;height:14%;left:18%;right:18%}
+#p16 h2.t{font-size:36px;line-height:1.1;padding:.15em .35em}
+#p16 .formpanel{position:absolute;top:30.7%;left:11%;right:11%;text-align:center}
+#p16 .note{font:italic 400 17px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 auto 6px;max-width:300px}
+#p16 .replyby{font:400 12px/1.3 Marcellus,serif;color:var(--maroon);margin:7px 0 12px}
+#p16 .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#p16 .choice{display:flex;align-items:center;gap:5px;text-align:left;min-height:44px;padding:6px 7px;background:#ffffff45;border:1px solid var(--gold-l);border-radius:8px;font:400 17px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--maroon);cursor:pointer}
+#p16 .choice:has(input:checked){background:#ffffff80;border-color:var(--maroon)}
+#p16 .choice input{flex:0 0 auto;margin:0;accent-color:var(--maroon);width:18px;height:18px}
+#p16 .fl{display:block;font:400 10.5px/1.2 Marcellus,serif;text-transform:uppercase;letter-spacing:.12em;color:var(--maroon);margin:12px 0 7px}
+#p16 .meal{display:grid;grid-template-columns:minmax(0,1fr) 44px 30px 44px;gap:8px;align-items:center;margin:0 0 7px;text-align:left;font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+#p16 .meal button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--gold-l);background:#ffffff55;color:var(--maroon);font:400 20px/1 Marcellus,serif;cursor:pointer;touch-action:manipulation}
+#p16 .meal output{display:grid;place-items:center;font:400 19px/1 Marcellus,serif;color:var(--maroon);font-variant-numeric:tabular-nums}
+#p16 .total{font:400 10px/1.2 Marcellus,serif;color:var(--muted);text-align:right;letter-spacing:.06em}
+#p16 .total:empty{display:none}
+#p16 .bottom{margin-top:22px}
+#p16 #closed .ccard+.ccard{border-top:0}
+#p16 .bottom>.fl{margin:0 0 6px}
+#p16 .field{display:block;width:100%;min-height:44px;border:1px solid var(--gold-l);border-radius:7px;padding:6px 9px;background:#ffffff55;color:var(--ink);font:400 18px/1.2 "Cormorant Garamond",Georgia,serif}
+#p16 .field::placeholder{color:#8a6a55;opacity:1}
+#p16 textarea.field{height:44px;resize:none}
+#p16 #nameWrap{margin-bottom:9px}
+#p16 .err{margin:6px 0 0;font:400 15px/1.15 "Cormorant Garamond",Georgia,serif;color:#a3262f}
+#p16 .err:empty{display:none}
+#p16 .actions{margin-top:13px;gap:12px}
+#p16 .result{max-width:310px;margin:0 auto}
+#p16 .result .msg{font:italic 400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 0 10px}
+#p16 .result .actions{margin-top:8px}
+#p16 .prior{font:400 13px/1.3 Marcellus,serif;color:var(--maroon);margin:4px 0}
 .ccard{padding:4px 0 8px}
 .ccard+.ccard{border-top:1px solid #b8862f55;padding-top:10px;margin-top:6px}
 .cn{font:400 30px/1.1 "Great Vibes",cursive;color:var(--maroon);padding:.12em .35em 0}
 .cp{font:400 14px/1.3 Marcellus,serif;margin:3px 0 7px;color:var(--ink)}
 
-/* P16 contacts: cards straddle the decorative divider */
-#p16 .heading{left:17%;right:17%}
-#p16 h2.t{font-size:34px}
-#p16 .panel{position:absolute;top:31%;bottom:12%;left:14%;right:14%;text-align:center}
-#p16 .note{font:italic 400 16px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 auto 8px}
-#p16 .ccard{padding:4px 0 8px;margin:0;border:0}
-#p16 .ccard.second{position:absolute;top:59%;left:0;right:0;padding:0;border:0}
-#p16 .cn{font-size:34px}
+/* P15 contacts: both contacts side by side, together between the upper and lower dividers */
+#p15 .heading{left:17%;right:17%}
+#p15 h2.t{font-size:34px}
+#p15 .panel{position:absolute;top:29.5%;height:30.5%;left:12%;right:12%;display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;text-align:center}
+#p15 .ccard{padding:0;margin:0;border:0;min-width:0}
+#p15 .cn{font-size:min(33px,7.4vw);padding:.12em .15em 0;white-space:nowrap}
+#p15 .cp{font-size:13.5px;margin:2px 0 10px;white-space:nowrap}
+#p15 .ccard .actions{flex-direction:column;align-items:center;gap:8px}
+#p15 .ccard .btn{width:100%;max-width:124px;padding:8px 6px}
+#p15 .note{top:65.5%;font-size:18px}
 
-/* P17 thanks */
-#p17 .picture{top:31%;height:28.6%;width:72%;aspect-ratio:auto;transform:translateX(-50%);border:0;box-shadow:none;overflow:visible;background:transparent}
+/* P17 thanks + RSVP confirmation: the Vanakkam cartoon fills the space between the dividers */
+#p17 .picture{top:30%;height:29.4%;width:86%;aspect-ratio:auto;transform:translateX(-50%);border:0;box-shadow:none;overflow:visible;background:transparent}
 #p17 .picture img{object-fit:contain;object-position:center bottom}
-#p17 .caption{top:65.4%}
-#p17 .sign{font:400 35px/1.1 "Great Vibes",cursive;font-style:normal;color:var(--maroon);padding:.15em .35em}
+#p17 .caption{top:64.6%}
+#p17 .vk img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease}
+#p17 .vk.anim #vkStatic{opacity:0}
+#p17 #vkAnim{object-fit:contain;object-position:center top;opacity:0}
+#p17 .vk.anim #vkAnim{opacity:1}
+#p17 .status{font:400 30px/1.1 "Great Vibes",cursive;font-style:normal;color:var(--maroon);margin:0 0 2px;padding:.1em .3em}
+#p17 #thanksMsg{margin:0 auto;max-width:330px}
+#p17 .actions{gap:8px}
+#p17 .tylinks{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:2px;font:400 12px/1.2 Marcellus,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--maroon)}
+#p17 .tylinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--maroon);text-decoration:underline;text-decoration-color:#b8862f;text-underline-offset:4px}
+#p17 .actions .btn{padding:8px 11px;letter-spacing:.07em;font-size:11px}
+#p17 .sign{font:400 30px/1.1 "Great Vibes",cursive;font-style:normal;color:var(--maroon);padding:.15em .35em}
 #p17 .actions{margin-top:6px}
 
 /* ================= Controls ================= */
-#bar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--col);height:3px;z-index:40;background:#b8862f26}
-#bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s ease}
-.unav{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap}
-.unav button,.tools button{min-height:44px;border:1px solid var(--gold);border-radius:40px;background:#fffaf0d9;color:var(--maroon);font:400 11px/1.2 Marcellus,serif;letter-spacing:.08em;padding:8px 14px;cursor:pointer}
-.unav #nextB{background:var(--maroon);color:#fff6e3}
-.unav button:disabled{opacity:.45;cursor:default}
-.unav #count{background:#fffaf0d9;border-radius:12px;padding:4px 8px;font:400 11px/1.2 Marcellus,serif;color:var(--maroon);font-variant-numeric:tabular-nums}
+/* swipe-first navigation: arrows only after ~4 s without activity, or on keyboard focus */
+.unav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:var(--col);height:0;z-index:40;pointer-events:none}
+.arrow{position:absolute;bottom:0;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid #b8862f99;border-radius:50%;background:#fffaf0b3;color:var(--maroon);cursor:pointer;opacity:0;transform:scale(.9);transition:opacity .5s ease,transform .5s ease;pointer-events:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arrow.l{left:12px}.arrow.r{right:12px}
+body.idle .arrow,.arrow:focus-visible{opacity:1;transform:none;pointer-events:auto}
+.hint{position:fixed;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));z-index:39;display:flex;align-items:center;gap:1px;padding:5px 10px 5px 12px;border-radius:20px;background:#fffaf0b8;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);color:var(--maroon);font:400 11px/1 Marcellus,serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;text-shadow:0 0 6px #fff8ec}
+.hint.r{right:max(14px,calc(50vw - 260px + 14px))}
+.hint.l{left:max(14px,calc(50vw - 260px + 14px))}
+.hint span{margin-right:5px;opacity:.85}
+.hint i{font:400 22px/1 Georgia,serif;font-style:normal;opacity:.15;animation:chev 1.6s ease-in-out infinite}
+.hint.r i:nth-of-type(2),.hint.l i:nth-of-type(2){animation-delay:.2s}
+.hint.r i:nth-of-type(3),.hint.l i:nth-of-type(1){animation-delay:.4s}
+.hint.l i:nth-of-type(3){animation-delay:0s}
+@keyframes chev{0%,100%{opacity:.15}40%{opacity:.9}}
+body.idle .hint{opacity:0;transition:opacity .4s}
+/* page turns slide gently in the direction of travel */
+.pg.on{animation:turnIn .38s ease-out}
+.pg.on.back{animation-name:turnBack}
+@keyframes turnIn{from{opacity:.2;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes turnBack{from{opacity:.2;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.tools button{min-height:44px;border:1px solid var(--gold);border-radius:40px;background:#fffaf0d9;color:var(--maroon);font:400 11px/1.2 Marcellus,serif;letter-spacing:.08em;padding:8px 14px;cursor:pointer}
 .tools{position:fixed;top:9px;left:50%;transform:translateX(-50%);width:var(--col);padding:0 8px;z-index:41;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .tools>*{pointer-events:auto}
 .tools .r{display:flex;gap:6px}
@@ -221,12 +261,36 @@ h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em 
 #music[aria-pressed="false"]{opacity:.7}
 #music[aria-pressed="false"] .slash{display:block}
 #music .slash{display:none}
-body.gated .unav,body.gated .tools,body.gated #bar{display:none}
+body.gated .unav,body.gated .tools,body.gated .hint{display:none}
 #toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);max-width:min(90vw,440px);padding:9px 14px;background:var(--maroon);color:var(--cream);border-radius:24px;text-align:center;font-size:15px;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.show{opacity:1}
 #badge{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:99;background:rgba(0,0,0,.62);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 body.gated #badge{top:8px}
 .petal{position:fixed;top:-30px;z-index:45;pointer-events:none;opacity:.85;animation:fall linear forwards}
+.petal.drift{z-index:3;opacity:.7;animation-name:drift;animation-duration:14s!important}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(calc(var(--dx) * -.6),55vh) rotate(calc(var(--r) * .5))}100%{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+/* ---- living illustration: small layers over the artwork, never the artwork itself ---- */
+.gamb{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.gamb .flame{position:absolute;width:3.6%;height:3.2%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fff6c8e6,#ffd36a88 45%,#ffb34700 100%);mix-blend-mode:screen;animation:flick 1.8s ease-in-out infinite alternate}
+@keyframes flick{0%{opacity:.55;transform:translate(-50%,-50%) scale(.9,.95)}30%{opacity:.9;transform:translate(-50%,-54%) scale(1.05,1.12)}55%{opacity:.65;transform:translate(-50%,-50%) scale(.95,1)}80%{opacity:1;transform:translate(-50%,-53%) scale(1.08,1.15)}100%{opacity:.7;transform:translate(-50%,-51%) scale(.97,1.04)}}
+.glint{position:absolute;height:.35%;border-radius:50%;background:#fffbe8;mix-blend-mode:screen;opacity:0;animation:glint 4.2s ease-in-out infinite}
+.gamb .g1{left:47%;width:6%;top:64.6%}.gamb .g2{left:48.5%;width:4%;top:66.6%;animation-delay:1.1s}.gamb .g3{left:46%;width:7%;top:68.4%;animation-delay:2.2s}.gamb .g4{left:49%;width:3%;top:70.2%;animation-delay:3.1s}
+@keyframes glint{0%,100%{opacity:0;transform:scaleX(.6)}45%{opacity:.75;transform:scaleX(1)}60%{opacity:.35;transform:scaleX(1.1) translateX(4%)}}
+.gamb .sea{position:absolute;left:4%;right:4%;top:62.6%;height:9%;background:linear-gradient(100deg,#fff0 30%,#ffffff22 45%,#fff0 60%) 0 0/60% 100% repeat-x;mix-blend-mode:soft-light;animation:sea 14s linear infinite}
+@keyframes sea{to{background-position:120% 0}}
+.gamb .shore{position:absolute;left:5%;right:5%;top:71.3%;height:.8%;border-radius:50%;background:radial-gradient(closest-side,#ffffffaa,#fff0);opacity:0;animation:shore 7s ease-in-out infinite}
+@keyframes shore{0%,100%{opacity:0;transform:translateY(0) scaleX(.9)}50%{opacity:.6;transform:translateY(-35%) scaleX(1)}}
+.birds{position:absolute;left:0;width:48px;height:18px;animation:fly linear forwards}
+.birds svg{position:absolute;width:12px;height:5px;fill:none;stroke:#5a3a3a;stroke-width:1.3;stroke-linecap:round;opacity:.7;animation:flap .7s ease-in-out infinite alternate;transform-origin:50% 70%}
+.birds.rtl{animation-name:flyr}
+@keyframes fly{from{transform:translate(-60px,0)}50%{transform:translate(calc(var(--cw,390px) * .5),-14px)}to{transform:translate(calc(var(--cw,390px) + 60px),-4px)}}
+@keyframes flyr{from{transform:translate(calc(var(--cw,390px) + 60px),0) scaleX(-1)}50%{transform:translate(calc(var(--cw,390px) * .5),-12px) scaleX(-1)}to{transform:translate(-60px,-6px) scaleX(-1)}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.35)}}
+/* the same sea glints on the page background (sun at 50% / 87% of the page) */
+#amb{position:absolute;inset:0;pointer-events:none;z-index:0}
+#amb .glint{width:5%;left:47.5%}
+#amb .g1{top:89.4%}#amb .g2{top:90.8%;left:48.5%;width:3.5%;animation-delay:1.4s}#amb .g3{top:92.2%;left:46.5%;width:6.5%;animation-delay:2.8s}
+body.paused *{animation-play-state:paused!important}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
 
 /* small phones */
@@ -252,12 +316,12 @@ body.gated #badge{top:8px}
   #p14 .timeline{max-width:79%;gap:8px}
   #p14 .event{grid-template-columns:56px minmax(0,1fr);gap:8px}
   #p14 .detail strong{font-size:16px}
-  #p15 .formpanel{left:10%;right:10%}
-  #p15 .choice-row{gap:8px}
-  #p15 .choice{font-size:16px;padding:5px}
-  #p15 .meal{gap:6px;grid-template-columns:minmax(0,1fr) 44px 28px 44px;font-size:17px}
-  #p15 .replyby{font-size:11px}
-  #p16 h2.t{font-size:32px}
+  #p16 .formpanel{left:10%;right:10%}
+  #p16 .choice-row{gap:8px}
+  #p16 .choice{font-size:16px;padding:5px}
+  #p16 .meal{gap:6px;grid-template-columns:minmax(0,1fr) 44px 28px 44px;font-size:17px}
+  #p16 .replyby{font-size:11px}
+  #p15 h2.t{font-size:32px}
   #p17 .sign{font-size:32px}
 }
 @media (prefers-reduced-motion:reduce){
