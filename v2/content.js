@@ -154,8 +154,8 @@ window.V2 = {
     openingPlate: "assets/opening-plate.webp",
     openingTop: "assets/opening-top.webp",
     openingBottom: "assets/opening-bottom.webp",
-    // Moving Vanakkam (plays once on the thank-you page). Set to "" to show only the still picture.
-    vanakkamAnim: "assets/p17-vanakkam-anim.webp"
+    // Moving Vanakkam (short silent video, plays once on the thank-you page). Set to "" to show only the still picture.
+    vanakkamAnim: "assets/p17-vanakkam.mp4"
   },
 
   /* ---- Gentle movement: lamp flames, sea glints, birds, drifting petals. false = still pictures only. ---- */

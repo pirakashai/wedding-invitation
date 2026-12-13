@@ -275,6 +275,7 @@
     $("openBtn").focus({ preventScroll: true });
   }
   function openInv(start) {
+    preloadVanakkam();
     gate.classList.add("hide"); document.body.classList.remove("gated");
     if (!$("music").hidden && audio.paused && cur === 0 && !openInv.played) { openInv.played = true; play(); }
     petals(24);
@@ -436,15 +437,24 @@
   ambient();
   document.addEventListener("visibilitychange", () => document.body.classList.toggle("paused", document.hidden));
 
-  /* Vanakkam: the moving cartoon plays once when P17 is first shown; the still picture stays as the fallback. */
-  function startVanakkam() {
-    const src = V.images.vanakkamAnim, a = $("vkAnim");
-    if (!src || reduced || startVanakkam.done) return;
-    startVanakkam.done = true;
-    a.onload = () => { a.hidden = false; requestAnimationFrame(() => sec(N).querySelector(".vk").classList.add("anim")); };
-    a.onerror = () => { a.hidden = true; };
-    a.src = src;
+  /* Vanakkam: a short video (no sound) fetched as soon as the invitation is opened, so it is ready and plays
+     smoothly on P17. It ends on its last frame (eyes open, palms joined); the still picture is that same frame
+     and is what reduced-motion guests, or a failed load, see. */
+  const vk = $("vkAnim");
+  function preloadVanakkam() {
+    const src = V.images.vanakkamAnim;
+    if (!src || reduced || vk.src) return;
+    vk.preload = "auto"; vk.src = src; vk.load();
+    vk.addEventListener("error", () => sec(N).querySelector(".vk").classList.remove("anim"));
   }
+  function startVanakkam() {
+    if (!V.images.vanakkamAnim || reduced) return;
+    preloadVanakkam();
+    const box = sec(N).querySelector(".vk");
+    const go = () => { box.classList.add("anim"); try { vk.currentTime = 0; } catch (e) {} const pr = vk.play(); if (pr) pr.catch(() => box.classList.remove("anim")); };
+    if (vk.readyState >= 3) go(); else vk.addEventListener("canplaythrough", function h() { vk.removeEventListener("canplaythrough", h); if (cur === N) go(); });
+  }
+  vk.addEventListener("ended", () => { /* stays on the last frame */ });
 
   // Testing hook (read-only): lets the automated checks see the state without touching anything.
   window.V2STATE = () => ({ mode, page: cur, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: Core.weddingDesign(S), max: MAX, rsvpByText: W.rsvpByText, music: W.music });
