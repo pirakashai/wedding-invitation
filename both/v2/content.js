@@ -15,7 +15,7 @@ window.C2 = {
     dateText: "Friday, 22 January 2027",
     muhurthamStart: "2027-01-22T09:25:00+05:30",
     muhurthamEnd: "2027-01-22T10:25:00+05:30",
-    calStart: "2027-01-22T08:00:00+05:30",
+    calStart: "2027-01-22T07:00:00+05:30",
     calEnd: "2027-01-22T11:00:00+05:30",
     muhurthamText: "9.25 am – 10.25 am",
     venue: {
@@ -55,6 +55,7 @@ window.C2 = {
     "p03.title": "Two little stars",
     "p03.leftTime": "11:00 PM",  "p03.leftDate": "24th January",
     "p03.rightTime": "2:00 AM",  "p03.rightDate": "25th January",
+    "p03.caption": "Born three hours apart,<br>two little beginnings, one beautiful journey.",
 
     "p04.caps": "First meeting",   "p04.title": "Where it all began",
     "p04.caption": "A school quiz competition brought us together.",
@@ -72,7 +73,7 @@ window.C2 = {
     "p09.sub": "10 Years of Love",
     "p09.list": "Best Friends<br>Best All Round Students of the Year<br>Best Couple",
 
-    "p10.caps": "Our wedding",   "p10.title": "Two hearts, one forever",
+    "p10.caps": "Our wedding",   "p10.title": "Two hearts, One forever",
     "p11.caps": "Our reception", "p11.title": "A lifetime together",
 
     "p12.caps": "Save the date", "p12.title": "Wedding",

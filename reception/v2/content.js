@@ -76,7 +76,7 @@ window.R2 = {
     "p09.list": "Best Friends<br>Best All Round Students of the Year<br>Best Couple",
 
     "p10.caps": "Our reception",
-    "p10.title": "Two hearts,<br>one forever",
+    "p10.title": "Two hearts,<br>One forever",
 
     "p11.caps": "Save the date",
     "p11.title": "Our big day",

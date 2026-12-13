@@ -2655,7 +2655,7 @@ async function loadSongs(id, cur){
   if (cur && !files.includes(cur)) files.unshift(cur);
   const label = f => f.replace(/\.mp3$/i, "").replace(/[-_]+/g, " ");
   if (!$(id)) return;
-  sel.innerHTML = (id === "s_rsong" ? `<option value="" ${!cur?"selected":""}>Same as the wedding</option>` : "") + files.map(f => `<option value="${esc(f)}" ${f===cur?"selected":""}>${esc(label(f))}</option>`).join("");
+  sel.innerHTML = (id === "s_rsong" || id === "s_csong" ? `<option value="" ${!cur?"selected":""}>Same as the wedding</option>` : "") + files.map(f => `<option value="${esc(f)}" ${f===cur?"selected":""}>${esc(label(f))}</option>`).join("");
 }
 
 /* ---------- Wedding invitation design (DI-01): which design guests see on their usual link ----------
@@ -2813,6 +2813,10 @@ function renderSettings(){
   </div>
   <div data-sgrp="both" style="display:contents" ${ui.sTab==="both"?"":"hidden"}>
   ${cDesignPanel()}
+  <section class="panel fields"><h2 class="full">Combined Invitation 2 song</h2>
+    <label>Song<span class="row" style="gap:8px"><select id="s_csong"><option value="">Loading songs…</option></select><button class="outline" id="s_cplay" type="button">Play</button></span></label>
+    <small class="full">Only Combined Invitation 2 plays this. "Same as the wedding" uses the wedding invitation song, as Combined Invitation 1 does today. The wedding and reception invitation songs are not changed. Press Save settings to apply. To add a new song, use Upload song in the Wedding tab.</small>
+    <audio id="s_caudio" preload="none"></audio></section>
   </div>
   <div data-sgrp="more" style="display:contents" ${ui.sTab==="more"?"":"hidden"}>
   <section class="panel fields"><h2 class="full">This device</h2>
@@ -2842,7 +2846,7 @@ function renderSettings(){
     document.querySelectorAll("[data-sgrp]").forEach(g => g.hidden = g.dataset.sgrp !== ui.sTab);
   });
   wireDesign(); wireRDesign(); wireCDesign();
-  loadSongs(); loadSongs("s_rsong", DATA.settings.r_song || "");
+  loadSongs(); loadSongs("s_rsong", DATA.settings.r_song || ""); loadSongs("s_csong", DATA.settings.c_song || "");
   $("sSave").onclick = async () => {
     $("sErr").textContent = "";
     const by = $("s_by").value;
@@ -2854,7 +2858,7 @@ function renderSettings(){
       groupDeadlines: JSON.stringify(Object.fromEntries([...document.querySelectorAll("[data-gd]")].filter(i => i.value).map(i => [i.dataset.gd, i.value]))),
       defaultMax: String(Math.max(1, num($("s_max").value))), r_rsvpBy: $("s_rby").value, waTemplate: $("s_wa").value };
     const songsLoaded = !/Loading/.test($("s_song").textContent);
-    if (songsLoaded){ next.song = $("s_song").value; next.r_song = $("s_rsong").value; }
+    if (songsLoaded){ next.song = $("s_song").value; next.r_song = $("s_rsong").value; next.c_song = $("s_csong").value; }
     const patch = {};
     Object.keys(next).forEach(k => {
       const was = String(DATA.settings[k] ?? "");
@@ -2895,6 +2899,13 @@ function renderSettings(){
     } catch(e){ $("sErr").textContent = e.message; $("s_upMsg").textContent = ""; if (/GitHub key/.test(e.message)) $("s_gh").hidden = false; }
     $("s_upBtn").disabled = false; $("s_file").value = "";
   };
+  $("s_cplay").onclick = () => {
+    const a = $("s_caudio"), f = $("s_csong").value || $("s_song").value; if (!f) return;
+    if (!a.paused && a.dataset.f === f){ a.pause(); $("s_cplay").textContent = "Play"; return; }
+    a.src = "../music/" + encodeURIComponent(f); a.dataset.f = f;
+    a.play().then(() => $("s_cplay").textContent = "Pause").catch(() => toast("Couldn't play this file"));
+  };
+  $("s_csong").onchange = () => { $("s_caudio").pause(); $("s_cplay").textContent = "Play"; };
   $("s_song").onchange = () => { $("s_audio").pause(); $("s_play").textContent = "Play"; };
   $("logout").onclick = () => { try{ localStorage.removeItem("wpw"); sessionStorage.removeItem("wpw"); }catch(e){} location.reload(); };
   if ($("slotsBox")) renderSlots($("slotsBox"));

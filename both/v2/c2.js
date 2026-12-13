@@ -70,8 +70,9 @@
         if (typeof RS.closed === "boolean") CLOSED.r = RS.closed;
         if (/^\d{1,2}:\d{2}$/.test(RS.time || "")) TIME = RS.time.padStart(5, "0");
       }
-      // Music: the invitation song (as Combined Invitation 1), else the reception song
-      if (S.song) MUSIC = "../../music/" + encodeURIComponent(S.song);
+      // Music: the song chosen for Combined Invitation 2 in the portal, else the invitation song (as Combined Invitation 1), else the reception song
+      if (S.combinedSong) MUSIC = "../../music/" + encodeURIComponent(S.combinedSong);
+      else if (S.song) MUSIC = "../../music/" + encodeURIComponent(S.song);
       else if (RS && RS.song) MUSIC = "../../music/" + encodeURIComponent(RS.song);
       if (j.guest) {
         G0 = { name: j.guest.name, max: j.guest.max, invitedTo: j.guest.invitedTo };

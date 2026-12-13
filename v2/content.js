@@ -13,7 +13,7 @@ window.V2 = {
     dateText: "Friday, 22 January 2027",
     muhurthamStart: "2027-01-22T09:25:00+05:30",
     muhurthamEnd: "2027-01-22T10:25:00+05:30",
-    calStart: "2027-01-22T08:00:00+05:30",
+    calStart: "2027-01-22T07:00:00+05:30",
     calEnd: "2027-01-22T11:00:00+05:30",
     muhurthamText: "9.25 am – 10.25 am",
     venue: {
@@ -96,7 +96,7 @@ window.V2 = {
     "p10.list": "Best Friends<br>Best All Round Students of the Year<br>Best Couple",
 
     "p11.caps": "Our wedding",
-    "p11.title": "Two hearts,<br>one forever",
+    "p11.title": "Two hearts,<br>One forever",
 
     "p12.caps": "Save the date",
     "p12.title": "Our big day",
