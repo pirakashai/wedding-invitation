@@ -372,6 +372,12 @@ h1,h2{color:#3a1a47}
 .cprem b{display:inline-block;min-width:2.2em;padding:2px 10px;border-radius:999px;background:#5b2a63;color:#fff}.cptot b{font-size:1.3rem;color:#5b2a63}
 .cpodd{padding:10px 12px;border-radius:12px;background:#fff4e5;color:#7a4a00}.cpodd .i{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
 @media(max-width:900px){.cplan .cpr{grid-template-columns:1fr repeat(3,52px);padding:8px}}
+
+.exs{display:grid;gap:4px;margin-top:6px}.exl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:#5d4a6b}
+.exl .exe{display:inline-block;min-width:18px;text-align:center;border-radius:6px;padding:0 4px;font-weight:700;font-size:.72rem}
+.exl.w .exe{background:#f6e3a8;color:#6a4b00}.exl.r .exe{background:#e1d1f4;color:#4b2a7a}
+.exl.rtl select{width:auto;min-width:0;padding:2px 22px 2px 8px;height:28px;font-size:.8rem;border-radius:8px}
+.cfs{display:grid;gap:4px;margin-top:5px}.cfs .stp{justify-content:flex-start}.cfs small{font-size:.72rem;font-weight:700;color:#5d4a6b}
 </style>
 </head>
 <body>
@@ -987,7 +993,7 @@ function rowHtml(g, page){
     else c4 = replyCell(g, sc);
   }
   const cell = (cls, l, html) => `<span class="${cls}"><span class="lbl-m">${l}</span><span>${html}</span></span>`;
-  if (page === "guests") return `<div class="item six">${who}${cell("c2", "Events", inv)}${cell("c3", "Delivery", c3)}${cell("c4", "Status", c4)}${cell("c5", "Reply", replyCell(g, sc))}<span class="act">${actionFor(g, page, sc)}</span></div>`;
+  if (page === "guests") return `<div class="item six">${who}${cell("c2", "Events", inv)}${cell("c3", "Delivery", c3)}${cell("c4", "Status", c4)}${cell("c5", "Reply", replyCell(g, sc) + `<span class="cfs">${evsOf(g, sc).map(ev => confStepCell(g, ev)).join("")}</span>`)}<span class="act">${actionFor(g, page, sc)}</span></div>`;
   return `<div class="item${page === "cards" && g.physicalSentAt ? " given" : ""}">${who}${cell("c2", "Invitation", inv)}${cell("c3", l3, c3)}${cell("c4", l4, c4)}<span class="act">${actionFor(g, page, sc)}</span></div>`;
 }
 
@@ -1945,7 +1951,7 @@ function phoneBtn(g){
     : `<button type="button" class="link addph" data-phone="${c}">${icon("plus")}Add phone</button>`;
 }
 /* Invitation cell on the Guests page: phone, W/R/B, and the up-to / time line */
-const invCellQuick = g => `<span class="qcell">${invBtns(g)}<small title="Planning estimate only">Expected ${esc(expLine(g))}${invited(g, "r") ? " · Reception " + esc(rTimeLabel(rTimeOf(g)).replace(".00", "").replace(" pm", " PM")) : ""}</small></span>`;
+const invCellQuick = g => `<span class="qcell">${invBtns(g)}<span class="exs">${expStepCell(g)}</span></span>`;
 
 async function setInv(code, v){
   const g = byCode(code); if (!g || invNow(g) === v) return;
@@ -2510,6 +2516,46 @@ document.addEventListener("click", e => {
   const h = e.target.closest("[data-hstep]"); if (h){ const [fid, ev, k, d] = h.dataset.hstep.split("|"); stepHousehold(fid, ev, k, +d); return; }
   const l = e.target.closest("[data-lock]"); if (l){ lockInfo(l.dataset.lock); }
 });
+
+/* ---------- Guests table: Expected and Confirmed steppers and the reception time, inline ---------- */
+const expTotal = (g, ev) => String(g[ev+"_est_veg"] ?? "") === "" && String(g[ev+"_est_nonveg"] ?? "") === "" ? (num(g.max) || 1) : num(g[ev+"_est_veg"]) + num(g[ev+"_est_nonveg"]);
+const stepBtn = (attr, sign, dis, label) => `<button type="button" class="stb" ${attr}="${sign}" ${dis ? "disabled" : ""} aria-label="${label}">${icon(sign.endsWith("-1") ? "minus" : "plus")}</button>`;
+function expStepCell(g){
+  return ["w","r"].filter(ev => invited(g, ev)).map(ev => { const n = expTotal(g, ev), key = g.code + "|" + ev + "|e", s = stState(key);
+    return `<span class="exl ${ev}"><span class="exk"><span class="exe">${ev.toUpperCase()}</span> Expected</span><span class="stp${s ? " " + s : ""}" role="group" aria-label="${evLbl(ev)} expected people for ${esc(g.name)}">${stepBtn("data-estep", key + "|-1", n <= 0, "One fewer expected for " + evLbl(ev))}<b>${n}</b>${stepBtn("data-estep", key + "|1", false, "One more expected for " + evLbl(ev))}</span></span>`; }).join("")
+    + (invited(g, "r") ? `<label class="exl r rtl"><span class="exk">Reception time</span><select data-rtime="${esc(g.code)}" aria-label="Reception time for ${esc(g.name)}">${R_TIMES.map(([v, l]) => `<option value="${v}" ${rTimeOf(g) === v ? "selected" : ""}>${esc(l.replace(".00", "").replace(" pm", " PM"))}</option>`).join("")}</select></label>` : "");
+}
+function confStepCell(g, ev){
+  const st = rsOf(g, ev); if (st !== "yes" && st !== "pending") return "";
+  if (hhOf(g, ev)) return `<small title="Counted in the household total">in household total</small>`;
+  const n = st === "yes" ? num(g[ev+"_veg"]) + num(g[ev+"_nonveg"]) : 0, key = g.code + "|" + ev + "|c", s = stState(key);
+  if (fromGuest(g, ev)) return `<span class="stp locked" title="Locked: this reply came from the guest"><small>${evLbl(ev)} ${n}</small><button type="button" class="lockb" data-lock="${esc(g.code + "|" + ev)}" aria-label="${evLbl(ev)} count locked. Open for details">${icon("lock")}</button></span>`;
+  return `<span class="stp${s ? " " + s : ""}" role="group" aria-label="${evLbl(ev)} confirmed people for ${esc(g.name)}"><small>${ev.toUpperCase()}</small>${stepBtn("data-cstep", key + "|-1", n <= 0, "One fewer confirmed for " + evLbl(ev))}<b>${n}</b>${stepBtn("data-cstep", key + "|1", false, "One more confirmed for " + evLbl(ev))}</span>`;
+}
+const rowTimers = {};
+/* Generic optimistic save of a few fields on one guest, with a put-back on failure */
+function saveFields(code, fields, key, rerenderFn){
+  const g = byCode(code); if (!g) return; const old = {}; Object.keys(fields).forEach(k => { old[k] = g[k]; });
+  Object.assign(g, fields); stFlash(key, "saving"); rerenderFn();
+  clearTimeout(rowTimers[code + key]);
+  rowTimers[code + key] = setTimeout(async () => {
+    const cur = byCode(code), patch = { code }; Object.keys(fields).forEach(k => { patch[k] = cur[k]; });
+    try { const j = await call("save", { guest: patch }); Object.assign(cur, j.guest); stFlash(key, "saved"); rerenderFn(); }
+    catch(e){ Object.assign(cur, old); stFlash(key, "failed"); rerenderFn(); toast("Not saved. The change was put back. " + e.message); setTimeout(() => { delete ui.stSave[key]; rerenderFn(); }, 2500); }
+  }, 450);
+}
+const redrawGuests = () => { if ($("whoList")) drawWho(); else rerender(); };
+document.addEventListener("click", e => {
+  const x = e.target.closest("[data-estep]"); if (x){ const [c, ev, , d] = x.dataset.estep.split("|"), g = byCode(c); if (!g) return;
+    const cur = expTotal(g, ev), nx = Math.max(0, cur + (+d)), nn = String(g[ev+"_est_nonveg"] ?? "") === "" ? 0 : num(g[ev+"_est_nonveg"]);
+    saveFields(c, { [ev+"_est_veg"]: Math.max(0, nx - nn), [ev+"_est_nonveg"]: nn }, c + "|" + ev + "|e", redrawGuests); return; }
+  const y = e.target.closest("[data-cstep]"); if (y){ const [c, ev, , d] = y.dataset.cstep.split("|"), g = byCode(c); if (!g || fromGuest(g, ev) || hhOf(g, ev)) return;
+    let v = g[ev+"_status"] === "Attending" ? num(g[ev+"_veg"]) : 0, n = g[ev+"_status"] === "Attending" ? num(g[ev+"_nonveg"]) : 0;
+    if (+d > 0) v++; else if (n > 0) n--; else v = Math.max(0, v - 1);
+    const f = v + n === 0 ? { [ev+"_status"]: "Pending", [ev+"_veg"]: 0, [ev+"_nonveg"]: 0, [ev+"_source"]: "", [ev+"_at"]: "" } : { [ev+"_status"]: "Attending", [ev+"_veg"]: v, [ev+"_nonveg"]: n, [ev+"_source"]: "manual", [ev+"_at"]: new Date().toISOString() };
+    saveFields(c, f, c + "|" + ev + "|c", redrawGuests); }
+});
+document.addEventListener("change", e => { const t = e.target.closest("[data-rtime]"); if (!t) return; saveFields(t.dataset.rtime, { r_time: t.value }, t.dataset.rtime + "|r|t", redrawGuests); });
 /* ---------- IP-BACKLOG-UI-02: physical card print planning ---------- */
 /* Counted from Card delivery recipients only: one card per family that has a Card member, one per individual or
    social-group guest whose delivery includes Card. Not from expected people, meal counts or the people one card covers. */
