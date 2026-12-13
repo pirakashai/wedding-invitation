@@ -1,0 +1,242 @@
+/* Reception Invitation 2 "Our Journey" — look and layout (from the approved DI-02 V04).
+   Every page is a frame that flows: L/R 12%, top 16%, bottom 18% of the screen height
+   (10/12/16% on short phones). Content stays between the flowers; when it needs more room the
+   whole page grows and scrolls (never a box that scrolls inside the page). */
+:root{--plum:#54224f;--deep:#3b2340;--gold:#b79a65;--gold-l:#c3a777;--cream:#f8f0f5;--ink:#462c43;--muted:#765e77;
+  --col:min(100vw,520px);--H:100vh;--fx:12%;--ft:calc(var(--H) * .16);--fb:calc(var(--H) * .18);--gap:clamp(8px,1.5vh,16px)}
+@supports (height:100svh){:root{--H:100svh}}
+@media (max-height:700px){:root{--fx:10%;--ft:calc(var(--H) * .12);--fb:calc(var(--H) * .16)}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#ddd0e0;color:var(--ink);font:400 19px/1.5 "Cormorant Garamond",Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.gated{overflow:hidden}
+#side{position:fixed;inset:-40px;z-index:-1;background:#8d6f93 center/cover no-repeat;filter:blur(22px) saturate(.85) brightness(1.05);opacity:.75}
+.caps{font:400 12.5px/1.55 Marcellus,Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--plum)}
+button{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--plum);outline-offset:2px}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);width:min(56%,220px);margin:0 auto}
+.divider:before,.divider:after{content:"";height:1px;background:linear-gradient(90deg,transparent,var(--gold));flex:1}
+.divider:after{transform:scaleX(-1)}
+.divider span{font:20px/1 Georgia,serif}
+
+/* ================= P01 opening ================= */
+#gate{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:var(--col);z-index:50;overflow:hidden auto;background:#503348;transition:opacity .9s ease}
+#gate.hide{opacity:0;pointer-events:none}
+#gate .still,#gate .motion{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none}
+#gate .motion{opacity:0;transition:opacity .6s ease}
+#gate .motion.playing{opacity:1}
+#gate .arch{position:absolute;left:50%;top:51%;transform:translate(-50%,-40%);width:min(84%,380px);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transition:opacity .8s ease}
+#gate.ready .arch{opacity:1}
+#gate .mono{font:400 clamp(52px,16vw,84px)/1.2 "Great Vibes",cursive;color:#fff5ed;text-shadow:0 2px 10px #2b1629aa;white-space:nowrap;padding:.1em .14em}
+#gate .mono .amp{font-size:.62em;color:#e7d2a8;margin:0 .06em;vertical-align:.12em}
+#gate .divider{color:#dfc79b;margin:6px auto 14px}
+#gate .divider:before,#gate .divider:after{background:linear-gradient(90deg,transparent,#e5cfa1)}
+#gate .arch>.caps{color:#fff7ec;text-shadow:0 1px 6px #2b1629aa}
+.gact{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px;width:100%}
+.openbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:180px;padding:12px 24px;border:1px solid #e0c69b;border-radius:40px;background:#f8eef6;color:var(--plum);font:400 13px/1.2 Marcellus,Georgia,serif;letter-spacing:.08em;box-shadow:0 3px 14px #2b162966;cursor:pointer;text-decoration:none}
+.openbtn.ghost{background:#39263bcc;color:#fff5ed}
+.openbtn:disabled{cursor:progress;opacity:.85}
+.openbtn:focus-visible,.mtoggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mtoggle{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:3;min-height:44px;padding:8px 13px;border:1px solid #e0c69b80;border-radius:40px;background:#39263bcc;color:#fff5ed;font:400 10.5px/1.2 Marcellus,Georgia,serif;letter-spacing:.04em;cursor:pointer}
+.gnote{margin:4px auto 0;max-width:320px;background:#39263bd9;border:1px solid #e0c69b80;border-radius:12px;padding:8px 12px;font:italic 400 16px/1.3 "Cormorant Garamond",Georgia,serif;color:#fff5ed}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;padding:6px 16px;border:1px solid #e0c69b;border-radius:999px;background:#f8eef6;color:var(--plum);font:400 12px/1.2 Marcellus,serif;cursor:pointer}
+/* welcome back card */
+.wb{margin:0 auto 2px;padding:8px 14px 10px;border:1px solid #e0c69b80;border-radius:14px;background:#39263b8c;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff5ed;max-width:100%}
+.wb .wbcaps{color:#f3e2c2;font-size:11px}
+.wb .reply{font:italic 400 19px/1.25 "Cormorant Garamond",Georgia,serif;margin:2px 0 6px}
+.wb .mini{display:flex;justify-content:center;gap:12px;font:400 9.5px/1.2 Marcellus,serif;letter-spacing:.08em;text-transform:uppercase;color:#e9d9ea}
+.wb .mini b{display:block;font:400 19px/1.1 Marcellus,serif;color:#fff5ed;font-variant-numeric:tabular-nums}
+.wb .when{font:400 12.5px/1.5 Marcellus,serif;margin-top:6px}
+.wb .when a{color:#f3e2c2;text-underline-offset:3px;display:inline-block;min-height:28px}
+#gate.returning .arch{top:47%;transform:translate(-50%,-42%)}
+#gate.returning .gact{margin-top:14px}
+
+/* ================= Pages P02–P15 ================= */
+main{width:var(--col);margin:0 auto}
+.pg{position:relative;isolation:isolate;display:none;flex-direction:column;justify-content:center;width:100%;min-height:var(--H);padding:var(--ft) var(--fx) var(--fb);overflow:hidden;
+  background:radial-gradient(ellipse at 50% 47%,#fff9fa 0%,#f8f1f5 48%,#e5d6e8 82%,#b79aba 100%)}
+.pg.on{display:flex}
+.frame{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:var(--gap);width:100%;text-align:center}
+#decor{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#decor .border{position:absolute;inset:14px;border:1px solid var(--gold);border-radius:48% 48% 12px 12px / 16% 16% 12px 12px}
+#decor .border:after{content:"";position:absolute;inset:4px;border:1px solid #b79a6560;border-radius:inherit}
+#decor img{position:absolute;height:auto}
+#decor .tl{top:0;left:0;width:26%;transform-origin:top left;animation:sway 8s ease-in-out infinite alternate}
+#decor .tr{top:0;right:0;width:26%;transform-origin:top right;animation:sway 8s -3s ease-in-out infinite alternate}
+#decor .bl{bottom:0;left:0;width:23%}
+#decor .br{bottom:0;right:0;width:23%}
+@keyframes sway{from{transform:rotate(-.5deg)}to{transform:rotate(.7deg)}}
+.heading{display:flex;flex-direction:column;align-items:center}
+h2.t{font:400 clamp(34px,10.8vw,46px)/1.04 "Great Vibes",cursive;color:var(--plum);margin:0;padding:.1em .25em .05em}
+h2.t.big{font-size:clamp(44px,14vw,56px)}
+.caption{margin:0;max-width:340px;color:var(--muted);font:italic 400 19px/1.42 "Cormorant Garamond",Georgia,serif}
+/* framed photos: full picture, no cropping, centred */
+.pic{margin:0;position:relative;width:min(76%,var(--ph));aspect-ratio:1/1;border:2px solid var(--gold-l);border-radius:18px;overflow:hidden;background:var(--cream);box-shadow:0 3px 12px #462c4320;flex:none;
+  --ph:clamp(170px,calc(var(--H) * .36),300px)}
+.pic img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.pic.cut{aspect-ratio:700/684;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;width:min(84%,calc(var(--ph) * 1.12))}
+.pic.prof{aspect-ratio:1199/1312;width:min(70%,calc(var(--ph) * .92))}
+
+/* P02 greeting */
+#p02 .label{color:var(--gold)}
+#p02 .greeting{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+#p02 .dear{font:400 clamp(32px,9vw,40px)/1.08 "Great Vibes",cursive;color:var(--plum);padding:.08em .3em}
+#p02 .guest{width:100%;margin:0;font:400 clamp(30px,10vw,42px)/1.12 "Great Vibes",cursive;color:var(--plum);padding:.08em .2em;overflow-wrap:break-word;text-wrap:balance}
+#p02 .guest.long{font-size:clamp(28px,8.2vw,36px)}
+#p02 .message{margin:6px 0 0;max-width:330px;font:italic 400 19px/1.42 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+#p02 .children{display:flex;justify-content:center;gap:2%;width:100%;height:clamp(120px,calc(var(--H) * .2),190px);margin-top:4px;pointer-events:none}
+#p02 .children img{width:44%;height:100%;object-fit:contain;object-position:center bottom}
+
+/* P03 birth: two equal cards with their own labels */
+#p03 .births{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,330px)}
+#p03 figure{margin:0;min-width:0}
+#p03 figure img{display:block;width:100%;aspect-ratio:593/850;height:auto;max-height:calc(var(--H) * .3);object-fit:cover;object-position:center 30%;border:2px solid var(--gold-l);border-radius:60px 60px 10px 10px;box-shadow:0 3px 10px #462c4320}
+#p03 figcaption{padding-top:7px;color:var(--plum);line-height:1.25}
+#p03 figcaption b{display:block;font:400 16px/1.3 Marcellus,serif}
+#p03 figcaption span{display:block;font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+
+/* P09 signature */
+#p09 .pic{--ph:clamp(150px,calc(var(--H) * .3),270px)}
+#p09 .sig{color:var(--plum)}
+#p09 .sig h3{font:400 clamp(30px,9vw,38px)/1.08 "Great Vibes",cursive;margin:0 0 4px;padding:.1em .25em}
+#p09 .sig p{font:400 14px/1.55 Marcellus,serif;letter-spacing:.02em;margin:0;text-wrap:balance}
+
+/* P10 couple reveal */
+#p10 .ring{margin:0;position:relative;height:clamp(200px,calc(var(--H) * .40),440px);aspect-ratio:826/1100;max-width:90%;flex:none}
+#p10 .ring:before{content:"";position:absolute;inset:6% 4% 0;border:1px solid var(--gold-l);border-radius:49% 49% 10px 10px / 32% 32% 10px 10px;box-shadow:0 0 0 4px #c3a77738;background:radial-gradient(ellipse at 50% 35%,#e3d2e5,#c5aecb 50%,#9c7ca3 100%);z-index:-1}
+#p10 .ring img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 5px #3d25402a)}
+#p10 .names{font:400 clamp(30px,8.8vw,44px)/1.15 "Great Vibes",cursive;color:var(--plum);padding:0 .2em;text-wrap:balance}
+#p10 .names .amp{color:var(--gold);margin:0 .18em;font-size:.8em}
+
+/* P11 date and countdown */
+#p11 .datepanel{color:var(--plum)}
+#p11 .datevalue{font:400 20px/1.25 Marcellus,serif;margin-bottom:4px}
+#p11 .month{font:400 12px/1.3 Marcellus,serif;letter-spacing:.2em;text-transform:uppercase;margin:4px 0}
+#p11 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin:auto;width:230px;font:400 15px/1.2 "Cormorant Garamond",Georgia,serif}
+#p11 .grid span{height:19px;display:grid;place-items:center}
+#p11 .grid .wd{font:400 10px/1 Marcellus,serif}
+#p11 .grid .on{background:var(--plum);color:#fff5f4;border-radius:50%;width:22px;height:22px;justify-self:center;font-weight:600}
+#p11 .tcaps{margin-top:8px;font-size:11px}
+#p11 .time{font:400 22px/1.3 Marcellus,serif}
+#p11 .ccaps{font-size:10.5px;letter-spacing:.14em}
+#p11 .clock{display:grid;grid-template-columns:repeat(4,52px);justify-content:center;gap:8px;margin:6px 0}
+#p11 .clock b{display:block;font:400 26px/1.1 Marcellus,serif;color:var(--plum);font-variant-numeric:tabular-nums}
+#p11 .clock span{font:400 9.5px/1.3 Marcellus,serif;color:var(--plum);letter-spacing:.1em;text-transform:uppercase}
+#p11 #cdNote{margin:4px 0 0;font:italic 400 17px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--muted)}
+
+/* P12 venue */
+#p12 .vmark{width:84px;height:84px;border:1px solid var(--gold-l);border-radius:50%;display:grid;place-items:center;color:var(--gold);box-shadow:0 0 0 5px #c3a77726;background:#fff9fa99;margin:10px 0}
+#p12 .vmark span{font:400 38px/1 Georgia,serif}
+#p12 .vimg{aspect-ratio:3/2;width:min(84%,330px)}
+#p12 .vimg img{object-fit:cover}
+#p12 .vname{font:400 clamp(24px,7.4vw,30px)/1.25 Marcellus,serif;color:var(--plum)}
+#p12 .varea{margin:-4px 0 0;font:italic 400 21px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid var(--gold);border-radius:40px;background:var(--plum);color:#fff5f4;font:400 12px/1.2 Marcellus,serif;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;cursor:pointer}
+.btn.ghost{background:#fff9f799;color:var(--plum)}
+.btn:disabled{opacity:.6;cursor:progress}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* P13 RSVP: compact and transparent; the page grows instead of an inner scroll */
+#p13 .formpanel{width:100%;max-width:360px}
+#p13 .note{font:italic 400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 auto 4px;max-width:300px}
+#p13 .replyby{font:400 12px/1.3 Marcellus,serif;color:var(--plum);margin:6px 0 12px}
+#p13 .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#p13 .choice{display:flex;align-items:center;gap:6px;text-align:left;min-height:48px;padding:6px 8px;background:#ffffff55;border:1px solid var(--gold-l);border-radius:10px;font:400 17px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--plum);cursor:pointer}
+#p13 .choice:has(input:checked){background:#ffffffa6;border-color:var(--plum)}
+#p13 .choice input{flex:0 0 auto;margin:0;accent-color:var(--plum);width:18px;height:18px}
+#p13 .fl{display:block;font:400 10.5px/1.2 Marcellus,serif;text-transform:uppercase;letter-spacing:.12em;color:var(--plum);margin:12px 0 6px}
+#p13 .meal{display:grid;grid-template-columns:minmax(0,1fr) 44px 30px 44px;gap:8px;align-items:center;margin:0 0 6px;text-align:left;font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+#p13 .meal button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--gold-l);background:#ffffff66;color:var(--plum);font:400 20px/1 Marcellus,serif;cursor:pointer;touch-action:manipulation}
+#p13 .meal output{display:grid;place-items:center;font:400 19px/1 Marcellus,serif;color:var(--plum);font-variant-numeric:tabular-nums}
+#p13 .total{font:400 10.5px/1.2 Marcellus,serif;color:var(--muted);text-align:right;letter-spacing:.06em}
+#p13 .total:empty{display:none}
+#p13 .field{display:block;width:100%;min-height:44px;border:1px solid var(--gold-l);border-radius:8px;padding:8px 10px;background:#ffffff66;color:var(--ink);font:400 18px/1.25 "Cormorant Garamond",Georgia,serif}
+#p13 .field::placeholder{color:#8f7790;opacity:1}
+#p13 textarea.field{resize:none;height:auto;min-height:52px}
+#p13 .err{margin:8px 0 0;font:400 16px/1.2 "Cormorant Garamond",Georgia,serif;color:#a3262f}
+#p13 .err:empty{display:none}
+#p13 .actions{margin-top:14px;gap:12px}
+#p13 .result .msg{font:italic 400 19px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 0 10px}
+#p13 .prior{font:400 13px/1.3 Marcellus,serif;color:var(--plum);margin:4px 0 10px}
+
+/* contact cards: always equal, side by side */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px}
+.ccard{min-width:0;padding:10px 4px 12px;border:1px solid #c3a77799;border-radius:14px;background:#ffffff4d}
+.cn{font:400 clamp(25px,7.2vw,32px)/1.15 "Great Vibes",cursive;color:var(--plum);padding:.08em .05em 0;white-space:nowrap}
+.cp{font:400 13.5px/1.3 Marcellus,serif;margin:2px 0 10px;color:var(--ink);white-space:nowrap}
+.ccard .actions{flex-direction:column;align-items:center;gap:8px}
+.ccard .btn{width:100%;max-width:130px;padding:8px 6px;font-size:11.5px}
+#p14 h2.t{font-size:clamp(32px,9.2vw,40px)}
+@media (max-width:340px){.cp{font-size:12px}}
+
+/* P15 thank you */
+#p15 .pic{--ph:clamp(150px,calc(var(--H) * .3),270px)}
+#p15 .tyc{display:flex;flex-direction:column;align-items:center;gap:6px}
+#p15 .status{margin:0;font:400 32px/1.1 "Great Vibes",cursive;color:var(--plum);padding:.08em .3em}
+#p15 .sign{font:400 clamp(26px,7.8vw,34px)/1.15 "Great Vibes",cursive;color:var(--plum);padding:.1em .3em;white-space:nowrap}
+#p15 .actions .btn{padding:8px 12px;font-size:11px;letter-spacing:.07em}
+.tylinks{display:flex;justify-content:center;align-items:center;gap:4px;font:400 12px/1.2 Marcellus,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--plum)}
+.tylinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--plum);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+
+/* ================= Controls ================= */
+.tools{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:var(--col);padding:0 8px;z-index:41;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.tools>*{pointer-events:auto}
+.tools .r{display:flex;gap:6px}
+.tools button{min-height:44px;padding:5px 12px;border:1px solid var(--gold);border-radius:40px;background:#fff9f7e0;color:var(--plum);font:400 10.5px/1.2 Marcellus,serif;letter-spacing:.08em;cursor:pointer}
+#music{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+#music svg{width:18px;height:18px}
+#music[aria-pressed="false"]{opacity:.75}
+#music[aria-pressed="false"] .slash{display:block}
+#music .slash{display:none}
+.unav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:var(--col);height:0;z-index:40;pointer-events:none}
+.arrow{position:absolute;bottom:0;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid #b79a6599;border-radius:50%;background:#fff9f7c0;color:var(--plum);cursor:pointer;opacity:0;transform:scale(.9);transition:opacity .5s ease,transform .5s ease;pointer-events:none;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.arrow.l{left:12px}.arrow.r{right:12px}
+body.idle .arrow,.arrow:focus-visible{opacity:1;transform:none;pointer-events:auto}
+.hint{position:fixed;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px));z-index:39;display:flex;align-items:center;gap:1px;padding:5px 10px 5px 12px;border-radius:20px;background:#fff9f7c8;color:var(--plum);font:400 11px/1 Marcellus,serif;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.hint.r{right:max(14px,calc(50vw - 260px + 14px))}
+.hint.l{left:max(14px,calc(50vw - 260px + 14px))}
+.hint span{margin-right:5px;opacity:.85}
+.hint i{font:400 22px/1 Georgia,serif;font-style:normal;opacity:.15;animation:chev 1.6s ease-in-out infinite}
+.hint.r i:nth-of-type(2),.hint.l i:nth-of-type(2){animation-delay:.2s}
+.hint.r i:nth-of-type(3),.hint.l i:nth-of-type(1){animation-delay:.4s}
+@keyframes chev{0%,100%{opacity:.15}40%{opacity:.9}}
+body.idle .hint{opacity:0;transition:opacity .4s}
+body.gated .unav,body.gated .tools,body.gated .hint{display:none}
+.pg.on{animation:turnIn .38s ease-out}
+.pg.on.back{animation-name:turnBack}
+@keyframes turnIn{from{opacity:.2;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes turnBack{from{opacity:.2;transform:translateX(-26px)}to{opacity:1;transform:none}}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);max-width:min(90vw,440px);padding:9px 14px;background:var(--plum);color:var(--cream);border-radius:24px;text-align:center;font-size:15px;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast.show{opacity:1}
+#badge{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:99;background:rgba(0,0,0,.62);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+body.gated #badge{top:auto;bottom:10px}
+.petal{position:fixed;top:-30px;z-index:45;pointer-events:none;opacity:.85;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+body.paused *{animation-play-state:paused!important}
+
+@media (max-width:375px){
+  .caption{font-size:18px;line-height:1.36}
+  #p02 .message{font-size:18px}
+  #p13 .choice{font-size:16px;padding:5px 6px}
+  #p13 .meal{gap:6px;grid-template-columns:minmax(0,1fr) 44px 28px 44px;font-size:17px}
+  #p13 .replyby{font-size:11px}
+  .cards{gap:8px}
+}
+@media (max-height:700px){
+  :root{--gap:7px}
+  .caption{font-size:17.5px;line-height:1.32}
+  #p02 .message{font-size:17.5px;line-height:1.32}
+  #p02 .children{height:clamp(96px,calc(var(--H) * .17),150px)}
+  #p11 .clock b{font-size:23px}
+  #p11 .grid span{height:17px}
+  #p13 .choice{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #gate .motion,.mtoggle,.petal{display:none!important}
+}
+@media (min-width:600px){#p10 .ring{height:clamp(200px,calc(var(--H) * .37),440px)}}
