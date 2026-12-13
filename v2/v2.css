@@ -104,7 +104,7 @@ h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em 
 #p04 .caption{top:66.5%}
 
 /* P06 prefects: picture keeps its own shape, no frame */
-#p06 .picture{aspect-ratio:900/822;border:0;box-shadow:none;overflow:visible}
+#p06 .picture{aspect-ratio:700/684;border:0;box-shadow:none;overflow:visible}
 #p06 .picture img{object-fit:contain}
 #p09 h2.t{font-size:38px}
 #p09 .picture{aspect-ratio:1199/1312;width:min(68%,242px,26vh);width:min(68%,242px,26svh)}
