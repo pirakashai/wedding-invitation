@@ -101,7 +101,6 @@
   if (!(await load())) return;
 
   /* ---------- Fill in the wedding ---------- */
-  const MAX = 30;   // IP-BACKLOG-UI-01: the invitation's number never limits a reply
   $("guestName").textContent = G0 ? G0.name : V.text["p03.generic"];
   $("nameWrap").hidden = !!G0;
   $("n1").textContent = W.bride.en; $("n1f").textContent = W.bride.full;
@@ -466,7 +465,6 @@
   const showTotal = () => { const t = cnt.veg + cnt.nv; $("total").textContent = t ? `${t} ${t === 1 ? "person" : "people"}` : ""; };
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
     const k = b.dataset.c, v = +b.dataset.v;
-    if (v > 0 && cnt.veg + cnt.nv >= MAX) { $("rErr").textContent = T.errMax; return; }
     cnt[k] = Math.max(0, cnt[k] + v); $(k).textContent = cnt[k]; $("rErr").textContent = ""; showTotal();
   });
   const form = $("rsvpForm");
@@ -665,5 +663,5 @@
   videos();
 
   // Testing hook (read-only): lets the automated checks see the state without touching anything.
-  window.V2STATE = () => ({ mode, page: cur, nav: NAV.state, gvid: { src: gv.getAttribute("src"), paused: gv.paused }, dvid: dv ? { src: dv.getAttribute("src"), paused: dv.paused } : null, userPaused, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: Core.weddingDesign(S), max: MAX, rsvpByText: W.rsvpByText, music: W.music });
+  window.V2STATE = () => ({ mode, page: cur, nav: NAV.state, gvid: { src: gv.getAttribute("src"), paused: gv.paused }, dvid: dv ? { src: dv.getAttribute("src"), paused: dv.paused } : null, userPaused, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: Core.weddingDesign(S), rsvpByText: W.rsvpByText, music: W.music });
 })().catch(err => { console.error(err); if (window.V2FAIL) { window.V2READY = false; window.V2FAIL("start"); } });

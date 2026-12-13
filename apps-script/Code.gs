@@ -249,9 +249,7 @@ function rsvp_(req) {
       const g = rowToObj_(row);
       if (isClosed_(ev === 'r' ? receptionDeadline_(s, g) : deadlineFor_(g, s))) return { ok: false, closed: true, error: 'Replies have closed' };
       // IP-BACKLOG-UI-01: the invitation's number is a planning estimate and never limits a reply.
-      // Only a sanity ceiling of 30 people per event stops a typing slip.
       if (yes && veg + nv === 0) throw new Error('Add the number of meals');
-      if (veg + nv > 30) throw new Error('For more than 30 people, please call us');
       Object.assign(g, patch, { updatedAt: new Date().toISOString() });
       if (g.rsvpBy) g.rsvpBy = "'" + g.rsvpBy;
       writeObj_(row, g);

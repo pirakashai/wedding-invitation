@@ -82,7 +82,6 @@
   if (!(await load())) return;
 
   /* ---------- Fill in the reception ---------- */
-  const MAX = 30;   // IP-BACKLOG-UI-01: the invitation's number never limits a reply
   const START = `${R.date}T${TIME}:00+05:30`;
   const END = new Date(new Date(START).getTime() + R.hours * 36e5).toISOString();
   const d0 = new Date(R.date + "T12:00:00+05:30");
@@ -276,7 +275,6 @@
   const showTotal = () => { const t = cnt.veg + cnt.nv; $("total").textContent = t ? `${t} ${t === 1 ? "person" : "people"}` : ""; };
   document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
     const k = b.dataset.c, v = +b.dataset.v;
-    if (v > 0 && cnt.veg + cnt.nv >= MAX) { $("rErr").textContent = T.errMax; return; }
     cnt[k] = Math.max(0, cnt[k] + v); $(k).textContent = cnt[k]; $("rErr").textContent = ""; showTotal();
   });
   const form = $("rsvpForm");
@@ -390,5 +388,5 @@
   if (V.motion.sway === false) document.querySelectorAll("#decor img").forEach(i => i.style.animation = "none");
 
   // Testing hook (read-only): lets the automated checks see the state without touching anything.
-  window.R2STATE = () => ({ mode, page: cur, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: design(S), max: MAX, rsvpByText: R.rsvpByText, music: R.music || "", time: TIME, timeText, start: START, cal: CAL, motion: vid.classList.contains("playing") });
+  window.R2STATE = () => ({ mode, page: cur, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: design(S), rsvpByText: R.rsvpByText, music: R.music || "", time: TIME, timeText, start: START, cal: CAL, motion: vid.classList.contains("playing") });
 })().catch(err => { console.error(err); if (window.R2FAIL) { window.R2READY = false; window.R2FAIL("start"); } });

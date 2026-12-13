@@ -535,7 +535,6 @@ if (API){
   } catch(e){}
   $("rcOpen").disabled = false; $("rcOpen").textContent = "Open invitation";
 }
-const MAX = 30;   // IP-BACKLOG-UI-01: the invitation's number never limits a reply; 30 is a typing-slip ceiling
 
 /* ---------- Date, time and text ---------- */
 const START = `${C.date}T${TIME}:00+05:30`;
@@ -739,7 +738,6 @@ const cnt = { veg: 0, nv: 0 };
 function showTotal(){ const t = cnt.veg + cnt.nv; $("rcTotal").textContent = t ? `${t} ${t === 1 ? "person" : "people"}` : ""; }
 document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
   const k = b.dataset.c, v = +b.dataset.v;
-  if (v > 0 && cnt.veg + cnt.nv >= MAX){ $("rcErr").textContent = "For more than 30 people, please call us."; return; }
   cnt[k] = Math.max(0, cnt[k] + v); $(k).textContent = cnt[k]; $("rcErr").textContent = ""; showTotal();
 });
 const form = $("rcForm");

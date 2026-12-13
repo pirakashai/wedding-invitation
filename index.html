@@ -768,7 +768,6 @@ if (G0){
   $("guestName").textContent = "Dear family & friends";
   $("nameWrap").hidden = false;
 }
-const MAX = 30;   // IP-BACKLOG-UI-01: the invitation's number never limits a reply; 30 is a typing-slip ceiling
 
 // Calendar grid
 (function(){
@@ -989,7 +988,6 @@ function showTotal(){
 showTotal();
 document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
   const k = b.dataset.c, v = +b.dataset.v;
-  if (v > 0 && cnt.veg + cnt.nv >= MAX){ $("rErr").textContent = "For more than 30 people, please call us."; return; }
   cnt[k] = Math.max(0, cnt[k] + v); $(k).textContent = cnt[k]; $("rErr").textContent = ""; showTotal();
 });
 const form = $("rsvpForm");

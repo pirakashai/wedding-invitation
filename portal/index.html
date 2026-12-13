@@ -2413,7 +2413,7 @@ function renderSlots(box){
   const own = rg.filter(g => g.r_time).sort((a,b) => String(a.name).localeCompare(String(b.name)));
   box.innerHTML = `
   <div>${inSet ? `<h2 id="slots">Reception start times</h2>` : "<h1>Reception slots</h1>"}<p>Each reception guest sees one start time. A time set on the guest comes first, then the group time, then the default. Times are Sri Lanka time.</p></div>
-  <div class="stats" style="grid-template-columns:repeat(${Math.min(4, slotStats().length)},1fr)">${slotStats().map(s => `<section class="panel"><h2>${esc(rTimeLabel(s.t))}</h2><p>${s.inv} invitations · up to ${s.upto} people</p><p><b class="ok">${s.yes}</b> people coming · ${s.pend} waiting</p></section>`).join("")}</div>
+  <div class="stats" style="grid-template-columns:repeat(${Math.min(4, slotStats().length)},1fr)">${slotStats().map(s => `<section class="panel"><h2>${esc(rTimeLabel(s.t))}</h2><p>${s.inv} invitations · expected ${s.upto} people</p><p><b class="ok">${s.yes}</b> people coming · ${s.pend} waiting</p></section>`).join("")}</div>
   <section class="panel grid" style="gap:12px"><div class="between"><h2>Group times</h2><label style="display:flex;align-items:center;gap:8px">Default<select id="sl_def" style="width:auto">${rTimeOpts(rDefaultTime())}</select></label></div>
     ${allGroups().map(gr => { const n = rg.filter(g => g.group === gr).length; return `<div class="between info"><span><b>${esc(gr)}</b><small>${n} reception invitation${n===1?"":"s"}</small></span><select data-rgt="${esc(gr)}" style="width:auto;min-width:150px">${rTimeOpts(gt[gr] || "", "Default")}</select></div>`; }).join("")}
     <div class="err" id="slErr" role="alert"></div>
@@ -2565,7 +2565,7 @@ function renderSettings(){
   ${designPanel()}
   <section class="panel fields"><h2 class="full">Wedding invitations</h2>
     <label>Default reply-by date<input type="date" id="s_by" value="${esc(s.rsvpBy)}"></label>
-    <label>Default number of people per new invitation<input type="number" inputmode="numeric" min="1" id="s_max" value="${esc(num(s.defaultMax) || 2)}"></label>
+    <label>Default expected people per new invitation (planning only)<input type="number" inputmode="numeric" min="1" id="s_max" value="${esc(num(s.defaultMax) || 2)}"></label>
     <div class="full"><b style="font-size:.9rem">Reply-by date per group</b><small>Leave empty to use the default. Group dates apply to the wedding only.</small>
       <div id="s_gd" style="margin-top:8px">${groups().map(gr => `<div class="between info"><span>${esc(gr)}</span><input type="date" data-gd="${esc(gr)}" value="${esc(groupDates()[gr] || "")}" style="width:180px"></div>`).join("")}</div>
       <small>After a guest's date, their link still shows the invitation, but replying closes and they're asked to contact you. You can still enter their reply here.</small></div>
