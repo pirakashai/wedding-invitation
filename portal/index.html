@@ -378,6 +378,7 @@ h1,h2{color:#3a1a47}
 .exl.w .exe{background:#f6e3a8;color:#6a4b00}.exl.r .exe{background:#e1d1f4;color:#4b2a7a}
 .exl.rtl select{width:auto;min-width:0;padding:2px 22px 2px 8px;height:28px;font-size:.8rem;border-radius:8px}
 .cfs{display:grid;gap:4px;margin-top:5px}.cfs .stp{justify-content:flex-start}.cfs small{font-size:.72rem;font-weight:700;color:#5d4a6b}
+.subg{margin-left:22px;border-left:3px solid var(--line,#e5dccb);padding-left:10px}.subtag{font-size:12px;opacity:.7;margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -1527,6 +1528,8 @@ function drawGroups(){
   const q = ui.q.trim();
   let html = "", shown = 0, sum = [];
   const list = sortGroups(DATA.families.filter(f => (send || (fam ? !isSoc(f) : isSoc(f))) && (!ui.group || f.group === ui.group) && (ui.side === "All" || f.side === ui.side)));
+  { const ids = new Set(list.map(f => f.id)), top = list.filter(f => !f.parentId || !ids.has(f.parentId)), out = [];   // subgroups sit under their parent
+    top.forEach(f => { out.push(f); list.filter(c => c.parentId === f.id).forEach(c => out.push(c)); }); list.length = 0; out.forEach(f => list.push(f)); }
   const filt = fam ? ui.famF : ui.socF;
   if (filt !== "unassigned" && filt !== "individuals"){
     list.forEach(f => {
@@ -1545,7 +1548,9 @@ function drawGroups(){
       const body = ms.map((x, i) => memberRow(f, x.m, x.g, i, ms.length, hits.includes(x.g.code), send ? "send" : "guests", x.g.code === next)).join("")
         || (send ? `<div class="empty">${ui.unsentOnly ? "Everyone in this group has been sent an invitation." : "No members yet."}</div>`
           : `<div class="empty fempty">No members yet. Type a name below, or <button type="button" class="link" data-gadd="${esc(f.id)}">add someone already on the list</button>.${f.members.length ? "" : ` <button type="button" class="link" data-frm="${esc(f.id)}">Remove this empty ${KIND(f)}</button>`}</div>`);
-      html += head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}${send ? "" : qaddRow(f)}</div>` : "");
+      const par = f.parentId ? famById(f.parentId) : null, unn = Number(f.unnamed) || 0;
+      const tag = (par ? `<div class="subtag">Part of ${esc(par.name)}</div>` : "") + (unn ? `<div class="subtag">${f.members.length} named + ${unn} unnamed = ${f.members.length + unn} people</div>` : "");
+      html += `<div class="${par ? "subg" : ""}">${tag}` + head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}${send ? "" : qaddRow(f)}</div>` : "") + "</div>";
     });
   }
   if (!send && window.GRP_ON && filt !== "unassigned" && filt !== "individuals") html += `<div class="fnewcard"><span class="tile">${icon("guests")}</span><div><b>New ${fam ? "family" : "group"}</b><small>Create an empty ${fam ? "family" : "group"} now and add people to it later.</small></div><button type="button" class="outline" data-fnew="${fam ? "family" : "social"}">${icon("plus")}Create ${fam ? "family" : "group"}</button></div>`;
@@ -1706,6 +1711,8 @@ function famManage(fid, draft, type){
     <label>Mapping<select id="fm_rev">${[["confirmed","Confirmed"],["probable","Probable"],["review","Needs review"]].map(([k,l]) => `<option value="${k}" ${f.review===k?"selected":""}>${l}</option>`).join("")}</select></label>
     <label>Side<select id="fm_side">${["Pirakash","Shageepana","Shared"].map(x => `<option ${f.side===x?"selected":""}>${x}</option>`).join("")}</select></label>
     <label>Category<select id="fm_group">${allGroups().map(x => `<option ${f.group===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
+    <label>Part of<select id="fm_par"><option value="">None (top level)</option>${famSorted().filter(x => x.id !== fid && !x.parentId && typeOf(x) === typeOf(f) && !famSorted().some(c => c.parentId === fid)).map(x => `<option value="${esc(x.id)}" ${f.parentId===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+    <label>Unnamed people<input type="number" min="0" max="500" id="fm_unn" value="${Number(f.unnamed)||0}"><small>People in this ${W} who are not in the guest list yet. They are counted as a number only.</small></label>
     ${soc ? `<div class="full note">A social group only organises guests. Each member keeps their own invitation, link, numbers and reply; sending to one never marks another.</div>` : `<div class="full between panel" style="padding:12px"><span><b>Family card</b><small>${f.cardAt ? `Given to the head ${esc(fmtStamp(f.cardAt))}${f.cardBy ? " by " + esc(f.cardBy) : ""}` : "Not given yet. Giving it covers every ticked member below."}</small></span><button type="button" class="${f.cardAt ? "outline" : "primary"} sm" id="fm_card">${f.cardAt ? "Undo" : "Mark card as given"}</button></div>`}
     <div class="full tblw"><table class="tbl fmt"><tr><th></th><th>Member</th>${soc ? "" : `<th>Relationship</th><th>Personal invite</th><th class="r">W covered</th><th class="r">R covered</th>`}<th></th></tr>${f.members.map(mrow).join("") || `<tr><td colspan="7">No members yet.</td></tr>`}</table></div>
     ${soc ? "" : `<small class="full">Covered means the family card counts as this member's invitation for that event. A member who isn't invited to an event can't be covered for it. Personal WhatsApp invitations never add to the number of people.</small>`}
@@ -1719,7 +1726,7 @@ function famManage(fid, draft, type){
   </div>`);
   $("mbox").oninput = () => { MODAL_DIRTY = true; };
   const read = () => {
-    f.name = $("fm_name").value.trim(); f.head = $("fm_head") ? $("fm_head").value : ""; f.review = $("fm_rev").value; f.side = $("fm_side").value; f.group = $("fm_group").value; f.notes = $("fm_notes").value;
+    f.name = $("fm_name").value.trim(); f.head = $("fm_head") ? $("fm_head").value : ""; f.review = $("fm_rev").value; f.side = $("fm_side").value; f.group = $("fm_group").value; f.parentId = $("fm_par").value; f.unnamed = Math.max(0, Math.floor(+$("fm_unn").value || 0)); f.notes = $("fm_notes").value;
     f.members.forEach((m, i) => { const r = document.querySelector(`[data-frel="${i}"]`); if (!r) return; m.rel = r.value.trim(); m.personal = document.querySelector(`[data-fper="${i}"]`).value; m.cw = document.querySelector(`[data-fcw="${i}"]`).checked; m.cr = document.querySelector(`[data-fcr="${i}"]`).checked; });
   };
   const redraw = () => { read(); famManage(fid, f, type); MODAL_DIRTY = true; };
