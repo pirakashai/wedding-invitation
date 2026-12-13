@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/opening-plate.webp">
+<link rel="preload" as="image" href="assets/a05-a02-opening-poster.webp">
 <script>
 /* Safety net: if this page can't start, send the guest to Invitation 1 with the same link.
    Preview links (?demo=…) stay here so problems can be seen. */
@@ -46,9 +46,12 @@
   <div class="col">
     <div class="ext top" aria-hidden="true"></div>
     <div class="frame">
-      <img id="plate" alt="" src="assets/opening-plate.webp" fetchpriority="high">
+      <img id="plate" alt="" src="assets/a05-a02-opening-poster.webp" fetchpriority="high">
+      <video id="gvid" class="bgv" muted playsinline loop preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <div class="gamb" id="gamb" aria-hidden="true"></div>
       <div class="cq">
+      <div class="ringbox" id="ringbox" aria-hidden="true" hidden><img alt="" src="assets/a05-ring.webp"></div>
+      <img class="live gdiv" id="gdiv" alt="" src="assets/a05-divider.webp" aria-hidden="true" hidden>
       <div class="live mono" aria-hidden="true"><span class="m1" data-mono="0"></span><span class="m2" data-mono="1"></span><span class="m3" data-mono="2"></span></div>
       <h1 class="live gheading" id="gHeading"></h1>
       <div class="wb" id="wb" hidden>
@@ -73,7 +76,7 @@
 
 <div class="tools">
   <button id="music" type="button" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
-  <div class="r"><button id="skipB" type="button">Skip to details</button><button id="rsvpB" type="button">RSVP</button></div>
+  <div class="r"><button id="fsB" type="button" aria-pressed="false" aria-label="Full screen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><button id="skipB" type="button">Skip to details</button><button id="rsvpB" type="button">RSVP</button></div>
 </div>
 
 <main id="pages">
@@ -145,6 +148,7 @@
 
   <!-- P12 Date, calendar, countdown -->
   <section class="pg" id="p12" aria-label="Save the date">
+    <div class="pvid" aria-hidden="true"><img alt="" src="assets/a05-a04-save-the-date-poster.webp" loading="lazy"><video id="dvid" muted playsinline loop preload="none" disablepictureinpicture tabindex="-1"></video><img class="pdiv d1" alt="" src="assets/a05-p12-div1.webp"><img class="pdiv d2" alt="" src="assets/a05-p12-div2.webp"></div>
     <header class="heading"><div class="caps" data-t="p12.caps"></div><h2 class="t" data-t="p12.title"></h2></header>
     <div class="datepanel"><div class="datevalue" id="dateText"></div><div id="cal"></div><div class="caps muhur" data-t="p12.muhurtham"></div><div class="time" id="muhurText"></div></div>
     <div class="countdown" data-flow><div class="caps" data-t="p12.countCaps"></div>
@@ -233,6 +237,7 @@
 <div class="hint l" id="hintL" aria-hidden="true"><i>‹</i><i>‹</i><i>‹</i></div>
 <div class="hint r" id="hintR" aria-hidden="true"><span>Swipe</span><i>›</i><i>›</i><i>›</i></div>
 <div id="amb" aria-hidden="true"></div>
+<button id="motionB" type="button" aria-pressed="false" hidden>Pause animation</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <audio id="audio" loop preload="none"></audio>
 

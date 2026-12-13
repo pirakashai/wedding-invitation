@@ -25,7 +25,15 @@
   $("wbCaps").textContent = V.opening.welcomeBack;
   document.querySelector("#gate .ext.top").style.backgroundImage = `url("${V.images.openingTop}")`;
   document.querySelector("#gate .ext.bot").style.backgroundImage = `url("${V.images.openingBottom}")`;
-  $("side").style.backgroundImage = `url("${V.images.openingPlate}")`;
+  /* Animated opening (DI-01-A05): the video is only a background. Monogram, ring, heading, divider and buttons
+     are separate layers. The poster still shows first and stays if the video can't play. */
+  const VIDG = V.images.openingVideo && V.images.openingPoster;
+  if (VIDG) {
+    $("gate").classList.add("vid"); $("ringbox").hidden = false; $("gdiv").hidden = false;
+    $("ringbox").appendChild(document.querySelector("#gate .mono"));
+  } else $("plate").src = V.images.openingPlate;
+  $("side").style.backgroundImage = `url("${VIDG ? V.images.openingPoster : V.images.openingPlate}")`;
+  if (!V.images.dateVideo) document.querySelector("#p12 .pvid").remove();
   [["lYes", T.yes], ["lNo", T.no], ["lMeals", T.meals], ["lVeg", T.veg], ["lNv", T.nonveg], ["lName", T.name], ["lWish", T.wish], ["rBtn", T.send], ["rLater", T.later], ["rEdit", T.change], ["lCal", T.addCal], ["lMap", T.directions], ["wbChange", T.change], ["tyEdit", T.change], ["tyRsvp", T.replyNow]]
     .forEach(([id, t]) => $(id).textContent = t);
   $("rName").placeholder = T.name; $("rMsg").placeholder = T.wishPh;
@@ -196,7 +204,7 @@
   function fitName() {
     const g = $("guestName"), box = $("greeting"), p = $("p03");
     let fs = innerWidth <= 375 ? 42 : 46;
-    const H = Math.max(p.offsetHeight, 790);
+    const H = p.offsetHeight;
     for (; fs >= 30; fs -= 2) {
       g.style.fontSize = fs + "px";
       const cs = getComputedStyle(g), lines = (g.getBoundingClientRect().height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / parseFloat(cs.lineHeight);
@@ -215,40 +223,147 @@
   function show(n, back) {
     if (n < 1) n = 1;
     if (n > N) n = N;
+    if (NAV.state !== "idle") { clearTimeout(NAV.t); NAV.fin = null; NAV.state = "idle"; document.body.classList.remove("dragging"); }
     if (n === 1) { openGate(); return; }
-    pages.forEach(p => p.classList.remove("on", "back"));
-    const p = sec(n); p.classList.add("on"); if (back) p.classList.add("back");
+    pages.forEach(p => { p.classList.remove("on", "back", "peek"); p.style.transform = p.style.top = ""; });
+    const p = sec(n); p.classList.add("on");
     if (n === N) startVanakkam();
-    p.prepend($("amb"));
-    wake();
-    cur = n; scrollTo(0, 0); fit(p); controls(); wake();
+    const amb = window.__amb || (window.__amb = $("amb"));
+    if (amb) { if (p.id !== "p12" || !V.images.dateVideo) p.prepend(amb); else amb.remove(); }
+    cur = n; scrollTo(0, 0); fit(p); controls(); wake(); videos();
     const h = p.querySelector("h2,.guest"); if (h && !back) { h.setAttribute("tabindex", "-1"); }
-    const nx = sec(n + 1); if (nx) nx.querySelectorAll("img[loading=lazy]").forEach(i => i.loading = "eager");
+    prep(n + 1); prep(n - 1); setTimeout(() => prep(n + 2), 600);   // bounded preloading: neighbours first
+  }
+  /* ---------- Images: never show a half-downloaded picture ----------
+     Each picture stays invisible until it has fully downloaded and decoded, then fades in. Pages next to
+     the current one are fetched and decoded in advance, so a page normally arrives complete. */
+  const imgsOf = p => p ? [...p.querySelectorAll("img")] : [];
+  function settleImg(i) {
+    if (i.dataset.ok) return Promise.resolve();
+    const done = () => { i.dataset.ok = 1; i.classList.remove("wait"); };
+    if (i.complete && i.naturalWidth) return (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(done);
+    i.classList.add("wait");
+    return new Promise(res => {
+      i.addEventListener("load", () => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}).then(() => { done(); res(); }), { once: true });
+      i.addEventListener("error", () => { i.classList.remove("wait"); res(); }, { once: true });  // a failed picture never blocks the page
+    });
+  }
+  function prep(n) {
+    const p = n >= 2 ? sec(n) : null; if (!p) return Promise.resolve();
+    return Promise.all(imgsOf(p).map(i => { if (i.loading === "lazy") i.loading = "eager"; return settleImg(i); }));
+  }
+  pages.forEach(p => imgsOf(p).forEach(i => { if (!(i.complete && i.naturalWidth)) i.classList.add("wait"); i.addEventListener("load", () => settleImg(i), { once: true }); }));
+  const within = (pr, ms) => Promise.race([pr, new Promise(r => setTimeout(r, ms))]);
+
+  /* ---------- One navigation controller: drag, settle, buttons, keys, wheel ----------
+     The current page follows the finger and the neighbouring page is already in place beside it.
+     On release the move completes (or springs back) with a transform transition. Only one move runs
+     at a time; a new touch during a settle finishes the previous move at once. */
+  const NAV = { state: "idle", from: 0, to: 0, dir: 0, el: null, nb: null, fin: null };
+  const SETTLE = 300, EASE = "cubic-bezier(.22,.8,.24,1)";
+  const colW = () => $("pages").clientWidth || innerWidth;
+  function place(el, x, anim) {
+    el.style.transition = anim ? `transform ${SETTLE}ms ${EASE}` : "none";
+    el.style.transform = x ? `translate3d(${x}px,0,0)` : "translate3d(0,0,0)";
+  }
+  function peek(n, side) {          // put page n beside the current one (side -1 = left, 1 = right)
+    const p = n >= 2 && n <= N ? sec(n) : null; if (!p) return null;
+    p.classList.add("peek"); p.style.top = scrollY + "px"; place(p, side * colW(), false); fit(p);
+    return p;
+  }
+  function unpeek() { pages.forEach(p => { if (!p.classList.contains("on")) { p.classList.remove("peek"); p.style.transform = p.style.top = p.style.transition = ""; } }); }
+  function finish() {               // complete a running settle immediately
+    if (NAV.state !== "settle") return;
+    clearTimeout(NAV.t); const f = NAV.fin; NAV.fin = null; NAV.state = "idle"; if (f) f();
+  }
+  function settle(to, back, cancel) {
+    const el = NAV.el, nb = NAV.nb, w = colW(), dir = back ? 1 : -1;
+    NAV.state = "settle";
+    if (cancel || !nb) {
+      place(el, 0, !reduced); if (nb) place(nb, back ? -w : w, !reduced);
+      NAV.fin = () => { el.style.transition = el.style.transform = ""; unpeek(); };
+    } else {
+      place(el, dir * w, !reduced); place(nb, 0, !reduced);
+      NAV.fin = () => { el.style.transition = el.style.transform = ""; show(to, back); };
+    }
+    NAV.t = setTimeout(finish, reduced ? 0 : SETTLE + 40);
+  }
+  function allReady(p) { return imgsOf(p).every(i => i.dataset.ok || (i.complete && !i.naturalWidth && i.src)); }
+  function go(n, back) {            // buttons, keys, wheel, skip/RSVP links
+    if (NAV.state === "wait") { const w = NAV.want; NAV.state = "idle"; show(w.n, w.back); }   // impatient tap: land the waiting page now
+    finish();
+    if (n === cur) return;
+    if (n < 2 || !cur || reduced || !sec(n)) { show(n, back); return; }
+    back = back == null ? n < cur : back;
+    const start = () => {
+      NAV.el = sec(cur); NAV.nb = peek(n, back ? -1 : 1);
+      void NAV.nb.offsetWidth;                                  // commit the start position, then glide
+      settle(n, back);
+    };
+    if (allReady(sec(n))) { start(); return; }
+    NAV.state = "wait"; NAV.want = { n, back }; const tok = NAV.tok = {};
+    within(prep(n), 700).then(() => {   // the incoming page arrives complete (or after 0.7 s on a slow line)
+      if (NAV.tok !== tok || NAV.state !== "wait") return;
+      NAV.state = "idle"; start();
+    });
   }
   const canNext = () => !$("nextB").hidden;
-  $("prevB").onclick = () => show(cur - 1, true);
-  $("nextB").onclick = () => { if (!canNext() || cur >= N) return; show(cur + 1); };
-  $("skipB").onclick = () => show(12);
-  $("rsvpB").onclick = () => show(16);
-  $("rLater").onclick = () => show(17);
+  $("prevB").onclick = () => cur > 2 ? go(cur - 1, true) : show(cur - 1, true);
+  $("nextB").onclick = () => { if (!canNext() || cur >= N) return; go(cur + 1, false); };
+  $("skipB").onclick = () => go(12, false);
+  $("rsvpB").onclick = () => go(16, false);
+  $("rLater").onclick = () => go(17, false);
   document.addEventListener("keydown", e => {
     if (!cur || e.target.closest("input,textarea,select")) return;
-    if (e.key === "ArrowRight" && canNext() && cur < N) { e.preventDefault(); show(cur + 1); }
-    if (e.key === "ArrowLeft" && cur > 1) { e.preventDefault(); show(cur - 1, true); }
+    if (e.key === "ArrowRight" && canNext() && cur < N) { e.preventDefault(); go(cur + 1, false); }
+    if (e.key === "ArrowLeft" && cur > 1) { e.preventDefault(); cur > 2 ? go(cur - 1, true) : show(1); }
   });
-  /* Swipe left / right turns the page; up and down scroll normally. Never on the form or a button. */
-  let sx = null, sy = 0, st = 0;
+  /* Gesture: decide the axis after a few pixels. Sideways = drag the pages; up/down = normal scrolling
+     (only pages that genuinely need it, such as the RSVP form on a small phone, are taller than the screen). */
+  const G = { id: null, x: 0, y: 0, axis: "", dx: 0, hist: [] };
+  const noDrag = t => !cur || !!t.closest("form,input,textarea,select,button,a,label,.tools,.unav,#motionB");
   document.addEventListener("touchstart", e => {
-    if (!cur || e.target.closest("form,input,textarea,select,button,a,label")) { sx = null; return; }
-    const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+    if (e.touches.length > 1 || noDrag(e.target)) { G.id = null; return; }
+    finish();                                      // rapid swipes: land the previous page first
+    const t = e.changedTouches[0]; Object.assign(G, { id: t.identifier, x: t.clientX, y: t.clientY, axis: "", dx: 0, hist: [[t.clientX, performance.now()]] });
   }, { passive: true });
-  document.addEventListener("touchend", e => {
-    if (sx == null) return;
-    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
-    if (Date.now() - st > 800 || Math.abs(dx) < 50 || Math.abs(dx) < 1.2 * Math.abs(dy)) return;
-    swiped = true;
-    if (dx < 0 && canNext() && cur < N) show(cur + 1); else if (dx > 0) show(cur - 1, true); else controls();
-  }, { passive: true });
+  let raf = 0;
+  function drawDrag() {
+    raf = 0; if (NAV.state !== "drag") return;
+    const w = colW(); let dx = G.dx;
+    const n = dx < 0 ? cur + 1 : cur - 1, ok = dx < 0 ? canNext() && cur < N : cur > 2;
+    if (!ok) dx = dx / 3.2;                        // edge: gentle resistance, nothing to reveal
+    const want = ok ? n : 0;
+    if (want !== NAV.to) { unpeek(); NAV.nb = want ? peek(want, dx < 0 ? 1 : -1) : null; NAV.to = want; }
+    place(NAV.el, dx, false); if (NAV.nb) place(NAV.nb, dx + (dx < 0 ? w : -w), false);
+  }
+  document.addEventListener("touchmove", e => {
+    if (G.id == null) return;
+    const t = [...e.changedTouches].find(x => x.identifier === G.id); if (!t) return;
+    const dx = t.clientX - G.x, dy = t.clientY - G.y;
+    if (!G.axis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      G.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (G.axis === "x") { NAV.state = "drag"; NAV.el = sec(cur); NAV.nb = null; NAV.to = 0; swiped = true; document.body.classList.add("dragging"); }
+    }
+    if (G.axis !== "x") return;
+    if (e.cancelable) e.preventDefault();          // no vertical jiggle while the pages move sideways
+    G.dx = dx; G.hist.push([t.clientX, performance.now()]); if (G.hist.length > 6) G.hist.shift();
+    if (!raf) raf = requestAnimationFrame(drawDrag);
+  }, { passive: false });
+  function endDrag(cancelled) {
+    if (G.id == null) return; G.id = null;
+    if (G.axis !== "x" || NAV.state !== "drag") return;
+    document.body.classList.remove("dragging");
+    if (raf) { cancelAnimationFrame(raf); raf = 0; drawDrag(); }
+    const h = G.hist, a = h[0], z = h[h.length - 1], v = (z[0] - a[0]) / Math.max(1, z[1] - a[1]);   // px per ms
+    const w = colW(), dx = G.dx, fwd = dx < 0;
+    const commit = !cancelled && NAV.to && (Math.abs(dx) > w * .22 || (Math.abs(v) > .35 && Math.abs(dx) > 24 && (v < 0) === fwd));
+    if (commit) settle(NAV.to, !fwd); else settle(cur, !fwd, true);
+    controls();
+  }
+  document.addEventListener("touchend", () => endDrag(false), { passive: true });
+  document.addEventListener("touchcancel", () => endDrag(true), { passive: true });
   /* Mouse wheel / trackpad: sideways turns the page; up/down scrolls, and turns the page only at the end of the page. */
   let wAcc = 0, wLock = 0;
   addEventListener("wheel", e => {
@@ -261,16 +376,41 @@
     wAcc += d;
     if (Math.abs(wAcc) < 120) return;
     const fwd = wAcc > 0; wAcc = 0; wLock = Date.now() + 800;
-    if (fwd && canNext() && cur < N) show(cur + 1); else if (!fwd && cur > 2) show(cur - 1, true);
+    if (fwd && canNext() && cur < N) go(cur + 1, false); else if (!fwd && cur > 2) go(cur - 1, true);
   }, { passive: true });
-  addEventListener("resize", () => { if (cur > 1) fit(sec(cur)); });
+  /* ---------- Viewport: each page is exactly the visible browser area ----------
+     innerHeight is the area between Chrome/Safari's toolbars. It is re-measured on rotation, full screen and
+     toolbar changes, but never mid-swipe or while the keyboard is up (so the RSVP form does not jump). */
+  function setVH() {
+    if (NAV.state === "drag") return;
+    const a = document.activeElement; if (a && a.matches && a.matches("input,textarea,select")) return;
+    document.documentElement.style.setProperty("--vh", innerHeight + "px");
+  }
+  setVH();
+  addEventListener("resize", () => { setVH(); if (cur > 1) fit(sec(cur)); });
+  addEventListener("orientationchange", () => setTimeout(() => { setVH(); if (cur > 1) fit(sec(cur)); }, 250));
+  /* Optional full screen (never required): a small button, shown only where the browser supports it. */
+  const fsB = $("fsB"), de = document.documentElement;
+  const fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(de.requestFullscreen || de.webkitRequestFullscreen);
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (fsB) {
+    fsB.hidden = !fsOK;
+    const fsSync = () => { const on = !!fsEl(); fsB.setAttribute("aria-pressed", on ? "true" : "false"); fsB.setAttribute("aria-label", on ? "Exit full screen" : "Full screen"); setTimeout(() => { setVH(); if (cur > 1) fit(sec(cur)); }, 120); };
+    fsB.onclick = () => {
+      try {
+        const r = fsEl() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (de.requestFullscreen || de.webkitRequestFullscreen).call(de, { navigationUI: "hide" });
+        if (r && r.catch) r.catch(() => {});
+      } catch (e) { /* unsupported: the invitation simply stays as it is */ }
+    };
+    document.addEventListener("fullscreenchange", fsSync); document.addEventListener("webkitfullscreenchange", fsSync); fsSync();
+  }
   if (document.fonts) document.fonts.ready.then(() => { if (cur > 1) fit(sec(cur)); });
 
   /* ---------- Opening ---------- */
   const gate = $("gate");
   function openGate() {
     // back to the opening screen (Back on page 2, or Replay)
-    pages.forEach(p => p.classList.remove("on")); cur = 0; document.body.classList.remove("idle"); clearTimeout(idleT);
+    pages.forEach(p => p.classList.remove("on")); cur = 0; document.body.classList.remove("idle"); clearTimeout(idleT); videos();
     gate.hidden = false; gate.classList.remove("hide"); document.body.classList.add("gated"); scrollTo(0, 0);
     $("openBtn").focus({ preventScroll: true });
   }
@@ -280,7 +420,7 @@
     if (!$("music").hidden && audio.paused && cur === 0 && !openInv.played) { openInv.played = true; play(); }
     petals(24);
     show(start || 2);
-    setTimeout(() => { if (cur) gate.hidden = true; }, 950);
+    setTimeout(() => { if (cur) { gate.hidden = true; videos(); } }, 950);
   }
   $("openBtn").onclick = () => openInv();
   $("retry").onclick = () => location.reload();
@@ -393,7 +533,7 @@
     }
     // Returning guest: "Welcome back" sits on the plaque, the buttons move down onto the sand
     gate.classList.add("returning");
-    $("plaque").textContent = V.opening.welcomeBack; $("plaque").hidden = false; $("wbCaps").hidden = true;
+    if (!VIDG) { $("plaque").textContent = V.opening.welcomeBack; $("plaque").hidden = false; $("wbCaps").hidden = true; }
     $("openLbl").textContent = T.view;
     $("wbAct").hidden = false; $("wbNote").after($("openBtn"));
     $("wbChange").hidden = !!CLOSED;
@@ -406,13 +546,14 @@
   if (netErr) $("netNote").hidden = false;
   $("openBtn").disabled = false;
   const plate = $("plate");
-  const ready = () => setTimeout(() => gate.classList.add("ready"), reduced ? 0 : 400);
+  const ready = () => setTimeout(() => { gate.classList.add("ready"); videos(); }, reduced ? 0 : 400);
   if (plate.complete) ready(); else { plate.onload = ready; plate.onerror = ready; setTimeout(ready, 5000); }
 
   /* ---------- Living illustration (CSS only; off with reduced motion; paused when hidden) ---------- */
   function ambient() {
     if (reduced || !V.motion || V.motion.ambient === false) return;
     const ga = $("gamb");
+    if (!VIDG) {
     // lamp flames on the opening artwork
     [6.4, 8.0, 12.9, 14.5, 85.0, 86.6, 91.7, 93.3].forEach((x, i) => {
       const f = document.createElement("i"); f.className = "flame"; f.style.left = x + "%"; f.style.top = "63.6%";
@@ -429,13 +570,14 @@
       ga.appendChild(b); setTimeout(() => b.remove(), 24000);
     };
     setTimeout(bird, 2500); setInterval(bird, 19000);
+    }
     // page sea shimmer
     $("amb").innerHTML = '<i class="glint g1"></i><i class="glint g2"></i><i class="glint g3"></i>';
     // an occasional drifting petal
-    setInterval(() => { if (!document.hidden && !reduced) petals(1, true); }, 4200);
+    setInterval(() => { if (!document.hidden && !reduced && !onVideo()) petals(1, true); }, 4200);
   }
   ambient();
-  document.addEventListener("visibilitychange", () => document.body.classList.toggle("paused", document.hidden));
+  document.addEventListener("visibilitychange", () => { document.body.classList.toggle("paused", document.hidden); videos(); });
 
   /* Vanakkam: a short video (no sound) fetched as soon as the invitation is opened, so it is ready and plays
      smoothly on P17. It ends on its last frame (eyes open, palms joined); the still picture is that same frame
@@ -456,6 +598,28 @@
   }
   vk.addEventListener("ended", () => { /* stays on the last frame */ });
 
+  /* ---------- Animated backgrounds: play only the one on screen; pause button; never wait for them ---------- */
+  const gv = $("gvid"), dv = $("dvid"), mB = $("motionB");
+  let userPaused = false;
+  function onVideo() { return (cur === 0 && VIDG) || (cur === 12 && !!V.images.dateVideo); }
+  function want(v) { return !reduced && !userPaused && !document.hidden && ((v === gv && cur === 0 && VIDG && !$("gate").hidden) || (v === dv && cur === 12)); }
+  function videos() {
+    if (reduced) { mB.hidden = true; return; }
+    if (VIDG && !gv.src) gv.src = V.images.openingVideo;
+    if (dv && V.images.dateVideo && !dv.src && cur >= 10) { dv.preload = "auto"; dv.src = V.images.dateVideo; }
+    [gv, dv].forEach(v => {
+      if (!v || !v.src) return;
+      if (want(v)) { const pr = v.play(); if (pr) pr.then(() => v.classList.add("on")).catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+    mB.hidden = !onVideo(); document.body.classList.toggle("onvid", onVideo());
+    mB.setAttribute("aria-pressed", userPaused ? "true" : "false");
+    mB.textContent = userPaused ? "Play animation" : "Pause animation";
+  }
+  [gv, dv].forEach(v => v && v.addEventListener("playing", () => v.classList.add("on")));
+  mB.onclick = () => { userPaused = !userPaused; videos(); };
+  videos();
+
   // Testing hook (read-only): lets the automated checks see the state without touching anything.
-  window.V2STATE = () => ({ mode, page: cur, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: Core.weddingDesign(S), max: MAX, rsvpByText: W.rsvpByText, music: W.music });
+  window.V2STATE = () => ({ mode, page: cur, nav: NAV.state, gvid: { src: gv.getAttribute("src"), paused: gv.paused }, dvid: dv ? { src: dv.getAttribute("src"), paused: dv.paused } : null, userPaused, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: CLOSED, last: LAST, design: Core.weddingDesign(S), max: MAX, rsvpByText: W.rsvpByText, music: W.music });
 })().catch(err => { console.error(err); if (window.V2FAIL) { window.V2READY = false; window.V2FAIL("start"); } });
