@@ -365,6 +365,13 @@ h1,h2{color:#3a1a47}
 .stp.saving b{opacity:.55}.stp.saved b{color:#1b7f46}.stp.failed b{color:#a52c45}
 .lockb{background:none;border:0;padding:2px;color:#8a7a98;display:inline-flex;cursor:pointer;border-radius:6px}.lockb .i{width:14px;height:14px}.lockb:hover{color:#5b2a63;background:#f1e7fa}
 .wr9.whead .stb{background:#fff}
+
+.cplan{display:grid;gap:8px}.cplan .cpr{display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(70px,1fr));align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#faf7fc}
+.cplan .cph{background:none;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#6b5a78;padding:0 12px}.cplan .cph span+span,.cplan .cpn{text-align:center}
+.cpdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#caa24a}.cpr.cprc .cpdot{background:#7a4aa8}.cpr.cpc .cpdot{background:linear-gradient(90deg,#caa24a 50%,#7a4aa8 50%)}
+.cprem b{display:inline-block;min-width:2.2em;padding:2px 10px;border-radius:999px;background:#5b2a63;color:#fff}.cptot b{font-size:1.3rem;color:#5b2a63}
+.cpodd{padding:10px 12px;border-radius:12px;background:#fff4e5;color:#7a4a00}.cpodd .i{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+@media(max-width:900px){.cplan .cpr{grid-template-columns:1fr repeat(3,52px);padding:8px}}
 </style>
 </head>
 <body>
@@ -876,6 +883,7 @@ function renderDirectory(){
   const opt = (arr, cur, all) => `<option value="">${all}</option>` + arr.map(v => `<option ${v===cur?"selected":""}>${esc(v)}</option>`).join("");
   $("view").innerHTML = `
   <div class="title"><div><h1>${title}</h1><p>${sub}</p></div><div class="wrap" style="gap:8px">${page === "guests" && window.FAM_ON ? viewSeg() : page === "send" && window.FAM_ON ? sendSeg() : ""}${page !== "cards" ? scopeSeg(ui.scope, "dscope") : ""}</div></div>
+  ${page === "cards" ? cardPlanHtml() : ""}
   ${page === "cards" ? `<div class="seg fill">${[["give","To give"],["given","Given"],["nophone","No phone number"]].map(([k,l]) => `<button type="button" data-sub="${k}" class="${ui.cardSub===k?"on":""}">${l}</button>`).join("")}</div>` : ""}
   ${sideSeg()}
   <section class="panel grid" style="gap:12px">
@@ -2491,6 +2499,42 @@ document.addEventListener("click", e => {
   const h = e.target.closest("[data-hstep]"); if (h){ const [fid, ev, k, d] = h.dataset.hstep.split("|"); stepHousehold(fid, ev, k, +d); return; }
   const l = e.target.closest("[data-lock]"); if (l){ lockInfo(l.dataset.lock); }
 });
+/* ---------- IP-BACKLOG-UI-02: physical card print planning ---------- */
+/* Counted from Card delivery recipients only: one card per family that has a Card member, one per individual or
+   social-group guest whose delivery includes Card. Not from expected people, meal counts or the people one card covers. */
+function cardPlan(){
+  const out = [], seen = new Set();
+  DATA.guests.forEach(g => {
+    if (!needsCard(g) || notInvitedAtAll(g)) return;
+    const f = window.FAM_ON ? famOf(g.code) : null;
+    if (f && !isSoc(f)){
+      if (seen.has(f.id)) return; seen.add(f.id);
+      const ms = f.members.map(m => byCode(m.code)).filter(x => x && needsCard(x) && !notInvitedAtAll(x));
+      out.push({ name: f.name, kind: "Family card", ms, given: !!f.cardAt || ms.every(x => !!x.physicalSentAt) });
+    } else out.push({ name: g.name, kind: "Individual card", ms: [g], given: !!g.physicalSentAt });
+  });
+  const rows = {}, add = (k, label, sub, r) => { const o = rows[k] || (rows[k] = { k, label, sub, total: 0, given: 0 }); o.total++; if (r.given) o.given++; };
+  const odd = [];
+  out.forEach(r => {
+    const w = r.ms.some(m => invited(m, "w")), re = r.ms.some(m => invited(m, "r"));
+    const times = [...new Set(r.ms.filter(m => invited(m, "r")).map(m => rTimeOf(m)))];
+    if (w && re) add("c", "Combined Wedding and Reception", "", r);
+    else if (w) add("w", "Wedding only", "", r);
+    else if (re && times.length === 1) add("r" + times[0], "Reception only", rTimeLabel(times[0]).replace(".00", "").replace(" pm", " PM"), r);
+    else odd.push(r);
+  });
+  const list = Object.values(rows).sort((a, b) => a.k.localeCompare(b.k)), tot = list.reduce((a, x) => a + x.total, 0), giv = list.reduce((a, x) => a + x.given, 0);
+  return { list, tot, giv, rem: tot - giv, odd, n: out.length };
+}
+function cardPlanHtml(){
+  const p = cardPlan();
+  const row = x => `<div class="cpr${x.k === "c" ? " cpc" : x.k === "w" ? " cpw" : " cprc"}"><span class="cpl"><span class="cpdot" aria-hidden="true"></span><b>${esc(x.label)}</b>${x.sub ? ` <span class="tpill">${esc(x.sub)}</span>` : ""}</span><span class="cpn" data-l="Cards">${x.total}</span><span class="cpn" data-l="Given">${x.given}</span><span class="cpn cprem" data-l="Still to print"><b>${x.total - x.given}</b></span></div>`;
+  return `<section class="panel cplan" aria-label="Card print planning"><div class="between"><h2>Cards to print</h2><span class="cptot"><b>${p.rem}</b> still to print · ${p.tot} cards in all</span></div>
+    <div class="cpr cph" aria-hidden="true"><span>Design</span><span>Cards</span><span>Given</span><span>Still to print</span></div>
+    ${p.list.length ? p.list.map(row).join("") : `<div class="empty">No cards are planned. Choose Card in the Delivery column of a guest to plan one.</div>`}
+    <small>One card per Card recipient: a family counts as one card, an individual as one. Guests covered by a card and WhatsApp-only guests are not counted. Printed copies are not tracked yet, so "still to print" means not yet given.</small>
+    ${p.odd.length ? `<div class="cpodd"><b>${icon("warn")}${p.odd.length} card${p.odd.length === 1 ? "" : "s"} need classification</b> because the reception time or event is not clear: ${p.odd.slice(0, 8).map(r => esc(r.name)).join(", ")}${p.odd.length > 8 ? " and more" : ""}.</div>` : ""}</section>`;
+}
 
 /* ---------- Reception slots ---------- */
 function renderSlots(box){
