@@ -6,7 +6,7 @@
  * social group (type "social": no head, no card, no family reply). origin and srcOrder
  * record where a migrated group came from, so the migration can be run again safely.
  */
-const FAM_COLS = ['id','name','head','side','group','order','notes','cardAt','cardBy','review','reply','updatedAt','type','origin','srcOrder','parentId','unnamed'];
+const FAM_COLS = ['id','name','head','side','group','order','notes','cardAt','cardBy','review','reply','updatedAt','type','origin','srcOrder','parentId','unnamed','unnamedR'];
 const FAMM_COLS = ['familyId','code','rel','personal','cw','cr','order'];
 
 function families_(a, req) {
@@ -55,7 +55,7 @@ function readFamilies_() {
     return {
       id: String(f.id), name: String(f.name), head: String(f.head), side: String(f.side), group: String(f.group), order: Number(f.order) || 0,
       notes: String(f.notes), cardAt: String(f.cardAt), cardBy: String(f.cardBy), review: String(f.review || 'confirmed'), reply: reply,
-      type: String(f.type) === 'social' ? 'social' : 'family', origin: String(f.origin || ''), srcOrder: Number(f.srcOrder) || 0, parentId: String(f.parentId || ''), unnamed: Number(f.unnamed) || 0,
+      type: String(f.type) === 'social' ? 'social' : 'family', origin: String(f.origin || ''), srcOrder: Number(f.srcOrder) || 0, parentId: String(f.parentId || ''), unnamed: Number(f.unnamed) || 0, unnamedR: Number(f.unnamedR) || 0,
       members: mems.filter(m => String(m.familyId) === String(f.id)).sort((a, b) => Number(a.order) - Number(b.order))
         .map(m => ({ code: String(m.code), rel: String(m.rel), personal: String(m.personal || 'optional'), cw: String(m.cw) !== 'false', cr: String(m.cr) !== 'false' }))
     };
@@ -64,7 +64,7 @@ function readFamilies_() {
 
 function writeAll_(fams) {
   const now = new Date().toISOString();
-  famWrite_('Families', FAM_COLS, fams.map(f => ({ id: f.id, name: f.name, head: f.head, side: f.side, group: f.group, order: f.order, notes: f.notes, cardAt: f.cardAt, cardBy: f.cardBy, review: f.review, reply: JSON.stringify(f.reply || {}), updatedAt: f.updatedAt || now, type: f.type === 'social' ? 'social' : 'family', origin: f.origin || '', srcOrder: f.srcOrder || '', parentId: f.parentId || '', unnamed: f.unnamed || '' })));
+  famWrite_('Families', FAM_COLS, fams.map(f => ({ id: f.id, name: f.name, head: f.head, side: f.side, group: f.group, order: f.order, notes: f.notes, cardAt: f.cardAt, cardBy: f.cardBy, review: f.review, reply: JSON.stringify(f.reply || {}), updatedAt: f.updatedAt || now, type: f.type === 'social' ? 'social' : 'family', origin: f.origin || '', srcOrder: f.srcOrder || '', parentId: f.parentId || '', unnamed: f.unnamed || '', unnamedR: f.unnamedR || '' })));
   const rows = [];
   fams.forEach(f => (f.members || []).forEach((m, i) => rows.push({ familyId: f.id, code: m.code, rel: m.rel, personal: m.personal, cw: m.cw !== false, cr: m.cr !== false, order: i + 1 })));
   famWrite_('FamilyMembers', FAMM_COLS, rows);
@@ -97,7 +97,8 @@ function saveFamily_(p) {
   const par = fams.find(x => x.id === parentId);
   if (parentId && (!par || parentId === id || par.parentId || par.type !== (soc ? 'social' : 'family') || fams.some(x => x.parentId === id))) parentId = '';
   const unnamed = Math.max(0, Math.min(500, Math.floor(Number(p.unnamed === undefined ? old.unnamed : p.unnamed) || 0)));
-  const f = { id: id, parentId: parentId, unnamed: unnamed, type: soc ? 'social' : 'family', origin: String(p.origin || old.origin || ''), srcOrder: Number(p.srcOrder || old.srcOrder) || 0,
+  const unnamedR = Math.max(0, Math.min(500, Math.floor(Number(p.unnamedR === undefined ? old.unnamedR : p.unnamedR) || 0)));
+  const f = { id: id, parentId: parentId, unnamed: unnamed, unnamedR: unnamedR, type: soc ? 'social' : 'family', origin: String(p.origin || old.origin || ''), srcOrder: Number(p.srcOrder || old.srcOrder) || 0,
     name: name, head: soc ? '' : codes.indexOf(String(p.head)) >= 0 ? String(p.head) : codes[0], side: String(p.side || ''), group: String(p.group || ''),
     order: Number(p.order) || fams.length + 1, notes: String(p.notes || ''), cardAt: soc ? '' : String(p.cardAt || ''), cardBy: soc ? '' : String(p.cardBy || ''),
     review: ['confirmed','probable','review'].indexOf(p.review) >= 0 ? p.review : 'confirmed', reply: soc ? {} : p.reply || {}, members: members, updatedAt: new Date().toISOString() };

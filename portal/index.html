@@ -366,12 +366,12 @@ h1,h2{color:#3a1a47}
 .lockb{background:none;border:0;padding:2px;color:#8a7a98;display:inline-flex;cursor:pointer;border-radius:6px}.lockb .i{width:14px;height:14px}.lockb:hover{color:#5b2a63;background:#f1e7fa}
 .wr9.whead .stb{background:#fff}
 
-.cplan{display:grid;gap:8px}.cplan .cpr{display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(70px,1fr));align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#faf7fc}
+.cplan{display:grid;gap:8px}.cplan .cpr{display:grid;grid-template-columns:minmax(0,3fr) repeat(4,minmax(70px,1fr));align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:#faf7fc}
 .cplan .cph{background:none;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:#6b5a78;padding:0 12px}.cplan .cph span+span,.cplan .cpn{text-align:center}
 .cpdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#caa24a}.cpr.cprc .cpdot{background:#7a4aa8}.cpr.cpc .cpdot{background:linear-gradient(90deg,#caa24a 50%,#7a4aa8 50%)}
 .cprem b{display:inline-block;min-width:2.2em;padding:2px 10px;border-radius:999px;background:#5b2a63;color:#fff}.cptot b{font-size:1.3rem;color:#5b2a63}
 .cpodd{padding:10px 12px;border-radius:12px;background:#fff4e5;color:#7a4a00}.cpodd .i{width:16px;height:16px;margin-right:6px;vertical-align:-3px}
-@media(max-width:900px){.cplan .cpr{grid-template-columns:1fr repeat(3,52px);padding:8px}}
+@media(max-width:900px){.cplan .cpr{grid-template-columns:1fr repeat(4,52px);padding:8px}}
 
 .exs{display:grid;gap:4px;margin-top:6px}.exl{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8rem;color:#5d4a6b}
 .exl .exe{display:inline-block;min-width:18px;text-align:center;border-radius:6px;padding:0 4px;font-weight:700;font-size:.72rem}
@@ -379,6 +379,7 @@ h1,h2{color:#3a1a47}
 .exl.rtl select{width:auto;min-width:0;padding:2px 22px 2px 8px;height:28px;font-size:.8rem;border-radius:8px}
 .cfs{display:grid;gap:4px;margin-top:5px}.cfs .stp{justify-content:flex-start}.cfs small{font-size:.72rem;font-weight:700;color:#5d4a6b}
 .subg{margin-left:22px;border-left:3px solid var(--line,#e5dccb);padding-left:10px}.subtag{font-size:12px;opacity:.7;margin:4px 0 0}
+.expp.expw{border-top:4px solid #caa24a}.expp.expr{border-top:4px solid #7a4aa8}
 </style>
 </head>
 <body>
@@ -795,7 +796,7 @@ function renderOverview(){
       ${[["Send invitations","send","","send",{}],["Record RSVP","rsvps","mint","rsvps",{}],["Physical cards","cards","rose","cards",{}],["Reception slots","slots","peach","slots",{}],["Reminders","bell","blue","send",{ status: "remind" }],["Preview invitation","preview","","preview",{}]].map(([l,i,c,p,f]) => `<button type="button" data-f='${esc(JSON.stringify(Object.assign({ page: p }, f)))}'>${tile(i,c)}${l}</button>`).join("")}
     </div></section>
   </div>
-  <div class="split even">${evs.map(ev => report(DATA.guests, ev)).join("")}</div>
+  <div class="split even">${evs.map(ev => report(DATA.guests, ev) + (window.GRP_ON ? expReport(DATA.guests, ev) : "")).join("")}</div>
   ${window.FAM_ON ? famPanel() : ""}
   <section class="panel list"><div class="title"><div><h2>Waiting for a reply</h2><small>Sent but not answered, oldest first. Tap Remind to send a gentle reminder.</small></div>
     <button type="button" class="link" data-f='${esc(JSON.stringify({ page: "rsvps", status: "pending" }))}'>View all ${pend.length}</button></div>
@@ -1402,7 +1403,7 @@ function famStats(f){
     let any = false, anyCov = false;
     ["w","r"].forEach(ev => {
       if (!invited(g, ev)) return;
-      any = true; s.inv[ev]++; s.ent[ev] += num(g.max) || 1;
+      any = true; s.inv[ev]++; s.ent[ev] += expTotal(g, ev);
       const cover = (ev === "w" ? m.cw : m.cr) !== false;
       if (cover && (f.cardAt || distributed(g))){ s.cov[ev]++; anyCov = true; }
     });
@@ -1445,16 +1446,16 @@ function famMatch(f, s){
 }
 function famHeader(f, s, open){
   const id = esc(f.id), head = s.head ? esc(s.head.name) : "no head set";
-  const rsvp = ev => s.inv[ev] ? `${ev === "w" ? "W" : "R"} ${s.coming[ev]}/${s.ent[ev]}${s.src[ev] === "family" ? " (household total)" : s.awaiting[ev] ? ` · ${s.awaiting[ev]} awaiting` : ""}` : "";
+  const rsvp = ev => s.inv[ev] ? `${ev === "w" ? "W" : "R"} ${s.coming[ev]}/${s.ent[ev] + grpUnn(f, ev)}${s.src[ev] === "family" ? " (household total) " + hhCell(f, ev, "v", num(f.reply[ev].veg)) + " veg " + hhCell(f, ev, "n", num(f.reply[ev].nonveg)) + " non-veg" : s.awaiting[ev] ? ` · ${s.awaiting[ev]} awaiting` : ""}` : "";
   const st = { full: ["Fully covered","mint"], partial: ["Partly covered","peach"], none: ["No invitation yet","neutral"] }[s.state];
   return `<div class="fhead${open ? " open" : ""}" draggable="true" data-famid="${id}">
     <button type="button" class="fchev" data-famtoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${open ? "&#9662;" : "&#9656;"}</button>
     <div class="fname"><b>${esc(f.name)}</b><small>Head: ${head} · ${s.n} member${s.n===1?"":"s"} · ${esc(f.side)} · ${esc(f.group)}</small>
       ${f.review && f.review !== "confirmed" ? `<span class="tag ${f.review === "probable" ? "blue" : "amber"}">${f.review === "probable" ? "Probable" : "Needs review"}</span>` : ""}${["w","r"].some(ev => f.reply && f.reply[ev] && f.reply[ev].status) ? `<span class="tag evb2" title="Counted from one household total, not from named members">Household RSVP</span>` : ""}${s.conflicts.length ? `<span class="tag rose" title="${esc(s.conflicts.join(". "))}">Count conflict</span>` : ""}</div>
-    <div class="fst"><small>Expected · planning only</small>${s.inv.w ? `Wedding ${s.ent.w}` : ""}${s.inv.w && s.inv.r ? "<br>" : ""}${s.inv.r ? `Reception ${s.ent.r}` : ""}${!s.inv.w && !s.inv.r ? "Not invited yet" : ""}</div>
+    <div class="fst"><small>Expected · planning only</small>${grpExp(f, s.ent, s.inv)}</div>
     <div class="fst"><small>Distribution</small>${f.cardAt ? "Card given" : "Card to give"} · WhatsApp ${s.waSent}/${s.waNeed}<br><span class="tag ${st[1]}">${st[0]}</span> <small style="display:inline">${s.covered}/${s.invited} covered${s.personalPending ? ` · ${s.personalPending} personal pending` : ""}</small></div>
     <div class="fst"><small>Confirmed / expected</small>${[rsvp("w"), rsvp("r")].filter(Boolean).join("<br>") || "–"}</div>
-    <div class="fact"><button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-famman="${id}">Manage</button><button type="button" class="outline sm" data-famreply="${id}">Household reply</button></div>
+    <div class="fact"><button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-famman="${id}">Manage</button></div>
   </div>`;
 }
 
@@ -1548,8 +1549,8 @@ function drawGroups(){
       const body = ms.map((x, i) => memberRow(f, x.m, x.g, i, ms.length, hits.includes(x.g.code), send ? "send" : "guests", x.g.code === next)).join("")
         || (send ? `<div class="empty">${ui.unsentOnly ? "Everyone in this group has been sent an invitation." : "No members yet."}</div>`
           : `<div class="empty fempty">No members yet. Type a name below, or <button type="button" class="link" data-gadd="${esc(f.id)}">add someone already on the list</button>.${f.members.length ? "" : ` <button type="button" class="link" data-frm="${esc(f.id)}">Remove this empty ${KIND(f)}</button>`}</div>`);
-      const par = f.parentId ? famById(f.parentId) : null, unn = Number(f.unnamed) || 0;
-      const tag = (par ? `<div class="subtag">Part of ${esc(par.name)}</div>` : "") + (unn ? `<div class="subtag">${f.members.length} named + ${unn} unnamed = ${f.members.length + unn} people</div>` : "");
+      const par = f.parentId ? famById(f.parentId) : null;
+      const tag = par ? `<div class="subtag">Part of ${esc(par.name)}</div>` : "";
       html += `<div class="${par ? "subg" : ""}">${tag}` + head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}${send ? "" : qaddRow(f)}</div>` : "") + "</div>";
     });
   }
@@ -1594,7 +1595,7 @@ function progHeader(f, s, open, send){
     <button type="button" class="fchev" data-famtoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${open ? "&#9662;" : "&#9656;"}</button>
     <div class="fname"><b>${esc(f.name)}</b><small>${line}</small><small>${isSoc(f) ? "Social group" : "Family"} · ${esc(f.side)} · ${esc(f.group)}${s.awaiting ? ` · ${s.awaiting} awaiting reply` : ""}</small>
       ${f.review && f.review !== "confirmed" ? `<span class="tag ${f.review === "probable" ? "blue" : "amber"}">${f.review === "probable" ? "Probable" : "Needs review"}</span>` : ""}${s.state === "done" ? `<span class="tag mint">Completed</span>` : ""}</div>
-    <div class="fprog">${bar(s)}</div>
+    <div class="fprog">${bar(s)}${send ? "" : `<div class="fst gx"><small>Expected · planning only</small>${grpExp(f)}</div>`}</div>
     <div class="fact">${send ? "" : `<button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-grename="${id}">Rename</button>`}<button type="button" class="outline sm" data-famman="${id}">${send ? "Manage" : "More"}</button></div>
   </div>`;
 }
@@ -1712,7 +1713,8 @@ function famManage(fid, draft, type){
     <label>Side<select id="fm_side">${["Pirakash","Shageepana","Shared"].map(x => `<option ${f.side===x?"selected":""}>${x}</option>`).join("")}</select></label>
     <label>Category<select id="fm_group">${allGroups().map(x => `<option ${f.group===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
     <label>Part of<select id="fm_par"><option value="">None (top level)</option>${famSorted().filter(x => x.id !== fid && !x.parentId && typeOf(x) === typeOf(f) && !famSorted().some(c => c.parentId === fid)).map(x => `<option value="${esc(x.id)}" ${f.parentId===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
-    <label>Unnamed people<input type="number" min="0" max="500" id="fm_unn" value="${Number(f.unnamed)||0}"><small>People in this ${W} who are not in the guest list yet. They are counted as a number only.</small></label>
+    <label>Unnamed at the Wedding<input type="number" min="0" max="500" id="fm_unn" value="${Number(f.unnamed)||0}"></label>
+    <label>Unnamed at the Reception<input type="number" min="0" max="500" id="fm_unnr" value="${Number(f.unnamedR)||0}"><small>People in this ${W} who are not on the guest list. They are counted as numbers only.</small></label>
     ${soc ? `<div class="full note">A social group only organises guests. Each member keeps their own invitation, link, numbers and reply; sending to one never marks another.</div>` : `<div class="full between panel" style="padding:12px"><span><b>Family card</b><small>${f.cardAt ? `Given to the head ${esc(fmtStamp(f.cardAt))}${f.cardBy ? " by " + esc(f.cardBy) : ""}` : "Not given yet. Giving it covers every ticked member below."}</small></span><button type="button" class="${f.cardAt ? "outline" : "primary"} sm" id="fm_card">${f.cardAt ? "Undo" : "Mark card as given"}</button></div>`}
     <div class="full tblw"><table class="tbl fmt"><tr><th></th><th>Member</th>${soc ? "" : `<th>Relationship</th><th>Personal invite</th><th class="r">W covered</th><th class="r">R covered</th>`}<th></th></tr>${f.members.map(mrow).join("") || `<tr><td colspan="7">No members yet.</td></tr>`}</table></div>
     ${soc ? "" : `<small class="full">Covered means the family card counts as this member's invitation for that event. A member who isn't invited to an event can't be covered for it. Personal WhatsApp invitations never add to the number of people.</small>`}
@@ -1722,11 +1724,11 @@ function famManage(fid, draft, type){
     <label class="full">Notes<textarea id="fm_notes" style="min-height:60px">${esc(f.notes || "")}</textarea></label>
     ${!soc && s.conflicts.length ? `<div class="warn full">${s.conflicts.map(esc).join("<br>")}</div>` : ""}
     <div class="err full" id="fmErr" role="alert"></div>
-    <div class="full wrap" style="gap:8px"><button type="button" class="primary" id="fm_save">${fid ? "Save " + W : "Create " + W}</button>${fid && window.GRP_ON ? `<button type="button" class="outline" id="fm_conv">${soc ? "Change to a Family" : "Change to a Social group"}</button>` : ""}${fid ? `<button type="button" class="outline danger" id="fm_dis">Dissolve ${W}</button>` : ""}</div>
+    <div class="full wrap" style="gap:8px"><button type="button" class="primary" id="fm_save">${fid ? "Save " + W : "Create " + W}</button>${fid && window.GRP_ON ? `<button type="button" class="outline" id="fm_conv">${soc ? "Change to a Family" : "Change to a Social group"}</button>` : ""}${fid && !soc ? `<button type="button" class="outline" id="fm_hrep">Record a household reply</button>` : ""}${fid ? `<button type="button" class="outline danger" id="fm_dis">Dissolve ${W}</button>` : ""}</div>
   </div>`);
   $("mbox").oninput = () => { MODAL_DIRTY = true; };
   const read = () => {
-    f.name = $("fm_name").value.trim(); f.head = $("fm_head") ? $("fm_head").value : ""; f.review = $("fm_rev").value; f.side = $("fm_side").value; f.group = $("fm_group").value; f.parentId = $("fm_par").value; f.unnamed = Math.max(0, Math.floor(+$("fm_unn").value || 0)); f.notes = $("fm_notes").value;
+    f.name = $("fm_name").value.trim(); f.head = $("fm_head") ? $("fm_head").value : ""; f.review = $("fm_rev").value; f.side = $("fm_side").value; f.group = $("fm_group").value; f.parentId = $("fm_par").value; f.unnamed = Math.max(0, Math.floor(+$("fm_unn").value || 0)); f.unnamedR = Math.max(0, Math.floor(+$("fm_unnr").value || 0)); f.notes = $("fm_notes").value;
     f.members.forEach((m, i) => { const r = document.querySelector(`[data-frel="${i}"]`); if (!r) return; m.rel = r.value.trim(); m.personal = document.querySelector(`[data-fper="${i}"]`).value; m.cw = document.querySelector(`[data-fcw="${i}"]`).checked; m.cr = document.querySelector(`[data-fcr="${i}"]`).checked; });
   };
   const redraw = () => { read(); famManage(fid, f, type); MODAL_DIRTY = true; };
@@ -1753,6 +1755,7 @@ function famManage(fid, draft, type){
     if (f.cardAt && !to.cardAt){ to.cardAt = f.cardAt; to.cardBy = f.cardBy; }
     await famSave(to); await famDelete(f0); hideModal(); toast(`Merged into ${to.name}`); drawGroups();
   };
+  if ($("fm_hrep")) $("fm_hrep").onclick = () => { hideModal(); famReply(fid); };
   if ($("fm_conv")) $("fm_conv").onclick = async () => {
     read();
     const toSoc = !soc, hasReply = f.reply && Object.keys(f.reply).some(k => k !== "est" && f.reply[k] && f.reply[k].status);
@@ -2493,7 +2496,7 @@ async function stepGuest(code, ev, k, d){
   clearTimeout(stTimers[code + ev]);
   stTimers[code + ev] = setTimeout(async () => {
     const cur = byCode(code), patch = { code, [ev+"_status"]: cur[ev+"_status"], [ev+"_veg"]: num(cur[ev+"_veg"]), [ev+"_nonveg"]: num(cur[ev+"_nonveg"]), [ev+"_source"]: cur[ev+"_source"], [ev+"_at"]: cur[ev+"_at"] };
-    try { const j = await call("save", { guest: patch }); Object.assign(cur, j.guest); ["v","n"].forEach(x => stFlash(code + "|" + ev + "|" + x, "")); stFlash(key, "saved"); drawWho(); }
+    try { const j = await call("save", { guest: patch }); Object.assign(cur, j.guest); ["v","n"].forEach(x => stFlash(code + "|" + ev + "|" + x, "")); stFlash(key, "saved"); drawWho(); if (ui.page !== "who") render(); }
     catch(e){ Object.assign(cur, { [ev+"_status"]: before.st, [ev+"_veg"]: before.v, [ev+"_nonveg"]: before.n, [ev+"_source"]: before.src, [ev+"_at"]: before.at }); stFlash(key, "failed"); drawWho(); toast("Not saved. The " + evLbl(ev).toLowerCase() + " count was put back. " + e.message); setTimeout(() => { delete ui.stSave[key]; drawWho(); }, 2500); }
   }, 450);
 }
@@ -2563,9 +2566,66 @@ document.addEventListener("click", e => {
     saveFields(c, f, c + "|" + ev + "|c", redrawGuests); }
 });
 document.addEventListener("change", e => { const t = e.target.closest("[data-rtime]"); if (!t) return; saveFields(t.dataset.rtime, { r_time: t.value }, t.dataset.rtime + "|r|t", redrawGuests); });
+
+/* ---------- IP-BACKLOG-UI-02: expected totals at family and group level ---------- */
+/* The total is what the planner sets. Named members' expected counts sit inside it; the rest is "unnamed" (a number only, no guests created). */
+const grpUnn = (f, ev) => Math.max(0, Number(ev === "w" ? f.unnamed : f.unnamedR) || 0);
+function grpNamed(f, ev){ return f.members.map(m => byCode(m.code)).filter(g => g && invited(g, ev)).reduce((a, g) => a + expTotal(g, ev), 0); }
+function grpExp(f, ent, inv){
+  return ["w","r"].map(ev => {
+    const named = ent ? ent[ev] : grpNamed(f, ev), any = inv ? inv[ev] : f.members.some(m => { const g = byCode(m.code); return g && invited(g, ev); });
+    if (!any && !grpUnn(f, ev)) return "";
+    const u = grpUnn(f, ev), key = f.id + "|" + ev, s = stState("g" + key);
+    return `<span class="gxl${s ? " " + s : ""}"><span class="evb">${ev === "w" ? "Wedding" : "Reception"}</span> <span class="stp" role="group" aria-label="${evLbl(ev)} expected total for ${esc(f.name)}"><button type="button" class="stb" data-gexp="${esc(key)}|-1" ${u ? "" : "disabled"} aria-label="One fewer unnamed">${icon("minus")}</button><b>${named + u}</b><button type="button" class="stb" data-gexp="${esc(key)}|1" aria-label="One more">${icon("plus")}</button></span>${u ? `<small class="gxs">${named} named + ${u} unnamed</small>` : ""}</span>`;
+  }).filter(Boolean).join("<br>") || "Not invited yet";
+}
+async function stepGroupTotal(fid, ev, d){
+  const f = famById(fid); if (!f) return;
+  const k = ev === "w" ? "unnamed" : "unnamedR", old = f[k]; f[k] = Math.max(0, (Number(old) || 0) + d); if (f[k] === (Number(old) || 0)) return;
+  render();
+  clearTimeout(stTimers["g" + fid + ev]);
+  stTimers["g" + fid + ev] = setTimeout(async () => { const ok = await famSave(f, ""); if (!ok){ f[k] = old; render(); toast("Not saved. The total was put back."); } }, 450);
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-gexp]"); if (!b) return; e.stopPropagation(); const [fid, ev, d] = b.dataset.gexp.split("|"); stepGroupTotal(fid, ev, +d); }, true);
+
+/* ---------- Overview: expected attendance (planning estimate), kept apart from confirmed replies ---------- */
+function expTotals(list, ev){
+  const t = { inv: 0, named: 0, veg: 0, nv: 0, unsplit: 0, unnamed: 0 };
+  list.forEach(g => {
+    if (!invited(g, ev)) return; t.inv++;
+    const v = g[ev + "_est_veg"], n = g[ev + "_est_nonveg"], has = String(v ?? "") !== "" || String(n ?? "") !== "";
+    const x = expTotal(g, ev); t.named += x; if (has){ t.veg += num(v); t.nv += num(n); } else t.unsplit += x;
+  });
+  return t;
+}
+function expReport(list, ev){
+  const name = ev === "w" ? "Wedding" : "Reception", fams = (DATA.families || []).filter(f => grpUnn(f, ev) > 0);
+  const t = expTotals(list, ev), un = fams.reduce((a, f) => a + grpUnn(f, ev), 0), tot = t.named + un;
+  const sides = SIDES.concat(list.some(g => g.side === "Unlisted") ? ["Unlisted"] : []);
+  const row = (label, sub, unn) => { const x = expTotals(sub, ev); return x.inv || unn ? `<tr><td>${esc(label)}</td><td class="r">${x.inv}</td><td class="r">${x.named}</td><td class="r">${unn}</td><td class="r"><b>${x.named + unn}</b></td></tr>` : ""; };
+  const srows = sides.map(s => row(s, list.filter(g => g.side === s), fams.filter(f => f.side === s).reduce((a, f) => a + grpUnn(f, ev), 0))).join("");
+  const grows = allGroups().filter((v, i, a) => a.indexOf(v) === i).map(gr => row(gr, list.filter(g => g.group === gr), fams.filter(f => f.group === gr).reduce((a, f) => a + grpUnn(f, ev), 0))).join("");
+  const head = `<tr><th>${"{L}"}</th><th class="r">Invites</th><th class="r">Named</th><th class="r">Unnamed</th><th class="r">Expected</th></tr>`;
+  return `<section class="panel expp ${ev === "w" ? "expw" : "expr"}"><div class="between"><h2>${name} expected</h2><span class="tag ${ev === "w" ? "evw" : "evr"}">Planning estimate</span></div>
+    <div class="kv"><div><small>Expected people</small><b>${tot}</b></div><div><small>Vegetarian</small><b>${t.veg}</b></div><div><small>Non-vegetarian</small><b>${t.nv}</b></div><div><small>Not split yet</small><b>${t.unsplit + un}</b></div></div>
+    <div class="info"><small>${t.inv} invitations · ${t.named} named + ${un} unnamed people. Not confirmed: this never limits or changes a reply.</small></div>
+    <details class="info"><summary>By side</summary><div class="tblw"><table class="tbl">${head.replace("{L}", "Side")}${srows || `<tr><td colspan="5">Nothing expected yet</td></tr>`}</table></div></details>
+    <details class="info"><summary>By group</summary><div class="tblw"><table class="tbl">${head.replace("{L}", "Group")}${grows || `<tr><td colspan="5">Nothing expected yet</td></tr>`}</table></div></details>
+    <small>Veg and non-veg come from the planning split where it was entered. Everyone else, and unnamed people, are counted under Not split yet.</small></section>`;
+}
 /* ---------- IP-BACKLOG-UI-02: physical card print planning ---------- */
 /* Counted from Card delivery recipients only: one card per family that has a Card member, one per individual or
    social-group guest whose delivery includes Card. Not from expected people, meal counts or the people one card covers. */
+function cardPrinted(){ try { return JSON.parse((DATA.settings || {}).cardsPrinted || "{}") || {}; } catch (e) { return {}; } }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-prn]"); if (!b) return;
+  const [k, d] = b.dataset.prn.split("|"), cur = cardPrinted(), n = Math.max(0, (cur[k] || 0) + (+d));
+  if (n === (cur[k] || 0)) return;
+  const next = Object.assign({}, cur, { [k]: n }), prev = (DATA.settings || {}).cardsPrinted;
+  DATA.settings = Object.assign({}, DATA.settings, { cardsPrinted: JSON.stringify(next) }); render();
+  try { const j = await call("settings", { settings: { cardsPrinted: JSON.stringify(next) } }); DATA.settings = j.settings; render(); }
+  catch (err) { DATA.settings.cardsPrinted = prev; render(); toast("Not saved: " + (err.message || "try again")); }
+});
 function cardPlan(){
   const out = [], seen = new Set();
   DATA.guests.forEach(g => {
@@ -2577,7 +2637,7 @@ function cardPlan(){
       out.push({ name: f.name, kind: "Family card", ms, given: !!f.cardAt || ms.every(x => !!x.physicalSentAt) });
     } else out.push({ name: g.name, kind: "Individual card", ms: [g], given: !!g.physicalSentAt });
   });
-  const rows = {}, add = (k, label, sub, r) => { const o = rows[k] || (rows[k] = { k, label, sub, total: 0, given: 0 }); o.total++; if (r.given) o.given++; };
+  const rows = {}, add = (k, label, sub, r) => { const o = rows[k] || (rows[k] = { k, label, sub, total: 0, given: 0, printed: cardPrinted()[k] || 0 }); o.total++; if (r.given) o.given++; };
   const odd = [];
   out.forEach(r => {
     const w = r.ms.some(m => invited(m, "w")), re = r.ms.some(m => invited(m, "r"));
@@ -2588,15 +2648,15 @@ function cardPlan(){
     else odd.push(r);
   });
   const list = Object.values(rows).sort((a, b) => a.k.localeCompare(b.k)), tot = list.reduce((a, x) => a + x.total, 0), giv = list.reduce((a, x) => a + x.given, 0);
-  return { list, tot, giv, rem: tot - giv, odd, n: out.length };
+  return { list, tot, giv, rem: list.reduce((a, x) => a + Math.max(0, x.total - x.printed), 0), odd, n: out.length };
 }
 function cardPlanHtml(){
   const p = cardPlan();
-  const row = x => `<div class="cpr${x.k === "c" ? " cpc" : x.k === "w" ? " cpw" : " cprc"}"><span class="cpl"><span class="cpdot" aria-hidden="true"></span><b>${esc(x.label)}</b>${x.sub ? ` <span class="tpill">${esc(x.sub)}</span>` : ""}</span><span class="cpn" data-l="Cards">${x.total}</span><span class="cpn" data-l="Given">${x.given}</span><span class="cpn cprem" data-l="Still to print"><b>${x.total - x.given}</b></span></div>`;
+  const row = x => `<div class="cpr${x.k === "c" ? " cpc" : x.k === "w" ? " cpw" : " cprc"}"><span class="cpl"><span class="cpdot" aria-hidden="true"></span><b>${esc(x.label)}</b>${x.sub ? ` <span class="tpill">${esc(x.sub)}</span>` : ""}</span><span class="cpn" data-l="Cards">${x.total}</span><span class="cpn" data-l="Printed"><span class="stp"><button type="button" class="stb" data-prn="${esc(x.k)}|-1" aria-label="One fewer printed">${icon("minus")}</button><b>${x.printed}</b><button type="button" class="stb" data-prn="${esc(x.k)}|1" aria-label="One more printed">${icon("plus")}</button></span></span><span class="cpn" data-l="Given">${x.given}</span><span class="cpn cprem" data-l="Still to print"><b>${Math.max(0, x.total - x.printed)}</b></span></div>`;
   return `<section class="panel cplan" aria-label="Card print planning"><div class="between"><h2>Cards to print</h2><span class="cptot"><b>${p.rem}</b> still to print · ${p.tot} cards in all</span></div>
-    <div class="cpr cph" aria-hidden="true"><span>Design</span><span>Cards</span><span>Given</span><span>Still to print</span></div>
+    <div class="cpr cph" aria-hidden="true"><span>Design</span><span>Cards</span><span>Printed</span><span>Given</span><span>Still to print</span></div>
     ${p.list.length ? p.list.map(row).join("") : `<div class="empty">No cards are planned. Choose Card in the Delivery column of a guest to plan one.</div>`}
-    <small>One card per Card recipient: a family counts as one card, an individual as one. Guests covered by a card and WhatsApp-only guests are not counted. Printed copies are not tracked yet, so "still to print" means not yet given.</small>
+    <small>One card per Card recipient: a family counts as one card, an individual as one. Guests covered by a card and WhatsApp-only guests are not counted. Printed is the number of copies you have printed, which you set here with plus and minus. Still to print is cards minus printed.</small>
     ${p.odd.length ? `<div class="cpodd"><b>${icon("warn")}${p.odd.length} card${p.odd.length === 1 ? "" : "s"} need classification</b> because the reception time or event is not clear: ${p.odd.slice(0, 8).map(r => esc(r.name)).join(", ")}${p.odd.length > 8 ? " and more" : ""}.</div>` : ""}</section>`;
 }
 
