@@ -79,9 +79,9 @@ h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em 
 /* P02 blessing */
 #p02 .sacred{position:absolute;top:12%;left:20%;right:20%;text-align:center;color:var(--maroon)}
 #p02 .pillaiyar{font:400 30px/1.5 "Noto Serif Tamil",serif}
-#p02 .kural{position:absolute;top:32%;left:12%;right:12%;text-align:center;font:400 21px/1.9 "Noto Serif Tamil",serif;color:#561320}
+#p02 .kural{position:absolute;top:45%;transform:translateY(-50%);left:11%;right:11%;text-align:center;font:400 20px/1.7 "Noto Serif Tamil",serif;color:#561320}
 #p02 .kural .caps{margin-top:8px}
-#p02 .meaning{position:absolute;top:65%;left:14%;right:14%;text-align:center;margin:0;font:italic 400 19px/1.55 "Cormorant Garamond",Georgia,serif;color:var(--muted)}
+#p02 .meaning{margin:10px auto 0;max-width:290px;text-align:center;font:italic 400 18px/1.4 "Cormorant Garamond",Georgia,serif;color:var(--muted)}
 
 /* P03 greeting */
 #p03 .label{position:absolute;top:16%;left:16%;right:16%;text-align:center;color:var(--gold)}
@@ -302,8 +302,8 @@ body.paused *{animation-play-state:paused!important}
   h2.t{font-size:38px}
   .caption{line-height:1.35}
   .heading{left:21%;right:21%}
-  #p02 .kural{font-size:19px;left:10%;right:10%}
-  #p02 .meaning{font-size:18px}
+  #p02 .kural{font-size:18.5px;left:9%;right:9%}
+  #p02 .meaning{font-size:16.5px}
   #p03 .message{font-size:18px}
   #p03 .dear{font-size:32px}
   #p09 h2.t{font-size:35px}
