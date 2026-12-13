@@ -90,7 +90,7 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 .filters select{flex:1;min-width:142px}
 label{display:grid;gap:5px;min-width:0;font-size:.9rem;font-weight:550}label>*{font-weight:400}
 textarea{resize:vertical;min-height:85px}
-.list{padding:0;overflow:hidden}
+.list{padding:0;overflow:clip}
 .list>.title{padding:18px 23px}
 .item{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,20fr) minmax(0,22fr) minmax(0,16fr) minmax(112px,12fr);align-items:center;gap:14px;border-top:1px solid var(--line);padding:12px 22px;font-size:.9rem}
 .item>*{min-width:0;overflow-wrap:anywhere}
@@ -308,7 +308,7 @@ h1,h2{color:#3a1a47}
 .item.six .c3 .delb{margin:0;flex-wrap:nowrap;gap:6px}.item.six .c3 .db{padding:0 7px}.item.six .c3{align-self:center}
 .stc{display:inline-flex;align-items:flex-start;gap:6px;min-width:0}.stc .dst{min-width:0}
 .warnb{flex:none;min-width:26px;height:26px;padding:0;border-radius:50%;background:#fff1de;color:#ab681d;border:1px solid #f0cf9b}.warnb:hover{background:#ffe5c2;color:#8a4f10}.warnb .i{width:15px;height:15px}
-.bulkbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;position:sticky;top:8px;z-index:6;margin:10px 0;padding:12px 16px;border:1px solid #d9c6ee;border-radius:14px;background:#f4ecfb;box-shadow:0 6px 18px #4f286318}
+.bulkbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;position:sticky;top:84px;z-index:15;margin:10px 0;padding:12px 16px;border:1px solid #d9c6ee;border-radius:14px;background:#f4ecfb;box-shadow:0 6px 18px #4f286318}
 .bulkbar .bsel{display:inline-flex;gap:8px;align-items:center;font-size:1rem}.bulkbar .bsep{width:1px;align-self:stretch;background:#d9c6ee}
 .bulkbar .bmove{display:inline-flex;gap:8px;align-items:center;font-size:.88rem;color:var(--muted)}.bulkbar select{min-width:220px;max-width:100%}
 .bulkbar .bmsg{flex-basis:100%;color:#a52c45}.bulkbar .bmsg:empty{display:none}
@@ -351,6 +351,9 @@ h1,h2{color:#3a1a47}
   .estg{grid-template-columns:1fr}
 }
 @media print{.ptbl th.n,.ptbl td.n{text-align:center;width:9.5%}.ptbl th:first-child{width:30%}.ptbl td,.ptbl th{font-size:9.5pt}}
+
+#view>.title{flex-wrap:nowrap;align-items:flex-start;gap:18px}#view>.title>div:first-child{flex:1 1 0;min-width:0}#view>.title>.wrap{flex:none;justify-content:flex-end}
+@media(max-width:900px){#view>.title{flex-wrap:wrap}#view>.title>.wrap{flex:1 1 100%;justify-content:flex-start}.bulkbar{top:80px}}
 </style>
 </head>
 <body>
