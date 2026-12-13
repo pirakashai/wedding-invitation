@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Combined Invitation 2 · Test guests</title>
+<style>
+body{margin:0;background:#f3ecf6;color:#462c43;font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:20px 16px 40px}
+h1{font-size:1.3rem;margin:0 0 4px;color:#54224f}
+h2{font-size:1rem;margin:22px 0 8px;color:#54224f}
+p{margin:4px 0 12px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+li{background:#fffafd;border:1px solid #c3a777;border-radius:10px;padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+a.b,button{display:inline-block;padding:8px 12px;border-radius:8px;border:1px solid #b79a65;background:#54224f;color:#fff5f4;text-decoration:none;font:inherit;font-size:.9rem;cursor:pointer}
+a.g,button.g{background:#fff;color:#54224f}
+small{color:#765e77}
+code{background:#fff;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Combined Invitation 2 — Champagne Romance · test guests</h1>
+  <p>Every link below uses a made-up guest. Nothing is read from or written to the real guest list: replies are kept in this browser tab only, and no message is sent. A grey "Preview · not saved" label shows on every test page.</p>
+  <h2>Test guests (Combined Invitation 2, nothing saved)</h2>
+  <ul id="list"></ul>
+  <p style="margin-top:10px"><button class="g" id="reset" type="button">Forget test replies in this tab</button></p>
+  <h2>Portal-style previews (read real settings, never save)</h2>
+  <ul>
+    <li><span>Combined Invitation 2, not replied (6 pm)</span><a class="b" href="./?pv=pending&inv=Both">Open</a></li>
+    <li><span>Combined Invitation 2, not replied (5 pm)</span><a class="b" href="./?pv=pending&inv=Both&t=17:00">Open</a></li>
+    <li><span>Combined Invitation 2, not replied (7 pm)</span><a class="b" href="./?pv=pending&inv=Both&t=19:00">Open</a></li>
+    <li><span>Combined Invitation 2, replied coming to both</span><a class="b" href="./?pv=yes&inv=Both">Open</a></li>
+    <li><span>Combined Invitation 2, replied not coming</span><a class="b" href="./?pv=no&inv=Both">Open</a></li>
+    <li><span>Combined Invitation 1 (existing chooser) for comparison</span><a class="b g" href="../?pv=pending&inv=Both&d=1">Open</a></li>
+  </ul>
+  <p><small>To check with a real guest's own link (real replies are saved), add <code>&amp;d=2</code> to a Both guest's link (opens Combined Invitation 2 on purpose). Only the "Test guest (keep)" row should be used, and only if production testing is authorised.</small></p>
+</main>
+<script src="preview-data.js"></script>
+<script>
+const S = window.C2Demo.SCENARIOS;
+document.getElementById("list").innerHTML = Object.keys(S).map(k => `<li><span>${S[k].label}<br><small>?demo=${k}</small></span><a class="b" href="./?demo=${k}">Open</a></li>`).join("");
+document.getElementById("reset").onclick = () => { Object.keys(S).forEach(k => window.C2Demo.reset(k)); document.getElementById("reset").textContent = "Test replies forgotten"; };
+</script>
+</body>
+</html>

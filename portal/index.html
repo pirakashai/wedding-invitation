@@ -2635,7 +2635,8 @@ function renderPreview(){
   <section class="panel grid" style="gap:12px"><h2>Wedding only: Invitation 2 — Our Journey${activeDesign()==="2" ? " (active)" : ""}</h2><p><a href="${esc(base + "v2/preview.html")}" target="_blank" rel="noopener">Test guests</a> try every situation, including sending a reply, without saving anything.</p><div class="wrap" style="gap:8px">${btns("v2/", "Wedding")}</div></section>
   <section class="panel grid" style="gap:12px"><div class="between"><h2>Reception only: Reception Invitation 1${activeRDesign()==="1" ? " (active)" : ""}</h2><label style="display:flex;align-items:center;gap:8px">Start time<select id="pvTime" style="width:auto">${rTimeOpts(rt)}</select></label></div><div class="wrap" style="gap:8px">${btns("reception/", "Reception", rt).replaceAll("&amp;inv=Reception", "&amp;inv=Reception&amp;d=1")}</div></section>
   <section class="panel grid" style="gap:12px"><h2>Reception only: Reception Invitation 2 — Our Journey${activeRDesign()==="2" ? " (active)" : ""}</h2><p><a href="${esc(base + "reception/v2/preview.html")}" target="_blank" rel="noopener">Test guests</a> try every situation, including sending a reply, without saving anything. Uses the start time above.</p><div class="wrap" style="gap:8px">${btns("reception/v2/", "Reception", rt)}</div></section>
-  <section class="panel grid" style="gap:12px"><h2>Both events</h2><p>Opens the "Select your invitation" page. Both invitations then use the same reply state. The reception uses the time above.</p><div class="wrap" style="gap:8px">${btns("both/", "Both", rt)}</div></section>`;
+  <section class="panel grid" style="gap:12px"><h2>Both events: Combined Invitation 1${activeCDesign()==="1" ? " (active)" : ""}</h2><p>Opens the "Select your invitation" page. Both invitations then use the same reply state. The reception uses the time above.</p><div class="wrap" style="gap:8px">${btns("both/", "Both", rt).replaceAll("&amp;inv=Both", "&amp;inv=Both&amp;d=1")}</div></section>
+  <section class="panel grid" style="gap:12px"><h2>Both events: Combined Invitation 2 — Champagne Romance${activeCDesign()==="2" ? " (active)" : ""}</h2><p>One story, then the wedding and the reception, with a separate reply for each. <a href="${esc(base + "both/v2/preview.html")}" target="_blank" rel="noopener">Test guests</a> try every situation, including sending replies, without saving anything. Uses the start time above.</p><div class="wrap" style="gap:8px">${btns("both/v2/", "Both", rt)}</div></section>`;
   $("pvTime").onchange = e => { ui.pvTime = e.target.value; renderPreview(); };
 }
 
@@ -2739,6 +2740,48 @@ function wireRDesign(){
   });
 }
 
+/* ---------- Combined invitation design (DI-03): what guests invited to BOTH events see on their usual link ----------
+   Stored as the setting "combinedDesign" ("1" Combined Invitation 1 = the existing "Select your invitation" page,
+   "2" Champagne Romance). Missing or anything else = Invitation 1. Independent of the wedding and reception designs.
+   Saved on its own with a confirmation, never by "Save settings". */
+const C_DESIGNS = [["1", "Combined Invitation 1", "both/", "The current page: guests choose the wedding or the reception invitation."], ["2", "Combined Invitation 2 — Champagne Romance", "both/v2/", "15 pages: one shared story, both events, a separate reply for each."]];
+const activeCDesign = () => String(DATA.settings.combinedDesign || "").trim() === "2" ? "2" : "1";
+let CDESIGN_SERVER = null;   // true once the server passes the combined design to the invitation (Apps Script update)
+const CDESIGN_WAIT = "Switching to Combined Invitation 2 needs the server update first. Until then every guest invited to both events keeps Combined Invitation 1.";
+function cDesignPanel(){
+  const base = (DATA.settings.siteUrl || "https://pirakashai.github.io/wedding-invitation/").replace(/\/?$/, "/");
+  const act = activeCDesign();
+  const pv = (k, st) => base + C_DESIGNS[k][2] + "?pv=" + st + "&inv=Both" + (C_DESIGNS[k][0] === "1" ? "&d=1" : "");
+  return `<section class="panel fields" id="cDesignPanel"><div class="full between"><h2>Invitation for guests invited to both events</h2><span class="tag mint">Active: ${esc(C_DESIGNS[+act - 1][1])}</span></div>
+    <small class="full">Guests keep the same link. The active design is what guests invited to both the wedding and the reception see when they open it. It does not change the wedding or reception invitation designs, and replies stay separate for each event. Previews use "Preview Guest" and never save a reply.</small>
+    ${C_DESIGNS.map(([id, name, path, note], k) => `<div class="full panel" style="padding:12px 14px;box-shadow:none;border:1px solid ${id===act?"#9fd3b8":"#e7e0ef"}">
+      <div class="between"><span><b>${esc(name)}</b><small>${esc(note)}</small></span>${id===act ? `<span class="tag mint">Active</span>` : `<button type="button" class="outline sm" data-cdesign="${id}">Make active</button>`}</div>
+      <div class="wrap" style="gap:6px;margin-top:8px"><small style="width:100%">Preview</small>${[["pending","Not replied"],["yes","Replied: coming"],["no","Replied: not coming"]].map(([st,l]) => `<a class="btn outline sm" target="_blank" rel="noopener" href="${esc(pv(k, st))}">${l}</a>`).join("")}${id === "2" ? `<a class="btn outline sm" target="_blank" rel="noopener" href="${esc(base + "both/v2/preview.html")}">Test guests</a>` : ""}</div></div>`).join("")}
+    <small class="full" id="cDesignServer">${CDESIGN_SERVER === false ? CDESIGN_WAIT : CDESIGN_SERVER ? "" : "Checking the server…"}</small></section>`;
+}
+async function checkCDesignServer(){
+  if (CDESIGN_SERVER === null && API){
+    try { const r = await fetch(API + "?action=guest&code="); const j = await r.json(); CDESIGN_SERVER = !!(j && j.settings && "combinedDesign" in j.settings); }
+    catch(e){ CDESIGN_SERVER = false; }
+  }
+  const el = $("cDesignServer"); if (el) el.textContent = CDESIGN_SERVER ? "" : CDESIGN_WAIT;
+}
+function wireCDesign(){
+  checkCDesignServer();
+  document.querySelectorAll("[data-cdesign]").forEach(b => b.onclick = async () => {
+    const id = b.dataset.cdesign, name = C_DESIGNS[+id - 1][1];
+    if (id === "2" && CDESIGN_SERVER !== true){ toast("The server update is needed before Combined Invitation 2 can be switched on"); return; }
+    const msg = id === "2"
+      ? `Make <b>${esc(name)}</b> the invitation every guest invited to both events sees?<br><br>Guests keep their link and nothing is resent. Their replies stay as they are. The wedding and reception invitation designs are not affected. You can switch back to Combined Invitation 1 at any time.`
+      : `Switch every guest invited to both events back to <b>${esc(name)}</b>?<br><br>Guests keep their link and nothing is resent.`;
+    const i = await dlg(msg, [id === "2" ? "Make Combined Invitation 2 active" : "Switch back to Combined Invitation 1", "Cancel"]);
+    if (i !== 0) return;
+    b.disabled = true;
+    try { const j = await call("settings", { settings: { combinedDesign: id } }); DATA.settings = j.settings; toast(name + " is now active"); renderSettings(); }
+    catch(e){ toast(e.message); b.disabled = false; }
+  });
+}
+
 /* ---------- Settings (saves only the settings you changed) ---------- */
 /* Group channels as the portal reads them: stored choice, or the default for groups with nothing stored */
 const groupChannelsEff = () => JSON.stringify(Object.fromEntries(groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return [gr, { hasNumber: c.hasNumber, noNumber: c.noNumber }]; })));
@@ -2747,7 +2790,7 @@ function renderSettings(){
   const s = DATA.settings;
   $("view").innerHTML = `
   <div><h1>Settings</h1><p>Changes apply to every invitation link straight away. Only the settings you change are saved.</p></div>
-  <div class="seg" role="tablist" aria-label="Settings sections">${[["w","Wedding"],["r","Reception"],["more","More"]].map(([k,l]) => `<button type="button" role="tab" data-stab="${k}" aria-selected="${ui.sTab===k}" class="${ui.sTab===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="seg" role="tablist" aria-label="Settings sections">${[["w","Wedding"],["r","Reception"],["both","Both events"],["more","More"]].map(([k,l]) => `<button type="button" role="tab" data-stab="${k}" aria-selected="${ui.sTab===k}" class="${ui.sTab===k?"on":""}">${l}</button>`).join("")}</div>
   <div data-sgrp="w" style="display:contents" ${ui.sTab==="w"?"":"hidden"}>
   ${designPanel()}
   <section class="panel fields"><h2 class="full">Wedding invitations</h2>
@@ -2767,6 +2810,9 @@ function renderSettings(){
     <label>Reception reply-by date<input type="date" id="s_rby" value="${esc(s.r_rsvpBy || "")}"></label>
     <label>Reception song<select id="s_rsong"><option value="">Loading songs…</option></select></label>
     <div class="full slotsin" id="slotsBox"></div></section>
+  </div>
+  <div data-sgrp="both" style="display:contents" ${ui.sTab==="both"?"":"hidden"}>
+  ${cDesignPanel()}
   </div>
   <div data-sgrp="more" style="display:contents" ${ui.sTab==="more"?"":"hidden"}>
   <section class="panel fields"><h2 class="full">This device</h2>
@@ -2795,7 +2841,7 @@ function renderSettings(){
     document.querySelectorAll("[data-stab]").forEach(x => { const on = x.dataset.stab === ui.sTab; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
     document.querySelectorAll("[data-sgrp]").forEach(g => g.hidden = g.dataset.sgrp !== ui.sTab);
   });
-  wireDesign(); wireRDesign();
+  wireDesign(); wireRDesign(); wireCDesign();
   loadSongs(); loadSongs("s_rsong", DATA.settings.r_song || "");
   $("sSave").onclick = async () => {
     $("sErr").textContent = "";

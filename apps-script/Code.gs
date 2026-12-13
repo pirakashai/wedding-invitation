@@ -220,7 +220,9 @@ function guestInfo_(code) {
   const design = String(s.weddingDesign || '').trim() === '2' ? '2' : '1';
   // receptionDesign: active reception invitation design ("1" Invitation 1, "2" Our Journey). Anything else means 1.
   const rDesign = String(s.receptionDesign || '').trim() === '2' ? '2' : '1';
-  const settings = { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.song || '', weddingDesign: design, receptionDesign: rDesign, reception: receptionSettings_(g, s) };
+  // combinedDesign: active design for guests invited to both events ("1" chooser, "2" Champagne Romance). Anything else means 1.
+  const cDesign = String(s.combinedDesign || '').trim() === '2' ? '2' : '1';
+  const settings = { rsvpBy: d, rsvpByText: niceDate_(d), closed: isClosed_(d), song: s.song || '', weddingDesign: design, receptionDesign: rDesign, combinedDesign: cDesign, reception: receptionSettings_(g, s) };
   if (!g) return { ok: true, guest: null, settings };
   const rep = ev => (g[ev + '_status'] === 'Attending' || g[ev + '_status'] === 'Declined')
     ? { status: g[ev + '_status'], veg: Number(g[ev + '_veg']) || 0, nonveg: Number(g[ev + '_nonveg']) || 0, message: g[ev + '_message'] } : null;
