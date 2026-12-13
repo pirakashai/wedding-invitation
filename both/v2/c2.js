@@ -95,7 +95,6 @@
   if (!(await load())) return;
 
   /* ---------- Facts ---------- */
-  const MAX = (G0 && Number(G0.max)) || 10;
   const d0 = new Date(R.date + "T12:00:00+05:30");
   const dateLong = iso => { const d = new Date(iso + "T12:00:00+05:30"); return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Colombo" }).replace(/^(\w+) /, "$1, "); };
   const [hh, mm] = TIME.split(":").map(Number);
@@ -434,7 +433,6 @@
     const sync = () => { f.querySelector('[data-o="veg"]').textContent = c.veg; f.querySelector('[data-o="nv"]').textContent = c.nv; showTotal(); };
     f.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
       const k = b.dataset.c, v = +b.dataset.v, er = f.querySelector(".everr");
-      if (v > 0 && c.veg + c.nv >= MAX) { er.textContent = T.errMax; return; }
       c[k] = Math.max(0, c[k] + v); er.textContent = ""; sync();
     });
     f.querySelectorAll(`input[name="att-${e}"]`).forEach(r => r.onchange = () => {
@@ -580,7 +578,7 @@
 
   // Testing hook (read-only): lets the automated checks see the state without touching anything.
   window.C2STATE = () => ({ mode, page: cur, nav: NAV.state, swiped, idle: document.body.classList.contains("idle"), guest: G0, closed: Object.assign({}, CLOSED), last: JSON.parse(JSON.stringify(LAST)), view: Object.assign({}, VIEW),
-    design: design(S), max: MAX, rsvpBy: { w: W.rsvpByText, r: R.rsvpByText }, music: MUSIC, time: TIME, rTimeText, cal: CAL,
+    design: design(S), rsvpBy: { w: W.rsvpByText, r: R.rsvpByText }, music: MUSIC, time: TIME, rTimeText, cal: CAL,
     motion: { src: vid.getAttribute("src"), playing: vid.classList.contains("playing"), paused: vid.paused, failed: motionFailed },
     closing: { src: cv.getAttribute("src"), paused: cv.paused, anim: cbox.classList.contains("anim"), muted: cv.muted } });
 })().catch(err => { console.error(err); if (window.C2FAIL) { window.C2READY = false; window.C2FAIL("start"); } });
