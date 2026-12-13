@@ -354,6 +354,17 @@ h1,h2{color:#3a1a47}
 
 #view>.title{flex-wrap:nowrap;align-items:flex-start;gap:18px}#view>.title>div:first-child{flex:1 1 0;min-width:0}#view>.title>.wrap{flex:none;justify-content:flex-end}
 @media(max-width:900px){#view>.title{flex-wrap:wrap}#view>.title>.wrap{flex:1 1 100%;justify-content:flex-start}.bulkbar{top:80px}}
+
+/* IP-BACKLOG-UI-02 steppers and lock */
+.stp{display:inline-flex;align-items:center;gap:3px;justify-content:center}
+.stp b{min-width:1.3em;text-align:center;font-variant-numeric:tabular-nums}
+.stb{width:22px;height:22px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #d4c4e6;color:#5b2a63;line-height:1}
+.stb .i{width:12px;height:12px;stroke-width:2.4}
+.stb:hover:not(:disabled){background:#f1e7fa}.stb:disabled{opacity:.35;cursor:default}
+.stb:focus-visible,.lockb:focus-visible{outline:2px solid #5b2a63;outline-offset:2px}
+.stp.saving b{opacity:.55}.stp.saved b{color:#1b7f46}.stp.failed b{color:#a52c45}
+.lockb{background:none;border:0;padding:2px;color:#8a7a98;display:inline-flex;cursor:pointer;border-radius:6px}.lockb .i{width:14px;height:14px}.lockb:hover{color:#5b2a63;background:#f1e7fa}
+.wr9.whead .stb{background:#fff}
 </style>
 </head>
 <body>
@@ -2162,13 +2173,13 @@ const timeTxt = g => invited(g, "r") ? esc(rTimeLabel(rTimeOf(g)).replace(".00",
 const delSlots = (wa, card) => `<span class="dvs"><span class="dvs-i">${wa ? `<span class="dic wa" title="WhatsApp" aria-label="WhatsApp">${icon("wa")}</span>` : ""}</span><span class="dvs-i">${card ? `<span class="dic card" title="Card" aria-label="Card">${icon("card")}</span>` : ""}</span></span>`;
 const delRow = g => { const d = delOf(g); return delSlots(d.wa, d.card); };
 const cnt = (g, ev, k) => { const h = hhOf(g, ev); if (h) return `<span class="wmut" title="Counted in the household total">&middot;</span>`; const s = rsOf(g, ev); return s === "yes" ? `<b>${k === "v" ? vegOf(g, ev) : nvOf(g, ev)}</b>` : `<span class="wmut" title="${RS[s][0]}">&ndash;</span>`; };
-const WCOLS = "34px minmax(170px,2.6fr) 118px 66px 92px repeat(4,minmax(58px,.6fr))";
+const WCOLS = "34px minmax(170px,2.6fr) 118px 66px 92px repeat(4,minmax(84px,.7fr))";
 let WIDX = 0;
 function whoRow(g, hit, f){
   return `<div class="wrow wr9${hit ? " hit" : ""}" data-whocode="${esc(g.code)}"><span class="wno">${++WIDX}</span>
     <button type="button" class="wname" data-reply="${esc(g.code)}" title="Open replies">${icon("user")}<span>${esc(g.name)}<small>${esc(g.side)} · ${esc(g.group)}</small></span></button>
     <span class="wc" data-l="Events">${chips(g)}</span><span class="wc" data-l="Time"><span class="tpill${invited(g, "r") ? "" : " off"}">${timeTxt(g)}</span></span><span class="wc" data-l="Delivery">${delRow(g)}</span>
-    <span class="wc wn" data-l="Wedding veg">${cnt(g, "w", "v")}</span><span class="wc wn" data-l="Wedding non-veg">${cnt(g, "w", "n")}</span><span class="wc wn" data-l="Reception veg">${cnt(g, "r", "v")}</span><span class="wc wn" data-l="Reception non-veg">${cnt(g, "r", "n")}</span></div>`;
+    <span class="wc wn" data-l="Wedding veg">${cntCell(g, "w", "v")}</span><span class="wc wn" data-l="Wedding non-veg">${cntCell(g, "w", "n")}</span><span class="wc wn" data-l="Reception veg">${cntCell(g, "r", "v")}</span><span class="wc wn" data-l="Reception non-veg">${cntCell(g, "r", "n")}</span></div>`;
 }
 /* A group summary uses the same nine columns as its member rows */
 function sumRow(label, sub, gs, f, open, toggleId, cardTxt){
@@ -2179,7 +2190,7 @@ function sumRow(label, sub, gs, f, open, toggleId, cardTxt){
     <span class="fname wgn"><b>${esc(label)}</b><small>${sub}${hh ? ` <span class="tag evb2" title="Counted from one household total, not from named members">Household RSVP</span>` : ""}</small></span>
     <span class="wc"></span><span class="wc"></span>
     <span class="wc wdt" data-l="Delivery"><span class="dvt"><span title="WhatsApp">${icon("wa")}<b>${wa}</b></span><span title="Cards to give: one per family card or individual card">${icon("card")}<b>${cardTxt != null ? cardTxt : cd}</b></span></span></span>
-    <span class="wc wn" data-l="Wedding veg"><b>${w.veg}</b></span><span class="wc wn" data-l="Wedding non-veg"><b>${w.nv}</b></span><span class="wc wn" data-l="Reception veg"><b>${r.veg}</b></span><span class="wc wn" data-l="Reception non-veg"><b>${r.nv}</b></span></div>`;
+    <span class="wc wn" data-l="Wedding veg">${w.hh && f ? hhCell(f, "w", "v", w.veg) : `<b>${w.veg}</b>`}</span><span class="wc wn" data-l="Wedding non-veg">${w.hh && f ? hhCell(f, "w", "n", w.nv) : `<b>${w.nv}</b>`}</span><span class="wc wn" data-l="Reception veg">${r.hh && f ? hhCell(f, "r", "v", r.veg) : `<b>${r.veg}</b>`}</span><span class="wc wn" data-l="Reception non-veg">${r.hh && f ? hhCell(f, "r", "n", r.nv) : `<b>${r.nv}</b>`}</span></div>`;
 }
 function whoGroupHead(f, gs, open){
   const card = !isSoc(f) ? gs.filter(needsCard).length ? 1 : 0 : null;
@@ -2404,6 +2415,81 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-warn]"); if (!b) return;
   const g = byCode(b.dataset.warn), i = g && issueOf(g); if (!i) return;
   dlg(`<b>${esc(i.t)}</b><br>${esc(i.m)}`, ["Add number", "Close"]).then(k => { if (k !== 0) return; const pb = document.querySelector(`[data-phone="${g.code}"]`); if (pb) phoneEdit(pb); else openEditor(g); });
+});
+/* ---------- IP-BACKLOG-UI-02: plus / minus steppers on the four RSVP counts, lock on the guest's own replies ---------- */
+Object.assign(PATHS, {
+  plus: 'M12 5v14 M5 12h14',
+  minus: 'M5 12h14',
+  lock: 'M6.5 11h11v9h-11z M8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+  unlock: 'M6.5 11h11v9h-11z M8.5 11V8a3.5 3.5 0 0 1 6.6-1.6'
+});
+const evLbl = ev => ev === "w" ? "Wedding" : "Reception";
+ui.unlocked = ui.unlocked || new Set();
+ui.stSave = ui.stSave || {};
+const fromGuest = (g, ev) => g[ev+"_source"] === "guest" && !ui.unlocked.has(g.code + "|" + ev);
+const stState = key => ui.stSave[key] || "";
+/* One count cell for a named person: stepper, lock, or a dash when not invited */
+function cntCell(g, ev, k){
+  if (!invited(g, ev)) return `<span class="wmut" title="Not invited to the ${evLbl(ev).toLowerCase()}">&ndash;</span>`;
+  const h = hhOf(g, ev); if (h) return `<span class="wmut" title="Counted in the household total">&middot;</span>`;
+  const key = g.code + "|" + ev, v = k === "v" ? num(g[ev+"_veg"]) : num(g[ev+"_nonveg"]), st = rsOf(g, ev);
+  const shown = st === "yes" ? v : st === "no" ? 0 : null;
+  if (fromGuest(g, ev)){
+    return `<span class="stp locked" title="Locked: this reply came from the guest">${shown === null ? `<span class="wmut">&ndash;</span>` : `<b>${shown}</b>`}<button type="button" class="lockb" data-lock="${esc(key)}" aria-label="${evLbl(ev)} count locked because the guest answered it themselves. Open for details">${icon("lock")}</button></span>`;
+  }
+  const s = stState(key + "|" + k);
+  return `<span class="stp${s ? " " + s : ""}" role="group" aria-label="${evLbl(ev)} ${k === "v" ? "veg" : "non-veg"} count for ${esc(g.name)}"><button type="button" class="stb" data-step="${esc(key)}|${k}|-1" ${shown ? "" : "disabled"} aria-label="One fewer ${k === "v" ? "veg" : "non-veg"} for ${evLbl(ev)}">${icon("minus")}</button><b>${shown === null ? "0" : shown}</b><button type="button" class="stb" data-step="${esc(key)}|${k}|1" aria-label="One more ${k === "v" ? "veg" : "non-veg"} for ${evLbl(ev)}">${icon("plus")}</button></span>`;
+}
+/* A household that answers with one total has its own stepper on the household row */
+function hhCell(f, ev, k, val){
+  const key = f.id + "|" + ev + "|" + k, s = stState("hh" + key), r = f.reply && f.reply[ev];
+  if (!r || r.status !== "Attending") return `<b>${val}</b>`;
+  return `<span class="stp${s ? " " + s : ""} hhs" role="group" aria-label="${evLbl(ev)} household ${k === "v" ? "veg" : "non-veg"} total"><button type="button" class="stb" data-hstep="${esc(key)}|-1" ${val ? "" : "disabled"} aria-label="One fewer">${icon("minus")}</button><b>${val}</b><button type="button" class="stb" data-hstep="${esc(key)}|1" aria-label="One more">${icon("plus")}</button></span>`;
+}
+const stTimers = {};
+function stFlash(key, cls){ ui.stSave[key] = cls; if (cls === "saved") setTimeout(() => { if (ui.stSave[key] === "saved"){ delete ui.stSave[key]; if (ui.page === "who" || $("whoList")) drawWho(); } }, 1400); }
+async function stepGuest(code, ev, k, d){
+  const g = byCode(code); if (!g || !invited(g, ev) || hhOf(g, ev) || fromGuest(g, ev)) return;
+  const before = { st: g[ev+"_status"], v: g[ev+"_veg"], n: g[ev+"_nonveg"], src: g[ev+"_source"], at: g[ev+"_at"] };
+  let v = num(g[ev+"_veg"]), n = num(g[ev+"_nonveg"]);
+  if (g[ev+"_status"] !== "Attending"){ v = 0; n = 0; }
+  if (k === "v") v = Math.max(0, v + d); else n = Math.max(0, n + d);
+  const now = new Date().toISOString();
+  if (v + n === 0) Object.assign(g, { [ev+"_status"]: "Pending", [ev+"_veg"]: 0, [ev+"_nonveg"]: 0, [ev+"_source"]: "", [ev+"_at"]: "" });
+  else Object.assign(g, { [ev+"_status"]: "Attending", [ev+"_veg"]: v, [ev+"_nonveg"]: n, [ev+"_source"]: "manual", [ev+"_at"]: now });
+  const key = code + "|" + ev + "|" + k; stFlash(key, "saving"); drawWho();
+  clearTimeout(stTimers[code + ev]);
+  stTimers[code + ev] = setTimeout(async () => {
+    const cur = byCode(code), patch = { code, [ev+"_status"]: cur[ev+"_status"], [ev+"_veg"]: num(cur[ev+"_veg"]), [ev+"_nonveg"]: num(cur[ev+"_nonveg"]), [ev+"_source"]: cur[ev+"_source"], [ev+"_at"]: cur[ev+"_at"] };
+    try { const j = await call("save", { guest: patch }); Object.assign(cur, j.guest); ["v","n"].forEach(x => stFlash(code + "|" + ev + "|" + x, "")); stFlash(key, "saved"); drawWho(); }
+    catch(e){ Object.assign(cur, { [ev+"_status"]: before.st, [ev+"_veg"]: before.v, [ev+"_nonveg"]: before.n, [ev+"_source"]: before.src, [ev+"_at"]: before.at }); stFlash(key, "failed"); drawWho(); toast("Not saved. The " + evLbl(ev).toLowerCase() + " count was put back. " + e.message); setTimeout(() => { delete ui.stSave[key]; drawWho(); }, 2500); }
+  }, 450);
+}
+async function stepHousehold(fid, ev, k, d){
+  const f = famById(fid); if (!f || !f.reply || !f.reply[ev] || f.reply[ev].status !== "Attending") return;
+  const old = JSON.parse(JSON.stringify(f.reply));
+  const r = Object.assign({}, f.reply[ev]); let v = num(r.veg), n = num(r.nonveg);
+  if (k === "v") v = Math.max(0, v + d); else n = Math.max(0, n + d);
+  if (v + n === 0){ toast("A household that is coming needs at least one person. To undo the reply, use Clear RSVP."); return; }
+  const key = "hh" + fid + "|" + ev + "|" + k; stFlash(key, "saving");
+  f.reply = Object.assign({}, f.reply, { [ev]: Object.assign(r, { veg: v, nonveg: n, at: new Date().toISOString(), by: WHO }) }); drawWho();
+  clearTimeout(stTimers["h" + fid + ev]);
+  stTimers["h" + fid + ev] = setTimeout(async () => {
+    const cur = famById(fid), ok = await famSave(cur, ""); 
+    if (!ok){ cur.reply = old; stFlash(key, "failed"); drawWho(); toast("Not saved. The household count was put back."); setTimeout(() => { delete ui.stSave[key]; drawWho(); }, 2500); return; }
+    stFlash(key, "saved"); drawWho();
+  }, 450);
+}
+async function lockInfo(key){
+  const [code, ev] = key.split("|"), g = byCode(code); if (!g) return;
+  const when = g[ev+"_at"] ? new Date(g[ev+"_at"]).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const i = await dlg(`<b>${evLbl(ev)} count is locked</b><br>${esc(g.name)} sent this ${evLbl(ev).toLowerCase()} reply from their own invitation${when ? " on " + when : ""}. It is locked so a tap here cannot overwrite what they told you. If you need to correct it, unlock it for editing. Your edit is then recorded as a manual change.`, ["Keep it locked", "Unlock to edit"]);
+  if (i === 1){ ui.unlocked.add(code + "|" + ev); drawWho(); toast(evLbl(ev) + " count unlocked for " + g.name); }
+}
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-step]"); if (s){ const [c, ev, k, d] = s.dataset.step.split("|"); stepGuest(c, ev, k, +d); return; }
+  const h = e.target.closest("[data-hstep]"); if (h){ const [fid, ev, k, d] = h.dataset.hstep.split("|"); stepHousehold(fid, ev, k, +d); return; }
+  const l = e.target.closest("[data-lock]"); if (l){ lockInfo(l.dataset.lock); }
 });
 
 /* ---------- Reception slots ---------- */
