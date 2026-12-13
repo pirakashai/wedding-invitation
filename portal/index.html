@@ -234,6 +234,67 @@ details[data-gsumd] summary{cursor:pointer;list-style:none;flex-wrap:wrap;gap:6p
   .seg:not(.fill) button{padding:7px 11px}
 }
 @media(max-width:370px){.quick{grid-template-columns:1fr}.between{flex-wrap:wrap}.hero .row{font-size:.8rem}}
+/* IP-UI-08 quick entry and inline controls */
+.qcell{display:flex;flex-direction:column;gap:5px;align-items:flex-start;min-width:0}
+.qcell .ph,.qcell .addph{padding:0;font-size:.86rem;min-height:0}
+.addph{color:#7c3fa0;font-weight:600;display:inline-flex;gap:3px;align-items:center}.addph .i{width:14px;height:14px}
+.invb{display:inline-flex;flex-wrap:wrap;gap:3px;max-width:100%}
+.ib{min-width:28px;height:30px;padding:0 5px;border-radius:8px;border:1px solid #ddd2ea;background:#fff;color:#5b4a6b;font-weight:700;font-size:.85rem;line-height:1.25}
+.ib-w.on{background:#f7d77c;border-color:#e3b64a;color:#5c3f00}
+.ib-r.on{background:#dccbf3;border-color:#b79ce0;color:#4a2b78}
+.ib-b.on{background:#5e2a63;border-color:#5e2a63;color:#fff}
+.ib-n.on{background:#ece8f0;border-color:#c9c1d3;color:#4c4456}
+.ib:focus-visible,.db:focus-visible{outline:2px solid #7c3fa0;outline-offset:1px}
+.delb{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.db{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 8px;border-radius:8px;border:1px solid #ddd2ea;background:#fff;color:#5b4a6b;font-size:.8rem;font-weight:600}
+.db .i{width:16px;height:16px}.db.on{background:#6d3584;border-color:#6d3584;color:#fff}
+.dflt{color:var(--muted);font-size:.72rem}
+.dic{display:inline-flex;align-items:center;color:#9a8fa8}.dic .i{width:18px;height:18px}.dic.wa{color:#1f9d55}.dic.card,.dic.card.on{color:#6d3584}
+.phed{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}.phed input{width:150px;height:30px;padding:3px 8px}.phed .err{flex-basis:100%;font-size:.75rem}
+.qadd{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:10px 12px;border-top:1px dashed var(--line);background:#fbf8ff}
+.qadd .qplus{font-size:1.2rem;color:#7c3fa0;font-weight:700;width:18px;text-align:center}
+.qadd .qname{flex:1 1 180px;min-width:0;height:36px}.qadd .qdef{flex-basis:100%;color:var(--muted);font-size:.78rem;padding-left:26px}
+.qadd.big{border:1px solid var(--line);border-radius:12px}.qadd.big .qname{height:42px;font-size:1rem}
+.qdefs summary{cursor:pointer;font-size:.85rem;color:var(--muted)}.qlist .info{padding:6px 0;border-top:1px solid var(--line)}
+.fnewcard{display:flex;gap:12px;align-items:center;padding:14px;margin:10px 0;border:1px dashed #cdb8e3;border-radius:14px;background:#fdfbff}
+.fnewcard>div{flex:1;min-width:0}.fnewcard small{display:block;color:var(--muted)}
+.fempty{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:600px){.ib{min-width:40px;height:38px}.db{height:38px;padding:0 10px}.db .dl{display:none}.db .i{width:19px;height:19px}.fnewcard{flex-wrap:wrap}.fnewcard button{width:100%}.phed input{width:100%}}
+/* IP-UI-08 Who's Coming */
+.wfil{display:grid;gap:12px}.wgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.wgrid label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;display:grid;gap:4px}.wgrid select{text-transform:none;letter-spacing:0}
+.wsum{display:grid;gap:6px;padding:14px 18px;margin:14px 0;border-radius:14px;background:#efe6f8}.wsum-t{display:flex;gap:8px;align-items:center;font-family:Georgia,serif;font-size:1.15rem;color:#4b2560}
+.wsum-n{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem}.wsum-n span{display:inline-flex;gap:4px;align-items:center}.wsum-n .i{width:16px;height:16px}.wsum small{color:var(--muted)}
+.wrow{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(92px,1fr) minmax(92px,1fr) minmax(70px,.7fr) minmax(80px,.8fr);gap:8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.whdr{border:none;color:var(--muted);font-size:.8rem;font-weight:600;padding:6px 14px}
+.wrow.hit{background:#fff6d9}
+.wname{display:flex;gap:8px;align-items:center;justify-content:flex-start;text-align:left;width:100%;min-height:0;background:none;border:none;padding:0;min-width:0;color:inherit;font-weight:600}.wname .i{flex:none;width:18px;height:18px;color:#7c6b8c}.wname span{min-width:0;overflow-wrap:anywhere}.wname small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+.wgrp{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#fff;overflow:hidden}
+.whead{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#f6f0fc}.whead .fname{flex:1;min-width:0}.whead .fname small{display:block;color:var(--muted)}
+.evc{display:inline-flex;gap:5px;align-items:center}.evc small{color:var(--muted)}
+.evl{display:inline-grid;place-items:center;width:26px;height:24px;border-radius:6px;font-weight:700;font-size:.8rem}.evl.ev-w{background:#f7d77c;color:#5c3f00}.evl.ev-r{background:#dccbf3;color:#4a2b78}.evl.off{background:#eee;color:#aaa}
+.rs{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:.8rem;font-weight:700}.rs .i{width:14px;height:14px;stroke-width:3}
+.rs-ok{background:#1f9d55;color:#fff}.rs-pend{background:#fff;border:1.5px dashed #d08b1c;color:#b06d00}.rs-no{background:#c93b4a;color:#fff}.rs-na{background:#eee;color:#999}
+.tpill{display:inline-block;padding:3px 9px;border-radius:999px;background:#ece3f8;color:#4a2b78;font-size:.8rem;font-weight:600}.tpill.off{background:none;color:#aaa}
+.cardb{display:inline-flex;gap:5px;align-items:center;padding:4px 10px;border-radius:9px;background:#fbefc9;border:1px solid #e9cf86;font-size:.8rem;color:#5c3f00}.cardb .i{width:16px;height:16px}
+.tag.evb2{background:#5e2a63;color:#fff}
+.wfoot{padding:8px 4px;color:var(--muted)}
+.cpw{color:#8a6100}.cpr{color:#5b3d8a;margin-left:6px}
+.printonly{display:none}
+@media(max-width:1000px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.whdr{display:none}
+  .wrow{grid-template-columns:auto auto 1fr;grid-template-areas:"n n n" "w r t" "d d d";gap:6px 10px;padding:10px 12px}
+  .wrow>.wname{grid-area:n}.wrow>.wc:nth-of-type(1){grid-area:w}.wrow>.wc:nth-of-type(2){grid-area:r}.wrow>.wc:nth-of-type(3){grid-area:t;justify-self:start}.wrow>.wdel{grid-area:d}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff!important}aside,header,#bnav,#toast,#view>*:not(#whoPrint),.modal{display:none!important}
+  main{margin:0!important;padding:0!important}#whoPrint{display:block!important;font:11pt/1.35 Arial,sans-serif;color:#000}
+  #whoPrint h1{font:bold 16pt Georgia,serif;margin:0 0 6px}#whoPrint p{margin:2px 0}.pnote{color:#444;font-size:9pt}
+  .ptbl{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}.ptbl thead{display:table-header-group}
+  .ptbl th,.ptbl td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+  .ptbl thead th{background:#eee}.pgh th{background:#f3ecf8;font-weight:bold}.ptbl tr{break-inside:avoid}.ptbl tbody.pg{break-inside:avoid}.pgh{break-after:avoid}.ptbl th:first-child{width:32%}
+}
 </style>
 </head>
 <body>
@@ -342,7 +403,7 @@ function autoStart(){
 async function load(){
   const j = await call("list"); DATA.guests = j.guests || []; DATA.settings = j.settings || {};
   // Families: only where the server offers them (the review preview). The live server answers with an error, so the feature stays hidden.
-  try { const f = await call("families"); DATA.families = f.families || []; window.FAM_ON = true; } catch(e){ DATA.families = []; window.FAM_ON = false; }
+  try { const f = await call("families"); DATA.families = f.families || []; window.FAM_ON = true; window.GRP_ON = !!f.groups; } catch(e){ DATA.families = []; window.FAM_ON = false; window.GRP_ON = false; }
 }
 
 /* ---------- Small dialog (returns the index of the button pressed) ---------- */
@@ -519,7 +580,7 @@ const rTimeOpts = (cur, emptyLabel) => (emptyLabel !== undefined ? `<option valu
 const EV_LABEL = { all: "All events", w: "Wedding", r: "Reception" };
 
 /* ---------- Shell: sidebar, header, phone tab bar ---------- */
-const PAGES = [["overview","Overview"],["guests","Guests"],["send","Send invitations"],["rsvps","RSVPs"],["cards","Physical cards"],["slots","Reception slots"],["preview","Preview invitation"],["settings","Settings"]];
+const PAGES = [["overview","Overview"],["guests","Guests"],["send","Send invitations"],["rsvps","RSVPs"],["who","Who's Coming"],["cards","Physical cards"],["preview","Preview invitation"],["settings","Settings"]];
 function shell(){
   $("side").innerHTML = `<div class="brand"><div class="logo">S<em>&amp;</em>P</div>Invitation Portal<small>Wedding 22 January · Reception 23 January 2027</small></div>
     <div class="eyebrow">Workspace</div>
@@ -541,6 +602,7 @@ function closeMenu(){ $("side").classList.remove("open"); }
 let sT;
 function searchFor(v){
   ui.q = v; ui.limit = 30;
+  if (ui.page === "who"){ clearTimeout(sT); sT = setTimeout(drawWho, 120); return; }
   if (!["guests","send","rsvps","cards"].includes(ui.page)){
     ui.side = "All"; ui.status = "All"; ui.group = ""; ui.inv = ""; ui.ch = ""; ui.page = "guests";
     history.pushState(viewState(), ""); shell(); render(); return;
@@ -552,7 +614,8 @@ function render(){
   document.title = (PAGES.find(x => x[0] === p) || ["","Portal"])[1] + " · Shageepana & Pirakash";
   if (p === "overview") renderOverview();
   else if (p === "settings") renderSettings();
-  else if (p === "slots") renderSlots();
+  else if (p === "slots"){ ui.page = "settings"; shell(); renderSettings(); setTimeout(() => { const x = $("slots"); if (x) x.scrollIntoView({ block: "start" }); }, 60); }
+  else if (p === "who") renderWho();
   else if (p === "preview") renderPreview();
   else renderDirectory();
 }
@@ -624,7 +687,7 @@ function renderOverview(){
   <div class="stats">
     ${stat("Total invitations", d.inv, `households · up to ${d.upto} people`, "cards", "", { page: "guests", side: "All" })}
     ${stat("Distributed", d.dist, `invitations · ${pc}% of total`, "send", "blue", { page: "guests", side: "All", status: "dist" })}
-    ${stat("Confirmed guests", d.people, `people · ${d.veg} veg · ${d.nv} non-veg`, "guests", "mint", { page: "rsvps", status: "yes" })}
+    ${sc === "all" ? stat("Confirmed people", `<span class="cpw">W ${evTotals(DATA.guests, "w").yes}</span> <span class="cpr">R ${evTotals(DATA.guests, "r").yes}</span>`, "Wedding and Reception, each from its own replies", "guests", "mint", { page: "who" }) : stat("Confirmed guests", d.people, `people · ${d.veg} veg · ${d.nv} non-veg`, "guests", "mint", { page: "rsvps", status: "yes" })}
     ${stat("Awaiting reply", d.awaiting, "invitations sent, no reply", "bell", "peach", { page: "rsvps", status: "pending" })}
   </div>
   <div class="stats sec">
@@ -825,14 +888,14 @@ function rowHtml(g, page){
   const sc = page === "overview" ? ui.scope : page === "cards" ? "all" : ui.scope;
   const c = esc(g.code);
   const who = `<button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${window.FAM_ON && page !== "overview" && famOf(g.code) ? " · " + esc(famOf(g.code).name) : ""}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>`;
-  const inv = `${evTag(g)}<small>up to ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
+  const inv = page === "guests" ? invCellQuick(g) : `${evTag(g)}<small>up to ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
   let c3, c4, l3 = "Distribution", l4 = "Reply";
   if (page === "cards"){
     l3 = ui.cardSub === "nophone" ? "How to invite" : "Card"; l4 = "Address";
     c3 = ui.cardSub === "nophone" ? `<span class="dst">${esc(distStatus(g))}</span>${chToggle(g)}` : `<span class="dst">${g.physicalSentAt ? `<span class="ok">Given</span><small>${g.cardBy ? "by " + esc(g.cardBy) + " · " : ""}${esc(fmtStamp(g.physicalSentAt))}</small>` : "To give"}<small>${eff(g) === "Physical only" ? "Card only" : "WhatsApp + card"}</small></span>${chToggle(g)}`;
     c4 = esc(g.address || "No address yet");
   } else {
-    c3 = distText(g) + (page === "guests" || page === "send" ? chToggle(g) : "");
+    c3 = distText(g) + (page === "guests" ? delBtns(g) : page === "send" ? chToggle(g) : "");
     if (page === "send"){ l4 = "Reply by"; c4 = `${esc(fmtShort(msgDeadline(g)))}${g.sentAt ? replyCell(g, sc).replace(/^/, "<br>") : ""}`; }
     else c4 = replyCell(g, sc);
   }
@@ -948,9 +1011,10 @@ function replyForm(code){
     <label class="full">Reply<select id="rs_${ev}">${["Pending","Attending","Declined"].map(v => `<option value="${v}" ${(g[ev+"_status"]||"Pending")===v?"selected":""}>${{Pending:"No reply yet",Attending:"Coming",Declined:"Not coming"}[v]}</option>`).join("")}</select></label>
     <label>Vegetarian<input type="number" inputmode="numeric" min="0" id="rv_${ev}" value="${num(g[ev+"_veg"])}"></label>
     <label>Non-vegetarian<input type="number" inputmode="numeric" min="0" id="rn_${ev}" value="${num(g[ev+"_nonveg"])}"></label>
-    ${g[ev+"_message"] ? `<small class="full">Wish: “${esc(g[ev+"_message"])}”</small>` : ""}</div>`;
+    ${g[ev+"_message"] ? `<small class="full">Wish: “${esc(g[ev+"_message"])}”</small>` : ""}
+    ${["Attending","Declined"].includes(g[ev+"_status"]) || g[ev+"_message"] ? `<div class="full"><button type="button" class="outline sm" data-clearrsvp="${esc(code)}|${ev}">${icon("undo")}Clear ${ev === "w" ? "Wedding" : "Reception"} RSVP</button></div>` : ""}</div>`;
   showModal(`<div class="title"><div><h2>Record reply</h2><small>${esc(g.name)} · up to ${num(g.max) || 1} people</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
-    <div class="grid" style="gap:12px">${evs.map(blk).join("")}<div class="err" id="rErr" role="alert"></div><button type="button" class="primary" id="rSave">Save reply</button></div>`);
+    <div class="grid" style="gap:12px">${evs.map(blk).join("")}${evs.length > 1 ? `<div class="info"><small>Each event's reply is separate. Clearing one does not change the other.</small></div>` : ""}<div class="err" id="rErr" role="alert"></div><button type="button" class="primary" id="rSave">Save reply</button></div>`);
   $("mbox").oninput = () => { MODAL_DIRTY = true; };
   $("rSave").onclick = async () => {
     $("rErr").textContent = "";
@@ -1217,7 +1281,7 @@ const saveOpen = () => { try { sessionStorage.setItem("wp_open", JSON.stringify(
 const isSoc = f => f && f.type === "social";
 const typeOf = f => isSoc(f) ? "social" : "family";
 const KIND = f => isSoc(f) ? "group" : "family";
-const orgView = () => ui.org || (ui.group && FAM_GROUPS.includes(ui.group) ? "fam" : ui.group === "Friends" ? "soc" : "all");
+const orgView = () => { const v = ui.org || (ui.group && FAM_GROUPS.includes(ui.group) ? "fam" : ui.group === "Friends" ? "soc" : "all"); return v === "soc" && !window.GRP_ON ? "all" : v; };
 const famView = () => ["fam","soc"].includes(orgView());
 function groupMode(){
   if (!window.FAM_ON) return "";
@@ -1232,7 +1296,7 @@ const PERSONAL = { required: "Personal invite needed", optional: "Personal invit
 const REL_SUGGEST = ["Family head","Wife","Husband","Son","Daughter","Mother","Father","Grandmother","Grandfather","Sister","Brother","Relative"];
 function viewSeg(){
   const v = orgView();
-  return `<div class="seg org" aria-label="Organise by">${[["all","All guests"],["fam","Families"],["soc","Social groups"],["ind","Individuals"]].map(([k,l]) => `<button type="button" data-fview="${k}" class="${v===k?"on":""}">${l}</button>`).join("")}</div>`;
+  return `<div class="seg org" aria-label="Organise by">${[["all","All guests"],["fam","Families"],["soc","Social groups"],["ind","Individuals"]].filter(([k]) => k !== "soc" || window.GRP_ON).map(([k,l]) => `<button type="button" data-fview="${k}" class="${v===k?"on":""}">${l}</button>`).join("")}</div>`;
 }
 function sendSeg(){
   return `<div class="seg" aria-label="Send by">${[["group","By group"],["list","List"]].map(([k,l]) => `<button type="button" data-sendorg="${k}" class="${ui.sendOrg===k?"on":""}">${l}</button>`).join("")}</div>`;
@@ -1295,7 +1359,7 @@ function famHeader(f, s, open){
     <div class="fst"><small>Invited, up to</small>${s.inv.w ? `Wedding ${s.ent.w}` : ""}${s.inv.w && s.inv.r ? "<br>" : ""}${s.inv.r ? `Reception ${s.ent.r}` : ""}${!s.inv.w && !s.inv.r ? "Not invited yet" : ""}</div>
     <div class="fst"><small>Distribution</small>${f.cardAt ? "Card given" : "Card to give"} · WhatsApp ${s.waSent}/${s.waNeed}<br><span class="tag ${st[1]}">${st[0]}</span> <small style="display:inline">${s.covered}/${s.invited} covered${s.personalPending ? ` · ${s.personalPending} personal pending` : ""}</small></div>
     <div class="fst"><small>Coming / invited</small>${[rsvp("w"), rsvp("r")].filter(Boolean).join("<br>") || "–"}</div>
-    <div class="fact"><button type="button" class="outline sm" data-famman="${id}">Manage</button><button type="button" class="outline sm" data-famreply="${id}">Family reply</button></div>
+    <div class="fact"><button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-famman="${id}">Manage</button><button type="button" class="outline sm" data-famreply="${id}">Family reply</button></div>
   </div>`;
 }
 
@@ -1384,10 +1448,12 @@ function drawGroups(){
       const next = send ? nextOf(f, ms) : "";
       const head = fam ? famHeader(f, fs, open) : progHeader(f, ps, open, send);
       const body = ms.map((x, i) => memberRow(f, x.m, x.g, i, ms.length, hits.includes(x.g.code), send ? "send" : "guests", x.g.code === next)).join("")
-        || `<div class="empty">${send && ui.unsentOnly ? "Everyone in this group has been sent an invitation." : "No members yet. Use Manage to add guests."}</div>`;
-      html += head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}</div>` : "");
+        || (send ? `<div class="empty">${ui.unsentOnly ? "Everyone in this group has been sent an invitation." : "No members yet."}</div>`
+          : `<div class="empty fempty">No members yet. Type a name below, or <button type="button" class="link" data-gadd="${esc(f.id)}">add someone already on the list</button>.${f.members.length ? "" : ` <button type="button" class="link" data-frm="${esc(f.id)}">Remove this empty ${KIND(f)}</button>`}</div>`);
+      html += head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}${send ? "" : qaddRow(f)}</div>` : "");
     });
   }
+  if (!send && window.GRP_ON && filt !== "unassigned" && filt !== "individuals") html += `<div class="fnewcard"><span class="tile">${icon("guests")}</span><div><b>New ${fam ? "family" : "group"}</b><small>Create an empty ${fam ? "family" : "group"} now and add people to it later.</small></div><button type="button" class="outline" data-fnew="${fam ? "family" : "social"}">${icon("plus")}Create ${fam ? "family" : "group"}</button></div>`;
   // Guests who are not in any group
   const looseBase = DATA.guests.filter(g => !famOf(g.code) && sideOk(g) && (!ui.group || g.group === ui.group) && guestQ(g)
     && (fam ? FAM_GROUPS.includes(g.group) && scopeOk(g) : send ? memberOk(g) : !FAM_GROUPS.includes(g.group) && scopeOk(g)))
@@ -1438,7 +1504,8 @@ function memberRow(f, m, g, i, n, hit, page, isNext, looseType){
     const on = (ev === "w" ? m.cw : m.cr) !== false, ok = on && (f.cardAt || distributed(g));
     return `<span class="tag ${ok ? "mint" : on ? "peach" : "neutral"}">${ev === "w" ? "W" : "R"} ${ok ? "covered" : on ? "to cover" : "excluded"}</span>`;
   };
-  const famTags = f && !soc ? `<span class="tag neutral">${esc(m.rel || (f.head === g.code ? "Family head" : "Member"))}</span>${cov("w")}${cov("r")}<span class="tag ${m.personal === "required" ? (g.sentAt ? "mint" : "peach") : "neutral"}">${m.personal === "required" ? (g.sentAt ? "Personal invite sent" : "Personal invite needed") : PERSONAL[m.personal || "optional"]}</span>` : "";
+  const covOn = f && !soc && ["w","r"].some(ev => invited(g, ev) && (ev === "w" ? m.cw : m.cr) !== false);
+  const famTags = f && !soc ? `<span class="tag neutral">${esc(m.rel || (f.head === g.code ? "Family head" : "Member"))}</span>${covOn ? `<span class="dic card${f.cardAt ? " on" : ""}" title="${f.cardAt ? "Family card given" : "Family card to give"}" aria-label="${f.cardAt ? "Family card given" : "Family card to give"}">${icon("card")}</span>` : ""}${m.personal === "required" ? `<span class="tag ${g.sentAt ? "mint" : "peach"}">${g.sentAt ? "Personal invite sent" : "Personal invite needed"}</span>` : ""}` : "";
   const looseTag = !f ? (soc && !send ? `<label class="chkl"><input type="checkbox" data-gsel="${c}" ${ui.sel.has(g.code) ? "checked" : ""}> Select</label>` : send ? "" : `<span class="tag amber">Not in a family</span>`) : "";
   const bar = `<div class="fbar">
     ${send ? "" : `<span class="fgrip" aria-hidden="true" title="Drag to move">&#8942;&#8942;</span>`}${famTags}${looseTag}${isNext ? `<span class="tag blue">Next to send</span>` : ""}
@@ -1471,7 +1538,7 @@ async function moveMember(code, toId, beforeCode, confirmed){
     if (!to.head && !isSoc(to)) to.head = code;
   }
   drawGroups();
-  if (from && from !== to){ if (!from.members.length){ await famDelete(from); toast(`${from.name} had no members left and was dissolved`); } else await famSave(from); }
+  if (from && from !== to){ if (!from.members.length && !window.GRP_ON){ await famDelete(from); toast(`${from.name} had no members left and was dissolved`); } else { await famSave(from); if (!from.members.length) toast(`${from.name} is empty now. It stays until you remove it.`); } }
   if (to) await famSave(to, `${nm} moved to ${to.name}`); else if (from) toast(`${nm} is now an individual guest`);
   drawGroups();
 }
@@ -1586,10 +1653,10 @@ function famManage(fid, draft, type){
   $("fm_save").onclick = async () => {
     read(); $("fmErr").textContent = "";
     if (!f.name){ $("fmErr").textContent = `Give the ${W} a name.`; return; }
-    if (!f.members.length){ $("fmErr").textContent = "Add at least one member."; return; }
+    if (!f.members.length && !window.GRP_ON){ $("fmErr").textContent = "Add at least one member."; return; }
     const taken = f.members.find(m => { const o = famOf(m.code); return o && o.id !== f.id; });
     if (taken){ $("fmErr").textContent = `${byCode(taken.code).name} is already in ${famOf(taken.code).name}. Move them first.`; return; }
-    if (!soc && (!f.head || !f.members.some(m => m.code === f.head))) f.head = f.members[0].code;
+    if (!soc && (!f.head || !f.members.some(m => m.code === f.head))) f.head = f.members[0] ? f.members[0].code : "";
     $("fm_save").disabled = true;
     const saved = await famSave(f, fid ? `${Wc} saved` : `${Wc} created`); MODAL_DIRTY = false; hideModal(); if (!fid && saved){ ui.open.add(saved.id); saveOpen(); } drawGroups();
   };
@@ -1651,7 +1718,7 @@ document.addEventListener("click", async e => {
   if (d.famtoggle){ ui.open.has(d.famtoggle) ? ui.open.delete(d.famtoggle) : ui.open.add(d.famtoggle); saveOpen(); drawGroups(); return; }
   if (d.famact === "expand"){ DATA.families.forEach(f => ui.open.add(f.id)); saveOpen(); drawGroups(); return; }
   if (d.famact === "collapse"){ ui.open.clear(); saveOpen(); drawGroups(); return; }
-  if (d.famact === "new"){ famManage("", null, d.type || "family"); return; }
+  if (d.famact === "new"){ if (window.GRP_ON) newParentDialog(d.type || "family"); else famManage("", null, d.type || "family"); return; }
   if (d.famman){ famManage(d.famman); return; }
   if (d.gadd){ famManage(d.gadd); setTimeout(() => $("fm_q") && $("fm_q").focus(), 50); return; }
   if (d.grename){ renameDialog(d.grename); return; }
@@ -1713,13 +1780,368 @@ document.addEventListener("drop", async e => {
   if (m && m.dataset.fcode !== drag.code){ const f = famOf(m.dataset.fcode); if (f){ await moveMember(drag.code, f.id, m.dataset.fcode); return; } }
   if (zone){ await moveMember(drag.code, zone.dataset.famdrop || ""); }
 });
+/* ---------- IP-UI-08: quick entry, inline event / delivery / phone controls, empty parents ---------- */
+Object.assign(PATHS, {
+  wa: 'M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z M9 8.6c.2 2.8 3.2 5.9 6.2 6.3l1.2-1.4-1.9-.9-.9.7c-.9-.4-1.6-1.1-2.1-2l.7-.9-.9-1.9z',
+  card: 'M3 6.5h18v11H3z M3 7l9 6 9-6',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  undo: 'M4 9h10.5a5 5 0 0 1 0 10H8 M4 9l4-4 M4 9l4 4',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 21a7.5 6 0 0 1 15 0',
+  dl: 'M12 3.5v11 M7.5 10l4.5 4.5 4.5-4.5 M4 20.5h16',
+  print: 'M7 9V3.5h10V9 M7 17.5H4.5V10h15v7.5H17 M7 14h10v6.5H7z',
+  who: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20a6.5 5 0 0 1 13 0 M15 11.5l2 2 4-4.5',
+  filter: 'M4 5h16l-6 7.5V19l-4 1.5v-8z'
+});
+const INV_BTNS = [["Wedding","W","w"],["Reception","R","r"],["Both","B","b"],["Not invited","–","n"]];
+const invNow = g => notInvitedAtAll(g) ? "Not invited" : g.invitedTo;
+function invBtns(g){
+  const cur = invNow(g), c = esc(g.code);
+  return `<span class="invb" role="group" aria-label="Invited to">${INV_BTNS.map(([v,l,k]) => `<button type="button" class="ib ib-${k}${cur === v ? " on" : ""}" data-setinv="${c}|${v}" aria-pressed="${cur === v}" title="${v === "Not invited" ? "Not invited" : v === "Both" ? "Invited to Wedding and Reception" : "Invited to " + v}">${l}</button>`).join("")}</span>`;
+}
+/* Delivery: the existing "physical" field. WhatsApp only = "No", Card only = "Physical only", Both = "WhatsApp and physical". */
+const delOf = g => { const e = eff(g); return { wa: e !== "Physical only", card: e !== "No" }; };
+function delBtns(g, readOnly){
+  const d = delOf(g), c = esc(g.code);
+  const b = (k, on, l) => readOnly ? (on ? `<span class="dic ${k}" title="${l}" aria-label="${l}">${icon(k)}</span>` : "")
+    : `<button type="button" class="db db-${k}${on ? " on" : ""}" data-setdel="${c}|${k}" aria-pressed="${on}" aria-label="${l}${on ? " (on)" : " (off)"}">${icon(k)}<span class="dl">${k === "wa" ? "WA" : "Card"}</span></button>`;
+  return `<span class="delb">${b("wa", d.wa, "WhatsApp")}${b("card", d.card, "Card")}${readOnly || isCustom(g) ? "" : `<small class="dflt" title="Using the category default">default</small>`}</span>`;
+}
+function phoneBtn(g){
+  const c = esc(g.code);
+  return g.phone ? `<button type="button" class="link ph" data-phone="${c}" title="Change number">${esc(fmtPhone(g.phone))}</button>`
+    : `<button type="button" class="link addph" data-phone="${c}">${icon("plus")}Add phone</button>`;
+}
+/* Invitation cell on the Guests page: phone, W/R/B, and the up-to / time line */
+const invCellQuick = g => `<span class="qcell">${phoneBtn(g)}${invBtns(g)}<small>up to ${num(g.max) || 1}${invited(g, "r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small></span>`;
+
+async function setInv(code, v){
+  const g = byCode(code); if (!g || invNow(g) === v) return;
+  const lost = ["w","r"].filter(ev => invited(g, ev) && !invited(Object.assign({}, g, { invitedTo: v }), ev) && ["Attending","Declined"].includes(g[ev+"_status"]));
+  if (lost.length){
+    const i = await dlg(`${esc(g.name)} has already replied for the ${lost.map(ev => ev === "w" ? "Wedding" : "Reception").join(" and ")}. Change the invitation to ${esc(v)}? The reply stays recorded but is no longer counted.`, ["Change", "Cancel"]);
+    if (i !== 0) return;
+  }
+  const old = g.invitedTo; g.invitedTo = v; rerender();
+  try { const j = await call("save", { guest: { code, invitedTo: v } }); Object.assign(g, j.guest); rerender(); toast(`${g.name}: ${v === "Not invited" ? "not invited" : v === "Both" ? "Wedding and Reception" : v}`); }
+  catch(err){ g.invitedTo = old; rerender(); toast(err.message); }
+}
+async function setDel(code, k){
+  const g = byCode(code); if (!g) return;
+  const d = delOf(g); d[k] = !d[k];
+  if (!d.wa && !d.card){ toast("Keep at least one way to invite: WhatsApp or Card"); return; }
+  await setChannel(code, d.wa && d.card ? "Both" : d.wa ? "WhatsApp" : "Physical");
+}
+/* Phone: edit beside the name without opening the editor */
+function phoneEdit(btn){
+  const g = byCode(btn.dataset.phone); if (!g) return;
+  const w = document.createElement("span"); w.className = "phed";
+  w.innerHTML = `<input type="tel" inputmode="tel" value="${esc(g.phone || "")}" placeholder="077 123 4567 or +44 …" aria-label="WhatsApp number for ${esc(g.name)}"><button type="button" class="primary sm" data-phsave>Save</button><button type="button" class="link sm" data-phcancel>Cancel</button><small class="err" role="alert"></small>`;
+  btn.replaceWith(w); const inp = w.querySelector("input"); inp.focus(); inp.select();
+  const save = async () => {
+    const v = inp.value.trim(), d = normPhone(v), err = w.querySelector(".err");
+    if (v && (d.length < 10 || d.length > 15)){ err.textContent = "Check the number. Use the country code for numbers outside Sri Lanka, e.g. +44 …"; return; }
+    if (normPhone(g.phone) === d){ rerender(); return; }
+    const dup = d && DATA.guests.find(x => x.code !== g.code && normPhone(x.phone) === d);
+    if (dup || (g.sentAt && v !== g.phone)){
+      const msg = [dup ? `${esc(dup.name)} (${esc(dup.side)}, ${esc(dup.group)}) already has this number.` : "", g.sentAt ? "Changing the number marks the WhatsApp invitation as not sent, so it can be sent again." : ""].filter(Boolean).join(" ");
+      const i = await dlg(msg + " Save it anyway?", ["Save", "Cancel"]); if (i !== 0) return;
+    }
+    w.querySelector("[data-phsave]").disabled = true;
+    try { const j = await call("save", { guest: { code: g.code, phone: v } }); Object.assign(g, j.guest); rerender(); toast(v ? "Number saved" : "Number removed"); }
+    catch(e2){ err.textContent = e2.message; w.querySelector("[data-phsave]").disabled = false; }
+  };
+  w.querySelector("[data-phsave]").onclick = save;
+  w.querySelector("[data-phcancel]").onclick = () => rerender();
+  inp.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); save(); } if (e.key === "Escape") rerender(); };
+}
+
+/* ---------- Quick name entry ---------- */
+let QDEF = (() => { try { return JSON.parse(localStorage.getItem("wp_qdef") || "{}"); } catch(e){ return {}; } })();
+function qDefaults(f){
+  if (f){
+    const ms = f.members.map(m => byCode(m.code)).filter(Boolean), cnt = {};
+    ms.forEach(g => { const v = invNow(g); cnt[v] = (cnt[v] || 0) + 1; });
+    const top = Object.keys(cnt).sort((a,b) => cnt[b] - cnt[a])[0];
+    const mx = {}; ms.forEach(g => { const v = num(g.max) || 1; mx[v] = (mx[v] || 0) + 1; }); const topMax = +Object.keys(mx).sort((a,b) => mx[b] - mx[a])[0] || 0;
+    return { side: f.side || "Pirakash", group: f.group || "Friends", invitedTo: top || QDEF.invitedTo || "Wedding", max: topMax || num(DATA.settings.defaultMax) || 2,
+      why: top ? `${isSoc(f) ? "group" : "family"} members` : "last used" };
+  }
+  return { side: ui.side !== "All" ? ui.side : QDEF.side || WHO || "Pirakash", group: ui.group || QDEF.group || "Friends", invitedTo: QDEF.invitedTo || "Wedding", max: QDEF.max || num(DATA.settings.defaultMax) || 2, why: "last used" };
+}
+const defDel = gp => { const v = groupDefault({ group: gp, phone: "" }); return v === "Physical only" ? "Card" : v === "WhatsApp and physical" ? "WhatsApp + Card" : "WhatsApp once a number is added"; };
+const defLine = d => `${esc(d.side)} · ${esc(d.group)} · ${esc(d.invitedTo === "Both" ? "Wedding + Reception" : d.invitedTo)} · up to ${d.max} · ${esc(defDel(d.group))}`;
+function qaddRow(f){
+  const id = f ? esc(f.id) : "", d = qDefaults(f);
+  return `<div class="qadd" data-qadd="${id}"><span class="qplus" aria-hidden="true">+</span>
+    <input type="text" class="qname" placeholder="Add name…" maxlength="80" aria-label="Add a name${f ? " to " + esc(f.name) : ""}" autocomplete="off" enterkeyhint="next">
+    <button type="button" class="outline sm" data-qgo="${id}">Add</button>
+    <small class="qdef"><span class="tag neutral">Defaults</span> ${defLine(d)}${f ? "" : ` <button type="button" class="link sm" data-qdefs>Change</button>`}</small></div>`;
+}
+async function quickAdd(name, fid, opt){
+  name = String(name || "").trim(); if (!name) return null;
+  const f = fid ? famById(fid) : null, d = Object.assign(qDefaults(f), opt || {});
+  const same = DATA.guests.find(x => String(x.name).trim().toLowerCase() === name.toLowerCase());
+  if (same){
+    const where = famOf(same.code);
+    const btns = f && (!where || where.id !== f.id) ? ["Add the existing guest", "Add a new guest anyway", "Cancel"] : ["Add a new guest anyway", "Cancel"];
+    const i = await dlg(`${esc(same.name)} is already on the list (${esc(same.side)}, ${esc(same.group)}${where ? ", in " + esc(where.name) : ""}).`, btns);
+    if (btns[i] === "Cancel" || i < 0) return null;
+    if (btns[i] === "Add the existing guest"){ await moveMember(same.code, f.id); return same; }
+  }
+  const guest = { name, side: d.side, group: d.group, invitedTo: d.invitedTo, max: d.max || 1 };
+  try {
+    const j = await call("save", { guest }); DATA.guests.push(j.guest);
+    if (f){ f.members.push({ code: j.guest.code, rel: "", personal: "optional", cw: true, cr: true }); if (!isSoc(f) && !f.head) f.head = j.guest.code; await famSave(f); }
+    toast(`${name} added${f ? " to " + f.name : ""}`); return j.guest;
+  } catch(e){ toast(e.message); return null; }
+}
+async function qaddFrom(box){
+  const inp = box.querySelector(".qname"), fid = box.dataset.qadd, v = inp.value;
+  if (!v.trim()) return;
+  inp.disabled = true; const made = await quickAdd(v, fid); inp.disabled = false;
+  if (made){ inp.value = ""; rerender(); }
+  const again = document.querySelector(`.qadd[data-qadd="${CSS.escape(fid)}"] .qname`); if (again) again.focus();
+}
+/* Header "Add guest": name first, one after another; full editor only if wanted */
+function quickAddModal(){
+  OPEN = { type: "qadd" }; const d = qDefaults(null), added = [];
+  const sel = (id, opts, cur) => `<select id="${id}">${opts.map(o => `<option ${o === cur ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  showModal(`<div class="title"><div><h2>Add guests</h2><small>Type a name and press Enter. Add the next name straight away; fill in the rest later.</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+    <div class="grid" style="gap:12px">
+      <div class="qadd big"><span class="qplus" aria-hidden="true">+</span><input type="text" id="qa_name" class="qname" placeholder="Guest name" maxlength="80" autocomplete="off" enterkeyhint="next"><button type="button" class="primary" id="qa_add">Add</button></div>
+      <details class="qdefs"><summary><span class="tag neutral">Defaults</span> <span id="qa_line">${defLine(d)}</span></summary>
+        <div class="fields" style="margin-top:10px"><label>Side${sel("qa_side", SIDES, d.side)}</label><label>Category${sel("qa_group", allGroups(), d.group)}</label>
+        <label>Invited to${sel("qa_inv", INV_OPTS, d.invitedTo)}</label><label>Up to<input type="number" id="qa_max" min="1" value="${d.max}"></label></div>
+        <small>Delivery follows the category default (WhatsApp, or Card when there is no number). Change it on the guest's row.</small></details>
+      <div id="qa_list" class="qlist"></div>
+      <div class="between wrap"><button type="button" class="link" id="qa_full">Open the full form instead</button><button type="button" class="outline" data-act="close">Done</button></div>
+    </div>`);
+  const cur = () => ({ side: $("qa_side").value, group: $("qa_group").value, invitedTo: $("qa_inv").value, max: Math.max(1, num($("qa_max").value)) });
+  document.querySelector("#mbox .qdefs").onchange = () => { const c = cur(); QDEF = c; try { localStorage.setItem("wp_qdef", JSON.stringify(c)); } catch(e){} $("qa_line").innerHTML = defLine(c); };
+  const go = async () => {
+    const v = $("qa_name").value.trim(); if (!v) return;
+    $("qa_add").disabled = true; const g = await quickAdd(v, "", cur()); $("qa_add").disabled = false;
+    if (g){ added.push(g); $("qa_name").value = ""; $("qa_list").innerHTML = added.slice().reverse().map(x => `<div class="between info"><span>${icon("user")} ${esc(x.name)}</span><span class="wrap" style="gap:6px">${x.phone ? "" : `<small>No phone yet</small>`}<button type="button" class="link sm" data-edit="${esc(x.code)}">Edit</button></span></div>`).join(""); render(); }
+    $("qa_name").focus();
+  };
+  $("qa_add").onclick = go; $("qa_name").onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); go(); } };
+  $("qa_full").onclick = () => { hideModal(); newGuest(); };
+  $("qa_name").focus();
+}
+/* Empty family or group: a name is all it needs */
+function newParentDialog(type){
+  const W = type === "social" ? "group" : "family";
+  OPEN = { type: "fnew" };
+  showModal(`<div class="title"><div><h2>New ${W}</h2><small>Create it now and add people later. No guest is created.</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+    <div class="grid" style="gap:10px"><label>Name<input type="text" id="np_name" maxlength="80" placeholder="${type === "social" ? "e.g. University Roommates" : "e.g. Ravi's family"}"></label>
+    <div class="fields"><label>Side<select id="np_side">${SIDES.map(s => `<option ${s === (ui.side !== "All" ? ui.side : WHO || "Pirakash") ? "selected" : ""}>${s}</option>`).join("")}</select></label>
+    <label>Category<select id="np_group">${(type === "social" ? allGroups() : FAM_GROUPS).map(gp => `<option ${gp === (ui.group || (type === "social" ? "Friends" : FAM_GROUPS[0])) ? "selected" : ""}>${esc(gp)}</option>`).join("")}</select></label></div>
+    <div class="err" id="npErr" role="alert"></div><button type="button" class="primary" id="np_save">Create ${W}</button></div>`);
+  $("np_name").focus();
+  const go = async () => {
+    const name = $("np_name").value.trim(); if (!name){ $("npErr").textContent = "Give it a name."; return; }
+    const nf = newFamilyFor(null, type); Object.assign(nf, { name, side: $("np_side").value, group: $("np_group").value, members: [], head: "" });
+    $("np_save").disabled = true; const made = await famSave(nf, `${name} created`);
+    hideModal(); if (made){ ui.open.add(made.id); saveOpen(); } drawGroups();
+    const q = made && document.querySelector(`.qadd[data-qadd="${CSS.escape(made.id)}"] .qname`); if (q) q.focus();
+  };
+  $("np_save").onclick = go; $("np_name").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+async function removeEmptyParent(fid){
+  const f = famById(fid); if (!f) return;
+  const i = await dlg(`Remove the empty ${KIND(f)} ${esc(f.name)}? No guest is affected.`, ["Remove", "Keep it"]);
+  if (i !== 0) return; await famDelete(f); toast(`${f.name} removed`); drawGroups();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-setinv],[data-setdel],[data-phone],[data-qgo],[data-qdefs],[data-fnew],[data-frm]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.setinv){ const [c, v] = d.setinv.split("|"); setInv(c, v); return; }
+  if (d.setdel){ const [c, k] = d.setdel.split("|"); setDel(c, k); return; }
+  if (d.phone){ phoneEdit(t); return; }
+  if (d.qgo !== undefined){ qaddFrom(t.closest(".qadd")); return; }
+  if (d.qdefs !== undefined){ quickAddModal(); return; }
+  if (d.fnew){ newParentDialog(d.fnew); return; }
+  if (d.frm){ removeEmptyParent(d.frm); return; }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.classList && e.target.classList.contains("qname") && e.target.closest("[data-qadd]") && e.target.id !== "qa_name"){ e.preventDefault(); qaddFrom(e.target.closest(".qadd")); }
+});
+
+/* ---------- Clear a mistaken RSVP (one event only) ---------- */
+async function clearRsvp(code, ev){
+  const g = byCode(code); if (!g) return;
+  const E = ev === "w" ? "Wedding" : "Reception", O = ev === "w" ? "Reception" : "Wedding";
+  const was = g[ev+"_status"] || "Pending", n = num(g[ev+"_veg"]) + num(g[ev+"_nonveg"]);
+  const i = await dlg(`<b>Clear ${E} RSVP?</b><br>This removes the ${E.toLowerCase()} reply${was === "Attending" ? ` (coming, ${num(g[ev+"_veg"])} veg · ${num(g[ev+"_nonveg"])} non-veg)` : was === "Declined" ? " (not coming)" : ""} and its message. The ${E.toLowerCase()} reply goes back to Pending.<br><small>This only clears the ${E} RSVP. The ${O} RSVP, the invitation, link and delivery stay the same.</small>`, ["Clear RSVP", "Keep RSVP"]);
+  if (i !== 0) return;
+  const stamp = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const audit = `${E} RSVP cleared ${stamp}${WHO ? " by " + WHO : ""} (was ${was === "Attending" ? "Coming " + n : was === "Declined" ? "Not coming" : "Pending"}${g[ev+"_source"] ? ", from " + (g[ev+"_source"] === "guest" ? "guest" : g[ev+"_source"]) : ""})`;
+  const patch = { code, [ev+"_status"]: "Pending", [ev+"_veg"]: 0, [ev+"_nonveg"]: 0, [ev+"_message"]: "", [ev+"_source"]: "", [ev+"_at"]: "", notes: [g.notes, audit].filter(Boolean).join(" · ") };
+  try { const j = await call("save", { guest: patch }); Object.assign(g, j.guest); MODAL_DIRTY = false; hideModal(); rerender(); toast(`${E} RSVP cleared for ${g.name}`); }
+  catch(e){ toast(e.message); }
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-clearrsvp]"); if (!t) return; const [c, ev] = t.dataset.clearrsvp.split("|"); clearRsvp(c, ev); });
+/* ---------- IP-UI-08: Who's Coming ----------
+   Reads only. Each event uses its own reply: a guest is "attending both" only when the Wedding reply AND the
+   Reception reply are Attending. Invited to Both (B) is never taken as attending. People = that event's veg + non-veg. */
+const WF0 = { w: "", r: "", t: "", side: "All", cat: "", org: "" };
+ui.wf = (() => { try { return Object.assign({}, WF0, JSON.parse(sessionStorage.getItem("wp_wf") || "{}")); } catch(e){ return Object.assign({}, WF0); } })();
+ui.whoShut = new Set();
+const saveWf = () => { try { sessionStorage.setItem("wp_wf", JSON.stringify(ui.wf)); } catch(e){} };
+const RS = { yes: ["Attending","ok"], pending: ["Awaiting","pend"], no: ["Declined","no"], na: ["Not invited","na"] };
+/* Reply state for one event: Attending / Awaiting response (incl. not sent yet) / Declined / Not invited */
+const rsOf = (g, ev) => { if (!invited(g, ev)) return "na"; const s = g[ev+"_status"]; return s === "Attending" ? "yes" : s === "Declined" ? "no" : "pending"; };
+const peopleOf = (g, ev) => rsOf(g, ev) === "yes" ? num(g[ev+"_veg"]) + num(g[ev+"_nonveg"]) : 0;
+const PRESETS = [
+  ["both6", "Attending both · Reception 6 PM", { w: "yes", r: "yes", t: "18:00" }],
+  ["both", "Attending both events", { w: "yes", r: "yes", t: "" }],
+  ["wyes", "Attending Wedding", { w: "yes", r: "", t: "" }],
+  ["ryes", "Attending Reception", { w: "", r: "yes", t: "" }],
+  ["wait", "Awaiting a reply", { w: "", r: "", t: "", any: "pending" }],
+  ["dec", "Declined", { w: "", r: "", t: "", any: "no" }]
+];
+const presetOf = () => (PRESETS.find(([k,,p]) => ["w","r","t"].every(x => (p[x] || "") === (ui.wf[x] || "")) && (p.any || "") === (ui.wf.any || "")) || [""])[0];
+function whoMatch(g){
+  const f = ui.wf;
+  if (f.w && rsOf(g, "w") !== f.w) return false;
+  if (f.r && rsOf(g, "r") !== f.r) return false;
+  if (f.t && !(invited(g, "r") && rTimeOf(g) === f.t)) return false;
+  if (f.any && !["w","r"].some(ev => rsOf(g, ev) === f.any)) return false;
+  if (!f.w && !f.r && !f.any && notInvitedAtAll(g)) return false;  // not invited to either: only when asked for
+  if (f.side !== "All" && g.side !== f.side) return false;
+  if (f.cat && g.group !== f.cat) return false;
+  const fam = window.FAM_ON ? famOf(g.code) : null;
+  if (f.org === "fam" && !(fam && !isSoc(fam))) return false;
+  if (f.org === "soc" && !(fam && isSoc(fam))) return false;
+  if (f.org === "ind" && fam) return false;
+  if (f.org && f.org.startsWith("F-") && !(fam && fam.id === f.org)) return false;
+  return true;
+}
+const whoQ = g => { const q = ui.q.trim().toLowerCase(); return !q || String(g.name).toLowerCase().includes(q) || normPhone(g.phone).includes(q.replace(/\D/g, "") || "~"); };
+function whoData(){
+  const rows = DATA.guests.filter(whoMatch);
+  const q = ui.q.trim().toLowerCase(), byFam = new Map(), loose = [];
+  rows.forEach(g => { const f = window.FAM_ON ? famOf(g.code) : null; if (f){ if (!byFam.has(f.id)) byFam.set(f.id, []); byFam.get(f.id).push(g); } else loose.push(g); });
+  const order = f => (isSoc(f) ? 1e6 : 0) + (num(f.order) || 0);
+  let groups = [...byFam.entries()].map(([id, gs]) => ({ f: famById(id), gs: gs.sort((a, b) => famById(id).members.findIndex(m => m.code === a.code) - famById(id).members.findIndex(m => m.code === b.code)) })).filter(x => x.f).sort((a, b) => order(a.f) - order(b.f));
+  let ind = loose.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  if (q){
+    groups = groups.filter(x => String(x.f.name).toLowerCase().includes(q) || x.gs.some(whoQ));
+    ind = ind.filter(whoQ);
+  }
+  const shown = groups.flatMap(x => x.gs).concat(ind);
+  const t = { inv: shown.length, w: 0, r: 0, wi: 0, ri: 0, groups: groups.length, fams: groups.filter(x => !isSoc(x.f)).length, ind: ind.length, wa: 0, card: 0 };
+  shown.forEach(g => { t.w += peopleOf(g, "w"); t.r += peopleOf(g, "r"); if (rsOf(g, "w") === "yes") t.wi++; if (rsOf(g, "r") === "yes") t.ri++; const d = delOf(g); if (d.wa) t.wa++; if (d.card) t.card++; });
+  // A family card is one card for the family, not one per member
+  t.famCards = groups.filter(x => !isSoc(x.f) && x.f.members.some(m => { const g = byCode(m.code); return g && needsCard(g); })).length;
+  return { groups, ind, t };
+}
+const rsIcon = (g, ev) => { const k = rsOf(g, ev), [l, c] = RS[k]; const sym = { ok: icon("check"), pend: "&#8230;", no: "&#10005;", na: "&#8211;" }[c];
+  return `<span class="rs rs-${c}" title="${ev === "w" ? "Wedding" : "Reception"}: ${l}" aria-label="${ev === "w" ? "Wedding" : "Reception"}: ${l}">${sym}</span>`; };
+const evCell = (g, ev) => `<span class="evc"><span class="evl ev-${ev}${invited(g, ev) ? "" : " off"}" aria-hidden="true">${ev === "w" ? "W" : "R"}</span>${rsIcon(g, ev)}${peopleOf(g, ev) ? `<small>${peopleOf(g, ev)}</small>` : ""}</span>`;
+const timeCell = g => invited(g, "r") ? `<span class="tpill">${esc(rTimeLabel(rTimeOf(g)).replace(".00", "").replace(" pm", " PM"))}</span>` : `<span class="tpill off">–</span>`;
+function whoRow(g, hit, f){
+  return `<div class="wrow${hit ? " hit" : ""}" data-whocode="${esc(g.code)}">
+    <button type="button" class="wname" data-reply="${esc(g.code)}" title="Open replies">${icon("user")}<span>${esc(g.name)}<small>${esc(g.side)} · ${esc(g.group)}${f ? "" : ""}</small></span></button>
+    <span class="wc" data-l="Wedding">${evCell(g, "w")}</span><span class="wc" data-l="Reception">${evCell(g, "r")}</span>
+    <span class="wc" data-l="Time">${timeCell(g)}</span><span class="wc wdel" data-l="Delivery">${delBtns(g, true)}</span></div>`;
+}
+function whoGroupHead(f, gs, open){
+  const w = gs.reduce((a, g) => a + peopleOf(g, "w"), 0), r = gs.reduce((a, g) => a + peopleOf(g, "r"), 0);
+  const card = !isSoc(f) && gs.some(needsCard);
+  return `<div class="whead${open ? " open" : ""}"><button type="button" class="fchev" data-whotoggle="${esc(f.id)}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${open ? "&#9662;" : "&#9656;"}</button>
+    <div class="fname"><b>${esc(f.name)}</b><small><span class="tag ${isSoc(f) ? "blue" : "evb2"}">${isSoc(f) ? "Social group" : "Family"}</span> ${gs.length} shown of ${f.members.length} · Wedding ${w} · Reception ${r} people</small></div>
+    ${card ? `<span class="cardb" title="One family card">${icon("card")}${f.cardAt ? "Card given" : "1 card"}</span>` : ""}</div>`;
+}
+function filterSummary(){
+  const f = ui.wf, out = [];
+  const st = { yes: "Attending", pending: "Awaiting", no: "Declined", na: "Not invited" };
+  if (f.w) out.push("Wedding: " + st[f.w]); if (f.r) out.push("Reception: " + st[f.r]); if (f.t) out.push("Reception " + rTimeLabel(f.t));
+  if (f.any) out.push((f.any === "pending" ? "Awaiting a reply" : "Declined") + " for either event");
+  if (f.side !== "All") out.push(f.side + "'s side"); if (f.cat) out.push(f.cat);
+  if (f.org) out.push(f.org === "fam" ? "Families" : f.org === "soc" ? "Social groups" : f.org === "ind" ? "Individuals" : (famById(f.org) || {}).name || "");
+  if (ui.q.trim()) out.push(`Search "${ui.q.trim()}"`);
+  return out.length ? out.join(" · ") : "Everyone invited";
+}
+function renderWho(){
+  const f = ui.wf, sel = (k, opts) => `<select data-wf="${k}" aria-label="${k}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(f[k] || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  const rsOpts = [["","Any"],["yes","Attending"],["pending","Awaiting response"],["no","Declined"],["na","Not invited"]];
+  const fams = window.FAM_ON ? famSorted() : [];
+  const orgSel = `<select data-wf="org" aria-label="Grouping"><option value="">All</option><option value="fam" ${f.org==="fam"?"selected":""}>Families</option><option value="soc" ${f.org==="soc"?"selected":""}>Social groups</option><option value="ind" ${f.org==="ind"?"selected":""}>Individuals</option>
+    ${["family","social"].map(tp => { const xs = fams.filter(x => typeOf(x) === tp); return xs.length ? `<optgroup label="${tp === "social" ? "Social groups" : "Families"}">${xs.map(x => `<option value="${esc(x.id)}" ${f.org===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</optgroup>` : ""; }).join("")}</select>`;
+  const pre = presetOf();
+  $("view").innerHTML = `<div class="title"><div><h1>Who's Coming</h1><small>Replies for each event, with family and group context. Wedding and Reception are counted separately.</small></div>
+    <div class="wrap" style="gap:8px"><button type="button" class="outline" data-whoprint="print">${icon("print")}Print</button><button type="button" class="primary" data-whoprint="pdf">${icon("dl")}Export PDF</button></div></div>
+    <section class="panel wfil">
+      <div class="chips" role="group" aria-label="Quick filters">${PRESETS.map(([k, l]) => `<button type="button" data-wpre="${k}" class="${pre === k ? "on" : ""}">${esc(l)}</button>`).join("")}<button type="button" data-wpre="clear">Clear filters</button></div>
+      <div class="wgrid">
+        <label>Wedding RSVP${sel("w", rsOpts)}</label><label>Reception RSVP${sel("r", rsOpts)}</label>
+        <label>Reception time${sel("t", [["","Any time"]].concat(R_TIMES.map(([v, l]) => [v, l])))}</label>
+        <label>Side${sel("side", [["All","All sides"]].concat(SIDES.map(s => [s, s])))}</label>
+        <label>Category${sel("cat", [["","All categories"]].concat(allGroups().map(x => [x, x])))}</label>
+        <label>Family or group${orgSel}</label>
+      </div></section>
+    <div id="whoSum"></div><div id="whoList"></div><div id="whoPrint" class="printonly"></div>`;
+  drawWho();
+}
+function drawWho(){
+  if (!$("whoList")) return render();
+  const { groups, ind, t } = whoData(), q = ui.q.trim();
+  const both = ui.wf.w === "yes" && ui.wf.r === "yes";
+  $("whoSum").innerHTML = `<div class="wsum"><div class="wsum-t">${icon("who")}<b>${esc(presetOf() ? PRESETS.find(p => p[0] === presetOf())[1] : filterSummary())}</b></div>
+    <div class="wsum-n"><span><b>${t.inv}</b> invitation${t.inv === 1 ? "" : "s"}</span><span><b>${t.w}</b> Wedding people</span><span><b>${t.r}</b> Reception people</span>
+    <span><b>${t.groups}</b> group${t.groups === 1 ? "" : "s"}</span><span><b>${t.ind}</b> individual${t.ind === 1 ? "" : "s"}</span>
+    <span title="WhatsApp is how they were invited, not a count of people">${icon("wa")}<b>${t.wa}</b></span><span title="Cards to give: one per family card or individual card">${icon("card")}<b>${t.card}</b></span></div>
+    ${both ? `<small>Showing invitations with an Attending reply for the Wedding and an Attending reply for the Reception. Being invited to both is not enough.</small>` : ""}</div>`;
+  const head = `<div class="wrow whdr" aria-hidden="true"><span>Guest</span><span>Wedding</span><span>Reception</span><span>Time</span><span>Delivery</span></div>`;
+  let html = "";
+  groups.forEach(({ f, gs }) => {
+    const hits = q ? gs.filter(whoQ).map(g => g.code) : [];
+    const open = !ui.whoShut.has(f.id) || hits.length > 0;
+    html += `<div class="wgrp">${whoGroupHead(f, gs, open)}${open ? gs.map(g => whoRow(g, hits.includes(g.code), f)).join("") : ""}</div>`;
+  });
+  if (ind.length) html += `<div class="wgrp wind"><div class="whead open"><span class="tile">${icon("user")}</span><div class="fname"><b>Individuals</b><small>Not in a family or group · ${ind.length}</small></div></div>${ind.map(g => whoRow(g, q && whoQ(g))).join("")}</div>`;
+  $("whoList").innerHTML = (html ? head + html : `<div class="empty panel">Nobody matches these filters.</div>`)
+    + `<div class="wfoot"><small>Showing ${t.inv} invitation${t.inv === 1 ? "" : "s"} · ${t.groups} group${t.groups === 1 ? "" : "s"} · ${t.ind} individual${t.ind === 1 ? "" : "s"}. People are meal counts from each event's own reply: Wedding ${t.w}, Reception ${t.r}. They are not added together.</small></div>`;
+  const h = q && document.querySelector(".wrow.hit"); if (h && ui._whoScroll !== q){ ui._whoScroll = q; h.scrollIntoView({ block: "center" }); }
+}
+/* Print / PDF: a plain table with every member of every matching group, repeated headings */
+function whoPrintHtml(){
+  const { groups, ind, t } = whoData();
+  const st = (g, ev) => { const k = rsOf(g, ev); return k === "yes" ? `&#10003; Attending (${peopleOf(g, ev)})` : RS[k][0]; };
+  const del = g => { const d = delOf(g); return [d.wa ? "WhatsApp" : "", d.card ? "Card" : ""].filter(Boolean).join(" + "); };
+  const row = g => `<tr><td>${esc(g.name)}</td><td>${st(g, "w")}</td><td>${st(g, "r")}</td><td>${invited(g, "r") ? esc(rTimeLabel(rTimeOf(g))) : "–"}</td><td>${del(g)}</td></tr>`;
+  const thead = `<thead><tr><th>Guest</th><th>Wedding</th><th>Reception</th><th>Reception time</th><th>Delivery</th></tr></thead>`;
+  return `<div class="ph"><h1>Who's Coming · Shageepana &amp; Pirakash</h1><p><b>Filters:</b> ${esc(filterSummary())}</p>
+    <p><b>${t.inv}</b> invitations · Wedding <b>${t.w}</b> people · Reception <b>${t.r}</b> people · ${t.groups} groups · ${t.ind} individuals · WhatsApp ${t.wa} · Card ${t.card}</p>
+    <p class="pnote">People are meal counts from each event's own reply. Wedding and Reception are not added together. Printed ${esc(new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))}.</p></div>
+    <table class="ptbl">${thead}${groups.map(({ f, gs }) => `<tbody class="pg"><tr class="pgh"><th colspan="5">${esc(f.name)} · ${isSoc(f) ? "Social group" : "Family"} · ${gs.length} shown · Wedding ${gs.reduce((a, g) => a + peopleOf(g, "w"), 0)} · Reception ${gs.reduce((a, g) => a + peopleOf(g, "r"), 0)} people</th></tr>${gs.map(row).join("")}</tbody>`).join("")}
+    ${ind.length ? `<tbody class="pg"><tr class="pgh"><th colspan="5">Individuals · ${ind.length}</th></tr>${ind.map(row).join("")}</tbody>` : ""}</table>`;
+}
+function whoPrint(kind){
+  $("whoPrint").innerHTML = whoPrintHtml();
+  const t0 = document.title; document.title = "Who's Coming - " + filterSummary().replace(/[^\w ·-]+/g, "").slice(0, 80);
+  if (kind === "pdf") toast("Choose \"Save as PDF\" in the print window");
+  setTimeout(() => { window.print(); document.title = t0; }, kind === "pdf" ? 600 : 50);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-wpre],[data-whotoggle],[data-whoprint]"); if (!t) return;
+  const d = t.dataset;
+  if (d.wpre){ if (d.wpre === "clear") ui.wf = Object.assign({}, WF0); else { const p = PRESETS.find(x => x[0] === d.wpre)[2]; ui.wf = Object.assign({}, ui.wf, { w: "", r: "", t: "", any: "" }, p); } saveWf(); renderWho(); return; }
+  if (d.whotoggle){ ui.whoShut.has(d.whotoggle) ? ui.whoShut.delete(d.whotoggle) : ui.whoShut.add(d.whotoggle); drawWho(); return; }
+  if (d.whoprint){ whoPrint(d.whoprint); return; }
+});
+document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.wf; if (!k) return; ui.wf[k] = e.target.value; if (k === "w" || k === "r") ui.wf.any = ""; saveWf(); renderWho(); });
 
 /* ---------- Reception slots ---------- */
-function renderSlots(){
+function renderSlots(box){
+  box = box || $("view"); const inSet = box !== $("view");
   const gt = rGroupTimes(), rg = DATA.guests.filter(g => invited(g, "r"));
   const own = rg.filter(g => g.r_time).sort((a,b) => String(a.name).localeCompare(String(b.name)));
-  $("view").innerHTML = `
-  <div><h1>Reception slots</h1><p>Each reception guest sees one start time. A time set on the guest comes first, then the group time, then the default. Times are Sri Lanka time.</p></div>
+  box.innerHTML = `
+  <div>${inSet ? `<h2 id="slots">Reception start times</h2>` : "<h1>Reception slots</h1>"}<p>Each reception guest sees one start time. A time set on the guest comes first, then the group time, then the default. Times are Sri Lanka time.</p></div>
   <div class="stats" style="grid-template-columns:repeat(${Math.min(4, slotStats().length)},1fr)">${slotStats().map(s => `<section class="panel"><h2>${esc(rTimeLabel(s.t))}</h2><p>${s.inv} invitations · up to ${s.upto} people</p><p><b class="ok">${s.yes}</b> people coming · ${s.pend} waiting</p></section>`).join("")}</div>
   <section class="panel grid" style="gap:12px"><div class="between"><h2>Group times</h2><label style="display:flex;align-items:center;gap:8px">Default<select id="sl_def" style="width:auto">${rTimeOpts(rDefaultTime())}</select></label></div>
     ${allGroups().map(gr => { const n = rg.filter(g => g.group === gr).length; return `<div class="between info"><span><b>${esc(gr)}</b><small>${n} reception invitation${n===1?"":"s"}</small></span><select data-rgt="${esc(gr)}" style="width:auto;min-width:150px">${rTimeOpts(gt[gr] || "", "Default")}</select></div>`; }).join("")}
@@ -1737,7 +2159,7 @@ function renderSlots(){
     if (JSON.stringify(map) !== JSON.stringify(rGroupTimes())) patch.r_groupTimes = JSON.stringify(map);
     if (!Object.keys(patch).length){ toast("No changes"); return; }
     $("slSave").disabled = true;
-    try { const j = await call("settings", { settings: patch }); DATA.settings = j.settings; render(); toast("Reception times saved"); }
+    try { const j = await call("settings", { settings: patch }); DATA.settings = j.settings; if (inSet) renderSlots(box); else render(); toast("Reception times saved"); }
     catch(e){ $("slErr").textContent = e.message; $("slSave").disabled = false; }
   };
 }
@@ -1798,7 +2220,7 @@ function renderSettings(){
   <section class="panel fields"><h2 class="full">Reception</h2>
     <label>Reception reply-by date<input type="date" id="s_rby" value="${esc(s.r_rsvpBy || "")}"></label>
     <label>Reception song<select id="s_rsong"><option value="">Loading songs…</option></select></label>
-    <small class="full">Reception start times are on the <button type="button" class="link sm" data-go="slots" style="padding:0">Reception slots</button> page.</small></section>
+    <div class="full slotsin" id="slotsBox"></div></section>
   <section class="panel fields"><h2 class="full">How to invite, per group</h2>
     <div class="full tblw"><table class="tbl" id="s_gc"><tr><th>Group</th><th>Has a number</th><th>No number</th></tr>${groups().map(gr => { const c = Object.assign({}, DEFAULT_GC, groupChannels()[gr] || {}); return `<tr><td>${esc(gr)}</td>
       <td><select data-gch="${esc(gr)}">${["WhatsApp","Physical","Both"].map(v => `<option ${c.hasNumber===v?"selected":""}>${v}</option>`).join("")}</select></td>
@@ -1871,6 +2293,7 @@ function renderSettings(){
   };
   $("s_song").onchange = () => { $("s_audio").pause(); $("s_play").textContent = "Play"; };
   $("logout").onclick = () => { try{ localStorage.removeItem("wpw"); sessionStorage.removeItem("wpw"); }catch(e){} location.reload(); };
+  if ($("slotsBox")) renderSlots($("slotsBox"));
 }
 
 /* ---------- One click handler for the whole portal ---------- */
@@ -1899,7 +2322,7 @@ document.addEventListener("click", e => {
   switch (d.act){
     case "menu": e.stopPropagation(); $("side").classList.toggle("open"); return;
     case "refresh": refresh(); return;
-    case "add": newGuest(); return;
+    case "add": quickAddModal(); return;
     case "who": closeMenu(); askWho(); return;
     case "close": tryCloseModal(); return;
     case "more": ui.limit += 30; renderList(); return;

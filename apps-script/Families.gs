@@ -10,7 +10,7 @@ const FAM_COLS = ['id','name','head','side','group','order','notes','cardAt','ca
 const FAMM_COLS = ['familyId','code','rel','personal','cw','cr','order'];
 
 function families_(a, req) {
-  if (a === 'families') return { ok: true, families: readFamilies_() };
+  if (a === 'families') return { ok: true, families: readFamilies_(), groups: 1 };  // groups: this server has social groups and empty parents (IP-UI-08)
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
     if (a === 'familySave') return { ok: true, family: saveFamily_(req.family || {}) };
@@ -76,7 +76,7 @@ function saveFamily_(p) {
   if (!name) throw new Error(soc ? 'Give the group a name.' : 'Give the family a name.');
   const known = {}; readGuests_().forEach(g => known[g.code] = true);
   const members = (p.members || []).filter(m => m && known[String(m.code)]).map(m => ({ code: String(m.code), rel: String(m.rel || ''), personal: ['required','optional','not'].indexOf(m.personal) >= 0 ? m.personal : 'optional', cw: m.cw !== false, cr: m.cr !== false }));
-  if (!members.length) throw new Error('Add at least one member.');
+  // A family or group may exist before it has members (IP-UI-08).
   const fams = readFamilies_();
   let id = String(p.id || '');
   if (!id) id = 'F-' + String(fams.reduce((mx, f) => Math.max(mx, Number(String(f.id).slice(2)) || 0), 0) + 1).padStart(3, '0');
@@ -90,7 +90,7 @@ function saveFamily_(p) {
     review: ['confirmed','probable','review'].indexOf(p.review) >= 0 ? p.review : 'confirmed', reply: soc ? {} : p.reply || {}, members: members, updatedAt: new Date().toISOString() };
   const i = fams.findIndex(x => x.id === id);
   if (i >= 0) fams[i] = f; else fams.push(f);
-  writeAll_(fams.filter(x => x.members.length));
+  writeAll_(fams);
   return readFamilies_().find(x => x.id === id);
 }
 
