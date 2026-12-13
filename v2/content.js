@@ -131,7 +131,7 @@ window.V2 = {
     name: "Your name", wish: "A wish for the couple (optional)", wishPh: "Wishing you a lifetime of happiness",
     send: "Send reply", sending: "Sending…", later: "Later →",
     errChoose: "Choose whether you can attend.", errMeals: "Add how many vegetarian or non-vegetarian meals.",
-    errName: "Enter your name.", errMax: "If more of you are coming, please call us.",
+    errName: "Enter your name.", errMax: "For more than 30 people, please call us.",
     errNet: "Couldn't send. Check your connection and try again.",
     doneYesTitle: "See you there!", doneNoTitle: "We'll miss you",
     doneYes: "We can't wait to celebrate with you.",

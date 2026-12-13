@@ -82,7 +82,7 @@
   if (!(await load())) return;
 
   /* ---------- Fill in the reception ---------- */
-  const MAX = (G0 && Number(G0.max)) || 10;
+  const MAX = 30;   // IP-BACKLOG-UI-01: the invitation's number never limits a reply
   const START = `${R.date}T${TIME}:00+05:30`;
   const END = new Date(new Date(START).getTime() + R.hours * 36e5).toISOString();
   const d0 = new Date(R.date + "T12:00:00+05:30");

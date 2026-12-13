@@ -101,7 +101,7 @@
   if (!(await load())) return;
 
   /* ---------- Fill in the wedding ---------- */
-  const MAX = (G0 && Number(G0.max)) || 10;
+  const MAX = 30;   // IP-BACKLOG-UI-01: the invitation's number never limits a reply
   $("guestName").textContent = G0 ? G0.name : V.text["p03.generic"];
   $("nameWrap").hidden = !!G0;
   $("n1").textContent = W.bride.en; $("n1f").textContent = W.bride.full;

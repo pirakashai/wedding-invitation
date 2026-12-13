@@ -109,7 +109,7 @@ window.R2 = {
     errChoose: "Choose whether you can attend.",
     errMeals: "Add how many vegetarian or non-vegetarian meals.",
     errName: "Enter your name.",
-    errMax: "If more of you are coming, please call us.",
+    errMax: "For more than 30 people, please call us.",
     errNet: "Couldn't send. Check your connection and try again.",
     replyYes: "You're blessing us in person", replyNo: "Your blessings reach us from afar",
     yourReply: "Your reply",

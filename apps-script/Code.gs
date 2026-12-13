@@ -9,7 +9,9 @@ const PASSWORD = 'change-me';
 
 const COLS = ['code','name','side','group','invitedTo','max','phone','notes','sentAt',
   'w_status','w_veg','w_nonveg','w_message','w_source','w_at',
-  'r_status','r_veg','r_nonveg','r_message','r_source','r_at','updatedAt','rsvpBy','physical','physicalSentAt','address','lat','lng','locSource','sentBy','cardBy','r_time'];
+  'r_status','r_veg','r_nonveg','r_message','r_source','r_at','updatedAt','rsvpBy','physical','physicalSentAt','address','lat','lng','locSource','sentBy','cardBy','r_time',
+  // IP-BACKLOG-UI-01: planning estimates only (never a limit, never counted as a reply)
+  'w_est_veg','w_est_nonveg','r_est_veg','r_est_nonveg'];
 const REPO = 'pirakashai/wedding-invitation';
 
 function doGet(e) { return handle_(e.parameter || {}); }
@@ -51,8 +53,14 @@ const SHEET_ID = '1eoV-iLnx5hI1MUF8Dl0EASvu5TZmMUKSQjS7C_By_Pk'; // Wedding Port
 let SS_;
 function sheet_(name) { SS_ = SS_ || SpreadsheetApp.openById(SHEET_ID); return SS_.getSheetByName(name); }
 
-function ensureHeader_() {
+function ensureCols_() {
   const sh = sheet_('Guests');
+  if (sh.getMaxColumns() < COLS.length) sh.insertColumnsAfter(sh.getMaxColumns(), COLS.length - sh.getMaxColumns());
+  return sh;
+}
+
+function ensureHeader_() {
+  const sh = ensureCols_();
   const head = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0];
   COLS.forEach((c, i) => { if (head[i] !== c) sh.getRange(1, i + 1).setValue(c); });
 }
@@ -85,7 +93,7 @@ function findRow_(code) {
 }
 
 function rowToObj_(row) {
-  const sh = sheet_('Guests');
+  const sh = ensureCols_();
   const vals = sh.getRange(row, 1, 1, COLS.length).getValues()[0];
   const o = {}; COLS.forEach((c, i) => o[c] = vals[i] instanceof Date ? vals[i].toISOString() : vals[i]);
   o.rsvpBy = dateStr_(vals[COLS.indexOf('rsvpBy')]);
@@ -240,9 +248,10 @@ function rsvp_(req) {
     if (row > 0) {
       const g = rowToObj_(row);
       if (isClosed_(ev === 'r' ? receptionDeadline_(s, g) : deadlineFor_(g, s))) return { ok: false, closed: true, error: 'Replies have closed' };
-      const max = Number(g.max) || 1;
+      // IP-BACKLOG-UI-01: the invitation's number is a planning estimate and never limits a reply.
+      // Only a sanity ceiling of 30 people per event stops a typing slip.
       if (yes && veg + nv === 0) throw new Error('Add the number of meals');
-      if (veg + nv > max) throw new Error('If more of you are coming, please call us');
+      if (veg + nv > 30) throw new Error('For more than 30 people, please call us');
       Object.assign(g, patch, { updatedAt: new Date().toISOString() });
       if (g.rsvpBy) g.rsvpBy = "'" + g.rsvpBy;
       writeObj_(row, g);

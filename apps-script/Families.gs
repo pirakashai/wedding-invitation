@@ -74,13 +74,21 @@ function saveFamily_(p) {
   const name = String(p.name || '').trim();
   const soc = p.type === 'social';
   if (!name) throw new Error(soc ? 'Give the group a name.' : 'Give the family a name.');
-  const known = {}; readGuests_().forEach(g => known[g.code] = true);
+  const known = {}, sideOf = {}, nameOf = {}; readGuests_().forEach(g => { known[g.code] = true; sideOf[g.code] = String(g.side || ''); nameOf[g.code] = String(g.name || ''); });
   const members = (p.members || []).filter(m => m && known[String(m.code)]).map(m => ({ code: String(m.code), rel: String(m.rel || ''), personal: ['required','optional','not'].indexOf(m.personal) >= 0 ? m.personal : 'optional', cw: m.cw !== false, cr: m.cr !== false }));
   // A family or group may exist before it has members (IP-UI-08).
   const fams = readFamilies_();
   let id = String(p.id || '');
   if (!id) id = 'F-' + String(fams.reduce((mx, f) => Math.max(mx, Number(String(f.id).slice(2)) || 0), 0) + 1).padStart(3, '0');
   const codes = members.map(m => m.code);
+  // IP-BACKLOG-UI-01 side rule: Pirakash groups take Pirakash or Shared guests, Shageepana groups take
+  // Shageepana or Shared guests, Shared groups take anyone. Checked for members new to this group only,
+  // so an older group is never blocked from saving.
+  const side = String(p.side || '');
+  const before = ((fams.find(x => x.id === id) || {}).members || []).map(m => m.code);
+  const okSide = gs => !side || side === 'Shared' || gs === side || gs === 'Shared';
+  const bad = codes.filter(c => before.indexOf(c) < 0 && !okSide(sideOf[c]));
+  if (bad.length) throw new Error(bad.map(c => nameOf[c]).join(', ') + (bad.length === 1 ? ' is' : ' are') + ' on ' + sideOf[bad[0]] + "'s side, so cannot join a " + side + ' group. Use a Shared group, or change the guest\'s side first.');
   // A guest can be in one family or group only: take moved members out of any other one.
   fams.forEach(f => { if (f.id !== id) f.members = f.members.filter(m => codes.indexOf(m.code) < 0); });
   const old = fams.find(x => x.id === id) || {};

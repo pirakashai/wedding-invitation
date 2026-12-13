@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<meta http-equiv="content-language" content="en">
 <meta name="theme-color" content="#ffffff">
 <title>Invitation portal · Shageepana & Pirakash</title>
 <script src="../config.js"></script>
@@ -295,6 +297,60 @@ details[data-gsumd] summary{cursor:pointer;list-style:none;flex-wrap:wrap;gap:6p
   .ptbl th,.ptbl td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
   .ptbl thead th{background:#eee}.pgh th{background:#f3ecf8;font-weight:bold}.ptbl tr{break-inside:avoid}.ptbl tbody.pg{break-inside:avoid}.pgh{break-after:avoid}.ptbl th:first-child{width:32%}
 }
+
+/* IP-BACKLOG-UI-01: ivory / lavender / plum polish, guest row, bulk bar, who's coming grid */
+body{background:#fbf8f5;--plum:#5b2a63;--plum2:#42194b;--gold:#f0cf7a;--lav:#e9dcf6}
+.primary{background:linear-gradient(180deg,#6d3584,#5b2a63);box-shadow:0 1px 2px #3a164a33}.primary:hover{background:#4a2052}
+.panel,.stat{box-shadow:0 1px 2px #4f28630a,0 6px 18px #4f286308}
+h1,h2{color:#3a1a47}
+.item.six{grid-template-columns:minmax(0,22fr) minmax(0,19fr) minmax(138px,13fr) minmax(0,14fr) minmax(0,14fr) minmax(104px,10fr);gap:12px}
+.item.six .whoc{display:flex;flex-direction:column;gap:2px;min-width:0}.item.six .phl{padding-left:40px}.item.six .phl .ph,.item.six .phl .addph{padding:0;font-size:.84rem;min-height:0}
+.item.six .c3 .delb{margin:0;flex-wrap:nowrap;gap:6px}.item.six .c3 .db{padding:0 7px}.item.six .c3{align-self:center}
+.stc{display:inline-flex;align-items:flex-start;gap:6px;min-width:0}.stc .dst{min-width:0}
+.warnb{flex:none;min-width:26px;height:26px;padding:0;border-radius:50%;background:#fff1de;color:#ab681d;border:1px solid #f0cf9b}.warnb:hover{background:#ffe5c2;color:#8a4f10}.warnb .i{width:15px;height:15px}
+.bulkbar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;position:sticky;top:8px;z-index:6;margin:10px 0;padding:12px 16px;border:1px solid #d9c6ee;border-radius:14px;background:#f4ecfb;box-shadow:0 6px 18px #4f286318}
+.bulkbar .bsel{display:inline-flex;gap:8px;align-items:center;font-size:1rem}.bulkbar .bsep{width:1px;align-self:stretch;background:#d9c6ee}
+.bulkbar .bmove{display:inline-flex;gap:8px;align-items:center;font-size:.88rem;color:var(--muted)}.bulkbar select{min-width:220px;max-width:100%}
+.bulkbar .bmsg{flex-basis:100%;color:#a52c45}.bulkbar .bmsg:empty{display:none}
+.fmem.selr{background:#f7f0ff}.gselb{display:inline-flex;align-items:center;padding:0 6px 0 2px}.gselb input{width:18px;height:18px}
+.est{display:grid;gap:8px;padding:12px 14px;border:1px solid #eadfba;border-radius:12px;background:#fffaf0}.estt{display:grid}.estt small{color:var(--muted)}
+.estg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.estb{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.estb b{grid-column:1/-1;color:#5b2a63}
+.estb2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;border:1px solid #eadfba;border-radius:12px;background:#fffaf0}.estb2 b,.estb2 small{grid-column:1/-1}
+.modeseg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#f1ebfc}.modeseg button{flex:1;padding:8px 10px;border-radius:9px}.modeseg button.on{background:#5b2a63;color:#fff}
+/* Who's Coming: one nine-column grid shared by header, group totals and members */
+.wtab{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;margin-top:12px;box-shadow:0 6px 18px #4f286308}
+.wtab .wgrp{border:0;border-radius:0;margin:0;border-top:1px solid var(--line)}
+.wr9{display:grid;grid-template-columns:var(--wg);gap:0 8px;align-items:center;padding:8px 14px;border-top:1px solid var(--line)}
+.wr9.whdr{grid-template-rows:auto auto auto;border-top:0;background:#efe6f8;color:#3a1a47;font-weight:650;font-size:.84rem;padding:8px 14px;row-gap:3px;align-items:center}
+.wr9.whdr>span{align-self:center}.wr9.whdr .hb{background:#5b2a63;color:#fff;text-align:center;border-radius:8px 8px 0 0;padding:4px}
+.wr9.whdr .hw{background:#f7e3a8;color:#5c3f00;text-align:center;padding:3px}.wr9.whdr .hr{background:#dccbf3;color:#3e2268;text-align:center;padding:3px}.wr9.whdr .hs{text-align:center;font-weight:600;font-size:.8rem}
+.wtab .wgrp:first-of-type{border-top:0}
+.wr9.whead{background:#5b2a63;color:#fff;border-top:0;padding:10px 14px}.wr9.whead .fname small,.wr9.whead small{color:#e8d9f3}
+.wr9.whead b{color:#fff}.wr9.whead .fchev{color:#fff;min-width:30px;background:transparent;border:0}.wr9.whead .fchev:hover{background:#ffffff22;color:#fff}.wr9.whead .tile{color:#fff;display:inline-grid;place-items:center}.wr9.whead .tag.blue{background:#dccbf3;color:#3e2268}.wr9.whead .tag.evb2{background:#f0cf7a;color:#4a3000}
+.wr9 .wn{text-align:center;font-variant-numeric:tabular-nums}.wr9.whead .wn b{font-size:1.1rem}.wmut{color:#b3a9bd}
+.wno{color:#7c6b8c;font-size:.82rem;text-align:center}.wr9.whead .wno{text-align:left}
+.dvs{display:inline-flex;gap:8px;align-items:center}.dvs-i{width:22px;display:inline-flex;justify-content:center}
+.dvt{display:inline-flex;gap:12px;align-items:center;color:#fff}.dvt span{display:inline-flex;gap:4px;align-items:center}.dvt .i{width:17px;height:17px}.dvt b{font-size:.95rem}
+.wchs{display:inline-flex;gap:4px}.wch{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:8px;font-weight:700;font-size:.78rem;border:1px solid #e3dcec;background:#fff;color:#b3a9bd}
+.wch-w.on{background:#f7d77c;border-color:#e3b64a;color:#5c3f00}.wch-r.on{background:#dccbf3;border-color:#b79ce0;color:#4a2b78}.wch-b.on{background:#5e2a63;border-color:#5e2a63;color:#fff}.wch-n{background:#ece8f0;border-color:#c9c1d3;color:#4c4456;padding:0 8px;font-weight:600}
+.wsum-t em{font-style:italic;color:var(--muted);font-size:.88rem;margin-left:auto}.wsum-f{display:flex;gap:6px;align-items:center;font-size:.85rem;color:#4a3b57}.wsum-f .i{width:15px;height:15px;color:#7c3fa0}
+.wgrid{grid-template-columns:1.2fr 1fr 1fr 1fr 1.6fr}.wgrid.w3{grid-template-columns:repeat(3,minmax(0,1fr))}.wsearch{display:flex;align-items:center;gap:6px;border:1px solid #ddd2ea;border-radius:10px;background:#fff;padding:0 10px;text-transform:none;letter-spacing:0}.wsearch input{border:0;outline:0;flex:1;min-width:0;padding:9px 0;background:none}.wsearch .i{width:16px;height:16px;color:#7c6b8c}.wsearch:focus-within{outline:2px solid #9669c7}
+@media(max-width:1000px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .item.six{grid-template-columns:minmax(0,1fr);padding:14px 16px;gap:8px}.item.six.head{display:none}
+  .item.six .c2,.item.six .c3,.item.six .c4,.item.six .c5{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px;align-items:start;font-size:.88rem}
+  .item.six .phl{padding-left:0}
+  .wr9.whdr{display:none}
+  .wr9{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px;padding:10px 12px}
+  .wr9>.wno{display:none}.wr9.whead>.wno{display:block;grid-column:1;grid-row:1}
+  .wr9>.wname,.wr9>.wgn{grid-column:1/-1}.wr9.whead>.wgn{grid-column:2/-1;grid-row:1}
+  .wr9>.wc:nth-of-type(1){grid-column:1/3}.wr9>.wc:nth-of-type(2){grid-column:3/4}.wr9>.wc:nth-of-type(3){grid-column:4/5}
+  .wr9.whead>.wc:empty{display:none}.wr9.whead>.wdt{grid-column:1/-1}
+  .wr9 .wn{grid-row:auto}.wr9 .wn::before{content:attr(data-l);display:block;font-size:.68rem;color:var(--muted);font-weight:400;line-height:1.1;margin-bottom:2px}.wr9.whead .wn::before{color:#e8d9f3}
+  .bulkbar select{min-width:0;width:100%}.bulkbar .bmove{flex-basis:100%;flex-direction:column;align-items:stretch}
+  .estg{grid-template-columns:1fr}
+}
+@media print{.ptbl th.n,.ptbl td.n{text-align:center;width:9.5%}.ptbl th:first-child{width:30%}.ptbl td,.ptbl th{font-size:9.5pt}}
 </style>
 </head>
 <body>
@@ -361,7 +417,8 @@ async function call(action, extra){
   try { j = await res.json(); } catch(e){ throw new Error("The portal sent an unexpected answer. Try again in a moment."); }
   if (!j.ok){
     if (j.error === "Wrong password" && action !== "login" && !$("app").hidden){ signOut("You were signed out. Sign in again."); }
-    throw new Error(j.error || "Something went wrong");
+    // Admin messages are English only: a server or Google message in another script is replaced, never shown
+    const em = String(j.error || ""); throw new Error(!em ? "Something went wrong" : /[^\u0000-\u024F\u2000-\u206F\u20A0-\u20CF]/.test(em) ? "The server reported a problem. Try again in a moment." : em);
   }
   return j;
 }
@@ -633,6 +690,11 @@ function evTotals(list, ev){
     else if (s === "no") t.no++;
     else { t.pend++; if (s === "unsent") t.unsent++; if (s === "nonum") t.nonum++; }
   });
+  // A household that answers with one total is counted once, from that total (named members' own replies are not added)
+  if (window.FAM_ON) DATA.families.forEach(f => { if (isSoc(f)) return; const r = f.reply && f.reply[ev]; if (!r || !r.status) return;
+    const ms = f.members.map(m => byCode(m.code)).filter(g => g && invited(g, ev) && list.includes(g)); if (!ms.length) return;
+    ms.forEach(g => { if (status(g, ev).k === "yes"){ t.veg -= num(g[ev+"_veg"]); t.nv -= num(g[ev+"_nonveg"]); } });
+    if (r.status === "Attending"){ t.veg += num(r.veg); t.nv += num(r.nonveg); } });
   t.yes = t.veg + t.nv;
   return t;
 }
@@ -685,7 +747,7 @@ function renderOverview(){
     <div class="row">${icon("date")}Wedding 22 January · Reception 23 January 2027${days > 0 ? ` &nbsp;·&nbsp; ${days} days to go` : ""}</div>${art()}</section>
   <div class="between wrap"><div>${scopeSeg(sc, "scope")}</div><small>${sc === "all" ? "Each invitation is counted once, even if invited to both events." : "Only invitations to the " + EV_LABEL[sc].toLowerCase() + "."}</small></div>
   <div class="stats">
-    ${stat("Total invitations", d.inv, `households · up to ${d.upto} people`, "cards", "", { page: "guests", side: "All" })}
+    ${stat("Total invitations", d.inv, `households · about ${d.upto} people expected`, "cards", "", { page: "guests", side: "All" })}
     ${stat("Distributed", d.dist, `invitations · ${pc}% of total`, "send", "blue", { page: "guests", side: "All", status: "dist" })}
     ${sc === "all" ? stat("Confirmed people", `<span class="cpw">W ${evTotals(DATA.guests, "w").yes}</span> <span class="cpr">R ${evTotals(DATA.guests, "r").yes}</span>`, "Wedding and Reception, each from its own replies", "guests", "mint", { page: "who" }) : stat("Confirmed guests", d.people, `people · ${d.veg} veg · ${d.nv} non-veg`, "guests", "mint", { page: "rsvps", status: "yes" })}
     ${stat("Awaiting reply", d.awaiting, "invitations sent, no reply", "bell", "peach", { page: "rsvps", status: "pending" })}
@@ -712,7 +774,7 @@ function renderOverview(){
     ${table(pend.slice(0, 6), "overview")}</section>
   <div class="split even">
     <section class="panel"><div class="between"><h2>Reception slots</h2><button type="button" class="link" data-go="slots">Manage</button></div>
-      ${slotStats().map(s => `<div class="between info"><b>${esc(rTimeLabel(s.t))}</b><small style="text-align:right">${s.inv} invitations · up to ${s.upto} · ${s.yes} people coming</small></div>`).join("")}</section>
+      ${slotStats().map(s => `<div class="between info"><b>${esc(rTimeLabel(s.t))}</b><small style="text-align:right">${s.inv} invitations · ${s.upto} expected · ${s.yes} people coming</small></div>`).join("")}</section>
     <section class="panel"><div class="between"><h2>Reply-by dates</h2><button type="button" class="link" data-go="settings">Change</button></div>
       <div class="between info"><b>Wedding</b><span>${esc(fmtShort(DATA.settings.rsvpBy) || "Not set")}</span></div>
       ${Object.keys(gd).map(k => `<div class="between info"><span>${esc(k)} <small style="display:inline">wedding</small></span><span>${esc(fmtShort(gd[k]))}</span></div>`).join("")}
@@ -835,6 +897,7 @@ function renderList(){
 function table(rows, page){
   if (!rows.length) return `<div class="empty">No matching guests.</div>`;
   const third = page === "cards" ? "Address" : page === "send" ? "Reply by" : "Reply";
+  if (page === "guests") return `<div class="item head six"><span>Guest</span><span>Events</span><span>Delivery</span><span>Status</span><span>Reply</span><span class="act">Actions</span></div>` + rows.map(g => rowHtml(g, page)).join("");
   return `<div class="item head"><span>Guest</span><span>Invitation</span><span>${page === "cards" ? "Card" : "Distribution"}</span><span>${third}</span><span class="act">Actions</span></div>` + rows.map(g => rowHtml(g, page)).join("");
 }
 /* Distribution status (how the invitation reached them) */
@@ -887,19 +950,22 @@ function actionFor(g, page, sc){
 function rowHtml(g, page){
   const sc = page === "overview" ? ui.scope : page === "cards" ? "all" : ui.scope;
   const c = esc(g.code);
-  const who = `<button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${window.FAM_ON && page !== "overview" && famOf(g.code) ? " · " + esc(famOf(g.code).name) : ""}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>`;
-  const inv = page === "guests" ? invCellQuick(g) : `${evTag(g)}<small>up to ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
+  const who = `<span class="whoc"><button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${window.FAM_ON && page !== "overview" && famOf(g.code) ? " · " + esc(famOf(g.code).name) : ""}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>${page === "guests" ? `<span class="phl">${phoneBtn(g)}</span>` : ""}</span>`;
+  const inv = page === "guests" ? invCellQuick(g) : `${evTag(g)}<small>expected ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
   let c3, c4, l3 = "Distribution", l4 = "Reply";
   if (page === "cards"){
     l3 = ui.cardSub === "nophone" ? "How to invite" : "Card"; l4 = "Address";
     c3 = ui.cardSub === "nophone" ? `<span class="dst">${esc(distStatus(g))}</span>${chToggle(g)}` : `<span class="dst">${g.physicalSentAt ? `<span class="ok">Given</span><small>${g.cardBy ? "by " + esc(g.cardBy) + " · " : ""}${esc(fmtStamp(g.physicalSentAt))}</small>` : "To give"}<small>${eff(g) === "Physical only" ? "Card only" : "WhatsApp + card"}</small></span>${chToggle(g)}`;
     c4 = esc(g.address || "No address yet");
+  } else if (page === "guests"){
+    c3 = delBtns(g); c4 = `<span class="stc">${distText(g)}${warnBtn(g)}</span>`; l3 = "Delivery"; l4 = "Status";
   } else {
-    c3 = distText(g) + (page === "guests" ? delBtns(g) : page === "send" ? chToggle(g) : "");
+    c3 = distText(g) + (page === "send" ? chToggle(g) : "");
     if (page === "send"){ l4 = "Reply by"; c4 = `${esc(fmtShort(msgDeadline(g)))}${g.sentAt ? replyCell(g, sc).replace(/^/, "<br>") : ""}`; }
     else c4 = replyCell(g, sc);
   }
   const cell = (cls, l, html) => `<span class="${cls}"><span class="lbl-m">${l}</span><span>${html}</span></span>`;
+  if (page === "guests") return `<div class="item six">${who}${cell("c2", "Events", inv)}${cell("c3", "Delivery", c3)}${cell("c4", "Status", c4)}${cell("c5", "Reply", replyCell(g, sc))}<span class="act">${actionFor(g, page, sc)}</span></div>`;
   return `<div class="item${page === "cards" && g.physicalSentAt ? " given" : ""}">${who}${cell("c2", "Invitation", inv)}${cell("c3", l3, c3)}${cell("c4", l4, c4)}<span class="act">${actionFor(g, page, sc)}</span></div>`;
 }
 
@@ -973,7 +1039,7 @@ function profile(code){
   const pvUrl = (DATA.settings.siteUrl || "").replace(/\/?$/, "/") + (EVPATH[g.invitedTo] || "") + "?pv=pending&inv=" + encodeURIComponent(g.invitedTo) + pvT;
   showModal(`<div class="title"><div style="min-width:0"><h2>${esc(g.name)}</h2><small>${esc(g.side)} · ${esc(g.group)}</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
   <div class="grid" style="gap:14px">
-    <div class="wrap" style="gap:8px">${evTag(g)}<span class="tag neutral">up to ${num(g.max) || 1} people</span>${g.side === "Shared" ? `<span class="tag neutral">Shared</span>` : ""}</div>
+    <div class="wrap" style="gap:8px">${evTag(g)}<span class="tag neutral">Expected ${expLine(g)}</span>${g.side === "Shared" ? `<span class="tag neutral">Shared</span>` : ""}</div>
     <div><small>WhatsApp number</small>${g.phone ? `<b>${esc(fmtPhone(g.phone))}</b>` : `<b>No number</b>`}</div>
     <div><small>Distribution</small><b>${esc(distStatus(g))}</b>${chToggle(g)}${g.physicalSentAt ? `<small>Card given ${esc(fmtStamp(g.physicalSentAt))}${g.cardBy ? " by " + esc(g.cardBy) : ""}</small>` : ""}${g.sentAt ? `<small>WhatsApp sent ${esc(fmtStamp(g.sentAt))}${g.sentBy ? " by " + esc(g.sentBy) : ""}</small>` : ""}</div>
     ${g.address || d ? `<div><small>Address</small><p>${esc(g.address || (g.lat ? g.lat + ", " + g.lng : ""))}</p>${d ? `<a class="btn link" href="${esc(d)}" target="_blank" rel="noopener">Directions</a>` : ""}</div>` : ""}
@@ -1013,7 +1079,7 @@ function replyForm(code){
     <label>Non-vegetarian<input type="number" inputmode="numeric" min="0" id="rn_${ev}" value="${num(g[ev+"_nonveg"])}"></label>
     ${g[ev+"_message"] ? `<small class="full">Wish: “${esc(g[ev+"_message"])}”</small>` : ""}
     ${["Attending","Declined"].includes(g[ev+"_status"]) || g[ev+"_message"] ? `<div class="full"><button type="button" class="outline sm" data-clearrsvp="${esc(code)}|${ev}">${icon("undo")}Clear ${ev === "w" ? "Wedding" : "Reception"} RSVP</button></div>` : ""}</div>`;
-  showModal(`<div class="title"><div><h2>Record reply</h2><small>${esc(g.name)} · up to ${num(g.max) || 1} people</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+  showModal(`<div class="title"><div><h2>Record reply</h2><small>${esc(g.name)} · expected ${expLine(g)} (planning only)</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
     <div class="grid" style="gap:12px">${evs.map(blk).join("")}${evs.length > 1 ? `<div class="info"><small>Each event's reply is separate. Clearing one does not change the other.</small></div>` : ""}<div class="err" id="rErr" role="alert"></div><button type="button" class="primary" id="rSave">Save reply</button></div>`);
   $("mbox").oninput = () => { MODAL_DIRTY = true; };
   $("rSave").onclick = async () => {
@@ -1024,17 +1090,12 @@ function replyForm(code){
       if (veg < 0 || nv < 0){ $("rErr").textContent = "Numbers can't be below zero."; return; }
       if (st === "Attending" && veg + nv === 0){ $("rErr").textContent = "Add the veg and non-veg numbers for a guest who is coming."; return; }
       const v2 = st === "Attending" ? veg : 0, n2 = st === "Attending" ? nv : 0;
-      if (st === "Attending" && v2 + n2 > (num(g.max) || 1)) over.push(`${ev === "w" ? "wedding" : "reception"} (${v2 + n2})`);
       if (st !== (g[ev+"_status"]||"Pending") || v2 !== num(g[ev+"_veg"]) || n2 !== num(g[ev+"_nonveg"])){
         changed = true;
         Object.assign(patch, { [ev+"_status"]: st, [ev+"_veg"]: v2, [ev+"_nonveg"]: n2, [ev+"_source"]: "manual", [ev+"_at"]: new Date().toISOString() });
       }
     }
     if (!changed){ hideModal(); toast("No changes"); return; }
-    if (over.length){
-      const i = await dlg(`That is more than the ${num(g.max) || 1} people invited for the ${over.join(" and ")}. Save anyway?`, ["Save anyway", "Go back"]);
-      if (i !== 0) return;
-    }
     $("rSave").disabled = true; $("rSave").textContent = "Saving…";
     try { const j = await call("save", { guest: patch }); Object.assign(g, j.guest); hideModal(); rerender(); toast("Reply saved"); }
     catch(e){ $("rErr").textContent = e.message; $("rSave").disabled = false; $("rSave").textContent = "Save reply"; }
@@ -1176,11 +1237,12 @@ function openEditor(g0){
       <label>Side<select id="e_side">${opt(["Pirakash","Shageepana","Shared","Unlisted"].filter(x=>x!=="Unlisted"||g.side==="Unlisted"), g.side)}</select></label>
       <label>Group<select id="e_group">${opt(grs, g.group)}</select></label>
       <label>Invited to<select id="e_inv">${opt(INV_OPTS, notInvitedAtAll(g) ? "Not invited" : g.invitedTo)}</select></label>
-      <label>Up to people<input type="number" inputmode="numeric" min="1" id="e_max" value="${num(g.max)||1}"></label>
+      <label>Expected people <small>Planning only. Never limits a reply.</small><input type="number" inputmode="numeric" min="1" id="e_max" value="${num(g.max)||1}"></label>
       <label>WhatsApp number<input type="tel" id="e_phone" value="${esc(g.phone)}" placeholder="077 123 4567"></label>
       <label>How to invite<select id="e_phys"><option value="" ${isCustom(g)?"":"selected"}>Group default (${CH[groupDefault(g)]})</option>${["No","Physical only","WhatsApp and physical"].map(v => `<option value="${v}" ${g.physical===v?"selected":""}>${CH[v]}${v==="No"?" only":v==="Physical only"?" only":" (WhatsApp + card)"}</option>`).join("")}</select></label>
-      ${g.physicalSentAt ? `<small class="full">Card given on ${esc(new Date(g.physicalSentAt).toLocaleDateString())}</small>` : ""}
+      ${g.physicalSentAt ? `<small class="full">Card given on ${esc(new Date(g.physicalSentAt).toLocaleDateString("en-GB"))}</small>` : ""}
       <label class="full">Notes<input type="text" id="e_notes" value="${esc(g.notes)}" placeholder="Optional"></label>
+      ${estFields(g)}
       <details class="panel full" id="l_box" style="padding:14px" ${g.lat || g.address ? "" : ""}>
         <summary>Location <small style="display:inline" id="l_sum">${esc(g.address ? "· " + g.address : g.lat ? "· pinned" : "· not set")}</small></summary>
         <input type="text" id="l_q" placeholder="Search a place or address" autocomplete="off">
@@ -1204,7 +1266,7 @@ function openEditor(g0){
         ${g.phone ? `<a class="btn outline" id="waBtn" href="${esc(waUrl(g))}" target="_blank" rel="noopener">${icon("send")}WhatsApp</a>` : ""}
         <button class="outline danger" id="delBtn" type="button">Delete</button>`}
       </div>
-      ${isNew ? "" : `<small class="full">Link: ${esc(link(g))}${g.sentAt ? " · sent " + esc(new Date(g.sentAt).toLocaleDateString()) : ""}</small>`}
+      ${isNew ? "" : `<small class="full">Link: ${esc(link(g))}${g.sentAt ? " · sent " + esc(new Date(g.sentAt).toLocaleDateString("en-GB")) : ""}</small>`}
       ${g.sentAt ? `<div class="full"><button class="outline sm" id="unsendBtn" type="button">Mark as not sent</button></div>` : ""}
     </div>`);
   $("mbox").oninput = () => { MODAL_DIRTY = true; };
@@ -1224,8 +1286,10 @@ function openEditor(g0){
     $("eErr").textContent = "";
     const upd = { code: g.code || "", name: $("e_name").value.trim(), side: $("e_side").value, group: $("e_group").value,
       invitedTo: $("e_inv").value, max: Math.max(1, num($("e_max").value)), phone: $("e_phone").value.trim(), notes: $("e_notes").value.trim(), rsvpBy: $("e_by").value, r_time: $("e_rt").value, physical: $("e_phys").value };
-    Object.assign(upd, getLoc());
+    Object.assign(upd, getLoc(), estRead(g));
     if (!upd.name){ $("eErr").textContent = "Enter a name."; return; }
+    const inF = g.code && famOf(g.code);
+    if (inF && !sideOK(inF.side, upd.side)){ $("eErr").textContent = `${upd.name} is in ${inF.name}, a ${inF.side} ${KIND(inF)}. Choose ${inF.side} or Shared, or move them out of the ${KIND(inF)} first.`; return; }
     for (const ev of ["w","r"]){
       if (!invited(upd, ev)) continue;
       const st = $("st_"+ev).value, veg = num($("veg_"+ev).value), nv = num($("nv_"+ev).value);
@@ -1326,13 +1390,15 @@ function famStats(f){
     if (fr && fr.status && fr.status !== "Pending"){
       const fp = fr.status === "Attending" ? num(fr.veg) + num(fr.nonveg) : 0;
       s.coming[ev] = fp; s.src[ev] = "family";
-      if (fp < memberSum) s.conflicts.push(`${name}: family reply says ${fp}, members' own replies add up to ${memberSum}`);
-      if (fr.status === "Declined" && memberSum > 0) s.conflicts.push(`${name}: family declined, but a member said they are coming`);
+      if (fp < memberSum) s.conflicts.push(`${name}: household total is ${fp}, but named members' replies add up to ${memberSum}. Only the household total is counted`);
+      if (fr.status === "Declined" && memberSum > 0) s.conflicts.push(`${name}: household declined, but a named member said they are coming. Only the household total is counted`);
     } else {
       s.coming[ev] = memberSum; s.src[ev] = memberSum ? "members" : "";
       s.awaiting[ev] = inv.filter(x => !["Attending","Declined"].includes(x.g[ev+"_status"])).length;
     }
   });
+  // A household's own planning estimate replaces the sum of its members' expected numbers
+  ["w","r"].forEach(ev => { const e = f.reply && f.reply.est && f.reply.est[ev]; if (e && ((e.veg ?? "") !== "" || (e.nonveg ?? "") !== "")) s.ent[ev] = num(e.veg) + num(e.nonveg); });
   s.state = !s.invited ? "none" : s.covered === 0 ? "none" : s.cov.w === s.inv.w && s.cov.r === s.inv.r ? "full" : "partial";
   return s;
 }
@@ -1350,16 +1416,16 @@ function famMatch(f, s){
 }
 function famHeader(f, s, open){
   const id = esc(f.id), head = s.head ? esc(s.head.name) : "no head set";
-  const rsvp = ev => s.inv[ev] ? `${ev === "w" ? "W" : "R"} ${s.coming[ev]}/${s.ent[ev]}${s.src[ev] === "family" ? " (family reply)" : s.awaiting[ev] ? ` · ${s.awaiting[ev]} awaiting` : ""}` : "";
+  const rsvp = ev => s.inv[ev] ? `${ev === "w" ? "W" : "R"} ${s.coming[ev]}/${s.ent[ev]}${s.src[ev] === "family" ? " (household total)" : s.awaiting[ev] ? ` · ${s.awaiting[ev]} awaiting` : ""}` : "";
   const st = { full: ["Fully covered","mint"], partial: ["Partly covered","peach"], none: ["No invitation yet","neutral"] }[s.state];
   return `<div class="fhead${open ? " open" : ""}" draggable="true" data-famid="${id}">
     <button type="button" class="fchev" data-famtoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${open ? "&#9662;" : "&#9656;"}</button>
     <div class="fname"><b>${esc(f.name)}</b><small>Head: ${head} · ${s.n} member${s.n===1?"":"s"} · ${esc(f.side)} · ${esc(f.group)}</small>
-      ${f.review && f.review !== "confirmed" ? `<span class="tag ${f.review === "probable" ? "blue" : "amber"}">${f.review === "probable" ? "Probable" : "Needs review"}</span>` : ""}${s.conflicts.length ? `<span class="tag rose" title="${esc(s.conflicts.join(". "))}">Count conflict</span>` : ""}</div>
-    <div class="fst"><small>Invited, up to</small>${s.inv.w ? `Wedding ${s.ent.w}` : ""}${s.inv.w && s.inv.r ? "<br>" : ""}${s.inv.r ? `Reception ${s.ent.r}` : ""}${!s.inv.w && !s.inv.r ? "Not invited yet" : ""}</div>
+      ${f.review && f.review !== "confirmed" ? `<span class="tag ${f.review === "probable" ? "blue" : "amber"}">${f.review === "probable" ? "Probable" : "Needs review"}</span>` : ""}${["w","r"].some(ev => f.reply && f.reply[ev] && f.reply[ev].status) ? `<span class="tag evb2" title="Counted from one household total, not from named members">Household RSVP</span>` : ""}${s.conflicts.length ? `<span class="tag rose" title="${esc(s.conflicts.join(". "))}">Count conflict</span>` : ""}</div>
+    <div class="fst"><small>Expected · planning only</small>${s.inv.w ? `Wedding ${s.ent.w}` : ""}${s.inv.w && s.inv.r ? "<br>" : ""}${s.inv.r ? `Reception ${s.ent.r}` : ""}${!s.inv.w && !s.inv.r ? "Not invited yet" : ""}</div>
     <div class="fst"><small>Distribution</small>${f.cardAt ? "Card given" : "Card to give"} · WhatsApp ${s.waSent}/${s.waNeed}<br><span class="tag ${st[1]}">${st[0]}</span> <small style="display:inline">${s.covered}/${s.invited} covered${s.personalPending ? ` · ${s.personalPending} personal pending` : ""}</small></div>
-    <div class="fst"><small>Coming / invited</small>${[rsvp("w"), rsvp("r")].filter(Boolean).join("<br>") || "–"}</div>
-    <div class="fact"><button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-famman="${id}">Manage</button><button type="button" class="outline sm" data-famreply="${id}">Family reply</button></div>
+    <div class="fst"><small>Confirmed / expected</small>${[rsvp("w"), rsvp("r")].filter(Boolean).join("<br>") || "–"}</div>
+    <div class="fact"><button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-famman="${id}">Manage</button><button type="button" class="outline sm" data-famreply="${id}">Household reply</button></div>
   </div>`;
 }
 
@@ -1419,7 +1485,7 @@ function renderGroupPage(mode){
     <div class="chips">${chips}</div>
   </section>
   ${send ? `<section class="panel" id="gsum"></section>` : ""}
-  <section class="panel list"><div class="title"><h2 id="cnt"></h2><div class="wrap" style="gap:6px"><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button>${send ? "" : `<button type="button" class="primary sm" data-famact="new" data-type="${fam ? "family" : "social"}">${fam ? "New family" : "New group"}</button>`}</div></div><div id="rows"></div></section>`;
+  <section class="panel list"><div class="title"><h2 id="cnt"></h2><div class="wrap" style="gap:6px"><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button>${send ? "" : `<button type="button" class="primary sm" data-famact="new" data-type="${fam ? "family" : "social"}">${fam ? "New family" : "New group"}</button>`}</div></div><div id="bulkbar" class="bulkbar" role="region" aria-label="Selected guests" hidden></div><div id="rows"></div></section>`;
   drawGroups();
 }
 function drawGroups(){
@@ -1461,14 +1527,16 @@ function drawGroups(){
   const showLoose = fam ? ["all","unassigned"].includes(ui.famF) : ["all","individuals"].includes(ui.socF);
   if (showLoose && looseBase.length){
     const lim = looseBase.slice(0, Math.max(ui.limit, 60));
-    const selBtn = !fam && !send ? `<button type="button" class="outline sm" data-gfromsel ${ui.sel.size ? "" : "disabled"}>New group from selected${ui.sel.size ? " (" + ui.sel.size + ")" : ""}</button>` : "";
-    html += `<div class="fsec" data-famdrop=""><div class="between wrap"><span>${fam ? "Family members not in a family yet" : send ? "Guests not in a family or group" : "Individual guests"} · ${looseBase.length}<small>${send ? "" : "Drag one onto a " + (fam ? "family" : "group") + ", or use Move."}</small></span>${selBtn}</div></div>`
+    const selBtn = "";
+    html += `<div class="fsec" data-famdrop=""><div class="between wrap"><span>${fam ? "Family members not in a family yet" : send ? "Guests not in a family or group" : "Individual guests"} · ${looseBase.length}<small>${send ? "" : "Tick guests to move several at once, drag one onto a " + (fam ? "family" : "group") + ", or use Move."}</small></span>${selBtn}</div></div>`
       + lim.map(g => memberRow(null, null, g, 0, 0, q && guestQ(g), send ? "send" : "guests", false, fam ? "family" : "social")).join("")
       + (looseBase.length > lim.length ? `<div class="title" style="justify-content:center"><button type="button" class="outline" data-act="more">Show more · ${looseBase.length - lim.length} left</button></div>` : "");
   }
   if (send && $("gsum")) $("gsum").innerHTML = groupSummary(sum);
   $("cnt").textContent = `${shown} ${fam ? (shown === 1 ? "family" : "families") : send ? (shown === 1 ? "family or group" : "families and groups") : (shown === 1 ? "group" : "groups")}`;
   $("rows").innerHTML = html || `<div class="empty">${filt === "individuals" || filt === "unassigned" ? "Everyone is in a group." : "Nothing matches."}</div>`;
+  document.querySelectorAll("[data-gsel]:checked").forEach(x => x.closest(".fmem") && x.closest(".fmem").classList.add("selr"));
+  drawBulk();
 }
 const drawFamilies = drawGroups;
 function nextOf(f, ms){
@@ -1506,9 +1574,10 @@ function memberRow(f, m, g, i, n, hit, page, isNext, looseType){
   };
   const covOn = f && !soc && ["w","r"].some(ev => invited(g, ev) && (ev === "w" ? m.cw : m.cr) !== false);
   const famTags = f && !soc ? `<span class="tag neutral">${esc(m.rel || (f.head === g.code ? "Family head" : "Member"))}</span>${covOn ? `<span class="dic card${f.cardAt ? " on" : ""}" title="${f.cardAt ? "Family card given" : "Family card to give"}" aria-label="${f.cardAt ? "Family card given" : "Family card to give"}">${icon("card")}</span>` : ""}${m.personal === "required" ? `<span class="tag ${g.sentAt ? "mint" : "peach"}">${g.sentAt ? "Personal invite sent" : "Personal invite needed"}</span>` : ""}` : "";
-  const looseTag = !f ? (soc && !send ? `<label class="chkl"><input type="checkbox" data-gsel="${c}" ${ui.sel.has(g.code) ? "checked" : ""}> Select</label>` : send ? "" : `<span class="tag amber">Not in a family</span>`) : "";
+  const selBox = send ? "" : `<label class="chkl gselb"><input type="checkbox" data-gsel="${c}" ${ui.sel.has(g.code) ? "checked" : ""} aria-label="Select ${esc(g.name)}"></label>`;
+  const looseTag = !f && !send && !soc ? `<span class="tag amber">Not in a family</span>` : "";
   const bar = `<div class="fbar">
-    ${send ? "" : `<span class="fgrip" aria-hidden="true" title="Drag to move">&#8942;&#8942;</span>`}${famTags}${looseTag}${isNext ? `<span class="tag blue">Next to send</span>` : ""}
+    ${selBox}${send ? "" : `<span class="fgrip" aria-hidden="true" title="Drag to move">&#8942;&#8942;</span>`}${famTags}${looseTag}${isNext ? `<span class="tag blue">Next to send</span>` : ""}
     ${send ? "" : `<span class="fbtns">${f ? `<button type="button" class="link sm" data-fup="${fid}|${c}" ${i === 0 ? "disabled" : ""} aria-label="Move up">Up</button><button type="button" class="link sm" data-fdown="${fid}|${c}" ${i === n - 1 ? "disabled" : ""} aria-label="Move down">Down</button>` : ""}<button type="button" class="link sm" data-fmove="${c}" data-mtype="${f ? typeOf(f) : looseType || "social"}">${f ? (soc ? "Move to group" : "Move to family") : soc ? "Move to group" : "Move to family"}</button></span>`}
   </div>`;
   return `<div class="fmem${f ? "" : " loose"}${hit ? " hit" : ""}${isNext ? " next" : ""}" draggable="${send ? "false" : "true"}" data-fcode="${c}">${send && !famTags && !isNext ? "" : bar}${rowHtml(g, page)}</div>`;
@@ -1526,8 +1595,9 @@ async function moveMember(code, toId, beforeCode, confirmed){
   const from = famOf(code), to = toId ? famById(toId) : null;
   if (from && to && from.id === to.id && !beforeCode) return;
   const g = byCode(code), nm = g ? g.name : "Guest";
+  if (to && g && !sideOK(to.side, g.side)){ await dlg(esc(sideWhy(to, g)), ["OK"]); drawGroups(); return; }
   if (!confirmed && from && to && typeOf(from) !== typeOf(to)){
-    const i = await dlg(`Move ${esc(nm)} from the ${KIND(from)} ${esc(from.name)} to the ${KIND(to)} ${esc(to.name)}? ${isSoc(from) ? "" : "Family card coverage and the family reply no longer apply to them. "}Their own invitation, link and reply stay the same.`, ["Move", "Cancel"]);
+    const i = await dlg(`Move ${esc(nm)} from the ${KIND(from)} ${esc(from.name)} to the ${KIND(to)} ${esc(to.name)}? ${isSoc(from) ? "" : "Family card coverage and the household reply no longer apply to them. "}Their own invitation, link and reply stay the same.`, ["Move", "Cancel"]);
     if (i !== 0) return;
   }
   let entry = { code, rel: "", personal: "optional", cw: true, cr: true };
@@ -1555,7 +1625,7 @@ function famMoveDialog(code, type){
   OPEN = { type: "fmove", code, gtype: type };
   const word = type === "social" ? "group" : "family";
   const list = q => famSorted().filter(f => typeOf(f) === type || (q && q.length > 1)).filter(f => !q || f.name.toLowerCase().includes(q.toLowerCase()) || f.members.some(m => { const x = byCode(m.code); return x && String(x.name).toLowerCase().includes(q.toLowerCase()); }));
-  const draw = q => list(q).map(f => `<button type="button" class="loc-r" data-fto="${esc(f.id)}" ${cur && cur.id === f.id ? "disabled" : ""}><b>${esc(f.name)}${cur && cur.id === f.id ? " (current)" : ""}</b><small>${isSoc(f) ? "Social group" : "Family"} · ${esc(f.side)} · ${esc(f.group)} · ${f.members.length} members</small></button>`).join("") || `<p>No ${word} matches.</p>`;
+  const draw = q => list(q).map(f => { const bad = !sideOK(f.side, g.side); return `<button type="button" class="loc-r" data-fto="${esc(f.id)}" ${cur && cur.id === f.id || bad ? "disabled" : ""}><b>${esc(f.name)}${cur && cur.id === f.id ? " (current)" : ""}</b><small>${isSoc(f) ? "Social group" : "Family"} · ${esc(f.side)} · ${esc(f.group)} · ${f.members.length} members${bad ? ` · ${esc(g.side)} guests can't join a ${esc(f.side)} ${KIND(f)}` : ""}</small></button>`; }).join("") || `<p>No ${word} matches.</p>`;
   showModal(`<div class="title"><div><h2>Move ${esc(g.name)}</h2><small>${cur ? "Now in " + esc(cur.name) : "Not in a family or group"}</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
     <div class="grid" style="gap:10px"><input type="search" id="fmq" placeholder="Search ${word === "group" ? "groups" : "families"} or members" autocomplete="off">
     <div id="fml" style="max-height:46dvh;overflow:auto;border:1px solid var(--line);border-radius:10px">${draw("")}</div>
@@ -1575,8 +1645,10 @@ function renameDialog(fid){
   $("rn_save").onclick = go; $("rn_name").onkeydown = e => { if (e.key === "Enter") go(); };
 }
 async function groupFromSelected(){
-  const codes = [...ui.sel].filter(c => byCode(c) && !famOf(c)); if (!codes.length) return;
-  const nf = newFamilyFor(byCode(codes[0]), "social"); nf.members = codes.map(c => ({ code: c, rel: "", personal: "optional", cw: true, cr: true }));
+  const codes = selCodes(); if (!codes.length) return;
+  const inG = codes.filter(c => famOf(c));
+  if (inG.length && (await dlg(`Start a new group with ${codes.length} guest${codes.length === 1 ? "" : "s"}? ${inG.length} will leave the family or group they are in now. Each guest's own invitation, link and reply stay the same.`, ["Create group", "Cancel"])) !== 0) return;
+  const nf = newFamilyFor(byCode(codes[0]), "social"); nf.members = codes.map(c => ({ code: c, rel: "", personal: "optional", cw: true, cr: true })); nf.side = sideFor(codes);
   const made = await famSave(nf, `Created ${nf.name} with ${codes.length} guest${codes.length===1?"":"s"}`);
   ui.sel.clear(); if (made){ ui.open.add(made.id); saveOpen(); } drawGroups();
 }
@@ -1588,10 +1660,10 @@ function famManage(fid, draft, type){
   OPEN = { type: "fman", id: fid || "" };
   const soc = isSoc(f), W = soc ? "group" : "family", Wc = soc ? "Group" : "Family";
   const s = famStats(f), ps = progStats(f);
-  const free = DATA.guests.filter(g => !famOf(g.code) && !f.members.some(m => m.code === g.code) && g.invitedTo !== undefined).sort((a,b) => (soc ? FAM_GROUPS.includes(a.group) - FAM_GROUPS.includes(b.group) : FAM_GROUPS.includes(b.group) - FAM_GROUPS.includes(a.group)) || String(a.name).localeCompare(String(b.name)));
+  const free = DATA.guests.filter(g => !famOf(g.code) && !f.members.some(m => m.code === g.code) && g.invitedTo !== undefined && sideOK(f.side, g.side)).sort((a,b) => (soc ? FAM_GROUPS.includes(a.group) - FAM_GROUPS.includes(b.group) : FAM_GROUPS.includes(b.group) - FAM_GROUPS.includes(a.group)) || String(a.name).localeCompare(String(b.name)));
   const mrow = (m, i) => { const g = byCode(m.code); if (!g) return ""; return `<tr>
     <td><input type="checkbox" data-fsel="${esc(m.code)}" aria-label="Select ${esc(g.name)}"></td>
-    <td><b>${esc(g.name)}</b><small>up to ${num(g.max)||1} · ${esc(evName(g))}${g.sentAt ? " · WhatsApp sent" : ""}</small></td>
+    <td><b>${esc(g.name)}</b><small>expected ${num(g.max)||1} · ${esc(evName(g))}${g.sentAt ? " · WhatsApp sent" : ""}</small></td>
     ${soc ? "" : `<td data-l="Relationship"><input type="text" list="frels" data-frel="${i}" value="${esc(m.rel || "")}" placeholder="Relationship" style="min-width:110px"></td>
     <td data-l="Personal invite"><select data-fper="${i}">${Object.entries(PERSONAL).map(([k,l]) => `<option value="${k}" ${(m.personal||"optional")===k?"selected":""}>${l.replace("Personal invite ","").replace("No personal invite","Not needed")}</option>`).join("")}</select></td>
     <td class="r" data-l="Wedding covered"><input type="checkbox" data-fcw="${i}" ${m.cw !== false && invited(g,"w") ? "checked" : ""} ${invited(g,"w") ? "" : "disabled"} aria-label="Wedding covered"></td>
@@ -1608,7 +1680,7 @@ function famManage(fid, draft, type){
     ${soc ? `<div class="full note">A social group only organises guests. Each member keeps their own invitation, link, numbers and reply; sending to one never marks another.</div>` : `<div class="full between panel" style="padding:12px"><span><b>Family card</b><small>${f.cardAt ? `Given to the head ${esc(fmtStamp(f.cardAt))}${f.cardBy ? " by " + esc(f.cardBy) : ""}` : "Not given yet. Giving it covers every ticked member below."}</small></span><button type="button" class="${f.cardAt ? "outline" : "primary"} sm" id="fm_card">${f.cardAt ? "Undo" : "Mark card as given"}</button></div>`}
     <div class="full tblw"><table class="tbl fmt"><tr><th></th><th>Member</th>${soc ? "" : `<th>Relationship</th><th>Personal invite</th><th class="r">W covered</th><th class="r">R covered</th>`}<th></th></tr>${f.members.map(mrow).join("") || `<tr><td colspan="7">No members yet.</td></tr>`}</table></div>
     ${soc ? "" : `<small class="full">Covered means the family card counts as this member's invitation for that event. A member who isn't invited to an event can't be covered for it. Personal WhatsApp invitations never add to the number of people.</small>`}
-    <label class="full">Add an existing guest<span class="row" style="gap:8px"><input type="search" id="fm_q" placeholder="Search guests not in a family or group" autocomplete="off"><select id="fm_add" style="max-width:55%">${free.slice(0, 200).map(g => `<option value="${esc(g.code)}">${esc(g.name)} · ${esc(g.group)}</option>`).join("")}</select><button type="button" class="outline sm" id="fm_addb">Add</button></span></label>
+    <label class="full">Add an existing guest<span class="row" style="gap:8px"><input type="search" id="fm_q" placeholder="Search ${esc(f.side === "Shared" ? "" : f.side + " and Shared ")}guests not in a group" autocomplete="off"><select id="fm_add" style="max-width:55%">${free.slice(0, 200).map(g => `<option value="${esc(g.code)}">${esc(g.name)} · ${esc(g.group)}</option>`).join("")}</select><button type="button" class="outline sm" id="fm_addb">Add</button></span></label>
     <div class="full wrap" style="gap:8px">${fid ? `<button type="button" class="outline sm" id="fm_newm">Add a new guest to this ${W}</button>` : ""}<button type="button" class="outline sm" id="fm_split">Move selected to a new ${W}</button>
       ${fid ? `<select id="fm_mergeto" style="width:auto"><option value="">Merge into…</option>${famSorted().filter(x => x.id !== fid && typeOf(x) === typeOf(f)).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select>` : ""}</div>
     <label class="full">Notes<textarea id="fm_notes" style="min-height:60px">${esc(f.notes || "")}</textarea></label>
@@ -1656,9 +1728,11 @@ function famManage(fid, draft, type){
     if (!f.members.length && !window.GRP_ON){ $("fmErr").textContent = "Add at least one member."; return; }
     const taken = f.members.find(m => { const o = famOf(m.code); return o && o.id !== f.id; });
     if (taken){ $("fmErr").textContent = `${byCode(taken.code).name} is already in ${famOf(taken.code).name}. Move them first.`; return; }
+    const wrong = f.members.map(m => byCode(m.code)).filter(g => g && !sideOK(f.side, g.side));
+    if (wrong.length){ $("fmErr").textContent = `${wrong.map(g => g.name).join(", ")} ${wrong.length === 1 ? "is" : "are"} on ${wrong[0].side}'s side, so ${wrong.length === 1 ? "cannot" : "they cannot"} be in a ${f.side} ${W}. Choose Shared, or move ${wrong.length === 1 ? "them" : "them"} out first.`; return; }
     if (!soc && (!f.head || !f.members.some(m => m.code === f.head))) f.head = f.members[0] ? f.members[0].code : "";
     $("fm_save").disabled = true;
-    const saved = await famSave(f, fid ? `${Wc} saved` : `${Wc} created`); MODAL_DIRTY = false; hideModal(); if (!fid && saved){ ui.open.add(saved.id); saveOpen(); } drawGroups();
+    const saved = await famSave(f, fid ? `${Wc} saved` : `${Wc} created`); if (!saved){ $("fm_save").disabled = false; $("fmErr").textContent = "Not saved. Check the connection and try again."; return; } MODAL_DIRTY = false; hideModal(); if (!fid && saved){ ui.open.add(saved.id); saveOpen(); } drawGroups();
   };
 }
 
@@ -1669,23 +1743,48 @@ function famReply(fid){
   const f = famById(fid); if (!f) return;
   OPEN = { type: "freply", id: fid };
   const s = famStats(f), r = JSON.parse(JSON.stringify(f.reply || {}));
+  const est = r.est || {};
   const evs = ["w","r"].filter(ev => s.inv[ev]);
   const memberLine = ev => f.members.map(m => byCode(m.code)).filter(g => g && invited(g, ev)).map(g => `${esc(g.name)}: ${g[ev+"_status"] === "Attending" ? num(g[ev+"_veg"]) + num(g[ev+"_nonveg"]) + " coming" : g[ev+"_status"] === "Declined" ? "declined" : "no reply"}`).join(" · ");
-  showModal(`<div class="title"><div><h2>Family reply</h2><small>${esc(f.name)} · use this when someone answers for the whole family</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
-  <div class="grid" style="gap:12px">${evs.map(ev => `<div class="panel fields" style="padding:16px"><h3 class="full">${ev === "w" ? "Wedding" : "Reception"} <small style="display:inline">· invited up to ${s.ent[ev]}</small></h3>
-    <label class="full">Family reply<select id="fr_s_${ev}">${[["","No family reply (use members' own replies)"],["Attending","Coming"],["Declined","Not coming"]].map(([v,l]) => `<option value="${v}" ${((r[ev]||{}).status||"")===v?"selected":""}>${l}</option>`).join("")}</select></label>
-    <label>Vegetarian<input type="number" inputmode="numeric" min="0" id="fr_v_${ev}" value="${num((r[ev]||{}).veg)}"></label>
-    <label>Non-vegetarian<input type="number" inputmode="numeric" min="0" id="fr_n_${ev}" value="${num((r[ev]||{}).nonveg)}"></label>
-    <small class="full">Members' own replies: ${memberLine(ev) || "none"}</small></div>`).join("")}
-    <div class="note">The family reply replaces the members' own replies in the totals, never adds to them. If they disagree, the family is flagged so you can check.</div>
-    <div class="err" id="frErr" role="alert"></div><button type="button" class="primary" id="fr_save">Save family reply</button></div>`);
+  const mode = ev => (r[ev] && r[ev].status) ? "hh" : "ind";
+  showModal(`<div class="title"><div><h2>Household reply</h2><small>${esc(f.name)} · choose how each event is answered</small></div><button type="button" data-act="close" aria-label="Close">${icon("close")}</button></div>
+  <div class="grid" style="gap:12px">${evs.map(ev => `<div class="panel fields hhp" style="padding:16px" data-hh="${ev}"><h3 class="full">${ev === "w" ? "Wedding" : "Reception"}</h3>
+    <div class="full seg modeseg" role="radiogroup" aria-label="${ev === "w" ? "Wedding" : "Reception"} reply mode">
+      <button type="button" role="radio" data-hmode="${ev}|ind" aria-checked="${mode(ev) === "ind"}" class="${mode(ev) === "ind" ? "on" : ""}">Individual replies</button>
+      <button type="button" role="radio" data-hmode="${ev}|hh" aria-checked="${mode(ev) === "hh"}" class="${mode(ev) === "hh" ? "on" : ""}">Household total</button></div>
+    <small class="full hhnote">${mode(ev) === "hh" ? "One answer for the whole household. Named members' own replies for this event are not counted, so nobody is counted twice." : "Each named person answers for themselves. Best when everyone is known."}</small>
+    <div class="full fields hhf" ${mode(ev) === "hh" ? "" : "hidden"} style="padding:0">
+      <label class="full">Household reply<select id="fr_s_${ev}">${[["Attending","Coming"],["Declined","Not coming"]].map(([v,l]) => `<option value="${v}" ${((r[ev]||{}).status||"Attending")===v?"selected":""}>${l}</option>`).join("")}</select></label>
+      <label>Veg (actual)<input type="number" inputmode="numeric" min="0" id="fr_v_${ev}" value="${num((r[ev]||{}).veg)}"></label>
+      <label>Non-veg (actual)<input type="number" inputmode="numeric" min="0" id="fr_n_${ev}" value="${num((r[ev]||{}).nonveg)}"></label></div>
+    <div class="full estb2"><b>Expected attendance</b><small>Planning estimate only. It never limits or changes the actual reply.</small>
+      <label>Veg<input type="number" inputmode="numeric" min="0" id="fe_v_${ev}" value="${esc((est[ev]||{}).veg ?? "")}" placeholder="–"></label><label>Non-veg<input type="number" inputmode="numeric" min="0" id="fe_n_${ev}" value="${esc((est[ev]||{}).nonveg ?? "")}" placeholder="–"></label></div>
+    <small class="full">Named members now: ${memberLine(ev) || "none"}</small></div>`).join("")}
+    <div class="note">Estimates are separate from replies and are never counted as people coming.</div>
+    <div class="err" id="frErr" role="alert"></div><button type="button" class="primary" id="fr_save">Save household reply</button></div>`);
+  document.querySelectorAll("[data-hmode]").forEach(b => b.onclick = () => {
+    const [ev, m] = b.dataset.hmode.split("|"), p = b.closest(".hhp");
+    p.querySelectorAll("[data-hmode]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+    p.querySelector(".hhf").hidden = m !== "hh";
+    p.querySelector(".hhnote").textContent = m === "hh" ? "One answer for the whole household. Named members' own replies for this event are not counted, so nobody is counted twice." : "Each named person answers for themselves. Best when everyone is known.";
+  });
   $("fr_save").onclick = async () => {
+    const out = {}, ne = {};
     for (const ev of evs){
+      const hh = document.querySelector(`[data-hh="${ev}"] [data-hmode$="|hh"]`).classList.contains("on");
+      const ev1 = $("fe_v_"+ev).value.trim(), ev2 = $("fe_n_"+ev).value.trim();
+      if (ev1 !== "" || ev2 !== "") ne[ev] = { veg: ev1 === "" ? "" : num(ev1), nonveg: ev2 === "" ? "" : num(ev2) };
+      if (!hh){ out[ev] = {}; continue; }
       const st = $("fr_s_"+ev).value, v = num($("fr_v_"+ev).value), n = num($("fr_n_"+ev).value);
-      if (st === "Attending" && v + n === 0){ $("frErr").textContent = "Add the veg and non-veg numbers for a family that is coming."; return; }
-      r[ev] = st ? { status: st, veg: st === "Attending" ? v : 0, nonveg: st === "Attending" ? n : 0, at: new Date().toISOString(), by: WHO } : {};
+      if (st === "Attending" && v + n === 0){ $("frErr").textContent = `Add the ${ev === "w" ? "Wedding" : "Reception"} veg and non-veg numbers for a household that is coming.`; return; }
+      out[ev] = { status: st, veg: st === "Attending" ? v : 0, nonveg: st === "Attending" ? n : 0, at: (r[ev] && r[ev].at && r[ev].status === st && num(r[ev].veg) === v && num(r[ev].nonveg) === n) ? r[ev].at : new Date().toISOString(), by: WHO };
     }
-    f.reply = r; await famSave(f, "Family reply saved"); hideModal(); drawGroups();
+    ["w","r"].forEach(ev => { if (!evs.includes(ev) && r[ev]) out[ev] = r[ev]; });
+    if (Object.keys(ne).length) out.est = ne;
+    $("fr_save").disabled = true;
+    f.reply = out; const ok = await famSave(f, "Household reply saved");
+    if (!ok){ $("fr_save").disabled = false; $("frErr").textContent = "Not saved. Check the connection and try again."; return; }
+    hideModal(); drawGroups();
   };
 }
 
@@ -1742,7 +1841,7 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("change", e => {
   const d = e.target.dataset || {};
-  if (d.gsel){ e.target.checked ? ui.sel.add(d.gsel) : ui.sel.delete(d.gsel); const b = document.querySelector("[data-gfromsel]"); if (b){ b.disabled = !ui.sel.size; b.textContent = "New group from selected" + (ui.sel.size ? ` (${ui.sel.size})` : ""); } return; }
+  if (d.gsel){ e.target.checked ? ui.sel.add(d.gsel) : ui.sel.delete(d.gsel); const r = e.target.closest(".fmem"); if (r) r.classList.toggle("selr", e.target.checked); drawBulk(); return; }
   if (d.gsort !== undefined){ ui.sort = e.target.value; LSset("wp_gsort", ui.sort); drawGroups(); return; }
   if (d.unsent !== undefined){ ui.unsentOnly = e.target.checked; LSset("wp_unsent", ui.unsentOnly ? "1" : "0"); drawGroups(); return; }
   if (d.hidedone !== undefined){ ui.hideDone = e.target.checked; LSset("wp_hidedone", ui.hideDone ? "1" : ""); drawGroups(); return; }
@@ -1785,6 +1884,7 @@ Object.assign(PATHS, {
   wa: 'M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z M9 8.6c.2 2.8 3.2 5.9 6.2 6.3l1.2-1.4-1.9-.9-.9.7c-.9-.4-1.6-1.1-2.1-2l.7-.9-.9-1.9z',
   card: 'M3 6.5h18v11H3z M3 7l9 6 9-6',
   check: 'M5 12.5l4.5 4.5L19 7.5',
+  warn: 'M12 3.5l9.5 16.5h-19z M12 10v4.5 M12 17.2h.01',
   undo: 'M4 9h10.5a5 5 0 0 1 0 10H8 M4 9l4-4 M4 9l4 4',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 21a7.5 6 0 0 1 15 0',
   dl: 'M12 3.5v11 M7.5 10l4.5 4.5 4.5-4.5 M4 20.5h16',
@@ -1792,11 +1892,11 @@ Object.assign(PATHS, {
   who: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M2.5 20a6.5 5 0 0 1 13 0 M15 11.5l2 2 4-4.5',
   filter: 'M4 5h16l-6 7.5V19l-4 1.5v-8z'
 });
-const INV_BTNS = [["Wedding","W","w"],["Reception","R","r"],["Both","B","b"],["Not invited","–","n"]];
+const INV_BTNS = [["Wedding","W","w"],["Reception","R","r"],["Both","B","b"],["Not invited","Not invited","n"]];
 const invNow = g => notInvitedAtAll(g) ? "Not invited" : g.invitedTo;
 function invBtns(g){
   const cur = invNow(g), c = esc(g.code);
-  return `<span class="invb" role="group" aria-label="Invited to">${INV_BTNS.map(([v,l,k]) => `<button type="button" class="ib ib-${k}${cur === v ? " on" : ""}" data-setinv="${c}|${v}" aria-pressed="${cur === v}" title="${v === "Not invited" ? "Not invited" : v === "Both" ? "Invited to Wedding and Reception" : "Invited to " + v}">${l}</button>`).join("")}</span>`;
+  return `<span class="invb" role="group" aria-label="Invited to">${INV_BTNS.map(([v,l,k]) => `<button type="button" class="ib ib-${k}${cur === v ? " on" : ""}" data-setinv="${c}|${v}" aria-pressed="${cur === v}" aria-label="${v === "Not invited" ? "Not invited" : v === "Both" ? "Invited to Wedding and Reception" : "Invited to " + v}" title="${v === "Not invited" ? "Not invited" : v === "Both" ? "Invited to Wedding and Reception" : "Invited to " + v}">${l}</button>`).join("")}</span>`;
 }
 /* Delivery: the existing "physical" field. WhatsApp only = "No", Card only = "Physical only", Both = "WhatsApp and physical". */
 const delOf = g => { const e = eff(g); return { wa: e !== "Physical only", card: e !== "No" }; };
@@ -1804,7 +1904,7 @@ function delBtns(g, readOnly){
   const d = delOf(g), c = esc(g.code);
   const b = (k, on, l) => readOnly ? (on ? `<span class="dic ${k}" title="${l}" aria-label="${l}">${icon(k)}</span>` : "")
     : `<button type="button" class="db db-${k}${on ? " on" : ""}" data-setdel="${c}|${k}" aria-pressed="${on}" aria-label="${l}${on ? " (on)" : " (off)"}">${icon(k)}<span class="dl">${k === "wa" ? "WA" : "Card"}</span></button>`;
-  return `<span class="delb">${b("wa", d.wa, "WhatsApp")}${b("card", d.card, "Card")}${readOnly || isCustom(g) ? "" : `<small class="dflt" title="Using the category default">default</small>`}</span>`;
+  return `<span class="delb" role="group" aria-label="Delivery"${readOnly || isCustom(g) ? "" : ` title="Using the category default"`}>${b("wa", d.wa, "WhatsApp")}${b("card", d.card, "Card")}</span>`;
 }
 function phoneBtn(g){
   const c = esc(g.code);
@@ -1812,7 +1912,7 @@ function phoneBtn(g){
     : `<button type="button" class="link addph" data-phone="${c}">${icon("plus")}Add phone</button>`;
 }
 /* Invitation cell on the Guests page: phone, W/R/B, and the up-to / time line */
-const invCellQuick = g => `<span class="qcell">${phoneBtn(g)}${invBtns(g)}<small>up to ${num(g.max) || 1}${invited(g, "r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small></span>`;
+const invCellQuick = g => `<span class="qcell">${invBtns(g)}<small title="Planning estimate only">Expected ${esc(expLine(g))}${invited(g, "r") ? " · Reception " + esc(rTimeLabel(rTimeOf(g)).replace(".00", "").replace(" pm", " PM")) : ""}</small></span>`;
 
 async function setInv(code, v){
   const g = byCode(code); if (!g || invNow(g) === v) return;
@@ -1869,7 +1969,7 @@ function qDefaults(f){
   return { side: ui.side !== "All" ? ui.side : QDEF.side || WHO || "Pirakash", group: ui.group || QDEF.group || "Friends", invitedTo: QDEF.invitedTo || "Wedding", max: QDEF.max || num(DATA.settings.defaultMax) || 2, why: "last used" };
 }
 const defDel = gp => { const v = groupDefault({ group: gp, phone: "" }); return v === "Physical only" ? "Card" : v === "WhatsApp and physical" ? "WhatsApp + Card" : "WhatsApp once a number is added"; };
-const defLine = d => `${esc(d.side)} · ${esc(d.group)} · ${esc(d.invitedTo === "Both" ? "Wedding + Reception" : d.invitedTo)} · up to ${d.max} · ${esc(defDel(d.group))}`;
+const defLine = d => `${esc(d.side)} · ${esc(d.group)} · ${esc(d.invitedTo === "Both" ? "Wedding + Reception" : d.invitedTo)} · expected ${d.max} · ${esc(defDel(d.group))}`;
 function qaddRow(f){
   const id = f ? esc(f.id) : "", d = qDefaults(f);
   return `<div class="qadd" data-qadd="${id}"><span class="qplus" aria-hidden="true">+</span>
@@ -1991,9 +2091,20 @@ ui.wf = (() => { try { return Object.assign({}, WF0, JSON.parse(sessionStorage.g
 ui.whoShut = new Set();
 const saveWf = () => { try { sessionStorage.setItem("wp_wf", JSON.stringify(ui.wf)); } catch(e){} };
 const RS = { yes: ["Attending","ok"], pending: ["Awaiting","pend"], no: ["Declined","no"], na: ["Not invited","na"] };
+/* A household that answers with one total (Household reply on the family) is counted once, from that total.
+   Its named members' own replies for that event are then not counted, so nobody is counted twice. */
+const hhOf = (g, ev) => { const f = window.FAM_ON ? famOf(g.code) : null; if (!f || isSoc(f)) return null; const r = f.reply && f.reply[ev]; return r && r.status ? { f, r } : null; };
 /* Reply state for one event: Attending / Awaiting response (incl. not sent yet) / Declined / Not invited */
-const rsOf = (g, ev) => { if (!invited(g, ev)) return "na"; const s = g[ev+"_status"]; return s === "Attending" ? "yes" : s === "Declined" ? "no" : "pending"; };
-const peopleOf = (g, ev) => rsOf(g, ev) === "yes" ? num(g[ev+"_veg"]) + num(g[ev+"_nonveg"]) : 0;
+const rsOf = (g, ev) => { if (!invited(g, ev)) return "na"; const h = hhOf(g, ev); if (h) return h.r.status === "Attending" ? "yes" : h.r.status === "Declined" ? "no" : "pending"; const s = g[ev+"_status"]; return s === "Attending" ? "yes" : s === "Declined" ? "no" : "pending"; };
+const vegOf = (g, ev) => rsOf(g, ev) === "yes" && !hhOf(g, ev) ? num(g[ev+"_veg"]) : 0;
+const nvOf = (g, ev) => rsOf(g, ev) === "yes" && !hhOf(g, ev) ? num(g[ev+"_nonveg"]) : 0;
+const peopleOf = (g, ev) => vegOf(g, ev) + nvOf(g, ev);
+/* Confirmed meals for a set of members of one group, one event */
+function grpCount(f, gs, ev){
+  const h = f && !isSoc(f) && f.reply && f.reply[ev] && f.reply[ev].status && gs.some(g => invited(g, ev)) ? f.reply[ev] : null;
+  if (h) return { veg: h.status === "Attending" ? num(h.veg) : 0, nv: h.status === "Attending" ? num(h.nonveg) : 0, hh: true };
+  return { veg: gs.reduce((a, g) => a + vegOf(g, ev), 0), nv: gs.reduce((a, g) => a + nvOf(g, ev), 0), hh: false };
+}
 const PRESETS = [
   ["both6", "Attending both · Reception 6 PM", { w: "yes", r: "yes", t: "18:00" }],
   ["both", "Attending both events", { w: "yes", r: "yes", t: "" }],
@@ -2032,95 +2143,138 @@ function whoData(){
     ind = ind.filter(whoQ);
   }
   const shown = groups.flatMap(x => x.gs).concat(ind);
-  const t = { inv: shown.length, w: 0, r: 0, wi: 0, ri: 0, groups: groups.length, fams: groups.filter(x => !isSoc(x.f)).length, ind: ind.length, wa: 0, card: 0 };
-  shown.forEach(g => { t.w += peopleOf(g, "w"); t.r += peopleOf(g, "r"); if (rsOf(g, "w") === "yes") t.wi++; if (rsOf(g, "r") === "yes") t.ri++; const d = delOf(g); if (d.wa) t.wa++; if (d.card) t.card++; });
-  // A family card is one card for the family, not one per member
+  const t = { inv: shown.length, wv: 0, wn: 0, rv: 0, rn: 0, w: 0, r: 0, groups: groups.length, fams: groups.filter(x => !isSoc(x.f)).length, ind: ind.length, wa: 0, card: 0 };
+  const add = (c, ev) => { t[ev+"v"] += c.veg; t[ev+"n"] += c.nv; };
+  groups.forEach(({ f, gs }) => { add(grpCount(f, gs, "w"), "w"); add(grpCount(f, gs, "r"), "r"); });
+  add(grpCount(null, ind, "w"), "w"); add(grpCount(null, ind, "r"), "r");
+  t.w = t.wv + t.wn; t.r = t.rv + t.rn;
+  shown.forEach(g => { const d = delOf(g); if (d.wa) t.wa++; if (d.card) t.card++; });
   t.famCards = groups.filter(x => !isSoc(x.f) && x.f.members.some(m => { const g = byCode(m.code); return g && needsCard(g); })).length;
   return { groups, ind, t };
 }
-const rsIcon = (g, ev) => { const k = rsOf(g, ev), [l, c] = RS[k]; const sym = { ok: icon("check"), pend: "&#8230;", no: "&#10005;", na: "&#8211;" }[c];
-  return `<span class="rs rs-${c}" title="${ev === "w" ? "Wedding" : "Reception"}: ${l}" aria-label="${ev === "w" ? "Wedding" : "Reception"}: ${l}">${sym}</span>`; };
-const evCell = (g, ev) => `<span class="evc"><span class="evl ev-${ev}${invited(g, ev) ? "" : " off"}" aria-hidden="true">${ev === "w" ? "W" : "R"}</span>${rsIcon(g, ev)}${peopleOf(g, ev) ? `<small>${peopleOf(g, ev)}</small>` : ""}</span>`;
-const timeCell = g => invited(g, "r") ? `<span class="tpill">${esc(rTimeLabel(rTimeOf(g)).replace(".00", "").replace(" pm", " PM"))}</span>` : `<span class="tpill off">–</span>`;
+const ALLOC = g => { const v = invNow(g); return v === "Both" ? "b" : v === "Wedding" ? "w" : v === "Reception" ? "r" : "n"; };
+const chips = g => { const a = ALLOC(g), l = { w: "Invited to Wedding", r: "Invited to Reception", b: "Invited to Wedding and Reception", n: "Not invited" }[a];
+  return a === "n" ? `<span class="wch wch-n" role="img" aria-label="Not invited">Not invited</span>` : `<span class="wchs" role="img" aria-label="${l}">${["w","r","b"].map(k => `<span class="wch wch-${k}${a === k ? " on" : ""}" aria-hidden="true">${k.toUpperCase()}</span>`).join("")}</span>`; };
+const timeTxt = g => invited(g, "r") ? esc(rTimeLabel(rTimeOf(g)).replace(".00", "").replace(" pm", " PM")) : "–";
+const delSlots = (wa, card) => `<span class="dvs"><span class="dvs-i">${wa ? `<span class="dic wa" title="WhatsApp" aria-label="WhatsApp">${icon("wa")}</span>` : ""}</span><span class="dvs-i">${card ? `<span class="dic card" title="Card" aria-label="Card">${icon("card")}</span>` : ""}</span></span>`;
+const delRow = g => { const d = delOf(g); return delSlots(d.wa, d.card); };
+const cnt = (g, ev, k) => { const h = hhOf(g, ev); if (h) return `<span class="wmut" title="Counted in the household total">&middot;</span>`; const s = rsOf(g, ev); return s === "yes" ? `<b>${k === "v" ? vegOf(g, ev) : nvOf(g, ev)}</b>` : `<span class="wmut" title="${RS[s][0]}">&ndash;</span>`; };
+const WCOLS = "34px minmax(170px,2.6fr) 118px 66px 92px repeat(4,minmax(58px,.6fr))";
+let WIDX = 0;
 function whoRow(g, hit, f){
-  return `<div class="wrow${hit ? " hit" : ""}" data-whocode="${esc(g.code)}">
-    <button type="button" class="wname" data-reply="${esc(g.code)}" title="Open replies">${icon("user")}<span>${esc(g.name)}<small>${esc(g.side)} · ${esc(g.group)}${f ? "" : ""}</small></span></button>
-    <span class="wc" data-l="Wedding">${evCell(g, "w")}</span><span class="wc" data-l="Reception">${evCell(g, "r")}</span>
-    <span class="wc" data-l="Time">${timeCell(g)}</span><span class="wc wdel" data-l="Delivery">${delBtns(g, true)}</span></div>`;
+  return `<div class="wrow wr9${hit ? " hit" : ""}" data-whocode="${esc(g.code)}"><span class="wno">${++WIDX}</span>
+    <button type="button" class="wname" data-reply="${esc(g.code)}" title="Open replies">${icon("user")}<span>${esc(g.name)}<small>${esc(g.side)} · ${esc(g.group)}</small></span></button>
+    <span class="wc" data-l="Events">${chips(g)}</span><span class="wc" data-l="Time"><span class="tpill${invited(g, "r") ? "" : " off"}">${timeTxt(g)}</span></span><span class="wc" data-l="Delivery">${delRow(g)}</span>
+    <span class="wc wn" data-l="Wedding veg">${cnt(g, "w", "v")}</span><span class="wc wn" data-l="Wedding non-veg">${cnt(g, "w", "n")}</span><span class="wc wn" data-l="Reception veg">${cnt(g, "r", "v")}</span><span class="wc wn" data-l="Reception non-veg">${cnt(g, "r", "n")}</span></div>`;
+}
+/* A group summary uses the same nine columns as its member rows */
+function sumRow(label, sub, gs, f, open, toggleId, cardTxt){
+  const w = grpCount(f, gs, "w"), r = grpCount(f, gs, "r"), wa = gs.filter(g => delOf(g).wa).length, cd = gs.filter(g => delOf(g).card).length;
+  const hh = w.hh || r.hh;
+  return `<div class="wrow wr9 whead${open ? " open" : ""}">
+    <span class="wno">${toggleId ? `<button type="button" class="fchev" data-whotoggle="${esc(toggleId)}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(label)}">${open ? "&#9662;" : "&#9656;"}</button>` : `<span class="tile">${icon("user")}</span>`}</span>
+    <span class="fname wgn"><b>${esc(label)}</b><small>${sub}${hh ? ` <span class="tag evb2" title="Counted from one household total, not from named members">Household RSVP</span>` : ""}</small></span>
+    <span class="wc"></span><span class="wc"></span>
+    <span class="wc wdt" data-l="Delivery"><span class="dvt"><span title="WhatsApp">${icon("wa")}<b>${wa}</b></span><span title="Cards to give: one per family card or individual card">${icon("card")}<b>${cardTxt != null ? cardTxt : cd}</b></span></span></span>
+    <span class="wc wn" data-l="Wedding veg"><b>${w.veg}</b></span><span class="wc wn" data-l="Wedding non-veg"><b>${w.nv}</b></span><span class="wc wn" data-l="Reception veg"><b>${r.veg}</b></span><span class="wc wn" data-l="Reception non-veg"><b>${r.nv}</b></span></div>`;
 }
 function whoGroupHead(f, gs, open){
-  const w = gs.reduce((a, g) => a + peopleOf(g, "w"), 0), r = gs.reduce((a, g) => a + peopleOf(g, "r"), 0);
-  const card = !isSoc(f) && gs.some(needsCard);
-  return `<div class="whead${open ? " open" : ""}"><button type="button" class="fchev" data-whotoggle="${esc(f.id)}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${open ? "&#9662;" : "&#9656;"}</button>
-    <div class="fname"><b>${esc(f.name)}</b><small><span class="tag ${isSoc(f) ? "blue" : "evb2"}">${isSoc(f) ? "Social group" : "Family"}</span> ${gs.length} shown of ${f.members.length} · Wedding ${w} · Reception ${r} people</small></div>
-    ${card ? `<span class="cardb" title="One family card">${icon("card")}${f.cardAt ? "Card given" : "1 card"}</span>` : ""}</div>`;
+  const card = !isSoc(f) ? gs.filter(needsCard).length ? 1 : 0 : null;
+  return sumRow(f.name, `<span class="tag ${isSoc(f) ? "blue" : "evb2"}">${isSoc(f) ? "Social group" : "Family"}</span> ${gs.length} ${gs.length === 1 ? "person" : "people"}${gs.length !== f.members.length ? ` shown of ${f.members.length}` : ""}`, gs, f, open, f.id, card);
 }
 function filterSummary(){
   const f = ui.wf, out = [];
   const st = { yes: "Attending", pending: "Awaiting", no: "Declined", na: "Not invited" };
-  if (f.w) out.push("Wedding: " + st[f.w]); if (f.r) out.push("Reception: " + st[f.r]); if (f.t) out.push("Reception " + rTimeLabel(f.t));
+  if (f.w) out.push("Wedding RSVP: " + st[f.w]); if (f.r) out.push("Reception RSVP: " + st[f.r]); if (f.t) out.push("Reception " + rTimeLabel(f.t));
   if (f.any) out.push((f.any === "pending" ? "Awaiting a reply" : "Declined") + " for either event");
   if (f.side !== "All") out.push(f.side + "'s side"); if (f.cat) out.push(f.cat);
   if (f.org) out.push(f.org === "fam" ? "Families" : f.org === "soc" ? "Social groups" : f.org === "ind" ? "Individuals" : (famById(f.org) || {}).name || "");
   if (ui.q.trim()) out.push(`Search "${ui.q.trim()}"`);
   return out.length ? out.join(" · ") : "Everyone invited";
 }
+const fnOf = () => { const f = ui.wf; return f.any ? "" : f.w === "yes" && f.r === "yes" ? "both" : f.w === "yes" && !f.r ? "w" : f.r === "yes" && !f.w ? "r" : ""; };
 function renderWho(){
-  const f = ui.wf, sel = (k, opts) => `<select data-wf="${k}" aria-label="${k}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(f[k] || "") === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+  const f = ui.wf, sel = (k, opts, cur) => `<select data-wf="${k}" aria-label="${k}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(cur !== undefined ? cur : (f[k] || "")) === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
   const rsOpts = [["","Any"],["yes","Attending"],["pending","Awaiting response"],["no","Declined"],["na","Not invited"]];
   const fams = window.FAM_ON ? famSorted() : [];
   const orgSel = `<select data-wf="org" aria-label="Grouping"><option value="">All</option><option value="fam" ${f.org==="fam"?"selected":""}>Families</option><option value="soc" ${f.org==="soc"?"selected":""}>Social groups</option><option value="ind" ${f.org==="ind"?"selected":""}>Individuals</option>
     ${["family","social"].map(tp => { const xs = fams.filter(x => typeOf(x) === tp); return xs.length ? `<optgroup label="${tp === "social" ? "Social groups" : "Families"}">${xs.map(x => `<option value="${esc(x.id)}" ${f.org===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</optgroup>` : ""; }).join("")}</select>`;
   const pre = presetOf();
-  $("view").innerHTML = `<div class="title"><div><h1>Who's Coming</h1><small>Replies for each event, with family and group context. Wedding and Reception are counted separately.</small></div>
-    <div class="wrap" style="gap:8px"><button type="button" class="outline" data-whoprint="print">${icon("print")}Print</button><button type="button" class="primary" data-whoprint="pdf">${icon("dl")}Export PDF</button></div></div>
+  $("view").innerHTML = `<div class="title"><div><h1>Who's Coming</h1><small>Confirmed replies for each event, with family and group context. Wedding and Reception are counted separately.</small></div>
+    <div class="wrap" style="gap:8px"><button type="button" class="outline" data-whoprint="csv">${icon("dl")}Export CSV</button><button type="button" class="primary" data-whoprint="pdf">${icon("print")}Print / Save PDF</button></div></div>
     <section class="panel wfil">
       <div class="chips" role="group" aria-label="Quick filters">${PRESETS.map(([k, l]) => `<button type="button" data-wpre="${k}" class="${pre === k ? "on" : ""}">${esc(l)}</button>`).join("")}<button type="button" data-wpre="clear">Clear filters</button></div>
       <div class="wgrid">
+        <label>Function${sel("fn", [["","All guests"],["both","Both events (confirmed)"],["w","Wedding (confirmed)"],["r","Reception (confirmed)"]], fnOf())}</label>
         <label>Wedding RSVP${sel("w", rsOpts)}</label><label>Reception RSVP${sel("r", rsOpts)}</label>
         <label>Reception time${sel("t", [["","Any time"]].concat(R_TIMES.map(([v, l]) => [v, l])))}</label>
+        <label class="wq">Search<span class="wsearch">${icon("search")}<input type="search" id="wq" value="${esc(ui.q)}" placeholder="Search by name, group or phone" aria-label="Search who is coming" autocomplete="off"></span></label>
+      </div>
+      <div class="wgrid w3">
         <label>Side${sel("side", [["All","All sides"]].concat(SIDES.map(s => [s, s])))}</label>
         <label>Category${sel("cat", [["","All categories"]].concat(allGroups().map(x => [x, x])))}</label>
         <label>Family or group${orgSel}</label>
       </div></section>
     <div id="whoSum"></div><div id="whoList"></div><div id="whoPrint" class="printonly"></div>`;
+  const wq = $("wq"); if (wq) wq.oninput = e => { ui.q = e.target.value; const g = $("search"); if (g) g.value = ui.q; clearTimeout(sT); sT = setTimeout(drawWho, 120); };
   drawWho();
 }
 function drawWho(){
   if (!$("whoList")) return render();
   const { groups, ind, t } = whoData(), q = ui.q.trim();
   const both = ui.wf.w === "yes" && ui.wf.r === "yes";
-  $("whoSum").innerHTML = `<div class="wsum"><div class="wsum-t">${icon("who")}<b>${esc(presetOf() ? PRESETS.find(p => p[0] === presetOf())[1] : filterSummary())}</b></div>
-    <div class="wsum-n"><span><b>${t.inv}</b> invitation${t.inv === 1 ? "" : "s"}</span><span><b>${t.w}</b> Wedding people</span><span><b>${t.r}</b> Reception people</span>
-    <span><b>${t.groups}</b> group${t.groups === 1 ? "" : "s"}</span><span><b>${t.ind}</b> individual${t.ind === 1 ? "" : "s"}</span>
+  $("whoSum").innerHTML = `<div class="wsum"><div class="wsum-t">${icon("who")}<b>Confirmed people: <span class="cpw">Wedding ${t.w}</span> · <span class="cpr">Reception ${t.r}</span></b><em>Event counts are independent.</em></div>
+    <div class="wsum-f">${icon("filter")}<span><b>Filters:</b> ${esc(presetOf() ? PRESETS.find(p => p[0] === presetOf())[1] : filterSummary())}</span></div>
+    <div class="wsum-n"><span><b>${t.inv}</b> invitation${t.inv === 1 ? "" : "s"}</span><span><b>${t.groups}</b> group${t.groups === 1 ? "" : "s"}</span><span><b>${t.ind}</b> individual${t.ind === 1 ? "" : "s"}</span>
     <span title="WhatsApp is how they were invited, not a count of people">${icon("wa")}<b>${t.wa}</b></span><span title="Cards to give: one per family card or individual card">${icon("card")}<b>${t.card}</b></span></div>
-    ${both ? `<small>Showing invitations with an Attending reply for the Wedding and an Attending reply for the Reception. Being invited to both is not enough.</small>` : ""}</div>`;
-  const head = `<div class="wrow whdr" aria-hidden="true"><span>Guest</span><span>Wedding</span><span>Reception</span><span>Time</span><span>Delivery</span></div>`;
+    ${both ? `<small>Showing people confirmed for both the Wedding and the Reception. Being invited to both is not enough.</small>` : ""}</div>`;
+  const head = `<div class="wrow wr9 whdr" aria-hidden="true"><span class="h1" style="grid-area:1/1/4/2">#</span><span style="grid-area:1/2/4/3">Name</span><span style="grid-area:1/3/4/4">Events</span><span style="grid-area:1/4/4/5">Time</span><span style="grid-area:1/5/4/6">Delivery</span>
+    <span class="hb" style="grid-area:1/6/2/10">Confirmed RSVP counts</span><span class="hw" style="grid-area:2/6/3/8">Wedding RSVP</span><span class="hr" style="grid-area:2/8/3/10">Reception RSVP</span>
+    <span class="hs" style="grid-area:3/6">Veg</span><span class="hs" style="grid-area:3/7">Non-veg</span><span class="hs" style="grid-area:3/8">Veg</span><span class="hs" style="grid-area:3/9">Non-veg</span></div>`;
+  WIDX = 0;
   let html = "";
   groups.forEach(({ f, gs }) => {
     const hits = q ? gs.filter(whoQ).map(g => g.code) : [];
     const open = !ui.whoShut.has(f.id) || hits.length > 0;
     html += `<div class="wgrp">${whoGroupHead(f, gs, open)}${open ? gs.map(g => whoRow(g, hits.includes(g.code), f)).join("") : ""}</div>`;
   });
-  if (ind.length) html += `<div class="wgrp wind"><div class="whead open"><span class="tile">${icon("user")}</span><div class="fname"><b>Individuals</b><small>Not in a family or group · ${ind.length}</small></div></div>${ind.map(g => whoRow(g, q && whoQ(g))).join("")}</div>`;
-  $("whoList").innerHTML = (html ? head + html : `<div class="empty panel">Nobody matches these filters.</div>`)
-    + `<div class="wfoot"><small>Showing ${t.inv} invitation${t.inv === 1 ? "" : "s"} · ${t.groups} group${t.groups === 1 ? "" : "s"} · ${t.ind} individual${t.ind === 1 ? "" : "s"}. People are meal counts from each event's own reply: Wedding ${t.w}, Reception ${t.r}. They are not added together.</small></div>`;
+  if (ind.length){ const open = !ui.whoShut.has("__ind"); html += `<div class="wgrp wind">${sumRow("Unassigned individuals", `${ind.length} ${ind.length === 1 ? "person" : "people"} · not in a family or group`, ind, null, open, "__ind")}${open ? ind.map(g => whoRow(g, q && whoQ(g))).join("") : ""}</div>`; }
+  $("whoList").innerHTML = (html ? `<div class="wtab" style="--wg:${WCOLS}">${head}${html}</div>` : `<div class="empty panel">Nobody matches these filters.</div>`)
+    + `<div class="wfoot"><small>Showing ${t.inv} invitation${t.inv === 1 ? "" : "s"} · ${t.groups} group${t.groups === 1 ? "" : "s"} · ${t.ind} individual${t.ind === 1 ? "" : "s"}. Counts are confirmed meal counts from each event's own reply (Wedding ${t.wv} veg + ${t.wn} non-veg, Reception ${t.rv} veg + ${t.rn} non-veg). Planning estimates are not included.</small></div>`;
   const h = q && document.querySelector(".wrow.hit"); if (h && ui._whoScroll !== q){ ui._whoScroll = q; h.scrollIntoView({ block: "center" }); }
 }
-/* Print / PDF: a plain table with every member of every matching group, repeated headings */
+/* ---------- CSV ---------- */
+const csvCell = v => { const s = String(v ?? ""); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? '"' + (/^[=+\-@]/.test(s) ? "'" : "") + s.replace(/"/g, '""') + '"' : s; };
+function whoCsv(){
+  const { groups, ind, t } = whoData();
+  const L = [["Who's Coming"], ["Filters", filterSummary()], ["Exported", new Date().toLocaleString("en-GB")], ["Confirmed people", "Wedding " + t.w, "Reception " + t.r, "Planning estimates are not included"], [],
+    ["Group", "Group type", "Name", "Side", "Invited to", "Reception time", "WhatsApp", "Card", "Wedding RSVP", "Wedding Veg", "Wedding Non-veg", "Reception RSVP", "Reception Veg", "Reception Non-veg"]];
+  const rs = (g, ev) => RS[rsOf(g, ev)][0] + (hhOf(g, ev) ? " (household total)" : "");
+  const sub = (label, type, gs, f) => { const w = grpCount(f, gs, "w"), r = grpCount(f, gs, "r"); L.push([label, type, "Group total · " + gs.length + " people", "", "", "", gs.filter(g => delOf(g).wa).length, gs.filter(g => delOf(g).card).length, "", w.veg, w.nv, "", r.veg, r.nv]); };
+  const mem = (label, type, g) => { const d = delOf(g); L.push([label, type, g.name, g.side, invNow(g), invited(g, "r") ? rTimeLabel(rTimeOf(g)) : "", d.wa ? "Yes" : "", d.card ? "Yes" : "", rs(g, "w"), hhOf(g, "w") ? "" : vegOf(g, "w"), hhOf(g, "w") ? "" : nvOf(g, "w"), rs(g, "r"), hhOf(g, "r") ? "" : vegOf(g, "r"), hhOf(g, "r") ? "" : nvOf(g, "r")]); };
+  groups.forEach(({ f, gs }) => { const ty = isSoc(f) ? "Social group" : "Family"; sub(f.name, ty, gs, f); gs.forEach(g => mem(f.name, ty, g)); });
+  if (ind.length){ sub("Unassigned individuals", "Individuals", ind, null); ind.forEach(g => mem("Unassigned individuals", "Individuals", g)); }
+  const blob = new Blob(["﻿" + L.map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "whos-coming-" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast("CSV downloaded");
+}
+/* ---------- Print / PDF: the same columns, repeated headings, group totals aligned ---------- */
 function whoPrintHtml(){
   const { groups, ind, t } = whoData();
-  const st = (g, ev) => { const k = rsOf(g, ev); return k === "yes" ? `&#10003; Attending (${peopleOf(g, ev)})` : RS[k][0]; };
-  const del = g => { const d = delOf(g); return [d.wa ? "WhatsApp" : "", d.card ? "Card" : ""].filter(Boolean).join(" + "); };
-  const row = g => `<tr><td>${esc(g.name)}</td><td>${st(g, "w")}</td><td>${st(g, "r")}</td><td>${invited(g, "r") ? esc(rTimeLabel(rTimeOf(g))) : "–"}</td><td>${del(g)}</td></tr>`;
-  const thead = `<thead><tr><th>Guest</th><th>Wedding</th><th>Reception</th><th>Reception time</th><th>Delivery</th></tr></thead>`;
+  const rsT = (g, ev) => { const k = rsOf(g, ev); return k === "yes" ? "Attending" : RS[k][0]; };
+  const delT = g => { const d = delOf(g); return [d.wa ? "WA" : "", d.card ? "Card" : ""].filter(Boolean).join(" + "); };
+  const cell = (g, ev, k) => hhOf(g, ev) ? "in total" : rsOf(g, ev) === "yes" ? (k === "v" ? vegOf(g, ev) : nvOf(g, ev)) : "–";
+  const row = g => `<tr><td>${esc(g.name)}</td><td>${esc(invNow(g) === "Both" ? "W R B" : invNow(g) === "Wedding" ? "W" : invNow(g) === "Reception" ? "R" : "Not invited")}</td><td>${invited(g, "r") ? esc(rTimeLabel(rTimeOf(g))) : "–"}</td><td>${delT(g)}</td><td class="n">${cell(g, "w", "v")}</td><td class="n">${cell(g, "w", "n")}</td><td class="n">${cell(g, "r", "v")}</td><td class="n">${cell(g, "r", "n")}</td></tr>`;
+  const sum = (label, gs, f) => { const w = grpCount(f, gs, "w"), r = grpCount(f, gs, "r"); return `<tr class="pgh"><th>${esc(label)} · ${gs.length} ${gs.length === 1 ? "person" : "people"}${w.hh || r.hh ? " · household total" : ""}</th><th></th><th></th><th>WA ${gs.filter(g => delOf(g).wa).length} · Card ${gs.filter(g => delOf(g).card).length}</th><th class="n">${w.veg}</th><th class="n">${w.nv}</th><th class="n">${r.veg}</th><th class="n">${r.nv}</th></tr>`; };
+  const thead = `<thead><tr><th rowspan="3">Name</th><th rowspan="3">Events</th><th rowspan="3">Time</th><th rowspan="3">Delivery</th><th colspan="4">Confirmed RSVP counts</th></tr><tr><th colspan="2">Wedding RSVP</th><th colspan="2">Reception RSVP</th></tr><tr><th>Veg</th><th>Non-veg</th><th>Veg</th><th>Non-veg</th></tr></thead>`;
   return `<div class="ph"><h1>Who's Coming · Shageepana &amp; Pirakash</h1><p><b>Filters:</b> ${esc(filterSummary())}</p>
-    <p><b>${t.inv}</b> invitations · Wedding <b>${t.w}</b> people · Reception <b>${t.r}</b> people · ${t.groups} groups · ${t.ind} individuals · WhatsApp ${t.wa} · Card ${t.card}</p>
-    <p class="pnote">People are meal counts from each event's own reply. Wedding and Reception are not added together. Printed ${esc(new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))}.</p></div>
-    <table class="ptbl">${thead}${groups.map(({ f, gs }) => `<tbody class="pg"><tr class="pgh"><th colspan="5">${esc(f.name)} · ${isSoc(f) ? "Social group" : "Family"} · ${gs.length} shown · Wedding ${gs.reduce((a, g) => a + peopleOf(g, "w"), 0)} · Reception ${gs.reduce((a, g) => a + peopleOf(g, "r"), 0)} people</th></tr>${gs.map(row).join("")}</tbody>`).join("")}
-    ${ind.length ? `<tbody class="pg"><tr class="pgh"><th colspan="5">Individuals · ${ind.length}</th></tr>${ind.map(row).join("")}</tbody>` : ""}</table>`;
+    <p><b>Confirmed people:</b> Wedding <b>${t.w}</b> (${t.wv} veg, ${t.wn} non-veg) · Reception <b>${t.r}</b> (${t.rv} veg, ${t.rn} non-veg). ${t.inv} invitations · ${t.groups} groups · ${t.ind} individuals · WhatsApp ${t.wa} · Card ${t.card}</p>
+    <p class="pnote">Confirmed meal counts from each event's own reply. Wedding and Reception are not added together. Planning estimates are not included. Printed ${esc(new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))}.</p></div>
+    <table class="ptbl">${thead}${groups.map(({ f, gs }) => `<tbody class="pg">${sum(f.name + " (" + (isSoc(f) ? "Social group" : "Family") + ")", gs, f)}${gs.map(row).join("")}</tbody>`).join("")}
+    ${ind.length ? `<tbody class="pg">${sum("Unassigned individuals", ind, null)}${ind.map(row).join("")}</tbody>` : ""}</table>`;
 }
 function whoPrint(kind){
+  if (kind === "csv"){ whoCsv(); return; }
   $("whoPrint").innerHTML = whoPrintHtml();
   const t0 = document.title; document.title = "Who's Coming - " + filterSummary().replace(/[^\w ·-]+/g, "").slice(0, 80);
   if (kind === "pdf") toast("Choose \"Save as PDF\" in the print window");
@@ -2133,7 +2287,121 @@ document.addEventListener("click", e => {
   if (d.whotoggle){ ui.whoShut.has(d.whotoggle) ? ui.whoShut.delete(d.whotoggle) : ui.whoShut.add(d.whotoggle); drawWho(); return; }
   if (d.whoprint){ whoPrint(d.whoprint); return; }
 });
-document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.wf; if (!k) return; ui.wf[k] = e.target.value; if (k === "w" || k === "r") ui.wf.any = ""; saveWf(); renderWho(); });
+document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.wf; if (!k) return;
+  if (k === "fn"){ const v = e.target.value; ui.wf.any = ""; ui.wf.w = v === "both" || v === "w" ? "yes" : ""; ui.wf.r = v === "both" || v === "r" ? "yes" : ""; saveWf(); renderWho(); return; }
+  ui.wf[k] = e.target.value; if (k === "w" || k === "r") ui.wf.any = ""; saveWf(); renderWho(); });
+
+/* ---------- IP-BACKLOG-UI-01: side rules, multi-select moves ----------
+   Side rule: a Pirakash group takes Pirakash or Shared guests; a Shageepana group takes Shageepana or Shared
+   guests; a Shared group takes anyone. The server checks the same rule for members new to a group. */
+const sideOK = (fs, gs) => !fs || fs === "Shared" || gs === fs || gs === "Shared";
+const sideWhy = (f, g) => `${g.name} is on ${g.side}'s side, so ${g.name.split(" ")[0]} cannot join ${f.name}, which is a ${f.side} ${KIND(f)}. Use a Shared ${KIND(f)}, or change the guest's side first.`;
+/* Side for a group made from a mix of guests: the one non-Shared side, else Shared */
+function sideFor(codes){
+  const s = new Set(codes.map(c => (byCode(c) || {}).side).filter(x => x && x !== "Shared"));
+  return s.size === 1 ? [...s][0] : "Shared";
+}
+const selCodes = () => [...ui.sel].filter(c => byCode(c));
+function drawBulk(){
+  const box = $("bulkbar"); if (!box) return;
+  const codes = selCodes();
+  if (!codes.length){ box.hidden = true; box.innerHTML = ""; return; }
+  const fams = famSorted();
+  const opt = f => { const bad = codes.filter(c => !sideOK(f.side, byCode(c).side)).length, all = codes.every(c => famOf(c) && famOf(c).id === f.id);
+    return `<option value="${esc(f.id)}" ${bad === codes.length || all ? "disabled" : ""}>${esc(f.name)} · ${esc(f.side)}${bad ? ` (${bad === codes.length ? "wrong side" : bad + " can't join"})` : ""}</option>`; };
+  const og = (tp, l) => { const xs = fams.filter(f => typeOf(f) === tp); return xs.length ? `<optgroup label="${l}">${xs.map(opt).join("")}</optgroup>` : ""; };
+  const inGroup = codes.some(c => famOf(c));
+  box.hidden = false;
+  box.innerHTML = `<label class="chkl bsel"><input type="checkbox" checked data-bclear aria-label="Clear selection"><b>${codes.length} selected</b></label>
+    <span class="bsep" aria-hidden="true"></span>
+    <label class="bmove"><span>Move to existing group</span><select id="bk_to" aria-label="Move to existing group"><option value="">Choose a family or group…</option>${og("social","Social groups")}${og("family","Families")}</select></label>
+    <button type="button" class="primary sm" id="bk_go">Move</button>
+    <span class="bsep" aria-hidden="true"></span>
+    <button type="button" class="outline sm" data-gfromsel>${icon("plus")}New group from selected</button>
+    ${inGroup ? `<button type="button" class="link sm" id="bk_ind">Make individual</button>` : ""}
+    <small class="bmsg" id="bk_msg" role="status"></small>`;
+  $("bk_go").onclick = () => { const to = $("bk_to").value; if (!to){ $("bk_msg").textContent = "Choose where to move them first."; return; } bulkMove(to); };
+  if ($("bk_ind")) $("bk_ind").onclick = () => bulkMove("");
+}
+async function bulkMove(toId){
+  let codes = selCodes(); if (!codes.length) return;
+  const to = toId ? famById(toId) : null;
+  if (to){
+    const bad = codes.filter(c => !sideOK(to.side, byCode(c).side));
+    if (bad.length){
+      const names = bad.map(c => esc(byCode(c).name)).join(", ");
+      const rest = codes.length - bad.length;
+      const i = await dlg(`${names} ${bad.length === 1 ? "is" : "are"} on ${esc(byCode(bad[0]).side)}'s side, so ${bad.length === 1 ? "cannot" : "they cannot"} join <b>${esc(to.name)}</b>, which is a ${esc(to.side)} ${KIND(to)}.${rest ? `<br><br>Move the other ${rest} and leave ${bad.length === 1 ? "this guest" : "these guests"} where ${bad.length === 1 ? "they are" : "they are"}?` : "<br><br>Use a Shared group, or change the guest's side first."}`, rest ? ["Move the other " + rest, "Cancel"] : ["OK"]);
+      if (!rest || i !== 0) return;
+      codes = codes.filter(c => !bad.includes(c));
+    }
+    codes = codes.filter(c => !(famOf(c) && famOf(c).id === to.id));
+    if (!codes.length){ toast(`They are already in ${to.name}`); return; }
+    const cross = codes.filter(c => famOf(c) && typeOf(famOf(c)) !== typeOf(to));
+    if (cross.length){
+      const i = await dlg(`Move ${codes.length} guest${codes.length === 1 ? "" : "s"} to the ${KIND(to)} <b>${esc(to.name)}</b>? ${cross.length} ${cross.length === 1 ? "is" : "are"} in a ${typeOf(to) === "social" ? "family" : "social group"} now. Family card coverage and the family reply no longer apply to anyone leaving a family. Each guest's own invitation, link and reply stay the same.`, ["Move", "Cancel"]);
+      if (i !== 0) return;
+    }
+    const before = JSON.stringify(to.members);
+    codes.forEach(c => { const from = famOf(c), e0 = from && from.members.find(m => m.code === c); to.members.push(from && typeOf(from) === typeOf(to) ? e0 : { code: c, rel: "", personal: "optional", cw: true, cr: true }); });
+    if (!to.head && !isSoc(to)) to.head = codes[0];
+    const btn = $("bk_go"); if (btn) btn.disabled = true;
+    const made = await famSave(to);   // the server takes moved members out of their old group in the same save
+    if (!made){ to.members = JSON.parse(before); drawGroups(); return; }
+    toast(`${codes.length} guest${codes.length === 1 ? "" : "s"} moved to ${to.name}`);
+    ui.sel.clear(); ui.open.add(to.id); saveOpen(); drawGroups(); return;
+  }
+  // Make individual: take each selected guest out of their family or group
+  const froms = [...new Set(codes.map(c => famOf(c)).filter(Boolean))];
+  if (!froms.length) return;
+  const i = await dlg(`Make ${codes.length} guest${codes.length === 1 ? "" : "s"} individual? They leave ${froms.map(f => esc(f.name)).join(", ")}. Their own invitation, link and reply stay the same.`, ["Make individual", "Cancel"]);
+  if (i !== 0) return;
+  for (const f of froms){
+    f.members = f.members.filter(m => !codes.includes(m.code)); if (!isSoc(f) && !f.members.some(m => m.code === f.head)) f.head = f.members[0] ? f.members[0].code : "";
+    if (!(await famSave(f))) { drawGroups(); return; }
+  }
+  toast(`${codes.length} guest${codes.length === 1 ? " is" : "s are"} now individual`); ui.sel.clear(); drawGroups();
+}
+document.addEventListener("change", e => { if (e.target.matches && e.target.matches("[data-bclear]")){ ui.sel.clear(); drawGroups(); } });
+
+/* ---------- Expected attendance (planning estimates). Never a limit, never counted as a reply. ----------
+   Guest: max = expected people in total, plus optional per-event Veg / Non-veg estimates (w_est_veg ...).
+   Household reply group: the same estimates live on the family (reply.est), apart from the actual household reply. */
+const ESTK = ["w_est_veg", "w_est_nonveg", "r_est_veg", "r_est_nonveg"];
+const hasEst = g => ESTK.some(k => String(g[k] ?? "") !== "");
+function expLine(g){
+  const e = ev => String(g[ev+"_est_veg"] ?? "") === "" && String(g[ev+"_est_nonveg"] ?? "") === "" ? "" : `${num(g[ev+"_est_veg"])} veg + ${num(g[ev+"_est_nonveg"])} non-veg`;
+  const w = invited(g, "w") ? e("w") : "", r = invited(g, "r") ? e("r") : "";
+  return `${num(g.max) || 1}${w || r ? " (" + [w && "Wedding " + w, r && "Reception " + r].filter(Boolean).join("; ") + ")" : ""}`;
+}
+function estFields(g){
+  const blk = (ev, l) => `<div class="estb"><b>${l}</b><label>Veg<input type="number" inputmode="numeric" min="0" id="est_${ev}_v" value="${esc(g[ev+"_est_veg"] ?? "")}" placeholder="–"></label><label>Non-veg<input type="number" inputmode="numeric" min="0" id="est_${ev}_n" value="${esc(g[ev+"_est_nonveg"] ?? "")}" placeholder="–"></label></div>`;
+  return `<div class="full est"><span class="estt"><b>Expected attendance</b><small>Planning estimate only. It never limits, rejects or changes an actual reply.</small></span><div class="estg">${blk("w", "Wedding")}${blk("r", "Reception")}</div></div>`;
+}
+function estRead(g){
+  const out = {};
+  [["w","v","_est_veg"],["w","n","_est_nonveg"],["r","v","_est_veg"],["r","n","_est_nonveg"]].forEach(([ev, k, suf]) => {
+    const el = $("est_" + ev + "_" + k); if (!el) return;
+    const v = el.value.trim() === "" ? "" : Math.max(0, num(el.value)), key = ev + suf;
+    if (String(v) !== String(g[key] ?? "")) out[key] = v;
+  });
+  return out;
+}
+
+/* ---------- Delivery status: warnings go beside the Status, never in the Delivery cell ---------- */
+function issueOf(g){
+  if (notInvitedAtAll(g)) return "";
+  const d = delOf(g);
+  if (d.wa && !g.phone) return { t: "WhatsApp number missing", m: `${g.name} has no WhatsApp number, so the invitation cannot be sent on WhatsApp. Add the number in the Guest column, or switch Delivery to Card only.` };
+  if (d.wa && g.phone && (normPhone(g.phone).length < 10 || normPhone(g.phone).length > 15)) return { t: "Check the WhatsApp number", m: `The number for ${g.name} looks incomplete. WhatsApp numbers need the country code, for example +94 77 123 4567.` };
+  return "";
+}
+const warnBtn = g => { const i = issueOf(g); return i ? `<button type="button" class="warnb" data-warn="${esc(g.code)}" aria-label="Problem: ${esc(i.t)}. Show details" title="${esc(i.t)}">${icon("warn")}</button>` : ""; };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-warn]"); if (!b) return;
+  const g = byCode(b.dataset.warn), i = g && issueOf(g); if (!i) return;
+  dlg(`<b>${esc(i.t)}</b><br>${esc(i.m)}`, ["Add number", "Close"]).then(k => { if (k !== 0) return; const pb = document.querySelector(`[data-phone="${g.code}"]`); if (pb) phoneEdit(pb); else openEditor(g); });
+});
 
 /* ---------- Reception slots ---------- */
 function renderSlots(box){

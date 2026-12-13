@@ -56,10 +56,10 @@
         await wait(600);
         if (sc.sendFail) throw new Error("Simulated network error");
         if (sc.serverClosed || (sc.settings && sc.settings.closed)) return { ok: false, closed: true, error: "Replies have closed" };
-        const max = sc.guest ? (Number(sc.guest.max) || 1) : 10;
+        const max = 30;   // mirrors the server: the invitation number never limits a reply
         const isYes = p.attending === "yes";
         if (isYes && p.veg + p.nonveg === 0) return { ok: false, error: "Add the number of meals" };
-        if (p.veg + p.nonveg > max) return { ok: false, error: "If more of you are coming, please call us" };
+        if (p.veg + p.nonveg > max) return { ok: false, error: "For more than 30 people, please call us" };
         if (sc.guest) keep(id, { status: isYes ? "Attending" : "Declined", veg: p.veg, nonveg: p.nonveg, message: p.message });
         return { ok: true, demo: true };
       }
