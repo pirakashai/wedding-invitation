@@ -17,10 +17,10 @@ window.V2 = {
     calEnd: "2027-01-22T11:00:00+05:30",
     muhurthamText: "9.25 am – 10.25 am",
     venue: {
-      name: "Thalsevana Beach Resort",
+      name: "Thalsevana Holiday Resort",
       area: "Kankesanthurai, Jaffna",
-      // NOTE: the label says "Beach Resort" but this search says "Holiday Resort".
-      // Kept exactly as Invitation 1 until Pirakash confirms the destination.
+      // Pirakash 13 Dec: the correct name is "Holiday Resort" (Invitation 1 still says "Beach Resort").
+      // Map link unchanged (it already searches for Holiday Resort).
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Thalsevana+Holiday+Resort+Kankesanthurai"
     },
     timeline: [
@@ -43,7 +43,7 @@ window.V2 = {
      Monogram: the accepted V04 visual shows "P & S"; Invitation 1 and the portal use "S ♥ P".
      Awaiting Pirakash's confirmation. Change the three parts here only. */
   opening: {
-    monogram: ["P", "&", "S"],
+    monogram: ["S", "&", "P"],
     heading: "Wedding Invitation",
     button: "Open Invitation",
     welcomeBack: "Welcome back"
