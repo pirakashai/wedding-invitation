@@ -127,7 +127,7 @@ window.R2 = {
   images: {
     openingStill: "assets/opening-still.webp",
     openingMotion: "assets/opening-motion.mp4",   // 8 s silent loop (approved V04 motion, optimised 0.7 MB). "" = still only.
-    venue: ""                                       // "" = ornamental diamond (V04). Optional: "../images/venue.jpg" (Reception 1 picture)
+    venue: "assets/venue.webp"                       // Pirakash's venue picture (13 Dec). "" = ornamental diamond (V04)
   },
   motion: { opening: true, sway: true }
 };
