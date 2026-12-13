@@ -27,13 +27,30 @@
   document.querySelector("#gate .ext.bot").style.backgroundImage = `url("${V.images.openingBottom}")`;
   /* Animated opening (DI-01-A05): the video is only a background. Monogram, ring, heading, divider and buttons
      are separate layers. The poster still shows first and stays if the video can't play. */
-  const VIDG = V.images.openingVideo && V.images.openingPoster;
+  const VIDG = !!V.images.openingPoster;   // still A02 artwork + separate layers (video optional)
   if (VIDG) {
     $("gate").classList.add("vid"); $("ringbox").hidden = false; $("gdiv").hidden = false;
     $("ringbox").appendChild(document.querySelector("#gate .mono"));
   } else $("plate").src = V.images.openingPlate;
   $("side").style.backgroundImage = `url("${VIDG ? V.images.openingPoster : V.images.openingPlate}")`;
-  if (!V.images.dateVideo) document.querySelector("#p12 .pvid").remove();
+  if (!V.images.dateVideo && !V.images.datePoster) document.querySelector("#p12 .pvid").remove();
+  /* Gentle sway (Pirakash 13 Dec): each bell is a separate cut-out laid exactly over the artwork and swings
+     slightly from its chain. The artwork itself is untouched. Geometry = % of the artwork it sits on. */
+  const SWAY = {"pg": [[17.75, 8.01, 8.29, 8.79], [11.05, 9.99, 8.4, 12.62], [73.96, 8.01, 8.5, 8.79], [80.55, 9.99, 8.4, 12.62]], "op": [[26.56, 16.04, 8.01, 7.47], [18.95, 20.55, 8.01, 6.92], [14.84, 32.53, 4.88, 4.51], [69.53, 16.04, 8.01, 7.47], [76.56, 20.55, 7.42, 6.92], [83.01, 32.53, 5.08, 4.51]], "sd": [[18.95, 8.46, 8.01, 8.57], [8.01, 16.48, 7.42, 6.04], [73.05, 8.46, 8.01, 8.57], [84.57, 16.48, 7.42, 6.04]]};
+  function sway(host, key) {
+    if (!host || !SWAY[key]) return;
+    const box = document.createElement("div"); box.className = "sway"; box.setAttribute("aria-hidden", "true");
+    SWAY[key].forEach(([x, y, w, h], i) => {
+      const b = document.createElement("i");
+      b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-image:url("assets/sway-${key}${i + 1}.webp");animation-delay:${-(i * 1.37 % 3.6).toFixed(2)}s;animation-duration:${(3.4 + (i % 3) * .35).toFixed(2)}s`;
+      box.appendChild(b);
+    });
+    host.appendChild(box);
+  }
+  function artbox(host) { const a = document.createElement("div"); a.className = "artbox"; host.appendChild(a); return a; }
+  if (VIDG) { const fr = document.querySelector("#gate .frame"); const ab = artbox(fr); fr.insertBefore(ab, $("gvid")); sway(ab, "op"); }
+  const pv = document.querySelector("#p12 .pvid"); if (pv) { const ab = artbox(pv); pv.insertBefore(ab, pv.querySelector(".pdiv")); sway(ab, "sd"); }
+  document.querySelectorAll("main .pg").forEach(p => { if (p.id !== "p12" || !pv) { sway(p, "pg"); p.lastChild.classList.add("pgsway"); } });
   [["lYes", T.yes], ["lNo", T.no], ["lMeals", T.meals], ["lVeg", T.veg], ["lNv", T.nonveg], ["lName", T.name], ["lWish", T.wish], ["rBtn", T.send], ["rLater", T.later], ["rEdit", T.change], ["lCal", T.addCal], ["lMap", T.directions], ["wbChange", T.change], ["tyEdit", T.change], ["tyRsvp", T.replyNow]]
     .forEach(([id, t]) => $(id).textContent = t);
   $("rName").placeholder = T.name; $("rMsg").placeholder = T.wishPh;
@@ -175,6 +192,11 @@
       need = Math.max(need, (el.offsetHeight + 88) / (1 - t));
     });
     if (p.id === "p03") need = Math.max(need, fitName());
+    if (p.id === "p12") {   // keep the calendar between the two golden dividers on shorter screens
+      const dp = p.querySelector(".datepanel"); dp.style.transform = "";
+      const h = dp.offsetHeight, avail = H * .288 - 6;
+      if (h > avail) { const k = Math.max(.74, avail / h); dp.style.transformOrigin = "50% 0"; dp.style.transform = `scale(${k.toFixed(3)})`; if (h * k > avail) need = Math.max(need, (h * k + 6) / .288); }
+    }
     if (need > H) p.style.setProperty("--need", Math.ceil(need) + "px");
     if (p.id === "p16") fitRsvp(p);
   }
@@ -225,7 +247,7 @@
     if (n > N) n = N;
     if (NAV.state !== "idle") { clearTimeout(NAV.t); NAV.fin = null; NAV.state = "idle"; document.body.classList.remove("dragging"); }
     if (n === 1) { openGate(); return; }
-    pages.forEach(p => { p.classList.remove("on", "back", "peek"); p.style.transform = p.style.top = ""; });
+    pages.forEach(p => { p.classList.remove("on", "back", "peek"); p.style.transform = p.style.top = p.style.opacity = ""; });
     const p = sec(n); p.classList.add("on");
     if (n === N) startVanakkam();
     const amb = window.__amb || (window.__amb = $("amb"));
@@ -271,22 +293,30 @@
     p.classList.add("peek"); p.style.top = scrollY + "px"; place(p, side * colW(), false); fit(p);
     return p;
   }
-  function unpeek() { pages.forEach(p => { if (!p.classList.contains("on")) { p.classList.remove("peek"); p.style.transform = p.style.top = p.style.transition = ""; } }); }
+  function unpeek() { pages.forEach(p => { if (!p.classList.contains("on")) { p.classList.remove("peek"); p.style.transform = p.style.top = p.style.transition = p.style.opacity = ""; } }); }
   function finish() {               // complete a running settle immediately
     if (NAV.state !== "settle") return;
     clearTimeout(NAV.t); const f = NAV.fin; NAV.fin = null; NAV.state = "idle"; if (f) f();
   }
-  function settle(to, back, cancel) {
-    const el = NAV.el, nb = NAV.nb, w = colW(), dir = back ? 1 : -1;
+  /* Page turns: soft and unhurried (Pirakash 13 Dec: "a small fade or smooth transition", no hard cut).
+     Dragged pages finish their slide with a gentle fade; taps, arrows and keys use a short drift + cross-fade. */
+  const SOFT = 460;
+  function settle(to, back, cancel, soft) {
+    const el = NAV.el, nb = NAV.nb, w = colW(), dir = back ? 1 : -1, ms = reduced ? 0 : soft ? SOFT : 380;
+    const tr = `transform ${ms}ms ${EASE}, opacity ${ms}ms ease`;
     NAV.state = "settle";
+    [el, nb].forEach(x => x && (x.style.transition = tr));
     if (cancel || !nb) {
-      place(el, 0, !reduced); if (nb) place(nb, back ? -w : w, !reduced);
-      NAV.fin = () => { el.style.transition = el.style.transform = ""; unpeek(); };
+      el.style.transform = "translate3d(0,0,0)"; el.style.opacity = "";
+      if (nb) { nb.style.transform = `translate3d(${back ? -w : w}px,0,0)`; nb.style.opacity = ""; }
+      NAV.fin = () => { el.style.transition = el.style.transform = el.style.opacity = ""; unpeek(); };
     } else {
-      place(el, dir * w, !reduced); place(nb, 0, !reduced);
-      NAV.fin = () => { el.style.transition = el.style.transform = ""; show(to, back); };
+      const off = soft ? 42 : w;
+      el.style.transform = `translate3d(${dir * off}px,0,0)`; el.style.opacity = "0";
+      nb.style.transform = "translate3d(0,0,0)"; nb.style.opacity = "1";
+      NAV.fin = () => { el.style.transition = el.style.transform = el.style.opacity = ""; if (nb) nb.style.opacity = ""; show(to, back); };
     }
-    NAV.t = setTimeout(finish, reduced ? 0 : SETTLE + 40);
+    NAV.t = setTimeout(finish, ms + 40);
   }
   function allReady(p) { return imgsOf(p).every(i => i.dataset.ok || (i.complete && !i.naturalWidth && i.src)); }
   function go(n, back) {            // buttons, keys, wheel, skip/RSVP links
@@ -297,8 +327,9 @@
     back = back == null ? n < cur : back;
     const start = () => {
       NAV.el = sec(cur); NAV.nb = peek(n, back ? -1 : 1);
-      void NAV.nb.offsetWidth;                                  // commit the start position, then glide
-      settle(n, back);
+      NAV.nb.style.transform = `translate3d(${back ? -42 : 42}px,0,0)`; NAV.nb.style.opacity = "0";
+      void NAV.nb.offsetWidth;                                  // commit the start position, then drift + fade
+      settle(n, back, false, true);
     };
     if (allReady(sec(n))) { start(); return; }
     NAV.state = "wait"; NAV.want = { n, back }; const tok = NAV.tok = {};
@@ -335,7 +366,8 @@
     if (!ok) dx = dx / 3.2;                        // edge: gentle resistance, nothing to reveal
     const want = ok ? n : 0;
     if (want !== NAV.to) { unpeek(); NAV.nb = want ? peek(want, dx < 0 ? 1 : -1) : null; NAV.to = want; }
-    place(NAV.el, dx, false); if (NAV.nb) place(NAV.nb, dx + (dx < 0 ? w : -w), false);
+    place(NAV.el, dx, false); NAV.el.style.opacity = String(1 - Math.min(.55, Math.abs(dx) / w * .7));
+    if (NAV.nb) place(NAV.nb, dx + (dx < 0 ? w : -w), false);
   }
   document.addEventListener("touchmove", e => {
     if (G.id == null) return;
@@ -601,16 +633,19 @@
   /* ---------- Animated backgrounds: play only the one on screen; pause button; never wait for them ---------- */
   const gv = $("gvid"), dv = $("dvid"), mB = $("motionB");
   let userPaused = false;
-  function onVideo() { return (cur === 0 && VIDG) || (cur === 12 && !!V.images.dateVideo); }
-  function want(v) { return !reduced && !userPaused && !document.hidden && ((v === gv && cur === 0 && VIDG && !$("gate").hidden) || (v === dv && cur === 12)); }
+  function onVideo() { return (cur === 0 && VIDG && !!V.images.openingVideo) || (cur === 12 && !!V.images.dateVideo); }
+  function want(v) { return !reduced && !userPaused && !document.hidden && ((v === gv && cur === 0 && VIDG && !!V.images.openingVideo && !$("gate").hidden) || (v === dv && cur === 12)); }
   function videos() {
     if (reduced) { mB.hidden = true; return; }
-    if (VIDG && !gv.src) gv.src = V.images.openingVideo;
-    if (dv && V.images.dateVideo && !dv.src && cur >= 10) { dv.preload = "auto"; dv.src = V.images.dateVideo; }
+    if (VIDG && V.images.openingVideo && !gv.getAttribute("src")) { gv.preload = "auto"; gv.src = V.images.openingVideo; }
+    if (dv && V.images.dateVideo && !dv.getAttribute("src") && cur >= 10) { dv.preload = "auto"; dv.src = V.images.dateVideo; }
     [gv, dv].forEach(v => {
-      if (!v || !v.src) return;
-      if (want(v)) { const pr = v.play(); if (pr) pr.then(() => v.classList.add("on")).catch(() => {}); }
-      else if (!v.paused) v.pause();
+      if (!v || !v.getAttribute("src")) return;
+      if (want(v)) {
+        // iPad/iPhone Safari: autoplay needs the muted *property* and inline playback set in script, not only the attributes.
+        v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("webkit-playsinline", "");
+        if (v.paused) { const pr = v.play(); if (pr) pr.catch(() => {}); }
+      } else if (!v.paused) v.pause();
     });
     mB.hidden = !onVideo(); document.body.classList.toggle("onvid", onVideo());
     mB.setAttribute("aria-pressed", userPaused ? "true" : "false");
@@ -618,6 +653,15 @@
   }
   [gv, dv].forEach(v => v && v.addEventListener("playing", () => v.classList.add("on")));
   mB.onclick = () => { userPaused = !userPaused; videos(); };
+  // Show the video only once frames are really playing (the poster stays underneath until then);
+  // if Safari refused autoplay, the first touch or click anywhere starts it.
+  [gv, dv].forEach(v => { if (!v) return;
+    v.addEventListener("playing", () => { if (want(v)) v.classList.add("on"); else v.pause(); });
+    v.addEventListener("canplay", () => { if (want(v) && v.paused) videos(); });
+    v.addEventListener("error", () => v.classList.remove("on"));
+  });
+  const kick = () => { if ([gv, dv].some(v => v && v.paused && want(v))) videos(); };
+  ["touchend", "click", "keydown"].forEach(ev => addEventListener(ev, kick, { passive: true }));
   videos();
 
   // Testing hook (read-only): lets the automated checks see the state without touching anything.

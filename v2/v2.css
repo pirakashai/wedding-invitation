@@ -388,3 +388,13 @@ body{overscroll-behavior:none}
 #fsB{width:40px;height:40px;min-height:40px;padding:0;display:grid;place-items:center;border-radius:50%;margin-right:6px}
 #fsB svg{width:18px;height:18px}#fsB .out{display:none}#fsB[aria-pressed=true] .in{display:none}#fsB[aria-pressed=true] .out{display:inline}
 @media (prefers-reduced-motion:reduce){ main img{transition:none} }
+
+/* Gentle sway layers (13 Dec): bell cut-outs over the artwork, swinging a little from the chain */
+.artbox{position:absolute;left:50%;top:50%;width:max(100cqw,calc(100cqh * 512 / 910));aspect-ratio:512/910;transform:translate(-50%,-50%);pointer-events:none}
+#gate.vid .frame,#p12 .pvid{container-type:size}
+.sway{position:absolute;inset:0;pointer-events:none}
+.pg>.sway{z-index:-1}
+.sway i{position:absolute;background:center/100% 100% no-repeat;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate;will-change:transform}
+@keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
+body.paused .sway i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){ .sway i{animation:none} }

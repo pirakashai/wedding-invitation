@@ -155,8 +155,8 @@ window.V2 = {
     openingTop: "assets/opening-top.webp",
     openingBottom: "assets/opening-bottom.webp",
     // Animated backgrounds (DI-01-A05). Set a video to "" to go back to the still artwork for that screen.
-    openingVideo: "assets/a05-a02-opening.mp4", openingPoster: "assets/a05-a02-opening-poster.webp",
-    dateVideo: "assets/a05-a04-save-the-date.mp4",
+    openingVideo: "", openingPoster: "assets/a05-a02-opening-poster.webp",
+    dateVideo: "", datePoster: "assets/a05-a04-save-the-date-poster.webp",   // videos retired 13 Dec: still art + gentle bell sway
     // Moving Vanakkam (short silent video, plays once on the thank-you page). Set to "" to show only the still picture.
     vanakkamAnim: "assets/p17-vanakkam.mp4"
   },
