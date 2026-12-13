@@ -818,9 +818,9 @@ function report(list, ev){
 
 /* ---------- Guests, Send, RSVPs, Physical cards ---------- */
 const PAGE_ST = {
-  guests: [["All","All"],["unsent","Not sent"],["pending","Awaiting response"],["yes","Attending"],["no","Declined"],["nophone","No phone number"],["physical","Physical invitations"],["notinv","Not invited"]],
+  guests: [["All","All"],["unsent","Not sent"],["pending","Awaiting response"],["yes","Confirmed"],["no","Declined"],["nophone","No phone number"],["physical","Physical invitations"],["notinv","Not invited"]],
   send:   [["All","All"],["tosend","To send"],["remind","Sent, no reply"],["sent","Sent"],["nophone","Needs a number"]],
-  rsvps:  [["All","All"],["yes","Attending"],["no","Declined"],["pending","Awaiting response"],["unsent","Awaiting invitation"]],
+  rsvps:  [["All","All"],["yes","Confirmed"],["no","Declined"],["pending","Awaiting response"],["unsent","Awaiting invitation"]],
   cards:  []
 };
 const HIDDEN_ST = { dist: "Distributed", notdist: "Not distributed", ch_wa: "WhatsApp only", ch_card: "Card only", ch_both: "WhatsApp and card", ch_none: "Not distributed yet" };
@@ -938,7 +938,7 @@ function distText(g){
   return `<span class="dst">${esc(distStatus(g))}${who.map(w => `<small>${w}</small>`).join("")}</span>`;
 }
 /* Reply status (the RSVP), worded separately from distribution. Rules unchanged: only the labels differ. */
-const REPLY = { unsent: ["Awaiting invitation","neutral"], nonum: ["Awaiting invitation","neutral"], pending: ["Awaiting response","peach"], yes: ["Attending","mint"], no: ["Declined","rose"] };
+const REPLY = { unsent: ["Awaiting invitation","neutral"], nonum: ["Awaiting invitation","neutral"], pending: ["Awaiting response","peach"], yes: ["Confirmed","mint"], no: ["Declined","rose"] };
 function replyTag(s){ const r = REPLY[s.k]; return r ? `<span class="tag ${r[1]}">${r[0]}</span>` : `<span class="tag neutral">${esc(s.label)}</span>`; }
 function replyCell(g, sc){
   const evs = evsOf(g, sc);
@@ -972,7 +972,7 @@ function actionFor(g, page, sc){
 function rowHtml(g, page){
   const sc = page === "overview" ? ui.scope : page === "cards" ? "all" : ui.scope;
   const c = esc(g.code);
-  const who = `<span class="whoc"><button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small>${esc(g.group)} · ${esc(g.side)}${window.FAM_ON && page !== "overview" && famOf(g.code) ? " · " + esc(famOf(g.code).name) : ""}${g.notes ? " · " + esc(g.notes) : ""}</small></span></button>${page === "guests" ? `<span class="phl">${phoneBtn(g)}</span>` : ""}</span>`;
+  const who = `<span class="whoc"><button type="button" class="who" data-prof="${c}"><span class="avatar">${esc(initials(g.name))}</span><span>${esc(g.name)}<small${g.notes ? ` title="${esc(g.notes)}"` : ""}>${esc(g.side)} · ${esc(window.FAM_ON && famOf(g.code) ? famOf(g.code).name : g.group)}</small></span></button>${page === "guests" ? `<span class="phl">${phoneBtn(g)}</span>` : ""}</span>`;
   const inv = page === "guests" ? invCellQuick(g) : `${evTag(g)}<small>expected ${num(g.max) || 1}${invited(g,"r") ? " · " + esc(rTimeLabel(rTimeOf(g))) : ""}</small>`;
   let c3, c4, l3 = "Distribution", l4 = "Reply";
   if (page === "cards"){
@@ -1515,7 +1515,7 @@ function drawGroups(){
   if (!$("rows") || mode !== ui._famPage) return render();
   const fam = mode === "fam", send = mode === "send";
   const sideOk = g => ui.side === "All" || g.side === ui.side;
-  const scopeOk = g => ui.scope === "all" || invited(g, ui.scope) || (!send && notInvitedAtAll(g));
+  const scopeOk = g => ui.scope === "all" || invited(g, ui.scope);   // IP-BACKLOG-UI-02: Wedding shows people invited to the Wedding; Declined stays, Not invited goes
   const sendable = new Set(send ? pageBase("send").map(g => g.code) : []);
   const memberOk = g => send ? sendable.has(g.code) && scopeOk(g) && (!ui.unsentOnly || !g.sentAt) : scopeOk(g);
   const q = ui.q.trim();
@@ -1529,6 +1529,7 @@ function drawGroups(){
       if (send && (!ps.elig || (ui.hideDone && ps.state === "done"))) return;
       const ms = f.members.map(m => ({ m, g: byCode(m.code) })).filter(x => x.g && memberOk(x.g));
       if (send && !ms.length && !ui.unsentOnly) return;
+      if (!send && ui.scope !== "all" && f.members.length && !ms.length) return;   // a group with nobody invited to this event is hidden
       const hits = q ? ms.filter(x => guestQ(x.g)).map(x => x.g.code) : [];
       if (q && !hits.length && !String(f.name).toLowerCase().includes(q.toLowerCase())) return;
       const open = ui.open.has(f.id) || hits.length > 0;
@@ -1708,7 +1709,7 @@ function famManage(fid, draft, type){
     <label class="full">Notes<textarea id="fm_notes" style="min-height:60px">${esc(f.notes || "")}</textarea></label>
     ${!soc && s.conflicts.length ? `<div class="warn full">${s.conflicts.map(esc).join("<br>")}</div>` : ""}
     <div class="err full" id="fmErr" role="alert"></div>
-    <div class="full wrap" style="gap:8px"><button type="button" class="primary" id="fm_save">${fid ? "Save " + W : "Create " + W}</button>${fid ? `<button type="button" class="outline danger" id="fm_dis">Dissolve ${W}</button>` : ""}</div>
+    <div class="full wrap" style="gap:8px"><button type="button" class="primary" id="fm_save">${fid ? "Save " + W : "Create " + W}</button>${fid && window.GRP_ON ? `<button type="button" class="outline" id="fm_conv">${soc ? "Change to a Family" : "Change to a Social group"}</button>` : ""}${fid ? `<button type="button" class="outline danger" id="fm_dis">Dissolve ${W}</button>` : ""}</div>
   </div>`);
   $("mbox").oninput = () => { MODAL_DIRTY = true; };
   const read = () => {
@@ -1738,6 +1739,16 @@ function famManage(fid, draft, type){
     read(); to.members = to.members.concat(f.members.filter(m => !to.members.some(x => x.code === m.code)));
     if (f.cardAt && !to.cardAt){ to.cardAt = f.cardAt; to.cardBy = f.cardBy; }
     await famSave(to); await famDelete(f0); hideModal(); toast(`Merged into ${to.name}`); drawGroups();
+  };
+  if ($("fm_conv")) $("fm_conv").onclick = async () => {
+    read();
+    const toSoc = !soc, hasReply = f.reply && Object.keys(f.reply).some(k => k !== "est" && f.reply[k] && f.reply[k].status);
+    if (toSoc && (f.cardAt || hasReply)){ $("fmErr").textContent = "Not changed: this family has a family card or a household reply recorded, and a social group has neither. Clear those first."; return; }
+    const i = await dlg(`Change ${esc(f.name)} to a ${toSoc ? "Social group" : "Family"}? All ${f.members.length} members, their codes, links, numbers and replies stay exactly as they are. ${toSoc ? "It will no longer have a family head or a family card." : "The first member becomes the family head; you can change that after."}`, ["Change type", "Cancel"]);
+    if (i !== 0) return;
+    f.type = toSoc ? "social" : "family"; f.head = toSoc ? "" : ((f.members[0] || {}).code || ""); if (toSoc) f.reply = {};
+    const ok = await famSave(f, "Changed to a " + (toSoc ? "Social group" : "Family")); if (!ok){ $("fmErr").textContent = "Not changed. Check the connection and try again."; return; }
+    hideModal(); drawGroups();
   };
   if ($("fm_dis")) $("fm_dis").onclick = async () => {
     const i = await dlg(`Dissolve ${esc(f.name)}? Its ${f.members.length} members become individual guests. No guest, reply or link is deleted.`, ["Dissolve", "Cancel"]);
