@@ -218,7 +218,8 @@ h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em 
 #p17 .caption{top:64.6%}
 #p17 .vk img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease}
 #p17 .vk.anim #vkStatic{opacity:0}
-#p17 #vkAnim{object-fit:contain;object-position:center top;opacity:0}
+#p17 #vkAnim{opacity:0}
+#p17 .vk img{object-fit:contain;object-position:center center}
 #p17 .vk.anim #vkAnim{opacity:1}
 #p17 .status{font:400 30px/1.1 "Great Vibes",cursive;font-style:normal;color:var(--maroon);margin:0 0 2px;padding:.1em .3em}
 #p17 #thanksMsg{margin:0 auto;max-width:330px}
