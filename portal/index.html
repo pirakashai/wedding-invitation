@@ -446,6 +446,48 @@ h1,h2{color:#3a1a47}
 
 .prow.hd>span{position:relative}.prow.hd .mis{position:absolute;left:50%;transform:translateX(-50%);bottom:-3px;font-size:10px;line-height:1;font-style:normal;color:#8a5a00;white-space:nowrap}
 </style>
+<style>
+/* IP-UI-14 mobile planner: every rule is scoped to mobile-only classes, so the desktop layout is unaffected */
+.mp{--mw:#fff0cb;--mr:#ece5ff;max-width:100%;overflow-x:clip}
+.mp h1{font:normal 24px Georgia;margin:2px 0 8px;letter-spacing:-.5px}
+.mp-tiles{display:grid;grid-template-columns:1fr 1fr .85fr;gap:7px}
+.mp .tile{border-radius:13px;padding:9px;line-height:1.35;background:#f6f3f8;min-width:0}.mp .tile b{font-size:24px;font-weight:650;display:block;letter-spacing:-.8px}.mp .tile strong{font-size:12px;display:block}.mp .tile small{font-size:10px;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.mp .tile.W{background:var(--mw);color:#85500b}.mp .tile.R{background:var(--mr);color:#5c3798}.mp .tile.N{background:#eeeaf0;color:#675e6c}
+.mdc{display:grid;gap:3px;font-size:13px}.mdc span{display:flex;align-items:center;justify-content:space-between;gap:4px}.mdc .wa{color:#19704d}.mdc svg{width:16px;height:16px}
+.mp-tabs{margin:8px 0 0;overflow-x:auto;scrollbar-width:none}.mp-tabs .seg{display:flex;width:100%;background:none;padding:0;border-bottom:1px solid #eae5ed;border-radius:0}.mp-tabs .seg button{flex:1 1 auto;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 3px;font-size:13px;color:#716779;box-shadow:none}.mp-tabs .seg button.on{color:#642e77;border-color:#642e77;background:none}
+.mp-tools{display:flex;gap:6px;padding:8px 0;align-items:center}.mp-tools button{min-height:40px;font-size:13px;flex:1}.mp-tools .mainBtn{flex:none;width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 67px 37px;align-items:center;text-align:center}
+.mp-cols{font-size:11px;font-weight:650;color:#716779;height:32px;border-block:1px solid #eae5ed;background:#f9f7fa;position:sticky;top:0;z-index:4}.mp-cols>span:first-child{text-align:left;padding-left:12px}.mp-cols b{border-radius:5px;padding:3px 7px;justify-self:center}.mp-cols b.W{background:#fff0cb;color:#85500b}.mp-cols b.R{background:#ece5ff;color:#5c3798}
+.mlist{background:#fff;border-radius:0 0 12px 12px}
+.mrow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 67px 37px;align-items:center;text-align:center;min-height:58px;border-bottom:1px solid #eae5ed;background:#fff}
+.mrow.group{background:#f4eefb;box-shadow:inset 3px 0 #9467ad}.mrow.child{background:#faf7fd;box-shadow:inset 3px 0 #cdb4e0}.mrow.empty{display:block;padding:12px;text-align:left}
+.mrow button{padding:0;min-height:44px;border:0;background:transparent;border-radius:10px}
+.mname{display:flex!important;gap:6px;align-items:center;text-align:left;padding-left:calc(8px + var(--depth,0)*12px)!important;overflow:hidden;min-width:0}
+.mt{min-width:0;display:block}.mt strong,.mt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mt strong{font-weight:600;font-size:13px}.mt small{font-size:10.5px;color:#716779;margin-top:2px;font-weight:450}.group .mt strong{font-weight:700;color:#492556}
+.mname .chv{display:inline-grid;place-items:center;width:20px;flex:none}.mname .chv svg{width:16px;height:16px;color:#642e77;transition:transform .15s}.mname .chv.open svg{transform:rotate(90deg)}
+.mname .badge{font-size:10px;min-width:17px;padding:2px 3px;border-radius:6px;background:#fff;color:#6c4187;flex:none;text-align:center}
+.mrow .tag{font-size:11px;padding:4px 0;min-width:21px;text-align:center;border-radius:6px;flex:none;font-weight:700}.tag.W{background:#fff0cb;color:#85500b}.tag.R{background:#ece5ff;color:#5c3798}.tag.B{background:#662f79;color:#fff}.tag.N{background:#eeeaf0;color:#675e6c}
+.mnum{display:inline-grid;place-items:center;min-height:32px;min-width:34px;border-radius:9px;font-size:15px;font-weight:650;padding:0 4px}.mnum.W{background:#fff0cb;color:#85500b}.mnum.R{background:#ece5ff;color:#5c3798}.mnum.pale,.mrow .pale{color:#ada4b3}
+.mdel{display:flex;justify-content:center;align-items:center;gap:4px;min-width:0}.mdel .delb{display:flex;gap:4px}.mdel .db{min-width:0;width:26px;height:35px;padding:0;border-radius:7px;justify-content:center}.mdel .db .dl{display:none}.mdel .db svg{width:16px;height:16px}.mdel .dcnt{gap:5px;flex-wrap:nowrap}.mdel .dc{flex-direction:column;gap:1px;font-size:11px}
+.mrow .gear{color:#735789;width:100%}.mrow .gear svg{width:17px}
+.handle{display:inline-grid;place-items:center;width:36px;height:44px;touch-action:none;cursor:grab;user-select:none;color:#735789}
+.mrow.before:before,.mrow.after:after{content:"";height:4px;border-radius:4px;background:#7c30b0;position:absolute;left:var(--start,8px);right:6px;z-index:3}.mrow.before:before{top:-2px}.mrow.after:after{bottom:-2px}.mrow.into,.mdz.into{outline:2px solid #7c30b0;outline-offset:-3px;background:#e9d5ff!important}
+.mdz{margin:6px;padding:12px;border:2px dashed #b8a3c9;border-radius:10px;text-align:center;font-size:12px;color:#5b2a63;background:#faf5fc}
+.mp .plsel{position:sticky;bottom:64px;z-index:6;margin:6px 0}.mp .plsel select{min-width:0;flex:1}
+body.mdrag{user-select:none}body.mdrag .mrow{touch-action:none}
+.msheet{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-end;justify-content:center}.mback{position:absolute;inset:0;background:#22122f52}
+.mbox{position:relative;width:min(100%,520px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:22px 22px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #2a12331c}.mbox:before{content:"";display:block;height:4px;width:38px;border-radius:6px;background:#ded6e4;margin:0 auto 8px}
+.mbox h2{font:normal 22px Georgia;margin:0;overflow-wrap:anywhere}.mbox .spread{display:flex;justify-content:space-between;align-items:center;gap:8px}.mbox p{margin:6px 0 10px;color:#716779;font-size:13px}.mbox label{display:block;font-size:12px;color:#716779;margin:12px 0 5px}
+.mbox input,.mbox select{width:100%;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid #ded6e5;border-radius:10px;background:#fff}.mbox button{min-height:44px}.mbox .flex{display:flex;gap:8px;align-items:center}.mbox .flex>button{flex:1}.mbox .full{width:100%;margin-top:10px}.mbox .stack{display:grid;gap:8px}
+.mbox .event{margin:10px 0;border-radius:14px;padding:10px}.mbox .event.W{background:#fff0cb;color:#85500b}.mbox .event.R{background:#ece5ff;color:#5c3798}.mbox .event .spread{margin-bottom:6px}.mbox .event small{color:inherit}
+.mbox .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mbox .pair label{margin:0 0 5px}
+.mbox .step{display:flex;align-items:center;justify-content:space-between;border:1px solid #ded5e5;border-radius:12px;background:#fff;font-weight:700;font-size:17px;color:#642e77}.mbox .step button{width:44px;border:0;background:none;color:#642e77;font-size:22px;border-radius:10px}.mbox .step button:disabled{opacity:.35}.mbox .meal .step{color:#267357}
+.mbox .invb .ib{min-width:44px;height:44px}.mbox .delb .db{height:44px;padding:0 14px;display:inline-flex;gap:6px;align-items:center}.mbox .delb .db .dl{display:inline}
+.mbox .primary{background:#642e77;color:#fff;border:0;border-radius:10px}.mbox .outline{border:1px solid #ded6e5;background:#fff;border-radius:10px;color:#2c2339}
+.mbox .err{color:#a13640}
+@media(max-width:370px){.mgrid,.mrow{grid-template-columns:minmax(0,1fr) 39px 39px 57px 33px}.mname{gap:3px;padding-left:calc(5px + var(--depth,0)*7px)!important}.mp .tile{padding:6px}.mp .tile small{font-size:9px}.mp-tabs .seg button{font-size:11px}.mdel .db{width:24px}.mnum{min-width:30px;font-size:14px}.mbox .pair{gap:5px}}
+@media(max-width:767px){.hero{overflow:hidden}.legend{min-width:0;flex:1 1 100%}.chart{flex-wrap:wrap}}
+</style>
 </head>
 <body>
 
@@ -3013,7 +3055,7 @@ function keepScroll(fn){
   if (window.scrollY !== wy || window.scrollX !== wx) window.scrollTo(wx, wy);
   if (fk){ const t = [...document.querySelectorAll("[" + fk[0] + "]")].find(x => x.getAttribute(fk[0]) === fk[1]); if (t && t.focus) t.focus({ preventScroll: true }); }
 }
-function renderPlanner(){ keepScroll(renderPlannerRaw); }
+function renderPlanner(){ keepScroll(isMob() ? renderMobile : renderPlannerRaw); if (typeof drawSheet === "function") drawSheet(); }
 const plDelCnt = f => { const o = sdNode(f); const c = (k, n, l) => `<span class="dc${n ? "" : " z"}" title="${n} ${l}">${icon(k)}<b>${n}</b></span>`; return `<span class="dcnt" role="group" aria-label="Planned delivery: ${o.on} WhatsApp, ${o.cd} cards, including sub-groups" title="Planned: ${o.on} WhatsApp invitations and ${o.cd} cards, including sub-groups">${c("wa", o.on, "WhatsApp invitations")}${c("card", o.cd, "cards to print")}</span>`; };
 function renderPlannerRaw(){
   ui._famPage = ""; $("view").classList.add("wide");
@@ -3307,6 +3349,199 @@ document.addEventListener("click", async e => {
   const ok = await moveMany([...ui.plSel], v === "\u0000none" ? "" : v);
   if (!ok) return; ui.plSel.clear(); render0(); famUndoOffer(snap, window._dropMsg || "Moved");
 });
+/* ---- IP-UI-14: mobile planner (phones, below 768px). Desktop code paths are untouched; this layer only draws when the screen is narrow. ---- */
+const MQ = window.matchMedia("(max-width: 767px)");
+const isMob = () => MQ.matches && !PLAN_OFF;
+ui.arrange = false; ui.msheet = null;
+const mInvCls = g => ({ Wedding: "W", Reception: "R", Both: "B" }[invNow(g)] || "N");
+const mInvTxt = g => ({ Wedding: "W", Reception: "R", Both: "B" }[invNow(g)] || "–");
+const mCell = (ev, show, e, miss) => !show ? `<span class="pale">–</span>` : "";
+function mGuestRow(g, depth, f, hhO){
+  const c = esc(g.code), w = invited(g, "w"), r = invited(g, "r"), hh = hhO;
+  const cell = ev => {
+    if (!invited(g, ev)) return `<span class="pale">–</span>`;
+    if (hh && hh[ev]) return `<span class="pale" title="Counted in the household total">·</span>`;
+    const x = plEst(g, ev);
+    return `<button type="button" class="mnum ${ev === "w" ? "W" : "R"}${x ? "" : " pale"}" data-msheet="g:${c}" aria-label="${ev === "w" ? "Wedding" : "Reception"} expected for ${esc(g.name)}">${x ? x.e : "–"}</button>`;
+  };
+  const small = [invited(g, "r") ? rTimeOf(g).replace(/^0/, "") : "", f ? "" : g.side, !g.phone && !notInvitedAtAll(g) ? "⚠ Phone" : ""].filter(Boolean).join(" · ");
+  return `<div class="mrow gr" role="row" data-fcode="${c}" data-depth="${depth}" data-par="${f ? esc(f.id) : ""}" style="--depth:${depth}">
+    <button type="button" class="mname" data-msheet="g:${c}">${ui.arrange ? `<input type="checkbox" class="plsel-c" data-plsel="${c}" ${ui.plSel.has(g.code) ? "checked" : ""} aria-label="Select ${esc(g.name)}">` : ""}<span class="tag ${mInvCls(g)}">${mInvTxt(g)}</span><span class="mt"><strong>${esc(g.name)}</strong><small>${esc(small)}</small></span></button>
+    ${cell("w")}${cell("r")}<span class="mdel">${notInvitedAtAll(g) ? `<span class="pale">–</span>` : delBtns(g)}</span>
+    <span>${ui.arrange ? `<span class="handle" data-mh="g:${c}" role="button" aria-label="Drag ${esc(g.name)}">${icon("grip")}</span>` : `<button type="button" class="gear" data-msheet="g:${c}" aria-label="Edit ${esc(g.name)}">${icon("more")}</button>`}</span></div>`;
+}
+function mGroupRow(f, depth){
+  const id = esc(f.id), open = ui.open.has(id) || ui.open.has(f.id) || !!plQ(), kids = plKids(f).filter(plNodeOk), ms = plMembers(f);
+  const anyInv = ev => ms.some(g => invited(g, ev)) || plKids(f).length || plHH(f, ev) || plUnn(f, ev);
+  const cell = ev => anyInv(ev) ? `<button type="button" class="mnum ${ev === "w" ? "W" : "R"}" data-msheet="f:${id}" aria-label="${ev === "w" ? "Wedding" : "Reception"} total for ${esc(f.name)}">${plTot(f, ev).e}</button>` : `<span class="pale">–</span>`;
+  const kind = depth ? (isSoc(f) ? "Sub-group" : "Sub-family") : (isSoc(f) ? "Group" : "Family");
+  const n = ms.length + kids.reduce((a, k) => a + plMembers(k).length, 0);
+  let html = `<div class="mrow hd ${depth ? "child" : "group"}" role="row" data-famid="${id}" data-depth="${depth}" data-par="${esc(f.parentId || "")}" style="--depth:${depth}">
+    <button type="button" class="mname" data-pltoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}"><span class="chv${open ? " open" : ""}">${icon("chev")}</span><span class="mt"><strong>${esc(f.name)}</strong><small>${kind} · ${esc(f.side)}${depth ? "" : " · " + esc(f.group)}</small></span><span class="badge">${n}</span></button>
+    ${cell("w")}${cell("r")}<span class="mdel">${plDelCnt(f)}</span>
+    <span>${ui.arrange ? `<span class="handle" data-mh="f:${id}" role="button" aria-label="Drag ${esc(f.name)}">${icon("grip")}</span>` : `<button type="button" class="gear" data-famman="${id}" aria-label="Manage ${esc(f.name)}">${icon("settings")}</button>`}</span></div>`;
+  if (open){
+    const hhO = { w: !!plHH(f, "w"), r: !!plHH(f, "r") };
+    ms.filter(g => plScopeOk(g) && (plGuestHit(g) || !plQ())).forEach(g => { html += mGuestRow(g, depth + 1, f, hhO); });
+    kids.forEach(k => { html += mGroupRow(k, depth + 1); });
+    if (!ms.length && !kids.length) html += `<div class="mrow empty"><span class="muted" style="padding-left:${14 + (depth + 1) * 12}px">No members yet.</span> <button type="button" class="link" data-gadd="${id}">Add someone</button></div>`;
+  }
+  return html;
+}
+function renderMobile(){
+  ui._famPage = "plan"; $("view").classList.add("wide");
+  const G = plGrand(), nodes = plTopNodes();
+  const tile = (cls, name, t) => `<div class="tile ${cls}"><strong>${name}</strong><b>${t.e}</b><small>${t.v} veg · ${Math.max(0, t.e - t.v)} non-veg${t.miss ? ` · <button type="button" class="link" data-plmiss="1">${t.miss} missing</button>` : ""}</small></div>`;
+  const rows = nodes.map(n => n.f ? mGroupRow(n.f, 0) : mGuestRow(n.g, 0, null)).join("");
+  const dz = `<div class="mdz" data-pldetach="1">Drop here to make an individual guest</div>`, uz = `<div class="mdz" data-unnest="1">Drop a family here to move it to the top level</div>`;
+  $("view").innerHTML = `<div class="mp${ui.arrange ? " arr" : ""}">
+    <div class="mp-title"><h1>Guests</h1></div>
+    <div class="mp-tiles">${tile("W", "Wedding", G.w)}${tile("R", "Reception", G.r)}<div class="tile N"><strong>Delivery</strong><span class="mdc"><span class="wa">${icon("wa")}<b>${G.wa}</b></span><span>${icon("card")}<b>${G.card}</b></span></span></div></div>
+    <div class="mp-tabs">${viewSeg()}</div>
+    <div class="mp-tools"><button type="button" class="outline" data-mfilters="1" aria-label="Filters">Filters</button><button type="button" class="outline${ui.arrange ? " on" : ""}" data-marr="1">${ui.arrange ? "Done" : "Arrange"}</button><button type="button" class="primary mainBtn" data-madd="1" aria-label="Add guest or group">${icon("plus")}</button></div>
+    ${plSelBar()}
+    <div class="mp-cols mgrid"><span>${"Guest"}</span><b class="W">W</b><b class="R">R</b><span>Delivery</span><span></span></div>
+    <div class="mlist" role="table">${ui.arrange ? dz + uz : ""}${rows || `<div class="empty">Nothing matches these filters.</div>`}${ui.arrange ? dz : ""}</div>
+  </div>`;
+  ui._famPage = "plan";
+}
+/* ---- bottom sheet ---- */
+const mStep = (attr, key, kind, val, minusOff, plusOff, lbl) => `<div class="step"><button type="button" ${attr}="${key}|${kind}|-1" ${minusOff ? "disabled" : ""} aria-label="One fewer ${lbl}">−</button><b>${val}</b><button type="button" ${attr}="${key}|${kind}|1" ${plusOff ? "disabled" : ""} aria-label="One more ${lbl}">+</button></div>`;
+function mEvBlock(ev, e, v, has, attr, key, note, canMinus, canMinusV, canPlusV){
+  const nm = ev === "w" ? "Wedding" : "Reception";
+  return `<div class="event ${ev === "w" ? "W" : "R"}"><div class="spread"><b>${nm}</b><small>${has ? Math.max(0, e - v) : 0} non-veg</small></div><div class="pair"><div><label>Expected</label>${mStep(attr, key, "e", has ? e : "–", !canMinus, false, nm + " expected")}</div><div class="meal"><label>Vegetarian</label>${mStep(attr, key, "v", has ? v : "–", !canMinusV, !canPlusV, nm + " vegetarian")}</div></div>${note ? `<small>${note}</small>` : ""}</div>`;
+}
+function mSheetHtml(){
+  const s = ui.msheet; if (!s) return "";
+  if (s.type === "g"){
+    const g = byCode(s.id); if (!g) return "";
+    const f = famOf(g.code), hh = f ? { w: !!plHH(f, "w"), r: !!plHH(f, "r") } : {}, c = esc(g.code);
+    const ev = e => {
+      if (!invited(g, e)) return "";
+      if (hh[e]) return `<div class="event ${e === "w" ? "W" : "R"}"><b>${e === "w" ? "Wedding" : "Reception"}</b><small> Counted in the household total of ${esc(f.name)}.</small></div>`;
+      const x = plEst(g, e), k = g.code + "|" + e;
+      return mEvBlock(e, x ? x.e : 0, x ? x.v : 0, !!x, "data-pe", k, "", x && x.e > 0, x && x.v > 0, x && x.v < x.e);
+    };
+    return `<div class="spread"><h2>${esc(g.name)}</h2><button type="button" class="outline" data-msheetx="1" aria-label="Close">${icon("close")}</button></div>
+      <p>${esc(g.side)}${f ? " · " + esc(f.name) : " · " + esc(g.group)}</p>
+      ${ev("w")}${ev("r")}
+      <label>Invited to</label>${plInv(g)}
+      ${invited(g, "r") ? `<label>Reception time</label>${plTime(g)}` : ""}
+      <label>Delivery</label>${notInvitedAtAll(g) ? `<p>Not invited.</p>` : delBtns(g)}
+      <label for="mph">Phone</label><div class="flex"><input id="mph" type="tel" inputmode="tel" value="${esc(g.phone || "")}" placeholder="Phone number" autocomplete="off"><button type="button" class="outline" data-mph="${c}">Save</button></div><small class="err" id="mpherr"></small>
+      <div class="flex" style="margin-top:12px">${f ? `<button type="button" class="outline" data-famman="${esc(f.id)}">${icon("settings")} Manage ${esc(f.name)}</button>` : `<button type="button" class="outline" data-fmove="${c}">Move</button>`}<button type="button" class="outline" data-prof="${c}">Profile</button></div>
+      <button type="button" class="primary full" data-msheetx="1">Done</button>`;
+  }
+  const f = famById(s.id); if (!f) return "";
+  const id = esc(f.id), kids = plKids(f), o = sdNode(f);
+  const evb = e => {
+    const T = plTot(f, e), hh = plHH(f, e);
+    if (!(plMembers(f).some(g => invited(g, e)) || kids.length || hh || plUnn(f, e))) return "";
+    const k = f.id + "|" + e;
+    if (hh && !kids.length) return mEvBlock(e, hh.e, hh.v, true, "data-ph", k, "Household estimate", hh.e > 0, hh.v > 0, hh.v < hh.e);
+    const un = plUnn(f, e), uv = plUnv(f, e);
+    return mEvBlock(e, T.e, T.v, true, "data-pg", k, esc(plBreak(f, e)), un > 0, uv > 0, uv < un);
+  };
+  return `<div class="spread"><h2>${esc(f.name)}</h2><button type="button" class="outline" data-msheetx="1" aria-label="Close">${icon("close")}</button></div>
+    <p>${isSoc(f) ? "Whole group" : "Whole family"} · Adjust unnamed guests here</p>
+    ${evb("w")}${evb("r")}
+    <label>Reception time for everyone invited</label>${plGroupTimes(f)}
+    <p>${o.on} WhatsApp · ${o.cd} cards planned</p>
+    <div class="flex"><button type="button" class="outline" data-gadd="${id}">+ Member</button>${f.parentId ? "" : `<button type="button" class="outline" data-fsub="${id}">+ Subgroup</button>`}</div>
+    <div class="flex" style="margin-top:10px"><button type="button" class="outline" data-famman="${id}">${icon("settings")} Manage</button><button type="button" class="primary" data-msheetx="1">Done</button></div>`;
+}
+function mSheetShell(inner, cls){
+  let sh = document.getElementById("msheet");
+  if (!inner){ if (sh) sh.remove(); return; }
+  if (!sh){ sh = document.createElement("div"); sh.id = "msheet"; sh.className = "msheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-modal", "true"); sh.innerHTML = `<div class="mback" data-msheetx="1"></div><div class="mbox"></div>`; document.body.appendChild(sh); }
+  const box = sh.querySelector(".mbox"), st = box.scrollTop;
+  const a = document.activeElement, fk = a && a.closest && a.closest("[data-pe],[data-ph],[data-pg]") ? (() => { const e = a.closest("[data-pe],[data-ph],[data-pg]"); const k = [...e.attributes].find(x => /^data-(pe|ph|pg)$/.test(x.name)); return k ? [k.name, k.value] : null; })() : null;
+  const keepPh = a && a.id === "mph" ? a.value : null;
+  box.className = "mbox" + (cls ? " " + cls : ""); box.innerHTML = inner; box.scrollTop = st;
+  if (keepPh !== null){ const p = document.getElementById("mph"); if (p){ p.value = keepPh; p.focus(); } }
+  if (fk){ const t = [...box.querySelectorAll("[" + fk[0] + "]")].find(x => x.getAttribute(fk[0]) === fk[1]); if (t && !t.disabled) t.focus({ preventScroll: true }); }
+}
+function drawSheet(){
+  if (!isMob()){ mSheetShell(""); return; }
+  if (ui.msheet && ui.msheet.type === "filters"){
+    mSheetShell(`<div class="spread"><h2>Filters</h2><button type="button" class="outline" data-msheetx="1" aria-label="Close">${icon("close")}</button></div>
+      <label>Side</label>${sideSeg()}<label>Event</label>${scopeSeg(ui.scope, "dscope")}
+      <label>Category</label><select data-fl="group" aria-label="Category"><option value="">All categories</option>${allGroups().map(v => `<option ${v === ui.group ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+      <div class="flex" style="margin-top:12px"><button type="button" class="outline${ui.plMiss ? " on" : ""}" data-plmiss="toggle">${ui.plMiss ? "Showing missing estimates" : "Find missing estimates"}</button></div>
+      <div class="flex" style="margin-top:8px"><button type="button" class="outline" data-famact="expand">Expand all</button><button type="button" class="outline" data-famact="collapse">Collapse all</button></div>
+      <button type="button" class="primary full" data-msheetx="1">Done</button>`, "filt");
+    return;
+  }
+  if (ui.msheet && ui.msheet.type === "add"){
+    mSheetShell(`<div class="spread"><h2>Add</h2><button type="button" class="outline" data-msheetx="1" aria-label="Close">${icon("close")}</button></div>
+      <div class="stack"><button type="button" class="primary full" data-qdefs="1" data-msheetx="1">Quick add guests (names first)</button><button type="button" class="outline full" data-act="add" data-msheetx="1">Add guest with details</button><button type="button" class="outline full" data-famact="new" data-type="family" data-msheetx="1">New family</button>${window.GRP_ON ? `<button type="button" class="outline full" data-famact="new" data-type="social" data-msheetx="1">New social group</button>` : ""}</div>`, "add");
+    return;
+  }
+  mSheetShell(mSheetHtml());
+}
+/* ---- events ---- */
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-msheet],[data-msheetx],[data-mfilters],[data-madd],[data-marr],[data-mph]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.msheet !== undefined){ e.stopPropagation(); const [ty, id] = d.msheet.split(":"); ui.msheet = { type: ty, id: d.msheet.slice(ty.length + 1) }; drawSheet(); return; }
+  if (d.mfilters !== undefined){ e.stopPropagation(); ui.msheet = { type: "filters" }; drawSheet(); return; }
+  if (d.madd !== undefined){ e.stopPropagation(); ui.msheet = { type: "add" }; drawSheet(); return; }
+  if (d.marr !== undefined){ e.stopPropagation(); ui.arrange = !ui.arrange; if (!ui.arrange) ui.plSel.clear(); render0(); return; }
+  if (d.mph !== undefined){ e.stopPropagation(); mSavePhone(d.mph); return; }
+  if (d.msheetx !== undefined){ ui.msheet = null; drawSheet(); }   // no stopPropagation: the same button may also carry another action
+}, true);
+document.addEventListener("click", e => { if (ui.msheet && e.target.closest && e.target.closest("#msheet [data-famman],#msheet [data-gadd],#msheet [data-fsub],#msheet [data-fmove],#msheet [data-prof]")){ ui.msheet = null; drawSheet(); } }, true);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ui.msheet){ ui.msheet = null; drawSheet(); } });
+document.addEventListener("focusin", e => { if (e.target.closest && e.target.closest("#msheet") && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) setTimeout(() => e.target.scrollIntoView({ block: "center" }), 280); });
+async function mSavePhone(code){
+  const g = byCode(code), inp = document.getElementById("mph"), err = document.getElementById("mpherr"); if (!g || !inp) return;
+  const v = inp.value.trim(); if (v && normPhone(v).length < 9){ err.textContent = "Enter a valid phone number."; return; }
+  const o = g.phone; g.phone = v;
+  try { const j = await call("save", { guest: { code, phone: v } }); Object.assign(g, j.guest); toast("Number saved"); err.textContent = ""; }
+  catch(x){ g.phone = o; err.textContent = x.message; return; }
+  render0();
+}
+MQ.addEventListener && MQ.addEventListener("change", () => { ui.msheet = null; mSheetShell(""); if (ui.page === "guests" || ui.page === "send") render(); });
+/* ---- Arrange mode: drag by the handle only, so scrolling never moves anything ---- */
+(function(){
+  let st = null, ghost = null, timer = null;
+  const clear = () => { clearInterval(timer); timer = null; if (ghost){ ghost.remove(); ghost = null; } document.querySelectorAll(".mrow.before,.mrow.after,.mrow.into,.mdz.into").forEach(x => x.classList.remove("before", "after", "into")); document.body.classList.remove("mdrag"); };
+  const hit = (x, y) => { const el = document.elementFromPoint(x, y); return el && (el.closest("[data-pldetach]") || el.closest("[data-unnest]") || el.closest(".mrow[data-fcode],.mrow[data-famid]")); };
+  document.addEventListener("pointerdown", e => {
+    const h = e.target.closest && e.target.closest("[data-mh]"); if (!h || !ui.arrange) return;
+    const [ty, id] = h.dataset.mh.split(":"), key = h.dataset.mh.slice(ty.length + 1);
+    st = { ty, id: key, x: e.clientX, y: e.clientY, on: false, pid: e.pointerId, tgt: null };
+    try { h.setPointerCapture(e.pointerId); } catch(_){}
+    e.preventDefault();
+  });
+  document.addEventListener("pointermove", e => {
+    if (!st || e.pointerId !== st.pid) return;
+    if (!st.on){ if (Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) < 6) return; st.on = true; document.body.classList.add("mdrag"); ghost = document.createElement("div"); ghost.className = "dghost"; const nm = st.ty === "g" ? (byCode(st.id) || {}).name : (famById(st.id) || {}).name; const n = st.ty === "g" && ui.plSel.has(st.id) && ui.plSel.size > 1 ? ui.plSel.size + " people" : nm; ghost.textContent = n || ""; document.body.appendChild(ghost); timer = setInterval(() => plAutoScroll(st.y), 40); }
+    st.y = e.clientY; st.x = e.clientX; ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px";
+    ghost.style.pointerEvents = "none";
+    document.querySelectorAll(".mrow.before,.mrow.after,.mrow.into,.mdz.into").forEach(x => x.classList.remove("before", "after", "into"));
+    const t = hit(e.clientX, e.clientY); st.tgt = t; if (!t) return;
+    if (t.hasAttribute("data-pldetach") || t.hasAttribute("data-unnest")){ t.classList.add("into"); return; }
+    const r = t.getBoundingClientRect(); let z = zoneOf((e.clientY - r.top) / Math.max(1, r.height));
+    if (st.ty === "g" && t.matches("[data-famid]")) z = "in";
+    t.style.setProperty("--start", (14 + (Number(t.dataset.depth) || 0) * 12) + "px");
+    t.classList.add(z === "in" ? "into" : z);
+  });
+  const end = async e => {
+    if (!st || e.pointerId !== st.pid) return; const s = st; st = null;
+    if (!s.on){ clear(); return; }
+    const t = hit(e.clientX, e.clientY) || s.tgt, y = e.clientY; clear();
+    if (!t) return;
+    const det = t.hasAttribute("data-pldetach") ? t : null, unn = t.hasAttribute("data-unnest") ? t : null;
+    const row = det || unn ? null : t, r = row ? row.getBoundingClientRect() : null, frac = r ? (y - r.top) / Math.max(1, r.height) : 1;
+    const m = row && row.matches("[data-fcode]") ? row : null, h = row && row.matches("[data-famid]") ? row : null;
+    const drag = s.ty === "g" ? { code: s.id, codes: ui.plSel.has(s.id) && ui.plSel.size > 1 ? [...ui.plSel] : [s.id] } : { fam: s.id };
+    await plDropAny(drag, h, m, null, det, unn, frac, frac);
+  };
+  document.addEventListener("pointerup", end);
+  document.addEventListener("pointercancel", () => { st = null; clear(); });
+})();
 
 /* ---------- Reception slots ---------- */
 function renderSlots(box){
