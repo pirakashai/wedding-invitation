@@ -380,6 +380,7 @@ h1,h2{color:#3a1a47}
 .cfs{display:grid;gap:4px;margin-top:5px}.cfs .stp{justify-content:flex-start}.cfs small{font-size:.72rem;font-weight:700;color:#5d4a6b}
 .subg{margin-left:22px;border-left:3px solid var(--line,#e5dccb);padding-left:10px}.subtag{font-size:12px;opacity:.7;margin:4px 0 0}
 .expp.expw{border-top:4px solid #caa24a}.expp.expr{border-top:4px solid #7a4aa8}
+.unnest{display:none;margin:0 0 8px;padding:12px;border:2px dashed #b8a3c9;border-radius:12px;text-align:center;color:#5b2a63;background:#faf5fc}body.dragfam .unnest{display:block}.unnest.dropover,.fhead.dropover{outline:3px solid #7a4aa8;outline-offset:2px;background:#f1e6f7}.dghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-120%);padding:8px 14px;border-radius:12px;background:#5b2a63;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fhead[draggable=true]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -1527,7 +1528,7 @@ function drawGroups(){
   const sendable = new Set(send ? pageBase("send").map(g => g.code) : []);
   const memberOk = g => send ? sendable.has(g.code) && scopeOk(g) && (!ui.unsentOnly || !g.sentAt) : scopeOk(g);
   const q = ui.q.trim();
-  let html = "", shown = 0, sum = [];
+  let html = send ? "" : `<div class="unnest" data-unnest>Drop here to move out to the top level</div>`, shown = 0, sum = [];
   const list = sortGroups(DATA.families.filter(f => (send || (fam ? !isSoc(f) : isSoc(f))) && (!ui.group || f.group === ui.group) && (ui.side === "All" || f.side === ui.side)));
   { const ids = new Set(list.map(f => f.id)), top = list.filter(f => !f.parentId || !ids.has(f.parentId)), out = [];   // subgroups sit under their parent
     top.forEach(f => { out.push(f); list.filter(c => c.parentId === f.id).forEach(c => out.push(c)); }); list.length = 0; out.forEach(f => list.push(f)); }
@@ -1901,29 +1902,21 @@ let DRAG = null;
 document.addEventListener("dragstart", e => {
   const m = e.target.closest && e.target.closest("[data-fcode]"), h = e.target.closest && e.target.closest("[data-famid]");
   if (m && m.getAttribute("draggable") === "true"){ DRAG = { code: m.dataset.fcode }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", m.dataset.fcode); m.classList.add("dragging"); }
-  else if (h && h.getAttribute("draggable") === "true"){ DRAG = { fam: h.dataset.famid }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", h.dataset.famid); }
+  else if (h && h.getAttribute("draggable") === "true"){ DRAG = { fam: h.dataset.famid }; document.body.classList.add("dragfam"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", h.dataset.famid); }
 });
-document.addEventListener("dragend", () => { DRAG = null; document.querySelectorAll(".dragging,.dropover").forEach(x => x.classList.remove("dragging","dropover")); });
+document.addEventListener("dragend", () => { DRAG = null; document.body.classList.remove("dragfam"); document.querySelectorAll(".dragging,.dropover").forEach(x => x.classList.remove("dragging","dropover")); });
 document.addEventListener("dragover", e => {
   if (!DRAG) return;
-  const tgt = e.target.closest && (e.target.closest("[data-famid]") || e.target.closest("[data-fcode]") || e.target.closest("[data-famdrop]"));
+  const tgt = e.target.closest && (e.target.closest("[data-unnest]") || e.target.closest("[data-famid]") || e.target.closest("[data-fcode]") || e.target.closest("[data-famdrop]"));
   if (!tgt) return;
   e.preventDefault(); document.querySelectorAll(".dropover").forEach(x => x !== tgt && x.classList.remove("dropover")); tgt.classList.add("dropover");
 });
 document.addEventListener("drop", async e => {
   if (!DRAG) return;
   const h = e.target.closest("[data-famid]"), m = e.target.closest("[data-fcode]"), zone = e.target.closest("[data-famdrop]");
-  e.preventDefault(); const drag = DRAG; DRAG = null;
+  e.preventDefault(); const drag = DRAG; DRAG = null; document.body.classList.remove("dragfam");
   document.querySelectorAll(".dragging,.dropover").forEach(x => x.classList.remove("dragging","dropover"));
-  if (drag.fam){
-    if (!h || h.dataset.famid === drag.fam) return;
-    const list = famSorted(), from = list.findIndex(f => f.id === drag.fam), to = list.findIndex(f => f.id === h.dataset.famid);
-    const [x] = list.splice(from, 1); list.splice(to, 0, x); list.forEach((f, i) => f.order = i + 1);
-    if (ui.sort !== "custom"){ ui.sort = "custom"; LSset("wp_gsort", "custom"); const s = document.querySelector("[data-gsort]"); if (s) s.value = "custom"; }
-    drawGroups();
-    try { await call("familyOrder", { ids: list.map(f => f.id) }); toast("Order saved"); } catch(err){ toast(err.message); }
-    return;
-  }
+  if (drag.fam){ const r = h ? h.getBoundingClientRect() : null; await dropFam(drag.fam, h, e.target.closest("[data-unnest]"), r ? (e.clientY - r.top) / Math.max(1, r.height) : 1); return; }
   if (h){ ui.open.add(h.dataset.famid); saveOpen(); await moveMember(drag.code, h.dataset.famid); return; }
   if (m && m.dataset.fcode !== drag.code){ const f = famOf(m.dataset.fcode); if (f){ await moveMember(drag.code, f.id, m.dataset.fcode); return; } }
   if (zone){ await moveMember(drag.code, zone.dataset.famdrop || ""); }
@@ -2621,6 +2614,62 @@ document.addEventListener("click", e => {
   const d = newFamilyFor(null, "family"); d.name = "New sub-family"; d.parentId = par.id; d.side = par.side; d.group = par.group; d.members = []; d.head = "";
   famManage("", d, "family");
 }, true);
+
+/* ---------- Drag to nest (Jira / Confluence style) ----------
+   Drop a family or group on the middle or bottom of another to nest it; drop on the top edge to reorder; drop on the
+   "top level" bar to move it out. One level only, same type, nothing with children can be nested. Touch: press and hold, then drag. */
+async function nestFam(id, parentId){
+  const f = famById(id), p = parentId ? famById(parentId) : null;
+  if (!f) return;
+  if ((f.parentId || "") === (parentId || "")) return;
+  if (p){
+    if (p.id === f.id) return;
+    if (isSoc(p) !== isSoc(f)){ toast("A family and a social group can't be nested together."); return; }
+    if (p.parentId){ toast("Only one level of sub-groups: that one is already inside another."); return; }
+    if (famSorted().some(c => c.parentId === f.id)){ toast(`${f.name} has sub-groups of its own, so it can't be nested.`); return; }
+  }
+  const old = f.parentId; f.parentId = parentId || ""; if (p){ ui.open.add(p.id); saveOpen(); }
+  drawGroups();
+  const ok = await famSave(f, parentId ? `${f.name} is now under ${p.name}` : `${f.name} is now top level`);
+  if (!ok){ f.parentId = old; drawGroups(); }
+}
+async function dropFam(id, h, un, frac){
+  if (un){ await nestFam(id, ""); return; }
+  if (!h || h.dataset.famid === id) return;
+  if (frac >= 0.25){ await nestFam(id, h.dataset.famid); return; }
+  const list = famSorted(), from = list.findIndex(f => f.id === id), to = list.findIndex(f => f.id === h.dataset.famid);
+  const [x] = list.splice(from, 1); list.splice(to, 0, x); list.forEach((f, i) => f.order = i + 1);
+  if (ui.sort !== "custom"){ ui.sort = "custom"; LSset("wp_gsort", "custom"); const s = document.querySelector("[data-gsort]"); if (s) s.value = "custom"; }
+  drawGroups();
+  try { await call("familyOrder", { ids: list.map(f => f.id) }); toast("Order saved"); } catch(err){ toast(err.message); }
+}
+(function(){
+  let t = null, st = null, ghost = null, over = null;
+  const clear = () => { clearTimeout(t); t = null; if (ghost){ ghost.remove(); ghost = null; } document.body.classList.remove("dragfam"); document.querySelectorAll(".dropover").forEach(x => x.classList.remove("dropover")); over = null; };
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    const h = e.target.closest && e.target.closest(".fhead[data-famid][draggable=true]"); if (!h || e.target.closest("button,a,input,select")) return;
+    st = { id: h.dataset.famid, x: e.clientX, y: e.clientY, on: false, el: h };
+    t = setTimeout(() => { st.on = true; document.body.classList.add("dragfam"); if (navigator.vibrate) navigator.vibrate(15);
+      ghost = document.createElement("div"); ghost.className = "dghost"; ghost.textContent = (famById(st.id) || {}).name || ""; document.body.appendChild(ghost); ghost.style.left = st.x + "px"; ghost.style.top = st.y + "px"; }, 380);
+  });
+  document.addEventListener("pointermove", e => {
+    if (!st) return;
+    if (!st.on){ if (Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 10){ clearTimeout(t); st = null; } return; }
+    ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px";
+    const el = document.elementFromPoint(e.clientX, e.clientY), tg = el && (el.closest("[data-unnest]") || el.closest(".fhead[data-famid]") || (el.closest(".fbody[data-famdrop]") && document.querySelector(`.fhead[data-famid="${CSS.escape(el.closest(".fbody[data-famdrop]").dataset.famdrop)}"]`)));
+    document.querySelectorAll(".dropover").forEach(x => x !== tg && x.classList.remove("dropover")); if (tg) tg.classList.add("dropover"); over = tg;
+  });
+  document.addEventListener("touchmove", e => { if (st && st.on) e.preventDefault(); }, { passive: false });
+  const end = async e => {
+    if (!st) return; const s = st, o = over, on = s.on; st = null;
+    if (!on){ clear(); return; }
+    let frac = 1; if (o && o.dataset.famid){ const r = o.getBoundingClientRect(); frac = (e.clientY - r.top) / Math.max(1, r.height); }
+    clear(); if (!o) return;
+    await dropFam(s.id, o.dataset.famid ? o : null, o.hasAttribute("data-unnest") ? o : null, frac);
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", () => { st = null; clear(); });
+})();
 /* ---------- IP-BACKLOG-UI-02: physical card print planning ---------- */
 /* Counted from Card delivery recipients only: one card per family that has a Card member, one per individual or
    social-group guest whose delivery includes Card. Not from expected people, meal counts or the people one card covers. */
