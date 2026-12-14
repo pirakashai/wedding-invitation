@@ -381,6 +381,15 @@ h1,h2{color:#3a1a47}
 .subg{margin-left:22px;border-left:3px solid var(--line,#e5dccb);padding-left:10px}.subtag{font-size:12px;opacity:.7;margin:4px 0 0}
 .expp.expw{border-top:4px solid #caa24a}.expp.expr{border-top:4px solid #7a4aa8}
 .unnest{display:none;margin:0 0 8px;padding:12px;border:2px dashed #b8a3c9;border-radius:12px;text-align:center;color:#5b2a63;background:#faf5fc}body.dragfam .unnest{display:block}.unnest.dropover,.fhead.dropover{outline:3px solid #7a4aa8;outline-offset:2px;background:#f1e6f7}.dghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-120%);padding:8px 14px;border-radius:12px;background:#5b2a63;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fhead[draggable=true]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hier>.fhead{position:relative}.hier>.fhead .fname b::after{content:attr(data-k);}
+.htop.hier>.fhead{background:#e6d6f1;border-left:8px solid #4a1f55;box-shadow:0 1px 0 #cdb4de}
+.hsub.hier>.fhead{background:#f7f0fb;border-left:4px solid #b996cf}
+.hier::before{content:attr(data-kind);display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;margin:6px 0 -2px 8px;position:relative;z-index:1}
+.htop.hier::before{background:#4a1f55;color:#fff}.hsub.hier::before{background:#cdb4de;color:#3d1a47}
+.fmem.dz-before,.fhead.dz-before{box-shadow:0 -3px 0 0 #7a4aa8}.fmem.dz-after,.fhead.dz-after{box-shadow:0 3px 0 0 #7a4aa8}
+.fmem.dz-in,.fhead.dz-in{outline:3px solid #7a4aa8;outline-offset:-2px;background:#f1e6f7}
+.fmem.dz-before::before{content:"";display:block;height:0}
+.fhead.dropover.dz-before,.fhead.dropover.dz-after,.fmem.dropover.dz-before,.fmem.dropover.dz-after{outline:none}
 </style>
 </head>
 <body>
@@ -1552,7 +1561,7 @@ function drawGroups(){
           : `<div class="empty fempty">No members yet. Type a name below, or <button type="button" class="link" data-gadd="${esc(f.id)}">add someone already on the list</button>.${f.members.length ? "" : ` <button type="button" class="link" data-frm="${esc(f.id)}">Remove this empty ${KIND(f)}</button>`}</div>`);
       const par = f.parentId ? famById(f.parentId) : null;
       const tag = par ? `<div class="subtag">Part of ${esc(par.name)}</div>` : "";
-      html += `<div class="${par ? "subg" : ""}">${tag}` + head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}${send ? "" : qaddRow(f)}</div>` : "") + "</div>";
+      html += `<div class="${par ? "subg hsub" : "htop"}${send ? "" : " hier"}" data-kind="${par ? (isSoc(f) ? "Sub-group" : "Sub-family") : (isSoc(f) ? "Group" : "Family")}">${tag}` + head + (open ? `<div class="fbody" data-famdrop="${esc(f.id)}">${body}${send ? "" : qaddRow(f)}</div>` : "") + "</div>";
     });
   }
   if (!send && window.GRP_ON && filt !== "unassigned" && filt !== "individuals") html += `<div class="fnewcard"><span class="tile">${icon("guests")}</span><div><b>New ${fam ? "family" : "group"}</b><small>Create an empty ${fam ? "family" : "group"} now and add people to it later.</small></div><button type="button" class="outline" data-fnew="${fam ? "family" : "social"}">${icon("plus")}Create ${fam ? "family" : "group"}</button></div>`;
@@ -1904,21 +1913,22 @@ document.addEventListener("dragstart", e => {
   if (m && m.getAttribute("draggable") === "true"){ DRAG = { code: m.dataset.fcode }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", m.dataset.fcode); m.classList.add("dragging"); }
   else if (h && h.getAttribute("draggable") === "true"){ DRAG = { fam: h.dataset.famid }; document.body.classList.add("dragfam"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", h.dataset.famid); }
 });
-document.addEventListener("dragend", () => { DRAG = null; document.body.classList.remove("dragfam"); document.querySelectorAll(".dragging,.dropover").forEach(x => x.classList.remove("dragging","dropover")); });
+document.addEventListener("dragend", () => { DRAG = null; document.body.classList.remove("dragfam"); document.querySelectorAll(".dragging,.dropover,.dz-before,.dz-after,.dz-in").forEach(x => x.classList.remove("dragging","dropover","dz-before","dz-after","dz-in")); });
 document.addEventListener("dragover", e => {
   if (!DRAG) return;
   const tgt = e.target.closest && (e.target.closest("[data-unnest]") || e.target.closest("[data-famid]") || e.target.closest("[data-fcode]") || e.target.closest("[data-famdrop]"));
   if (!tgt) return;
-  e.preventDefault(); document.querySelectorAll(".dropover").forEach(x => x !== tgt && x.classList.remove("dropover")); tgt.classList.add("dropover");
+  e.preventDefault(); showZone(tgt, e.clientY);
 });
 document.addEventListener("drop", async e => {
   if (!DRAG) return;
   const h = e.target.closest("[data-famid]"), m = e.target.closest("[data-fcode]"), zone = e.target.closest("[data-famdrop]");
+  const fr = el => { if (!el) return 1; const r = el.getBoundingClientRect(); return (e.clientY - r.top) / Math.max(1, r.height); }, hRect0 = fr(h), mFrac = fr(m);   // measured before the drop bar hides
   e.preventDefault(); const drag = DRAG; DRAG = null; document.body.classList.remove("dragfam");
-  document.querySelectorAll(".dragging,.dropover").forEach(x => x.classList.remove("dragging","dropover"));
-  if (drag.fam){ const r = h ? h.getBoundingClientRect() : null; await dropFam(drag.fam, h, e.target.closest("[data-unnest]"), r ? (e.clientY - r.top) / Math.max(1, r.height) : 1); return; }
+  document.querySelectorAll(".dragging,.dropover,.dz-before,.dz-after,.dz-in").forEach(x => x.classList.remove("dragging","dropover","dz-before","dz-after","dz-in"));
+  if (drag.fam){ await dropFam(drag.fam, h, e.target.closest("[data-unnest]"), hRect0); return; }
+  if (m && m.dataset.fcode !== drag.code){ await dropGuest(drag.code, m.dataset.fcode, mFrac); return; }
   if (h){ ui.open.add(h.dataset.famid); saveOpen(); await moveMember(drag.code, h.dataset.famid); return; }
-  if (m && m.dataset.fcode !== drag.code){ const f = famOf(m.dataset.fcode); if (f){ await moveMember(drag.code, f.id, m.dataset.fcode); return; } }
   if (zone){ await moveMember(drag.code, zone.dataset.famdrop || ""); }
 });
 /* ---------- IP-UI-08: quick entry, inline event / delivery / phone controls, empty parents ---------- */
@@ -2633,19 +2643,57 @@ async function nestFam(id, parentId){
   const ok = await famSave(f, parentId ? `${f.name} is now under ${p.name}` : `${f.name} is now top level`);
   if (!ok){ f.parentId = old; drawGroups(); }
 }
-async function dropFam(id, h, un, frac){
-  if (un){ await nestFam(id, ""); return; }
-  if (!h || h.dataset.famid === id) return;
-  if (frac >= 0.25){ await nestFam(id, h.dataset.famid); return; }
-  const list = famSorted(), from = list.findIndex(f => f.id === id), to = list.findIndex(f => f.id === h.dataset.famid);
-  const [x] = list.splice(from, 1); list.splice(to, 0, x); list.forEach((f, i) => f.order = i + 1);
+const zoneOf = frac => frac < 0.25 ? "before" : frac > 0.75 ? "after" : "in";
+function showZone(tgt, y){
+  document.querySelectorAll(".dropover,.dz-before,.dz-after,.dz-in").forEach(x => x !== tgt && x.classList.remove("dropover", "dz-before", "dz-after", "dz-in"));
+  tgt.classList.add("dropover"); if (tgt.hasAttribute("data-unnest") || tgt.hasAttribute("data-famdrop") && !tgt.matches("[data-famid],[data-fcode]")) return;
+  const r = tgt.getBoundingClientRect(), z = zoneOf((y - r.top) / Math.max(1, r.height));
+  ["before", "after", "in"].forEach(k => tgt.classList.toggle("dz-" + k, k === z));
+}
+async function saveOrder(list){
+  list.forEach((f, i) => f.order = i + 1);
   if (ui.sort !== "custom"){ ui.sort = "custom"; LSset("wp_gsort", "custom"); const s = document.querySelector("[data-gsort]"); if (s) s.value = "custom"; }
   drawGroups();
   try { await call("familyOrder", { ids: list.map(f => f.id) }); toast("Order saved"); } catch(err){ toast(err.message); }
 }
+async function dropFam(id, h, un, frac){
+  if (un){ await nestFam(id, ""); return; }
+  if (!h || h.dataset.famid === id) return;
+  const z = zoneOf(frac), t = famById(h.dataset.famid), x = famById(id); if (!t || !x) return;
+  if (z === "in"){ await nestFam(id, t.id); return; }
+  const np = t.parentId || "";
+  if (np && famSorted().some(c => c.parentId === x.id)){ toast(`${x.name} has sub-groups of its own, so it can't go inside ${famById(np).name}.`); return; }
+  if (np && isSoc(famById(np)) !== isSoc(x)) return;
+  const list = famSorted().filter(f => f.id !== id), at = list.findIndex(f => f.id === t.id);
+  list.splice(z === "before" ? at : at + 1, 0, x);
+  if ((x.parentId || "") !== np){ const old = x.parentId; x.parentId = np; const ok = await famSave(x, np ? `${x.name} is now under ${famById(np).name}` : `${x.name} is now top level`); if (!ok){ x.parentId = old; drawGroups(); return; } }
+  await saveOrder(list);
+}
+/* A guest dropped on a guest: the middle makes a new family (the dragged guest is the head) or joins the target's family; the top and bottom edges place it before or after. */
+async function detachGuest(code){
+  const from = famOf(code); if (!from) return;
+  from.members = from.members.filter(m => m.code !== code); if (from.head === code) from.head = isSoc(from) ? "" : (from.members[0] ? from.members[0].code : "");
+  await famSave(from);
+}
+async function dropGuest(code, targetCode, frac){
+  const z = zoneOf(frac), tf = famOf(targetCode), df = famOf(code), g = byCode(code), tg = byCode(targetCode); if (!g || !tg) return;
+  if (tf){
+    if (df && df.id === tf.id && z === "in") return;
+    let before = targetCode;
+    if (z !== "before"){ const rest = tf.members.filter(m => m.code !== code), at = rest.findIndex(m => m.code === targetCode); before = rest[at + 1] ? rest[at + 1].code : "\u0000end"; }
+    ui.open.add(tf.id); saveOpen(); await moveMember(code, tf.id, before); return;
+  }
+  const type = typeof groupMode === "function" && groupMode() === "fam" ? "family" : "social";
+  if (!sideOK(tg.side === "Shared" ? g.side : tg.side, g.side) || !sideOK(tg.side === "Shared" ? g.side : tg.side, tg.side)){ await dlg(esc(`${g.name} and ${tg.name} are on different sides, so they can't share a ${type === "family" ? "family" : "group"}. Use a Shared group, or change a side first.`), ["OK"]); return; }
+  const nf = newFamilyFor(tg, type); nf.side = tg.side === "Shared" ? g.side : tg.side;
+  if (type === "family"){ nf.name = String(g.name).replace(/\s*(&|and)\s*family$/i, "") + "'s family"; nf.head = code; }
+  await detachGuest(code); await detachGuest(targetCode);
+  nf.members = [{ code, rel: type === "family" ? "Family head" : "", personal: "optional", cw: true, cr: true }, { code: targetCode, rel: "", personal: "optional", cw: true, cr: true }];
+  const ok = await famSave(nf, `${nf.name} created with ${g.name} and ${tg.name}`); if (ok) drawGroups();
+}
 (function(){
   let t = null, st = null, ghost = null, over = null;
-  const clear = () => { clearTimeout(t); t = null; if (ghost){ ghost.remove(); ghost = null; } document.body.classList.remove("dragfam"); document.querySelectorAll(".dropover").forEach(x => x.classList.remove("dropover")); over = null; };
+  const clear = () => { clearTimeout(t); t = null; if (ghost){ ghost.remove(); ghost = null; } document.body.classList.remove("dragfam"); document.querySelectorAll(".dropover,.dz-before,.dz-after,.dz-in").forEach(x => x.classList.remove("dropover","dz-before","dz-after","dz-in")); over = null; };
   document.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse") return;
     const h = e.target.closest && e.target.closest(".fhead[data-famid][draggable=true]"); if (!h || e.target.closest("button,a,input,select")) return;
@@ -2658,7 +2706,7 @@ async function dropFam(id, h, un, frac){
     if (!st.on){ if (Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 10){ clearTimeout(t); st = null; } return; }
     ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px";
     const el = document.elementFromPoint(e.clientX, e.clientY), tg = el && (el.closest("[data-unnest]") || el.closest(".fhead[data-famid]") || (el.closest(".fbody[data-famdrop]") && document.querySelector(`.fhead[data-famid="${CSS.escape(el.closest(".fbody[data-famdrop]").dataset.famdrop)}"]`)));
-    document.querySelectorAll(".dropover").forEach(x => x !== tg && x.classList.remove("dropover")); if (tg) tg.classList.add("dropover"); over = tg;
+    if (tg) showZone(tg, e.clientY); over = tg;
   });
   document.addEventListener("touchmove", e => { if (st && st.on) e.preventDefault(); }, { passive: false });
   const end = async e => {
