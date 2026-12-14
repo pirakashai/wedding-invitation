@@ -390,6 +390,44 @@ h1,h2{color:#3a1a47}
 .fmem.dz-in,.fhead.dz-in{outline:3px solid #7a4aa8;outline-offset:-2px;background:#f1e6f7}
 .fmem.dz-before::before{content:"";display:block;height:0}
 .fhead.dropover.dz-before,.fhead.dropover.dz-after,.fmem.dropover.dz-before,.fmem.dropover.dz-after{outline:none}
+
+/* ---- Guest planner and send tables ---- */
+.plsum{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;background:#fff;border:1px solid #e6dff0;border-radius:12px;padding:8px 16px;margin:0 0 10px;font-size:13px}
+.plsum .sum b{font-variant-numeric:tabular-nums}.plsum .gv{color:#1d6b43}.plsum .evb{padding:2px 8px;border-radius:6px;margin-right:6px}.evb.w{background:#ffedbf;color:#84500d}.evb.r{background:#eee2ff;color:#6931a2}
+.pbar{display:inline-block;width:90px;height:8px;border-radius:6px;background:#e6deec;vertical-align:middle;margin:0 6px}.pbar i{display:block;height:100%;border-radius:6px;background:#693686}
+.plbar{margin:0 0 10px}.plbar .grow{flex:1}.plbar select{height:34px}.plbar .chk{font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.plbox{overflow:auto;max-height:calc(100vh - 250px);border:1px solid #e3ddeb;border-radius:12px;background:#fff}
+.pl{min-width:1020px;font-variant-numeric:tabular-nums}.pl.sd{min-width:920px}
+.prow{display:grid;grid-template-columns:var(--cols);align-items:center;min-height:40px;border-bottom:1px solid #eee9f2;padding:0 6px;font-size:13px}
+.prow>span{text-align:center;min-width:0}.prow>span:first-child{text-align:left}
+.prow.ph0{position:sticky;top:0;z-index:3;background:#f4f1f7;font-size:12px;color:#61566e;min-height:38px;font-weight:600}
+.prow.ph0 .vh{color:#1d6b43}
+.prow.hd.top{background:#e6d6f1;border-left:6px solid #4a1f55;font-weight:650;min-height:42px}.prow.hd.sub{background:#f5eefb;border-left:4px solid #b996cf;font-weight:600}
+.prow.gr:hover{background:#faf7fd}.prow .pn{display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap}
+.prow .pn small{color:#73657e;font-weight:400;overflow:hidden;text-overflow:ellipsis}.prow .nm{border:0;background:none;padding:0;font:inherit;color:#4f2e63;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.prow .grip{color:#a797b4;cursor:grab;display:inline-flex}.prow .grip svg{width:14px;height:14px}
+.chv{border:0;background:none;padding:4px;display:inline-flex;transition:transform .12s}.chv.open{transform:rotate(90deg)}.chv svg{width:16px;height:16px}
+.mb{font-size:12px;background:#fff;color:#5a3977;border-radius:6px;padding:1px 7px;font-weight:600}
+.prow .num{display:inline-grid;grid-template-columns:24px 34px 24px;height:27px;border-radius:7px;background:#f6f3fa;align-items:center;font-weight:650}
+.prow .num button{border:0;background:none;padding:0;height:27px;font-size:16px;cursor:pointer;color:#4f2e63}.prow .num b{text-align:center}
+.prow .num.veg{background:#ebf7ef;color:#206344;grid-template-columns:22px 28px 22px}.prow .num.veg button{color:#206344}
+.prow .num button:disabled{color:#b8b2bf;cursor:default}.num.saving{opacity:.7}.num.failed{outline:2px solid #d99}
+.prow .tot{font-weight:700}.prow .tot.veg{color:#206344}.mis{font-style:normal;color:#a55;font-size:11px}
+.invb.sm{display:inline-flex;gap:2px}.invb.sm .ib{min-width:26px;padding:3px 6px;font-size:12px}
+.prow select{height:28px;font-size:12px;padding:2px 6px}.prow .ph .link{font-size:12px}
+.prow .delb{display:inline-flex;gap:4px}.muted{color:#a099a8}
+.actions{display:inline-grid;grid-template-columns:62px 54px 84px;gap:5px}.act{font-size:12px;height:28px;border:1px solid #dac9e6;border-radius:7px;background:#fdfaff;color:#673988;font-weight:600;padding:0 6px;cursor:pointer}
+.act.primary{background:#693686;border-color:#693686;color:#fff}.act.done{background:#ddf4eb;color:#12644b;border-color:#b4e1cd}.act:disabled{color:#b2adb9;background:#f3f2f5;border-color:#e9e7ed;cursor:default}.cardact{width:92px}
+.ratio{display:inline-block;min-width:46px;padding:3px 6px;border-radius:6px;font-weight:600}.ratio.done{background:#ddf4eb;color:#12644b}.ratio.part{background:#f2eaf9;color:#744292}
+.prow .fr{display:inline-flex;gap:8px;align-items:center;justify-content:center}.warn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#ffefce;color:#925000;border:1px solid #f3cf87;font-weight:700;cursor:pointer;padding:0}.warn.sm{width:18px;height:18px;font-size:11px}
+.chip{display:inline-block;width:30px;border-radius:6px;font-weight:700;padding:3px 0}.chip.W{background:#ffedbf;color:#84500d}.chip.R{background:#eee2ff;color:#6931a2}.chip.B{background:#70408a;color:#fff}
+.phfix{margin:4px 0 8px 40px;padding:10px 12px;border:1px solid #f3cf87;background:#fffaf0;border-radius:10px;display:grid;gap:6px;max-width:420px}
+.plnote{display:block;margin-top:8px;color:#70617e}
+@media(max-width:900px){.plbox{max-height:70vh}}
+#view.wide{max-width:none}
+.pl .invb{flex-wrap:nowrap}.pl .ib{min-width:26px;height:26px;padding:0 6px;font-size:.78rem}.pl .delb{margin:0;flex-wrap:nowrap;gap:4px}.pl .db{height:26px;padding:0 7px;font-size:.75rem}.pl .ph .link{white-space:nowrap}
+.prow .invb.sm .ib{min-width:26px}
+.snack{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;background:#392549;color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 28px #0003}.snack .link{color:#e6d6f1;text-decoration:underline}.plbar select{height:38px;padding:0 10px}.prow .fr{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -589,8 +627,8 @@ const allGroups = () => { const g = groups(); DATA.guests.forEach(x => { if (x.g
 const invited = (g, ev) => g.invitedTo === "Both" || g.invitedTo === (ev === "w" ? "Wedding" : "Reception");
 const num = v => parseInt(v, 10) || 0;
 const normPhone = p => { let d = String(p||"").replace(/\D/g,""); if (d.startsWith("0")) d = "94" + d.slice(1); if (d.length === 9) d = "94" + d; return d; };
-const CH = { "No": "WhatsApp", "Physical only": "Physical", "WhatsApp and physical": "Both" };
-const CH_VAL = { WhatsApp: "No", Physical: "Physical only", Both: "WhatsApp and physical" };
+const CH = { "No": "WhatsApp", "Physical only": "Physical", "WhatsApp and physical": "Both", "None": "No separate delivery" };
+const CH_VAL = { WhatsApp: "No", Physical: "Physical only", Both: "WhatsApp and physical", "No separate delivery": "None" };
 const DEFAULT_GC = { hasNumber: "WhatsApp", noNumber: "Needs number" };
 function groupChannels(){ try { return JSON.parse(DATA.settings.groupChannels || "{}"); } catch(e){ return {}; } }
 function groupDefault(g){
@@ -706,7 +744,7 @@ function searchFor(v){
   clearTimeout(sT); sT = setTimeout(renderList, 120);
 }
 function render(){
-  const p = ui.page;
+  const p = ui.page; $("view").classList.remove("wide");
   document.title = (PAGES.find(x => x[0] === p) || ["","Portal"])[1] + " · Shageepana & Pirakash";
   if (p === "overview") renderOverview();
   else if (p === "settings") renderSettings();
@@ -850,7 +888,7 @@ const PAGE_INFO = {
 };
 function pageBase(page){
   const all = DATA.guests;
-  if (page === "send") return all.filter(g => !notInvitedAtAll(g) && (g.phone || eff(g) !== "Physical only"));
+  if (page === "send") return all.filter(g => !notInvitedAtAll(g) && (g.phone || (eff(g) !== "Physical only" && eff(g) !== "None")));
   if (page === "rsvps") return all.filter(g => !notInvitedAtAll(g));
   if (page === "cards") return ui.cardSub === "nophone" ? all.filter(g => !g.phone && !notInvitedAtAll(g)) : all.filter(g => needsCard(g) && !notInvitedAtAll(g) && (ui.cardSub === "given" ? !!g.physicalSentAt : !g.physicalSentAt));
   return all.slice();
@@ -893,7 +931,9 @@ function sideSeg(){
   return `<div class="seg fill" role="tablist" aria-label="Side">${list.map(s => `<button type="button" data-side="${s}" class="${ui.side===s?"on":""}">${s}<small>${n(s)}</small></button>`).join("")}</div>`;
 }
 function renderDirectory(){
-  ui._famPage = "";
+  ui._famPage = ""; $("view").classList.remove("wide");
+  if (window.FAM_ON && ui.page === "guests" && ui.org === "plan") return renderPlanner();
+  if (window.FAM_ON && ui.page === "send" && ui.sendOrg === "table") return renderSendTable();
   if (window.FAM_ON && groupMode()) return renderGroupPage(groupMode());
   const page = ui.page, [title, sub] = PAGE_INFO[page];
   const chips = PAGE_ST[page].slice();
@@ -943,7 +983,7 @@ function table(rows, page){
 /* Distribution status (how the invitation reached them) */
 function distStatus(g){
   const parts = [];
-  const wa = eff(g) !== "Physical only";
+  const wa = eff(g) !== "Physical only" && eff(g) !== "None";
   if (g.sentAt) parts.push("Sent");
   else if (wa) parts.push(g.phone ? "Not sent" : "Needs number");
   if (needsCard(g)) parts.push(g.physicalSentAt ? "Card given" : "Card to give");
@@ -1279,7 +1319,7 @@ function openEditor(g0){
       <label>Invited to<select id="e_inv">${opt(INV_OPTS, notInvitedAtAll(g) ? "Not invited" : g.invitedTo)}</select></label>
       <label>Expected people <small>Planning only. Never limits a reply.</small><input type="number" inputmode="numeric" min="1" id="e_max" value="${num(g.max)||1}"></label>
       <label>WhatsApp number<input type="tel" id="e_phone" value="${esc(g.phone)}" placeholder="077 123 4567"></label>
-      <label>How to invite<select id="e_phys"><option value="" ${isCustom(g)?"":"selected"}>Group default (${CH[groupDefault(g)]})</option>${["No","Physical only","WhatsApp and physical"].map(v => `<option value="${v}" ${g.physical===v?"selected":""}>${CH[v]}${v==="No"?" only":v==="Physical only"?" only":" (WhatsApp + card)"}</option>`).join("")}</select></label>
+      <label>How to invite<select id="e_phys"><option value="" ${isCustom(g)?"":"selected"}>Group default (${CH[groupDefault(g)]})</option>${["No","Physical only","WhatsApp and physical","None"].map(v => `<option value="${v}" ${g.physical===v?"selected":""}>${CH[v]}${v==="No"?" only":v==="Physical only"?" only":" (WhatsApp + card)"}</option>`).join("")}</select></label>
       ${g.physicalSentAt ? `<small class="full">Card given on ${esc(new Date(g.physicalSentAt).toLocaleDateString("en-GB"))}</small>` : ""}
       <label class="full">Notes<input type="text" id="e_notes" value="${esc(g.notes)}" placeholder="Optional"></label>
       ${estFields(g)}
@@ -1400,10 +1440,10 @@ const PERSONAL = { required: "Personal invite needed", optional: "Personal invit
 const REL_SUGGEST = ["Family head","Wife","Husband","Son","Daughter","Mother","Father","Grandmother","Grandfather","Sister","Brother","Relative"];
 function viewSeg(){
   const v = orgView();
-  return `<div class="seg org" aria-label="Organise by">${[["all","All guests"],["fam","Families"],["soc","Social groups"],["ind","Individuals"]].filter(([k]) => k !== "soc" || window.GRP_ON).map(([k,l]) => `<button type="button" data-fview="${k}" class="${v===k?"on":""}">${l}</button>`).join("")}</div>`;
+  return `<div class="seg org" aria-label="Organise by">${[["plan","Planner"],["all","All guests"],["fam","Families"],["soc","Social groups"],["ind","Individuals"]].filter(([k]) => k !== "soc" || window.GRP_ON).map(([k,l]) => `<button type="button" data-fview="${k}" class="${v===k?"on":""}">${l}</button>`).join("")}</div>`;
 }
 function sendSeg(){
-  return `<div class="seg" aria-label="Send by">${[["group","By group"],["list","List"]].map(([k,l]) => `<button type="button" data-sendorg="${k}" class="${ui.sendOrg===k?"on":""}">${l}</button>`).join("")}</div>`;
+  return `<div class="seg" aria-label="Send by">${[["table","Table"],["group","By group"],["list","List"]].map(([k,l]) => `<button type="button" data-sendorg="${k}" class="${ui.sendOrg===k?"on":""}">${l}</button>`).join("")}</div>`;
 }
 function famStats(f){
   const ms = f.members.map(m => Object.assign({ m }, { g: byCode(m.code) })).filter(x => x.g);
@@ -1632,8 +1672,15 @@ function memberRow(f, m, g, i, n, hit, page, isNext, looseType){
 async function famSave(f, msg){
   try { const j = await call("familySave", { family: f }); const i = DATA.families.findIndex(x => x.id === j.family.id); if (i >= 0) DATA.families[i] = j.family; else DATA.families.push(j.family);
     DATA.families.forEach(x => { if (x.id !== j.family.id) x.members = x.members.filter(m => !j.family.members.some(y => y.code === m.code)); });
-    if (msg) toast(msg); return j.family; }
+    healHeads(j.family.id); if (msg) toast(msg); return j.family; }
   catch(e){ toast(e.message); try { const r = await call("families"); DATA.families = r.families || []; } catch(_){} return null; }
+}
+/* A family whose head moved to another family gets a new head, so no family is left pointing at someone who left. */
+async function healHeads(skip){
+  for (const f of DATA.families){
+    if (isSoc(f) || f.id === skip || !f.members.length || f.members.some(m => m.code === f.head)) continue;
+    f.head = f.members[0].code; try { await call("familySave", { family: f }); } catch(e){}
+  }
 }
 async function famDelete(f){ try { await call("familyDelete", { id: f.id }); DATA.families = DATA.families.filter(x => x.id !== f.id); ui.open.delete(f.id); saveOpen(); } catch(e){ toast(e.message); } }
 async function moveMember(code, toId, beforeCode, confirmed){
@@ -1722,7 +1769,7 @@ function famManage(fid, draft, type){
     <label>Mapping<select id="fm_rev">${[["confirmed","Confirmed"],["probable","Probable"],["review","Needs review"]].map(([k,l]) => `<option value="${k}" ${f.review===k?"selected":""}>${l}</option>`).join("")}</select></label>
     <label>Side<select id="fm_side">${["Pirakash","Shageepana","Shared"].map(x => `<option ${f.side===x?"selected":""}>${x}</option>`).join("")}</select></label>
     <label>Category<select id="fm_group">${allGroups().map(x => `<option ${f.group===x?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
-    <label>Part of<select id="fm_par"><option value="">None (top level)</option>${famSorted().filter(x => x.id !== fid && !x.parentId && typeOf(x) === typeOf(f) && !famSorted().some(c => c.parentId === fid)).map(x => `<option value="${esc(x.id)}" ${f.parentId===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+    <label>Part of<select id="fm_par"><option value="">None (top level)</option>${famSorted().filter(x => x.id !== fid && !x.parentId && typeOf(x) === typeOf(f) && !(fid && famSorted().some(c => c.parentId === fid))).map(x => `<option value="${esc(x.id)}" ${f.parentId===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
     <label>Unnamed at the Wedding<input type="number" min="0" max="500" id="fm_unn" value="${Number(f.unnamed)||0}"></label>
     <label>Unnamed at the Reception<input type="number" min="0" max="500" id="fm_unnr" value="${Number(f.unnamedR)||0}"><small>People in this ${W} who are not on the guest list. They are counted as numbers only.</small></label>
     ${soc ? `<div class="full note">A social group only organises guests. Each member keeps their own invitation, link, numbers and reply; sending to one never marks another.</div>` : `<div class="full between panel" style="padding:12px"><span><b>Family card</b><small>${f.cardAt ? `Given to the head ${esc(fmtStamp(f.cardAt))}${f.cardBy ? " by " + esc(f.cardBy) : ""}` : "Not given yet. Giving it covers every ticked member below."}</small></span><button type="button" class="${f.cardAt ? "outline" : "primary"} sm" id="fm_card">${f.cardAt ? "Undo" : "Mark card as given"}</button></div>`}
@@ -1785,7 +1832,7 @@ function famManage(fid, draft, type){
     read(); $("fmErr").textContent = "";
     if (!f.name){ $("fmErr").textContent = `Give the ${W} a name.`; return; }
     if (!f.members.length && !window.GRP_ON){ $("fmErr").textContent = "Add at least one member."; return; }
-    const taken = f.members.find(m => { const o = famOf(m.code); return o && o.id !== f.id; });
+    const taken = f._fromDrop ? null : f.members.find(m => { const o = famOf(m.code); return o && o.id !== f.id; });
     if (taken){ $("fmErr").textContent = `${byCode(taken.code).name} is already in ${famOf(taken.code).name}. Move them first.`; return; }
     const wrong = f.members.map(m => byCode(m.code)).filter(g => g && !sideOK(f.side, g.side));
     if (wrong.length){ $("fmErr").textContent = `${wrong.map(g => g.name).join(", ")} ${wrong.length === 1 ? "is" : "are"} on ${wrong[0].side}'s side, so ${wrong.length === 1 ? "cannot" : "they cannot"} be in a ${f.side} ${W}. Choose Shared, or move ${wrong.length === 1 ? "them" : "them"} out first.`; return; }
@@ -1870,7 +1917,7 @@ document.addEventListener("click", async e => {
   const d = t.dataset;
   if (d.wa !== undefined){ ui.lastSent = d.wa; return; }   // the existing Send flow carries on; remember it to suggest the next guest
   if (d.fview){ ui.org = d.fview; ui.limit = 30; ui.sel.clear(); render(); return; }
-  if (d.sendorg){ ui.sendOrg = d.sendorg; LSset("wp_sendorg", d.sendorg); ui.limit = 30; render(); return; }
+  if (d.sendorg){ ui.sendOrg = d.sendorg; if (d.sendorg !== "table") LSset("wp_sendorg", d.sendorg); ui.limit = 30; render(); return; }
   if (d.famf){ ui.famF = d.famf; drawGroups(); document.querySelectorAll("[data-famf]").forEach(b => b.classList.toggle("on", b.dataset.famf === ui.famF)); return; }
   if (d.socf){ ui.socF = d.socf; drawGroups(); document.querySelectorAll("[data-socf]").forEach(b => b.classList.toggle("on", b.dataset.socf === ui.socF)); return; }
   if (d.famtoggle){ ui.open.has(d.famtoggle) ? ui.open.delete(d.famtoggle) : ui.open.add(d.famtoggle); saveOpen(); drawGroups(); return; }
@@ -1951,7 +1998,7 @@ function invBtns(g){
   return `<span class="invb" role="group" aria-label="Invited to">${INV_BTNS.map(([v,l,k]) => `<button type="button" class="ib ib-${k}${cur === v ? " on" : ""}" data-setinv="${c}|${v}" aria-pressed="${cur === v}" aria-label="${v === "Not invited" ? "Not invited" : v === "Both" ? "Invited to Wedding and Reception" : "Invited to " + v}" title="${v === "Not invited" ? "Not invited" : v === "Both" ? "Invited to Wedding and Reception" : "Invited to " + v}">${l}</button>`).join("")}</span>`;
 }
 /* Delivery: the existing "physical" field. WhatsApp only = "No", Card only = "Physical only", Both = "WhatsApp and physical". */
-const delOf = g => { const e = eff(g); return { wa: e !== "Physical only", card: e !== "No" }; };
+const delOf = g => { const e = eff(g); return e === "None" ? { wa: false, card: false } : { wa: e !== "Physical only", card: e !== "No" }; };
 function delBtns(g, readOnly){
   const d = delOf(g), c = esc(g.code);
   const b = (k, on, l) => readOnly ? (on ? `<span class="dic ${k}" title="${l}" aria-label="${l}">${icon(k)}</span>` : "")
@@ -1980,8 +2027,7 @@ async function setInv(code, v){
 async function setDel(code, k){
   const g = byCode(code); if (!g) return;
   const d = delOf(g); d[k] = !d[k];
-  if (!d.wa && !d.card){ toast("Keep at least one way to invite: WhatsApp or Card"); return; }
-  await setChannel(code, d.wa && d.card ? "Both" : d.wa ? "WhatsApp" : "Physical");
+  await setChannel(code, d.wa && d.card ? "Both" : d.wa ? "WhatsApp" : d.card ? "Physical" : "No separate delivery");
 }
 /* Phone: edit beside the name without opening the editor */
 function phoneEdit(btn){
@@ -2675,21 +2721,34 @@ async function detachGuest(code){
   from.members = from.members.filter(m => m.code !== code); if (from.head === code) from.head = isSoc(from) ? "" : (from.members[0] ? from.members[0].code : "");
   await famSave(from);
 }
+/* Top or bottom edge of a row: place before or after it. Middle of a guest: propose an editable family named after the target, with the target as head and both inside, under the target's current parent. */
+function snack(text, label, fn){
+  const old = document.querySelector(".snack"); if (old) old.remove();
+  const d = document.createElement("div"); d.className = "snack"; d.setAttribute("role", "status");
+  d.innerHTML = `<span>${esc(text)}</span>${label ? `<button type="button" class="link">${esc(label)}</button>` : ""}`;
+  if (label) d.querySelector("button").onclick = () => { d.remove(); fn(); };
+  document.body.appendChild(d); setTimeout(() => d.remove(), 9000);
+}
 async function dropGuest(code, targetCode, frac){
-  const z = zoneOf(frac), tf = famOf(targetCode), df = famOf(code), g = byCode(code), tg = byCode(targetCode); if (!g || !tg) return;
-  if (tf){
-    if (df && df.id === tf.id && z === "in") return;
+  const z = zoneOf(frac), tf = famOf(targetCode), df = famOf(code), g = byCode(code), tg = byCode(targetCode); if (!g || !tg || code === targetCode) return;
+  if (tf && z !== "in"){
     let before = targetCode;
     if (z !== "before"){ const rest = tf.members.filter(m => m.code !== code), at = rest.findIndex(m => m.code === targetCode); before = rest[at + 1] ? rest[at + 1].code : "\u0000end"; }
-    ui.open.add(tf.id); saveOpen(); await moveMember(code, tf.id, before); return;
+    ui.open.add(tf.id); saveOpen(); await moveMember(code, tf.id, before);
+    snack(`${g.name} is now in ${tf.name}`, "Show", () => { ui.open.add(tf.id); saveOpen(); render0(); const r = document.querySelector(`[data-famid="${CSS.escape(tf.id)}"]`); if (r) r.scrollIntoView({ block: "center", behavior: "smooth" }); });
+    return;
   }
-  const type = typeof groupMode === "function" && groupMode() === "fam" ? "family" : "social";
-  if (!sideOK(tg.side === "Shared" ? g.side : tg.side, g.side) || !sideOK(tg.side === "Shared" ? g.side : tg.side, tg.side)){ await dlg(esc(`${g.name} and ${tg.name} are on different sides, so they can't share a ${type === "family" ? "family" : "group"}. Use a Shared group, or change a side first.`), ["OK"]); return; }
-  const nf = newFamilyFor(tg, type); nf.side = tg.side === "Shared" ? g.side : tg.side;
-  if (type === "family"){ nf.name = String(g.name).replace(/\s*(&|and)\s*family$/i, "") + "'s family"; nf.head = code; }
-  await detachGuest(code); await detachGuest(targetCode);
-  nf.members = [{ code, rel: type === "family" ? "Family head" : "", personal: "optional", cw: true, cr: true }, { code: targetCode, rel: "", personal: "optional", cw: true, cr: true }];
-  const ok = await famSave(nf, `${nf.name} created with ${g.name} and ${tg.name}`); if (ok) drawGroups();
+  if (!tf && z !== "in") return;   // loose guests have no order of their own
+  const type = tf ? typeOf(tf) : (ui.org === "soc" ? "social" : "family");
+  let parent = tf ? (tf.parentId ? famById(tf.parentId) : tf) : null;
+  if (parent && df && df.id !== parent.id && false) parent = parent;
+  const side = tg.side === "Shared" ? g.side : tg.side;
+  if (!sideOK(side, g.side) || !sideOK(side, tg.side)){ await dlg(esc(`${g.name} and ${tg.name} are on different sides, so they can't share a ${type === "family" ? "family" : "group"}. Use a Shared group, or change a side first.`), ["OK"]); return; }
+  const d = newFamilyFor(tg, type); d.side = side; d.group = parent ? parent.group : d.group; d.parentId = parent ? parent.id : "";
+  d.name = type === "family" ? String(tg.name).replace(/\s*(&|and)\s*family$/i, "") + "'s family" : String(tg.name).replace(/,.*$/, "") + "'s Group";
+  d.head = type === "family" ? targetCode : "";
+  d.members = [{ code: targetCode, rel: type === "family" ? "Family head" : "", personal: "optional", cw: true, cr: true }, { code, rel: "", personal: "optional", cw: true, cr: true }];
+  d._fromDrop = true; famManage("", d, type);
 }
 (function(){
   let t = null, st = null, ghost = null, over = null;
@@ -2783,6 +2842,303 @@ function cardPlanHtml(){
     <small>One card per Card recipient: a family counts as one card, an individual as one. Guests covered by a card and WhatsApp-only guests are not counted. Printed is the number of copies you have printed, which you set here with plus and minus. Still to print is cards minus printed.</small>
     ${p.odd.length ? `<div class="cpodd"><b>${icon("warn")}${p.odd.length} card${p.odd.length === 1 ? "" : "s"} need classification</b> because the reception time or event is not clear: ${p.odd.slice(0, 8).map(r => esc(r.name)).join(", ")}${p.odd.length > 8 ? " and more" : ""}.</div>` : ""}</section>`;
 }
+/* ================= Guest Planner and Send Invitations tables (15 Dec brief) =================
+   One grid for every level. Expected includes vegetarians; Non-veg = Expected - Veg. A missing estimate stays missing
+   (never the old max field). Parents show calculated totals. Planning estimates never limit or change a reply. */
+Object.assign(PATHS, { chev: 'M9 6l6 6-6 6', grip: 'M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01', ext: 'M14 4h6v6 M20 4l-9 9 M18 14v5H5V6h5', link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' });
+const PLAN_OFF = LS("wp_plan_off", "");   // test hook: keep the older views as the default
+ui.org = PLAN_OFF ? "" : "plan"; ui.sendOrg = PLAN_OFF ? LS("wp_sendorg", "group") : "table"; ui.plMiss = false; ui.sdF = "all";
+const plBlank = v => v === undefined || v === null || String(v).trim() === "";
+/* the planning estimate of one guest for one event: null when nothing was entered */
+function plEst(g, ev){
+  const v = g[ev + "_est_veg"], n = g[ev + "_est_nonveg"];
+  if (plBlank(v) && plBlank(n)) return null;
+  return { v: Math.max(0, num(v)), e: Math.max(0, num(v)) + Math.max(0, num(n)) };
+}
+const plHH = (f, ev) => { const r = f && f.reply && f.reply.est && f.reply.est[ev]; return r && (!plBlank(r.veg) || !plBlank(r.nonveg)) ? { v: num(r.veg), e: num(r.veg) + num(r.nonveg) } : null; };
+const plKids = f => DATA.families.filter(c => c.parentId === f.id);
+const plScopeOk = g => ui.scope === "all" || invited(g, ui.scope);
+const plSideOk = o => ui.side === "All" || o.side === ui.side;
+const plGroupOk = o => !ui.group || o.group === ui.group;
+const plQ = () => ui.q.trim().toLowerCase();
+const plGuestHit = g => { const q = plQ(); return !q || String(g.name).toLowerCase().includes(q) || String(g.phone || "").includes(q); };
+function plMembers(f){ return f.members.map(m => byCode(m.code)).filter(Boolean); }
+/* totals for a branch: its own household or members, its unnamed people, and every sub-group, once each */
+function plTot(f, ev){
+  const t = { e: 0, v: 0, miss: 0 }, hh = plHH(f, ev);
+  if (hh){ t.e += hh.e; t.v += hh.v; }
+  else plMembers(f).forEach(g => { if (!invited(g, ev) || !plScopeOk(g)) return; const x = plEst(g, ev); if (!x) t.miss++; else { t.e += x.e; t.v += x.v; } });
+  t.e += Math.max(0, Number(ev === "w" ? f.unnamed : f.unnamedR) || 0);
+  plKids(f).forEach(c => { const k = plTot(c, ev); t.e += k.e; t.v += k.v; t.miss += k.miss; });
+  return t;
+}
+function plGrand(){
+  const G = { w: { e: 0, v: 0, miss: 0 }, r: { e: 0, v: 0, miss: 0 }, ppl: 0, wa: 0, card: 0 };
+  const seen = new Set();
+  plTopNodes().forEach(n => { if (n.f){ ["w","r"].forEach(ev => { const t = plTot(n.f, ev); G[ev].e += t.e; G[ev].v += t.v; G[ev].miss += t.miss; }); } else ["w","r"].forEach(ev => { if (!invited(n.g, ev) || !plScopeOk(n.g)) return; const x = plEst(n.g, ev); if (!x) G[ev].miss++; else { G[ev].e += x.e; G[ev].v += x.v; } }); });
+  const gs = []; const walk = f => { plMembers(f).forEach(g => gs.push(g)); plKids(f).forEach(walk); };
+  plTopNodes().forEach(n => n.f ? walk(n.f) : gs.push(n.g));
+  gs.forEach(g => { if (seen.has(g.code) || notInvitedAtAll(g) || !plScopeOk(g)) return; seen.add(g.code);
+    const a = invited(g, "w") ? (plEst(g, "w") || { e: 0 }).e : 0, b = invited(g, "r") ? (plEst(g, "r") || { e: 0 }).e : 0; G.ppl += Math.max(a, b);
+    const d = delOf(g); if (d.wa) G.wa++; if (d.card && !(famOf(g.code) && !isSoc(famOf(g.code)))) G.card++; });
+  DATA.families.filter(f => !isSoc(f) && plNodeOk(f) && !f.parentId).forEach(f => { const ms = plMembers(f); if (ms.some(g => needsCard(g) && !notInvitedAtAll(g))) G.card++; });
+  return G;
+}
+function plNodeHit(f){
+  const q = plQ(); if (!q) return true;
+  return String(f.name).toLowerCase().includes(q) || plMembers(f).some(plGuestHit) || plKids(f).some(plNodeHit);
+}
+function plNodeOk(f){
+  if (!plSideOk(f) || !plGroupOk(f)) return false;
+  if (!plNodeHit(f)) return false;
+  if (ui.plMiss && !(["w","r"].some(ev => plTot(f, ev).miss > 0))) return false;
+  if (ui.scope !== "all" && (plMembers(f).length || plKids(f).length) && !plMembers(f).some(plScopeOk) && !plKids(f).some(plNodeOk)) return false;
+  return true;
+}
+function plTopNodes(){
+  const fs = famSorted().filter(f => !f.parentId && (window.GRP_ON || !isSoc(f)) && plNodeOk(f)).map(f => ({ f }));
+  const loose = DATA.guests.filter(g => !famOf(g.code) && plSideOk(g) && plGroupOk(g) && plGuestHit(g) && !(ui.scope !== "all" && !plScopeOk(g)) && !(ui.plMiss && !(["w","r"].some(ev => invited(g, ev) && !plEst(g, ev))))).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(g => ({ g }));
+  return fs.concat(loose);
+}
+const PL_COLS = "minmax(240px,2.4fr) 124px 128px 92px 76px 92px 76px 88px 130px";
+/* ---- cells ---- */
+const plStep = (attr, d, dis, label) => `<button type="button" ${attr}="${d}" ${dis ? "disabled" : ""} aria-label="${label}">${d.endsWith("-1") ? "−" : "+"}</button>`;
+function plNum(key, kind, e, v, has, extra){
+  // kind "e" = Expected, "v" = Veg. key identifies the owner (guest code or family id) and event.
+  const val = kind === "e" ? (has ? e : "–") : (has ? v : "–");
+  const st = ui.stSave["pl" + key + kind] || "";
+  return `<span class="num ${kind === "v" ? "veg" : ""} ${st}" role="group" aria-label="${kind === "e" ? "Expected" : "Vegetarian"}">${plStep(`data-${extra}`, key + "|" + kind + "|-1", !has || (kind === "e" ? e <= 0 : v <= 0), kind === "e" ? "One fewer expected" : "One fewer vegetarian")}<b>${val}</b>${plStep(`data-${extra}`, key + "|" + kind + "|1", kind === "e" ? false : (!has || v >= e), kind === "e" ? "One more expected" : "One more vegetarian")}</span>`;
+}
+const plDash = `<span class="muted" aria-label="Not invited">–</span>`;
+function plEvCells(g, ev, hhOwned){
+  if (!invited(g, ev)) return `<span>${plDash}</span><span>${plDash}</span>`;
+  if (hhOwned) return `<span class="muted" title="Counted in the household total">·</span><span class="muted">·</span>`;
+  const x = plEst(g, ev), k = g.code + "|" + ev;
+  return `<span>${plNum(k, "e", x ? x.e : 0, x ? x.v : 0, !!x, "pe")}</span><span>${plNum(k, "v", x ? x.e : 0, x ? x.v : 0, !!x, "pe")}</span>`;
+}
+function plInv(g){
+  const cur = invNow(g), c = esc(g.code), nm = g.name;
+  const b = (v, l, k, full) => `<button type="button" class="ib ib-${k}${cur === v ? " on" : ""}" data-setinv="${c}|${v}" aria-pressed="${cur === v}" aria-label="${full} for ${esc(nm)}" title="${full}">${l}</button>`;
+  return `<span class="invb sm" role="group" aria-label="Invited to">${b("Wedding","W","w","Wedding")}${b("Reception","R","r","Reception")}${b("Both","B","b","Both Wedding and Reception")}${b("Not invited","–","n","Not invited")}</span>`;
+}
+function plTime(g){
+  if (!invited(g, "r")) return plDash;
+  return `<select data-rtime="${esc(g.code)}" aria-label="Reception time for ${esc(g.name)}">${R_TIMES.map(([v, l]) => `<option value="${v}" ${rTimeOf(g) === v ? "selected" : ""}>${l.replace(".00 ", " ").toUpperCase()}</option>`).join("")}</select>`;
+}
+function plGuestRow(g, depth, f, hhOwn){
+  const c = esc(g.code), ev = e => plEvCells(g, e, hhOwn && hhOwn[e]);
+  const bad = depth === 0 && !f;
+  return `<div class="prow gr" role="row" draggable="true" data-fcode="${c}" data-depth="${depth}">
+    <span class="pn" style="padding-left:${14 + depth * 22}px"><span class="grip" aria-hidden="true">${icon("grip")}</span><button type="button" class="nm" data-prof="${c}">${esc(g.name)}</button><small>${esc(g.side)}${f ? "" : " · " + esc(g.group)}</small>${f ? "" : ` <button type="button" class="link sm" data-fmove="${c}">Move</button>`}</span>
+    <span>${plInv(g)}</span><span class="ph">${phoneBtn(g)}</span>${ev("w")}${ev("r")}<span>${plTime(g)}</span><span>${notInvitedAtAll(g) ? plDash : delBtns(g)}</span></div>`;
+}
+function plGroupRow(f, depth){
+  const id = esc(f.id), open = ui.open.has(id) || ui.open.has(f.id) || !!plQ(), kids = plKids(f).filter(plNodeOk), ms = plMembers(f);
+  const T = { w: plTot(f, "w"), r: plTot(f, "r") }, anyInv = ev => ms.some(g => invited(g, ev)) || kids.length || plHH(f, ev) || (ev === "w" ? f.unnamed : f.unnamedR);
+  const cell = ev => {
+    if (!anyInv(ev)) return `<span>${plDash}</span><span>${plDash}</span>`;
+    const hh = plHH(f, ev), t = T[ev];
+    if (hh && !kids.length) return `<span>${plNum(f.id + "|" + ev, "e", hh.e, hh.v, true, "ph")}</span><span>${plNum(f.id + "|" + ev, "v", hh.e, hh.v, true, "ph")}</span>`;
+    return `<span class="tot" title="Calculated total">${t.e}${t.miss ? ` <i class="mis" title="${t.miss} without an estimate">+${t.miss}?</i>` : ""}</span><span class="tot veg">${t.v}</span>`;
+  };
+  const kind = depth ? (isSoc(f) ? "Sub-group" : "Sub-family") : (isSoc(f) ? "Group" : "Family");
+  const n = ms.length + kids.reduce((a, k) => a + plMembers(k).length, 0);
+  let html = `<div class="prow hd ${depth ? "sub" : "top"}" role="row" draggable="true" data-famid="${id}" data-depth="${depth}">
+    <span class="pn" style="padding-left:${6 + depth * 22}px"><button type="button" class="chv${open ? " open" : ""}" data-pltoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${icon("chev")}</button><b class="gname">${esc(f.name)}</b><span class="mb" title="${n} guests">${n}</span><small>${kind} · ${esc(f.side)}${depth ? "" : " · " + esc(f.group)}</small><button type="button" class="link sm" data-famman="${id}">Manage</button></span>
+    <span></span><span></span>${cell("w")}${cell("r")}<span></span><span></span></div>`;
+  if (open){
+    const hhO = { w: !!plHH(f, "w"), r: !!plHH(f, "r") };
+    ms.filter(g => plScopeOk(g) && plGuestHit(g) || (!plQ() && plScopeOk(g))).forEach(g => { html += plGuestRow(g, depth + 1, f, hhO); });
+    kids.forEach(k => { html += plGroupRow(k, depth + 1); });
+    if (!ms.length && !kids.length) html += `<div class="prow empty"><span class="pn" style="padding-left:${14 + (depth + 1) * 22}px">No members yet. <button type="button" class="link" data-gadd="${id}">Add someone</button></span></div>`;
+  }
+  return html;
+}
+function renderPlanner(){
+  ui._famPage = ""; $("view").classList.add("wide");
+  const G = plGrand(), nodes = plTopNodes();
+  const fmt = (t, ev) => `<span class="sum ${ev}"><b class="evb ${ev}">${ev === "w" ? "Wedding" : "Reception"}</b> Expected <b>${t.e}</b> · Veg <b class="gv">${t.v}</b> · Non-veg <b>${Math.max(0, t.e - t.v)}</b>${t.miss ? ` <button type="button" class="link sm" data-plmiss="1" title="Show rows without an estimate">${t.miss} missing</button>` : ""}</span>`;
+  const rows = nodes.map(n => n.f ? plGroupRow(n.f, 0) : plGuestRow(n.g, 0, null)).join("");
+  $("view").innerHTML = `
+  <div class="title"><div><h1>Guests</h1><p>Plan who is invited, how many to expect and how each invitation is delivered.</p></div><div class="wrap" style="gap:8px">${viewSeg()}${scopeSeg(ui.scope, "dscope")}</div></div>
+  <div class="plsum" role="status">${fmt(G.w, "w")}${fmt(G.r, "r")}<span class="sum"><b>${G.ppl}</b> planned people <small>named guests and their companions</small></span><span class="sum"><b>${G.wa}</b> WhatsApp · <b>${G.card}</b> cards</span></div>
+  <div class="wrap plbar" style="gap:8px;align-items:center">${sideSeg()}</div>
+  <div class="wrap plbar" style="gap:8px;align-items:center"><select data-fl="group" aria-label="Category"><option value="">All categories</option>${allGroups().map(v => `<option ${v === ui.group ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+    <button type="button" class="outline sm${ui.plMiss ? " on" : ""}" data-plmiss="toggle">${ui.plMiss ? "Showing missing estimates" : "Find missing estimates"}</button>
+    <span class="grow"></span><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button>
+    <button type="button" class="outline sm" data-famact="new" data-type="family">New family</button><button type="button" class="outline sm" data-qdefs="1">Quick add</button></div>
+  <section class="plbox" aria-label="Guest planner"><div class="pl" role="table" style="--cols:${PL_COLS}">
+    <div class="prow ph0" role="row"><span>Guest</span><span>Invite</span><span>Phone</span><span><b class="evb w">W</b> Expected</span><span class="vh">Veg</span><span><b class="evb r">R</b> Expected</span><span class="vh">Veg</span><span>Reception time</span><span>Delivery</span></div>
+    ${rows || `<div class="empty">Nothing matches these filters.</div>`}</div></section>
+  <small class="plnote">Expected includes vegetarians. Non-veg is Expected minus Veg. A row with no estimate shows – and is counted as missing. Estimates never limit or change a reply.</small>`;
+  ui._famPage = "plan";
+}
+/* ---- editing: Expected and Veg ---- */
+const plPending = {};
+function plApply(g, ev, e, v){ g[ev + "_est_veg"] = v; g[ev + "_est_nonveg"] = e - v; }
+async function plStepGuest(code, ev, kind, d){
+  const g = byCode(code); if (!g || !invited(g, ev)) return;
+  let x = plEst(g, ev), e = x ? x.e : 0, v = x ? x.v : 0;
+  if (kind === "e"){ const ne = Math.max(0, e + d); if (ne === e) return; if (v > ne){ v = ne; toast("Veg lowered to " + ne + " to match Expected"); } e = ne; }
+  else { if (!x) return; const nv = v + d; if (nv < 0 || nv > e) return; v = nv; }
+  plApply(g, ev, e, v);
+  const key = code + "|" + ev; ui.stSave["pl" + key + kind] = "saving"; render0();
+  const slot = plPending[key] || (plPending[key] = { busy: false, dirty: false });
+  slot.dirty = true; clearTimeout(slot.t);
+  slot.t = setTimeout(() => plFlush(code, ev), 400);
+}
+async function plFlush(code, ev){
+  const key = code + "|" + ev, slot = plPending[key]; if (!slot) return;
+  if (slot.busy){ slot.dirty = true; return; }
+  const g = byCode(code); slot.busy = true; slot.dirty = false;
+  const patch = { code, [ev + "_est_veg"]: g[ev + "_est_veg"], [ev + "_est_nonveg"]: g[ev + "_est_nonveg"] };
+  try { const j = await call("save", { guest: patch }); ["e","v"].forEach(k => { ui.stSave["pl" + key + k] = ""; }); slot.busy = false; if (slot.dirty) return plFlush(code, ev); g[ev + "_est_veg"] = j.guest[ev + "_est_veg"]; g[ev + "_est_nonveg"] = j.guest[ev + "_est_nonveg"]; }
+  catch(err){ slot.busy = false; ["e","v"].forEach(k => { ui.stSave["pl" + key + k] = "failed"; }); toast("Not saved: " + (err.message || "try again") + ". Refreshing from the server."); try { const r = await call("list"); if (r && r.guests) DATA.guests = r.guests; } catch(_){} ["e","v"].forEach(k => { ui.stSave["pl" + key + k] = ""; }); }
+  render0();
+}
+async function plStepHH(fid, ev, kind, d){
+  const f = famById(fid); if (!f) return; const r = plHH(f, ev) || { v: 0, e: 0 };
+  let e = r.e, v = r.v;
+  if (kind === "e"){ const ne = Math.max(0, e + d); if (v > ne) v = ne; e = ne; } else { const nv = v + d; if (nv < 0 || nv > e) return; v = nv; }
+  const old = JSON.parse(JSON.stringify(f.reply || {})); f.reply = Object.assign({}, f.reply, { est: Object.assign({}, (f.reply || {}).est, { [ev]: { veg: v, nonveg: e - v } }) }); render0();
+  clearTimeout(plPending["h" + fid + ev]); plPending["h" + fid + ev] = setTimeout(async () => { const ok = await famSave(f, ""); if (!ok){ f.reply = old; toast("Not saved. The household count was put back."); } render0(); }, 400);
+}
+const render0 = () => { if (ui.page === "guests" && ui.org === "plan") renderPlanner(); else if (ui.page === "send" && ui.sendOrg === "table") renderSendTable(); else rerender(); };
+/* ================= Send invitations ================= */
+const sdWA = g => !notInvitedAtAll(g) && delOf(g).wa;
+const sdFam = g => { const f = famOf(g.code); return f && !isSoc(f) ? f : null; };
+const sdCardOwn = g => !notInvitedAtAll(g) && delOf(g).card && !sdFam(g);
+function sdNode(f){
+  const o = { on: 0, onDone: 0, cd: 0, cdDone: 0, miss: 0 };
+  const ms = plMembers(f).filter(g => plScopeOk(g) && !notInvitedAtAll(g));
+  ms.forEach(g => { if (sdWA(g)){ o.on++; if (g.sentAt) o.onDone++; if (!g.phone) o.miss++; } if (sdCardOwn(g)){ o.cd++; if (g.physicalSentAt) o.cdDone++; } });
+  if (!isSoc(f) && plMembers(f).some(g => needsCard(g) && !notInvitedAtAll(g))){ o.cd++; if (f.cardAt) o.cdDone++; }
+  plKids(f).forEach(k => { const x = sdNode(k); Object.keys(o).forEach(a => o[a] += x[a]); });
+  return o;
+}
+function sdVisibleNode(f){
+  if (!plNodeOk(f)) return false;
+  const o = sdNode(f), F = ui.sdF;
+  if (F === "out") return o.on + o.cd > o.onDone + o.cdDone;
+  if (F === "done") return o.on + o.cd > 0 && o.on + o.cd === o.onDone + o.cdDone;
+  if (F === "nophone") return o.miss > 0;
+  if (F === "online") return o.on > o.onDone;
+  if (F === "card") return o.cd > o.cdDone;
+  if (ui.hideDone && o.on + o.cd > 0 && o.on + o.cd === o.onDone + o.cdDone) return false;
+  return true;
+}
+function sdGuestOk(g){
+  const F = ui.sdF; if (notInvitedAtAll(g) || !plScopeOk(g)) return false;
+  if (F === "out") return (sdWA(g) && !g.sentAt) || (sdCardOwn(g) && !g.physicalSentAt);
+  if (F === "done") return (sdWA(g) || sdCardOwn(g)) && (!sdWA(g) || g.sentAt) && (!sdCardOwn(g) || g.physicalSentAt);
+  if (F === "nophone") return sdWA(g) && !g.phone;
+  if (F === "online") return sdWA(g) && !g.sentAt;
+  if (F === "card") return sdCardOwn(g) && !g.physicalSentAt;
+  return true;
+}
+const SD_COLS = "minmax(240px,2.4fr) 100px 80px 150px 232px 200px";
+const sdRatio = (d, t) => t ? `<span class="ratio ${d === t ? "done" : d ? "part" : ""}">${d}/${t}</span>` : `<span class="ratio muted">–</span>`;
+function sdGuestRow(g, depth){
+  const c = esc(g.code), f = sdFam(g), wa = sdWA(g), card = sdCardOwn(g), phoneBad = wa && !g.phone, cur = invNow(g);
+  const chip = ["Wedding","Reception","Both"].includes(cur) ? `<span class="chip ${cur === "Both" ? "B" : cur[0]}" title="${cur}">${cur === "Both" ? "B" : cur[0]}</span>` : plDash;
+  const slot = invited(g, "r") ? `<span class="time">${esc(rTimeLabel(rTimeOf(g)).replace(".00 ", " ").toUpperCase())}</span>` : plDash;
+  const online = !wa ? `<span class="muted">No WhatsApp</span>` : `<span class="actions">
+      ${g.sentAt ? `<button type="button" class="act done" data-sdundo="${c}" title="Undo: only clears the sent mark in this portal">Undo</button>` : `<button type="button" class="act primary" data-sdsend="${c}" ${g.phone ? "" : "disabled"}>Send</button>`}
+      <button type="button" class="act" data-prof="${c}">View</button><button type="button" class="act" data-copy="${c}">Copy link</button></span>`;
+  const cardCell = f ? `<span class="muted" title="Covered by the family card">Family card</span>` : !card ? `<span class="muted">${delOf(g).card ? plDash : "No card"}</span>` : `<button type="button" class="act cardact${g.physicalSentAt ? " done" : ""}" data-sdcard="${c}" aria-pressed="${!!g.physicalSentAt}">${g.physicalSentAt ? "Given" : "Not given"}</button>`;
+  const warn = phoneBad ? `<button type="button" class="warn" data-sdfix="${c}" aria-label="WhatsApp number missing for ${esc(g.name)}" title="WhatsApp needs a number. Click to add it.">!</button>` : "";
+  return `<div class="prow gr" role="row" data-fcode="${c}"><span class="pn" style="padding-left:${14 + depth * 22}px"><button type="button" class="nm" data-prof="${c}">${esc(g.name)}</button><small>${esc(g.side)}</small></span>
+    <span>${chip}</span><span>${slot}</span><span class="ph">${warn}${phoneBtn(g)}</span><span>${online}</span><span>${cardCell}</span></div>`;
+}
+function sdGroupRow(f, depth){
+  const id = esc(f.id), open = ui.open.has(f.id) || !!plQ(), o = sdNode(f), kids = plKids(f).filter(sdVisibleNode), ms = plMembers(f).filter(sdGuestOk);
+  const famCard = !isSoc(f) && plMembers(f).some(g => needsCard(g) && !notInvitedAtAll(g));
+  const cardCell = famCard ? `<button type="button" class="act cardact${f.cardAt ? " done" : ""}" data-sdfcard="${id}" aria-pressed="${!!f.cardAt}">${f.cardAt ? "Given" : "Not given"}</button>` : "";
+  let html = `<div class="prow hd ${depth ? "sub" : "top"}" role="row"><span class="pn" style="padding-left:${6 + depth * 22}px"><button type="button" class="chv${open ? " open" : ""}" data-pltoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${icon("chev")}</button><b class="gname">${esc(f.name)}</b><small>${esc(f.side)}</small></span>
+    <span></span><span></span><span class="ph"></span><span class="fr">Online ${sdRatio(o.onDone, o.on)}${o.miss ? ` <span class="warn sm" title="${o.miss} WhatsApp recipients need a number">!</span>` : ""}</span><span class="fr">Cards ${sdRatio(o.cdDone, o.cd)} ${cardCell}</span></div>`;
+  if (open){ ms.forEach(g => { html += sdGuestRow(g, depth + 1); }); kids.forEach(k => { html += sdGroupRow(k, depth + 1); }); }
+  return html;
+}
+function renderSendTable(){
+  ui._famPage = ""; $("view").classList.add("wide");
+  const tops = famSorted().filter(f => !f.parentId && (window.GRP_ON || !isSoc(f)) && sdVisibleNode(f)).map(f => ({ f }));
+  const loose = DATA.guests.filter(g => !famOf(g.code) && plSideOk(g) && plGroupOk(g) && plGuestHit(g) && sdGuestOk(g)).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(g => ({ g }));
+  let on = 0, onD = 0, cd = 0, cdD = 0;
+  tops.forEach(n => { const o = sdNode(n.f); on += o.on; onD += o.onDone; cd += o.cd; cdD += o.cdDone; });
+  loose.forEach(n => { const g = n.g; if (sdWA(g)){ on++; if (g.sentAt) onD++; } if (sdCardOwn(g)){ cd++; if (g.physicalSentAt) cdD++; } });
+  const tot = on + cd, done = onD + cdD, pct = tot ? Math.round(100 * done / tot) : 0;
+  const F = [["all","All"],["out","Outstanding"],["done","Completed"],["nophone","Missing number"],["online","Online pending"],["card","Cards pending"]];
+  $("view").innerHTML = `
+  <div class="title"><div><h1>Send invitations</h1><p>Send, track and hand over invitations. Sending is only recorded when you confirm it.</p></div><div class="wrap" style="gap:8px">${sendSeg()}${scopeSeg(ui.scope, "dscope")}</div></div>
+  <div class="plsum" role="status"><span class="sum"><b>${pct}%</b> complete <span class="pbar" aria-hidden="true"><i style="width:${pct}%"></i></span> <small>${done} of ${tot} deliveries</small></span><span class="sum">Online <b>${onD}/${on}</b></span><span class="sum">Cards <b>${cdD}/${cd}</b></span></div>
+  <div class="wrap plbar" style="gap:8px;align-items:center">${sideSeg()}</div>
+  <div class="wrap plbar" style="gap:8px;align-items:center"><select data-fl="group" aria-label="Category"><option value="">All categories</option>${allGroups().map(v => `<option ${v === ui.group ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
+    <span class="seg" role="group" aria-label="Show">${F.map(([k, l]) => `<button type="button" data-sdf="${k}" class="${ui.sdF === k ? "on" : ""}">${l}</button>`).join("")}</span>
+    <label class="chk"><input type="checkbox" data-sdhide ${ui.hideDone ? "checked" : ""}> Hide completed groups</label><span class="grow"></span><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button></div>
+  <section class="plbox" aria-label="Send invitations"><div class="pl sd" role="table" style="--cols:${SD_COLS}">
+    <div class="prow ph0" role="row"><span>Guest</span><span>Invited</span><span>Slot</span><span>Phone</span><span>Online</span><span>Card</span></div>
+    ${tops.map(n => sdGroupRow(n.f, 0)).join("") + loose.map(n => sdGuestRow(n.g, 0)).join("") || `<div class="empty">Nothing matches these filters.</div>`}</div></section>`;
+  ui._famPage = "plan";
+}
+async function sdSend(code){
+  const g = byCode(code); if (!g || !g.phone || g.sentAt) return;
+  window.open(waUrl(g), "_blank", "noopener");
+  const i = await dlg(`Did the WhatsApp message to ${esc(g.name)} go out? It is only recorded as sent when you confirm.`, ["Yes, mark as sent", "Not sent"]);
+  if (i !== 0) return;
+  const old = { sentAt: g.sentAt, sentBy: g.sentBy }; g.sentAt = new Date().toISOString(); g.sentBy = WHO; render0();
+  try { const j = await call("save", { guest: { code, sentAt: g.sentAt, sentBy: WHO } }); Object.assign(g, j.guest); } catch(e){ Object.assign(g, old); toast("Not recorded: " + e.message); }
+  render0();
+}
+async function sdUndo(code){
+  const g = byCode(code); if (!g || !g.sentAt) return;
+  const i = await dlg(`Undo the sent mark for ${esc(g.name)}? This only changes tracking in the portal. Any message already sent stays sent, and replies are kept.`, ["Undo sent mark", "Cancel"]); if (i !== 0) return;
+  const old = { sentAt: g.sentAt, sentBy: g.sentBy }; g.sentAt = ""; g.sentBy = ""; render0();
+  try { const j = await call("save", { guest: { code, sentAt: "", sentBy: "" } }); Object.assign(g, j.guest); } catch(e){ Object.assign(g, old); toast("Not undone: " + e.message); }
+  render0();
+}
+async function sdCard(code){
+  const g = byCode(code); if (!g) return; const val = g.physicalSentAt ? "" : new Date().toISOString(), old = { physicalSentAt: g.physicalSentAt, cardBy: g.cardBy };
+  g.physicalSentAt = val; g.cardBy = val ? WHO : ""; render0();
+  try { const j = await call("save", { guest: { code, physicalSentAt: val, cardBy: g.cardBy } }); Object.assign(g, j.guest); } catch(e){ Object.assign(g, old); toast("Not saved: " + e.message); }
+  render0();
+}
+async function sdFamCard(fid){
+  const f = famById(fid); if (!f) return; const old = { cardAt: f.cardAt, cardBy: f.cardBy };
+  if (f.cardAt){ f.cardAt = ""; f.cardBy = ""; } else { f.cardAt = new Date().toISOString(); f.cardBy = WHO; }
+  render0(); const ok = await famSave(f, ""); if (!ok){ Object.assign(f, old); toast("Not saved."); } render0();
+}
+function sdFix(code){
+  const g = byCode(code); if (!g) return; const old = document.querySelector(".phfix"); if (old) old.remove();
+  const row = document.querySelector(`[data-fcode="${CSS.escape(code)}"]`); if (!row) return;
+  const box = document.createElement("div"); box.className = "phfix"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Add WhatsApp number");
+  box.innerHTML = `<b>${esc(g.name)} needs a WhatsApp number</b><small>Send stays disabled until the number is valid.</small><div class="row" style="gap:6px"><input type="tel" inputmode="tel" placeholder="Phone number" aria-label="Phone number"><button type="button" class="primary sm">Save</button><button type="button" class="outline sm">Cancel</button></div><div class="err" role="alert"></div>`;
+  row.after(box); const inp = box.querySelector("input"); inp.focus();
+  box.querySelector(".outline").onclick = () => box.remove();
+  box.querySelector(".primary").onclick = async () => {
+    const p = normPhone(inp.value); if (p.length < 9){ box.querySelector(".err").textContent = "Enter a valid phone number."; return; }
+    const o = g.phone; g.phone = inp.value.trim();
+    try { const j = await call("save", { guest: { code, phone: g.phone } }); Object.assign(g, j.guest); toast("Number saved"); } catch(e){ g.phone = o; box.querySelector(".err").textContent = e.message; return; }
+    render0();
+  };
+  inp.onkeydown = e => { if (e.key === "Enter") box.querySelector(".primary").click(); if (e.key === "Escape") box.remove(); };
+}
+/* ---- events ---- */
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-pe],[data-ph],[data-pltoggle],[data-plmiss],[data-sdsend],[data-sdundo],[data-sdcard],[data-sdfcard],[data-sdfix],[data-sdf],[data-sdhide]");
+  if (!t || (ui.page !== "guests" && ui.page !== "send")) return;
+  const d = t.dataset;
+  if (d.pe !== undefined){ e.stopPropagation(); const [code, ev, kind, dd] = d.pe.split("|"); plStepGuest(code, ev, kind, +dd); return; }
+  if (d.ph !== undefined){ e.stopPropagation(); const [fid, ev, kind, dd] = d.ph.split("|"); plStepHH(fid, ev, kind, +dd); return; }
+  if (d.pltoggle !== undefined){ e.stopPropagation(); if (ui.open.has(d.pltoggle)) ui.open.delete(d.pltoggle); else ui.open.add(d.pltoggle); saveOpen(); render0(); return; }
+  if (d.plmiss !== undefined){ e.stopPropagation(); ui.plMiss = !ui.plMiss; render0(); return; }
+  if (d.sdsend !== undefined){ e.stopPropagation(); sdSend(d.sdsend); return; }
+  if (d.sdundo !== undefined){ e.stopPropagation(); sdUndo(d.sdundo); return; }
+  if (d.sdcard !== undefined){ e.stopPropagation(); sdCard(d.sdcard); return; }
+  if (d.sdfcard !== undefined){ e.stopPropagation(); sdFamCard(d.sdfcard); return; }
+  if (d.sdfix !== undefined){ e.stopPropagation(); sdFix(d.sdfix); return; }
+  if (d.sdf !== undefined){ e.stopPropagation(); ui.sdF = d.sdf; render0(); return; }
+}, true);
+document.addEventListener("change", e => { const t = e.target.closest && e.target.closest("[data-sdhide]"); if (!t) return; ui.hideDone = t.checked; LSset("wp_hidedone", t.checked ? "1" : ""); render0(); });
 
 /* ---------- Reception slots ---------- */
 function renderSlots(box){
