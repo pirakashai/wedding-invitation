@@ -101,7 +101,7 @@ function saveFamily_(p) {
   const f = { id: id, parentId: parentId, unnamed: unnamed, unnamedR: unnamedR, type: soc ? 'social' : 'family', origin: String(p.origin || old.origin || ''), srcOrder: Number(p.srcOrder || old.srcOrder) || 0,
     name: name, head: soc ? '' : codes.indexOf(String(p.head)) >= 0 ? String(p.head) : codes[0], side: String(p.side || ''), group: String(p.group || ''),
     order: Number(p.order) || fams.length + 1, notes: String(p.notes || ''), cardAt: soc ? '' : String(p.cardAt || ''), cardBy: soc ? '' : String(p.cardBy || ''),
-    review: ['confirmed','probable','review'].indexOf(p.review) >= 0 ? p.review : 'confirmed', reply: soc ? {} : p.reply || {}, members: members, updatedAt: new Date().toISOString() };
+    review: ['confirmed','probable','review'].indexOf(p.review) >= 0 ? p.review : 'confirmed', reply: p.reply || {}, members: members, updatedAt: new Date().toISOString() };
   const i = fams.findIndex(x => x.id === id);
   if (i >= 0) fams[i] = f; else fams.push(f);
   writeAll_(fams);

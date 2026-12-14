@@ -429,6 +429,13 @@ h1,h2{color:#3a1a47}
 .prow .invb.sm .ib{min-width:26px}
 .snack{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;background:#392549;color:#fff;border-radius:10px;padding:10px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 28px #0003}.snack .link{color:#e6d6f1;text-decoration:underline}.plbar select{height:38px;padding:0 10px}.prow .fr{white-space:nowrap}
 </style>
+<style>
+.gear{border:1px solid #d9cfe3;background:#fff;border-radius:8px;width:30px;height:30px;font-size:17px;line-height:1;color:#4a1f55;cursor:pointer;padding:0}.gear:hover,.gear:focus-visible{background:#f0e6f7}
+.hact{display:inline-flex;gap:6px;margin-left:6px}.prow.hd .hact{opacity:.0;transition:opacity .15s}.prow.hd:hover .hact,.prow.hd:focus-within .hact{opacity:1}@media(hover:none){.prow.hd .hact{opacity:1}}
+.gname[data-pltoggle]{cursor:pointer}.prow .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.prow select.gt{max-width:84px;font-size:12px}
+.prow.hd>span{position:relative}.prow.hd .mis{position:absolute;left:50%;transform:translateX(-50%);bottom:-3px;font-size:10px;line-height:1;font-style:normal;color:#8a5a00;white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -2748,7 +2755,19 @@ async function dropGuest(code, targetCode, frac){
   d.name = type === "family" ? String(tg.name).replace(/\s*(&|and)\s*family$/i, "") + "'s family" : String(tg.name).replace(/,.*$/, "") + "'s Group";
   d.head = type === "family" ? targetCode : "";
   d.members = [{ code: targetCode, rel: type === "family" ? "Family head" : "", personal: "optional", cw: true, cr: true }, { code, rel: "", personal: "optional", cw: true, cr: true }];
-  d._fromDrop = true; famManage("", d, type);
+  const snap = [df, tf].filter(Boolean).filter((x, i, arr) => arr.findIndex(y => y.id === x.id) === i).map(x => JSON.parse(JSON.stringify(x)));
+  d._fromDrop = true;
+  const saved = await famSave(d, "");
+  if (!saved) return;
+  ui.open.add(saved.id); if (saved.parentId) ui.open.add(saved.parentId); saveOpen(); render0();
+  const row = () => document.querySelector(`[data-famid="${CSS.escape(saved.id)}"]`);
+  snack(`Created ${saved.name} with ${g.name} and ${tg.name}`, "Undo", async () => {
+    await famDelete(saved);
+    for (const o of snap){ const cur = famById(o.id); if (cur) await famSave(o, ""); }
+    try { const r = await call("families"); DATA.families = r.families || DATA.families; } catch(_){}
+    render0(); toast("Undone. " + g.name + " and " + tg.name + " are back where they were.");
+  });
+  setTimeout(() => { const r = row(); if (r) r.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
 }
 (function(){
   let t = null, st = null, ghost = null, over = null;
@@ -2856,6 +2875,8 @@ function plEst(g, ev){
   return { v: Math.max(0, num(v)), e: Math.max(0, num(v)) + Math.max(0, num(n)) };
 }
 const plHH = (f, ev) => { const r = f && f.reply && f.reply.est && f.reply.est[ev]; return r && (!plBlank(r.veg) || !plBlank(r.nonveg)) ? { v: num(r.veg), e: num(r.veg) + num(r.nonveg) } : null; };
+const plUnn = (f, ev) => Math.max(0, Number(ev === "w" ? f.unnamed : f.unnamedR) || 0);
+const plUnv = (f, ev) => Math.min(plUnn(f, ev), Math.max(0, Number((((f.reply || {}).unv) || {})[ev]) || 0));
 const plKids = f => DATA.families.filter(c => c.parentId === f.id);
 const plScopeOk = g => ui.scope === "all" || invited(g, ui.scope);
 const plSideOk = o => ui.side === "All" || o.side === ui.side;
@@ -2868,7 +2889,7 @@ function plTot(f, ev){
   const t = { e: 0, v: 0, miss: 0 }, hh = plHH(f, ev);
   if (hh){ t.e += hh.e; t.v += hh.v; }
   else plMembers(f).forEach(g => { if (!invited(g, ev) || !plScopeOk(g)) return; const x = plEst(g, ev); if (!x) t.miss++; else { t.e += x.e; t.v += x.v; } });
-  t.e += Math.max(0, Number(ev === "w" ? f.unnamed : f.unnamedR) || 0);
+  t.e += plUnn(f, ev); t.v += plUnv(f, ev);
   plKids(f).forEach(c => { const k = plTot(c, ev); t.e += k.e; t.v += k.v; t.miss += k.miss; });
   return t;
 }
@@ -2900,7 +2921,7 @@ function plTopNodes(){
   const loose = DATA.guests.filter(g => !famOf(g.code) && plSideOk(g) && plGroupOk(g) && plGuestHit(g) && !(ui.scope !== "all" && !plScopeOk(g)) && !(ui.plMiss && !(["w","r"].some(ev => invited(g, ev) && !plEst(g, ev))))).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(g => ({ g }));
   return fs.concat(loose);
 }
-const PL_COLS = "minmax(240px,2.4fr) 124px 128px 92px 76px 92px 76px 88px 130px";
+const PL_COLS = "minmax(240px,2.4fr) 124px 128px 92px 76px 92px 76px 88px 130px 44px";
 /* ---- cells ---- */
 const plStep = (attr, d, dis, label) => `<button type="button" ${attr}="${d}" ${dis ? "disabled" : ""} aria-label="${label}">${d.endsWith("-1") ? "−" : "+"}</button>`;
 function plNum(key, kind, e, v, has, extra){
@@ -2930,22 +2951,40 @@ function plGuestRow(g, depth, f, hhOwn){
   const bad = depth === 0 && !f;
   return `<div class="prow gr" role="row" draggable="true" data-fcode="${c}" data-depth="${depth}">
     <span class="pn" style="padding-left:${14 + depth * 22}px"><span class="grip" aria-hidden="true">${icon("grip")}</span><button type="button" class="nm" data-prof="${c}">${esc(g.name)}</button><small>${esc(g.side)}${f ? "" : " · " + esc(g.group)}</small>${f ? "" : ` <button type="button" class="link sm" data-fmove="${c}">Move</button>`}</span>
-    <span>${plInv(g)}</span><span class="ph">${phoneBtn(g)}</span>${ev("w")}${ev("r")}<span>${plTime(g)}</span><span>${notInvitedAtAll(g) ? plDash : delBtns(g)}</span></div>`;
+    <span>${plInv(g)}</span><span class="ph">${phoneBtn(g)}</span>${ev("w")}${ev("r")}<span>${plTime(g)}</span><span>${notInvitedAtAll(g) ? plDash : delBtns(g)}</span><span></span></div>`;
+}
+function plBreak(f, ev){
+  const hh = plHH(f, ev); let named = 0, kids = 0;
+  if (hh) named = hh.e; else plMembers(f).forEach(g => { if (invited(g, ev) && plScopeOk(g)){ const x = plEst(g, ev); if (x) named += x.e; } });
+  plKids(f).forEach(c => { kids += plTot(c, ev).e; });
+  return `${hh ? "Household" : "Named guests"} ${named} + unnamed ${plUnn(f, ev)} + sub-groups ${kids} = ${plTot(f, ev).e}`;
+}
+function plNumG(key, kind, val, minusOff, plusOff, title){
+  const st = ui.stSave["pl" + key + kind] || "";
+  return `<span class="num ${kind === "v" ? "veg" : ""} ${st}" role="group" aria-label="${kind === "e" ? "Expected" : "Vegetarian"}" title="${esc(title)}"><button type="button" data-pg="${key}|${kind}|-1" ${minusOff ? "disabled" : ""} aria-label="${kind === "e" ? "Remove one unnamed person" : "One fewer unnamed vegetarian"}">−</button><b>${val}</b><button type="button" data-pg="${key}|${kind}|1" ${plusOff ? "disabled" : ""} aria-label="${kind === "e" ? "Add one unnamed person" : "One more unnamed vegetarian"}">+</button></span>`;
+}
+function plGroupTimes(f){
+  const all = []; const walk = x => { plMembers(x).forEach(g => { if (invited(g, "r")) all.push(g); }); plKids(x).forEach(walk); }; walk(f);
+  if (!all.length) return plDash;
+  const same = all.every(g => rTimeOf(g) === rTimeOf(all[0]));
+  return `<select class="gt" data-gtime="${esc(f.id)}" aria-label="Reception time for everyone invited in ${esc(f.name)}" title="Sets the time for all ${all.length} guests invited to the reception in this group. Individual times can still be changed.">${same ? "" : `<option value="">Various</option>`}${R_TIMES.map(([v, l]) => `<option value="${v}" ${same && rTimeOf(all[0]) === v ? "selected" : ""}>${l.replace(".00 ", " ").toUpperCase()}</option>`).join("")}</select>`;
 }
 function plGroupRow(f, depth){
   const id = esc(f.id), open = ui.open.has(id) || ui.open.has(f.id) || !!plQ(), kids = plKids(f).filter(plNodeOk), ms = plMembers(f);
-  const T = { w: plTot(f, "w"), r: plTot(f, "r") }, anyInv = ev => ms.some(g => invited(g, ev)) || kids.length || plHH(f, ev) || (ev === "w" ? f.unnamed : f.unnamedR);
+  const T = { w: plTot(f, "w"), r: plTot(f, "r") }, anyInv = ev => ms.some(g => invited(g, ev)) || plKids(f).length || plHH(f, ev) || plUnn(f, ev);
+  const filt = ui.plMiss || ui.q || ui.side !== "All" || ui.scope !== "all";
   const cell = ev => {
     if (!anyInv(ev)) return `<span>${plDash}</span><span>${plDash}</span>`;
-    const hh = plHH(f, ev), t = T[ev];
-    if (hh && !kids.length) return `<span>${plNum(f.id + "|" + ev, "e", hh.e, hh.v, true, "ph")}</span><span>${plNum(f.id + "|" + ev, "v", hh.e, hh.v, true, "ph")}</span>`;
-    return `<span class="tot" title="Calculated total">${t.e}${t.miss ? ` <i class="mis" title="${t.miss} without an estimate">+${t.miss}?</i>` : ""}</span><span class="tot veg">${t.v}</span>`;
+    const hh = plHH(f, ev), t = T[ev], k = f.id + "|" + ev, hn = filt ? " A filter is on; this changes unnamed people at this level only." : "";
+    if (hh && !plKids(f).length) return `<span>${plNum(k, "e", hh.e, hh.v, true, "ph")}</span><span>${plNum(k, "v", hh.e, hh.v, true, "ph")}</span>`;
+    const un = plUnn(f, ev), uv = plUnv(f, ev), mis = t.miss ? `<i class="mis" title="${t.miss} without an estimate">+${t.miss}?</i>` : "";
+    return `<span>${plNumG(k, "e", t.e, un <= 0, false, plBreak(f, ev) + ". Plus adds an unnamed person here; minus removes one." + hn)}${mis}</span><span>${plNumG(k, "v", t.v, uv <= 0, uv >= un, "Veg counts unnamed people at this level (" + uv + " of " + un + "). Named people's Veg is set on their own rows." + hn)}</span>`;
   };
   const kind = depth ? (isSoc(f) ? "Sub-group" : "Sub-family") : (isSoc(f) ? "Group" : "Family");
   const n = ms.length + kids.reduce((a, k) => a + plMembers(k).length, 0);
   let html = `<div class="prow hd ${depth ? "sub" : "top"}" role="row" draggable="true" data-famid="${id}" data-depth="${depth}">
-    <span class="pn" style="padding-left:${6 + depth * 22}px"><button type="button" class="chv${open ? " open" : ""}" data-pltoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${icon("chev")}</button><b class="gname">${esc(f.name)}</b><span class="mb" title="${n} guests">${n}</span><small>${kind} · ${esc(f.side)}${depth ? "" : " · " + esc(f.group)}</small><button type="button" class="link sm" data-famman="${id}">Manage</button></span>
-    <span></span><span></span>${cell("w")}${cell("r")}<span></span><span></span></div>`;
+    <span class="pn" style="padding-left:${6 + depth * 22}px"><button type="button" class="chv${open ? " open" : ""}" data-pltoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${icon("chev")}</button><b class="gname" data-pltoggle="${id}">${esc(f.name)}</b><span class="mb" title="${n} guests">${n}</span><small>${kind} · ${esc(f.side)}${depth ? "" : " · " + esc(f.group)}</small><span class="hact"><button type="button" class="link sm" data-gadd="${id}">+ Member</button>${depth ? "" : `<button type="button" class="link sm" data-fsub="${id}">+ Subgroup</button>`}</span></span>
+    <span></span><span></span>${cell("w")}${cell("r")}<span>${plGroupTimes(f)}</span><span></span><span><button type="button" class="gear" data-famman="${id}" aria-label="Manage ${esc(f.name)}" title="Manage ${esc(f.name)}">&#9881;</button></span></div>`;
   if (open){
     const hhO = { w: !!plHH(f, "w"), r: !!plHH(f, "r") };
     ms.filter(g => plScopeOk(g) && plGuestHit(g) || (!plQ() && plScopeOk(g))).forEach(g => { html += plGuestRow(g, depth + 1, f, hhO); });
@@ -2968,9 +3007,9 @@ function renderPlanner(){
     <span class="grow"></span><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button>
     <button type="button" class="outline sm" data-famact="new" data-type="family">New family</button><button type="button" class="outline sm" data-qdefs="1">Quick add</button></div>
   <section class="plbox" aria-label="Guest planner"><div class="pl" role="table" style="--cols:${PL_COLS}">
-    <div class="prow ph0" role="row"><span>Guest</span><span>Invite</span><span>Phone</span><span><b class="evb w">W</b> Expected</span><span class="vh">Veg</span><span><b class="evb r">R</b> Expected</span><span class="vh">Veg</span><span>Reception time</span><span>Delivery</span></div>
+    <div class="prow ph0" role="row"><span>Guest</span><span>Invite</span><span>Phone</span><span><b class="evb w">W</b> Expected</span><span class="vh">Veg</span><span><b class="evb r">R</b> Expected</span><span class="vh">Veg</span><span>Reception time</span><span>Delivery</span><span class="sr">Manage</span></div>
     ${rows || `<div class="empty">Nothing matches these filters.</div>`}</div></section>
-  <small class="plnote">Expected includes vegetarians. Non-veg is Expected minus Veg. A row with no estimate shows – and is counted as missing. Estimates never limit or change a reply.</small>`;
+  <small class="plnote">Expected includes vegetarians. Non-veg is Expected minus Veg. A row with no estimate shows – and is counted as missing. Estimates never limit or change a reply. Confirmed replies, locks and household replies: <button type="button" class="link sm" data-fview="all">All guests</button> · <button type="button" class="link sm" data-fview="fam">Families</button> · Who is Coming tab.</small>`;
   ui._famPage = "plan";
 }
 /* ---- editing: Expected and Veg ---- */
@@ -3002,6 +3041,34 @@ async function plStepHH(fid, ev, kind, d){
   if (kind === "e"){ const ne = Math.max(0, e + d); if (v > ne) v = ne; e = ne; } else { const nv = v + d; if (nv < 0 || nv > e) return; v = nv; }
   const old = JSON.parse(JSON.stringify(f.reply || {})); f.reply = Object.assign({}, f.reply, { est: Object.assign({}, (f.reply || {}).est, { [ev]: { veg: v, nonveg: e - v } }) }); render0();
   clearTimeout(plPending["h" + fid + ev]); plPending["h" + fid + ev] = setTimeout(async () => { const ok = await famSave(f, ""); if (!ok){ f.reply = old; toast("Not saved. The household count was put back."); } render0(); }, 400);
+}
+const plGPend = {};
+async function plStepGroup(fid, ev, kind, d){
+  const f = famById(fid); if (!f) return;
+  const uk = ev === "w" ? "unnamed" : "unnamedR", slot = plGPend[fid] || (plGPend[fid] = { old: null, t: null });
+  if (!slot.old) slot.old = JSON.parse(JSON.stringify({ unnamed: f.unnamed, unnamedR: f.unnamedR, reply: f.reply || {} }));
+  let un = plUnn(f, ev), uv = plUnv(f, ev);
+  if (kind === "e"){ const nu = un + d; if (nu < 0) return; un = nu; if (uv > un){ uv = un; toast("Unnamed Veg lowered to " + un + " to match"); } }
+  else { const nv = uv + d; if (nv < 0 || nv > un) return; uv = nv; }
+  f[uk] = un; f.reply = Object.assign({}, f.reply, { unv: Object.assign({}, (f.reply || {}).unv, { [ev]: uv }) });
+  render0();
+  clearTimeout(slot.t);
+  slot.t = setTimeout(async () => {
+    const old = slot.old; slot.old = null;
+    const want = { w: plUnn(f, "w"), r: plUnn(f, "r"), uw: plUnv(f, "w"), ur: plUnv(f, "r") };
+    const r = await famSave(f, "");
+    const g2 = r && famById(fid), ok = g2 && plUnn(g2, "w") === want.w && plUnn(g2, "r") === want.r && plUnv(g2, "w") === want.uw && plUnv(g2, "r") === want.ur;
+    if (!ok){ const h = famById(fid); if (h){ h.unnamed = old.unnamed; h.unnamedR = old.unnamedR; h.reply = old.reply; } toast("Not saved. The count was put back."); }
+    render0();
+  }, 400);
+}
+async function plSetGroupTime(fid, v, label){
+  const f = famById(fid); if (!f || !v) return;
+  const all = []; const walk = x => { plMembers(x).forEach(g => { if (invited(g, "r")) all.push(g); }); plKids(x).forEach(walk); }; walk(f);
+  const i = await dlg(`Set the reception time to ${esc(label)} for all ${all.length} guests invited to the reception in ${esc(f.name)}${plKids(f).length ? " and its sub-groups" : ""}? Anyone's time can still be changed on their own row.`, ["Set time", "Cancel"]);
+  if (i !== 0){ render0(); return; }
+  all.forEach(g => saveFields(g.code, { r_time: v }, g.code + "|r|t", render0));
+  toast("Reception time set for " + all.length + " guests");
 }
 const render0 = () => { if (ui.page === "guests" && ui.org === "plan") renderPlanner(); else if (ui.page === "send" && ui.sendOrg === "table") renderSendTable(); else rerender(); };
 /* ================= Send invitations ================= */
@@ -3124,10 +3191,11 @@ function sdFix(code){
 }
 /* ---- events ---- */
 document.addEventListener("click", e => {
-  const t = e.target.closest && e.target.closest("[data-pe],[data-ph],[data-pltoggle],[data-plmiss],[data-sdsend],[data-sdundo],[data-sdcard],[data-sdfcard],[data-sdfix],[data-sdf],[data-sdhide]");
+  const t = e.target.closest && e.target.closest("[data-pe],[data-ph],[data-pg],[data-pltoggle],[data-plmiss],[data-sdsend],[data-sdundo],[data-sdcard],[data-sdfcard],[data-sdfix],[data-sdf],[data-sdhide]");
   if (!t || (ui.page !== "guests" && ui.page !== "send")) return;
   const d = t.dataset;
   if (d.pe !== undefined){ e.stopPropagation(); const [code, ev, kind, dd] = d.pe.split("|"); plStepGuest(code, ev, kind, +dd); return; }
+  if (d.pg !== undefined){ e.stopPropagation(); const [fid, ev, kind, dd] = d.pg.split("|"); plStepGroup(fid, ev, kind, +dd); return; }
   if (d.ph !== undefined){ e.stopPropagation(); const [fid, ev, kind, dd] = d.ph.split("|"); plStepHH(fid, ev, kind, +dd); return; }
   if (d.pltoggle !== undefined){ e.stopPropagation(); if (ui.open.has(d.pltoggle)) ui.open.delete(d.pltoggle); else ui.open.add(d.pltoggle); saveOpen(); render0(); return; }
   if (d.plmiss !== undefined){ e.stopPropagation(); ui.plMiss = !ui.plMiss; render0(); return; }
@@ -3139,6 +3207,8 @@ document.addEventListener("click", e => {
   if (d.sdf !== undefined){ e.stopPropagation(); ui.sdF = d.sdf; render0(); return; }
 }, true);
 document.addEventListener("change", e => { const t = e.target.closest && e.target.closest("[data-sdhide]"); if (!t) return; ui.hideDone = t.checked; LSset("wp_hidedone", t.checked ? "1" : ""); render0(); });
+
+document.addEventListener("change", e => { const t = e.target.closest && e.target.closest("[data-gtime]"); if (!t) return; plSetGroupTime(t.dataset.gtime, t.value, t.options[t.selectedIndex].text); });
 
 /* ---------- Reception slots ---------- */
 function renderSlots(box){
