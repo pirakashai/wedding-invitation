@@ -2753,8 +2753,8 @@ async function dropGuest(code, targetCode, frac){
   if (!sideOK(side, g.side) || !sideOK(side, tg.side)){ await dlg(esc(`${g.name} and ${tg.name} are on different sides, so they can't share a ${type === "family" ? "family" : "group"}. Use a Shared group, or change a side first.`), ["OK"]); return; }
   const d = newFamilyFor(tg, type); d.side = side; d.group = parent ? parent.group : d.group; d.parentId = parent ? parent.id : "";
   d.name = type === "family" ? String(tg.name).replace(/\s*(&|and)\s*family$/i, "") + "'s family" : String(tg.name).replace(/,.*$/, "") + "'s Group";
-  d.head = type === "family" ? targetCode : "";
-  d.members = [{ code: targetCode, rel: type === "family" ? "Family head" : "", personal: "optional", cw: true, cr: true }, { code, rel: "", personal: "optional", cw: true, cr: true }];
+  d.head = type === "family" ? code : "";
+  d.members = [{ code: targetCode, rel: "", personal: "optional", cw: true, cr: true }, { code, rel: type === "family" ? "Family head" : "", personal: "optional", cw: true, cr: true }];
   const snap = [df, tf].filter(Boolean).filter((x, i, arr) => arr.findIndex(y => y.id === x.id) === i).map(x => JSON.parse(JSON.stringify(x)));
   d._fromDrop = true;
   const saved = await famSave(d, "");
