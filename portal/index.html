@@ -434,6 +434,7 @@ h1,h2{color:#3a1a47}
 .hact{display:inline-flex;gap:6px;margin-left:6px}.prow.hd .hact{opacity:.0;transition:opacity .15s}.prow.hd:hover .hact,.prow.hd:focus-within .hact{opacity:1}@media(hover:none){.prow.hd .hact{opacity:1}}
 .gname[data-pltoggle]{cursor:pointer}.prow .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .prow select.gt{max-width:84px;font-size:12px}
+.dcnt{display:inline-flex;gap:10px;align-items:center;justify-content:center}.dc{display:inline-flex;gap:3px;align-items:center;font-size:12.5px;color:#3b2a47}.dc svg{width:15px;height:15px}.dc.z{color:#a19aa8}
 .prow{position:relative}
 .prow.dz-before::before,.prow.dz-after::after{content:"";position:absolute;left:var(--ind,10px);right:6px;height:4px;border-radius:2px;background:#7a1fd0;box-shadow:0 0 0 1px #fff;z-index:5;pointer-events:none}
 .prow.dz-before::before{top:-2px}.prow.dz-after::after{bottom:-2px}
@@ -948,7 +949,7 @@ function sideSeg(){
 }
 function renderDirectory(){
   ui._famPage = ""; $("view").classList.remove("wide");
-  if (window.FAM_ON && ui.page === "guests" && ui.org === "plan") return renderPlanner();
+  if (window.FAM_ON && ui.page === "guests" && typeof planOn === "function" && planOn()) return renderPlanner();
   if (window.FAM_ON && ui.page === "send" && ui.sendOrg === "table") return renderSendTable();
   if (window.FAM_ON && groupMode()) return renderGroupPage(groupMode());
   const page = ui.page, [title, sub] = PAGE_INFO[page];
@@ -1456,7 +1457,7 @@ const PERSONAL = { required: "Personal invite needed", optional: "Personal invit
 const REL_SUGGEST = ["Family head","Wife","Husband","Son","Daughter","Mother","Father","Grandmother","Grandfather","Sister","Brother","Relative"];
 function viewSeg(){
   const v = orgView();
-  return `<div class="seg org" aria-label="Organise by">${[["plan","Planner"],["all","All guests"],["fam","Families"],["soc","Social groups"],["ind","Individuals"]].filter(([k]) => k !== "soc" || window.GRP_ON).map(([k,l]) => `<button type="button" data-fview="${k}" class="${v===k?"on":""}">${l}</button>`).join("")}</div>`;
+  return `<div class="seg org" aria-label="Organise by">${[["all","All guests"],["fam","Families"],["soc","Social groups"],["ind","Individuals"]].filter(([k]) => k !== "soc" || window.GRP_ON).map(([k,l]) => `<button type="button" data-fview="${k}" class="${v===k?"on":""}">${l}</button>`).join("")}${typeof planOn === "function" && ui.classic ? `<button type="button" class="on" data-classic="0">Back to planner</button>` : ""}</div>`;
 }
 function sendSeg(){
   return `<div class="seg" aria-label="Send by">${[["table","Table"],["group","By group"],["list","List"]].map(([k,l]) => `<button type="button" data-sendorg="${k}" class="${ui.sendOrg===k?"on":""}">${l}</button>`).join("")}</div>`;
@@ -2874,7 +2875,8 @@ function cardPlanHtml(){
    (never the old max field). Parents show calculated totals. Planning estimates never limit or change a reply. */
 Object.assign(PATHS, { chev: 'M9 6l6 6-6 6', grip: 'M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01', ext: 'M14 4h6v6 M20 4l-9 9 M18 14v5H5V6h5', link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1' });
 const PLAN_OFF = LS("wp_plan_off", "");   // test hook: keep the older views as the default
-ui.org = PLAN_OFF ? "" : "plan"; ui.sendOrg = PLAN_OFF ? LS("wp_sendorg", "group") : "table"; ui.plMiss = false; ui.sdF = "all";
+ui.classic = false; ui.org = PLAN_OFF ? "" : "all";
+const planOn = () => !PLAN_OFF && !ui.classic && ["all", "fam", "soc", "ind"].includes(ui.org); ui.sendOrg = PLAN_OFF ? LS("wp_sendorg", "group") : "table"; ui.plMiss = false; ui.sdF = "all";
 const plBlank = v => v === undefined || v === null || String(v).trim() === "";
 /* the planning estimate of one guest for one event: null when nothing was entered */
 function plEst(g, ev){
@@ -2925,8 +2927,9 @@ function plNodeOk(f){
   return true;
 }
 function plTopNodes(){
-  const fs = famSorted().filter(f => !f.parentId && (window.GRP_ON || !isSoc(f)) && plNodeOk(f)).map(f => ({ f }));
-  const loose = DATA.guests.filter(g => !famOf(g.code) && plSideOk(g) && plGroupOk(g) && plGuestHit(g) && !(ui.scope !== "all" && !plScopeOk(g)) && !(ui.plMiss && !(["w","r"].some(ev => invited(g, ev) && !plEst(g, ev))))).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(g => ({ g }));
+  const o = ui.org, tabOk = f => o === "all" || (o === "fam" && !isSoc(f)) || (o === "soc" && isSoc(f));
+  const fs = o === "ind" ? [] : famSorted().filter(f => !f.parentId && (window.GRP_ON || !isSoc(f)) && tabOk(f) && plNodeOk(f)).map(f => ({ f }));
+  const loose = (o === "fam" || o === "soc") ? [] : DATA.guests.filter(g => !famOf(g.code) && plSideOk(g) && plGroupOk(g) && plGuestHit(g) && !(ui.scope !== "all" && !plScopeOk(g)) && !(ui.plMiss && !(["w","r"].some(ev => invited(g, ev) && !plEst(g, ev))))).sort((a, b) => String(a.name).localeCompare(String(b.name))).map(g => ({ g }));
   return fs.concat(loose);
 }
 const PL_COLS = "minmax(240px,2.4fr) 124px 128px 92px 76px 92px 76px 88px 130px 44px";
@@ -2992,7 +2995,7 @@ function plGroupRow(f, depth){
   const n = ms.length + kids.reduce((a, k) => a + plMembers(k).length, 0);
   let html = `<div class="prow hd ${depth ? "sub" : "top"}" role="row" draggable="true" data-famid="${id}" data-depth="${depth}" data-par="${esc(f.parentId || "")}">
     <span class="pn" style="padding-left:${6 + depth * 22}px"><button type="button" class="chv${open ? " open" : ""}" data-pltoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${icon("chev")}</button><b class="gname" data-pltoggle="${id}">${esc(f.name)}</b><span class="mb" title="${n} guests">${n}</span><small>${kind} · ${esc(f.side)}${depth ? "" : " · " + esc(f.group)}</small><span class="hact"><button type="button" class="link sm" data-gadd="${id}">+ Member</button>${depth ? "" : `<button type="button" class="link sm" data-fsub="${id}">+ Subgroup</button>`}</span></span>
-    <span></span><span></span>${cell("w")}${cell("r")}<span>${plGroupTimes(f)}</span><span></span><span><button type="button" class="gear" data-famman="${id}" aria-label="Manage ${esc(f.name)}" title="Manage ${esc(f.name)}">&#9881;</button></span></div>`;
+    <span></span><span></span>${cell("w")}${cell("r")}<span>${plGroupTimes(f)}</span><span>${plDelCnt(f)}</span><span><button type="button" class="gear" data-famman="${id}" aria-label="Manage ${esc(f.name)}" title="Manage ${esc(f.name)}">&#9881;</button></span></div>`;
   if (open){
     const hhO = { w: !!plHH(f, "w"), r: !!plHH(f, "r") };
     ms.filter(g => plScopeOk(g) && plGuestHit(g) || (!plQ() && plScopeOk(g))).forEach(g => { html += plGuestRow(g, depth + 1, f, hhO); });
@@ -3001,7 +3004,18 @@ function plGroupRow(f, depth){
   }
   return html;
 }
-function renderPlanner(){
+/* keep the user's place: scroll positions, focus and everything else survive a redraw */
+function keepScroll(fn){
+  const bx = document.querySelector(".plbox"), s = bx ? { t: bx.scrollTop, l: bx.scrollLeft } : null, wy = window.scrollY, wx = window.scrollX;
+  const a = document.activeElement, fk = a && a.closest && a.closest("[data-pe],[data-ph],[data-pg],[data-pltoggle],[data-plsel]") ? (() => { const e = a.closest("[data-pe],[data-ph],[data-pg],[data-pltoggle],[data-plsel]"); const k = [...e.attributes].find(x => /^data-(pe|ph|pg|pltoggle|plsel)$/.test(x.name)); return k ? [k.name, k.value] : null; })() : null;
+  fn();
+  const b2 = document.querySelector(".plbox"); if (s && b2){ b2.scrollTop = s.t; b2.scrollLeft = s.l; }
+  if (window.scrollY !== wy || window.scrollX !== wx) window.scrollTo(wx, wy);
+  if (fk){ const t = [...document.querySelectorAll("[" + fk[0] + "]")].find(x => x.getAttribute(fk[0]) === fk[1]); if (t && t.focus) t.focus({ preventScroll: true }); }
+}
+function renderPlanner(){ keepScroll(renderPlannerRaw); }
+const plDelCnt = f => { const o = sdNode(f); const c = (k, n, l) => `<span class="dc${n ? "" : " z"}" title="${n} ${l}">${icon(k)}<b>${n}</b></span>`; return `<span class="dcnt" role="group" aria-label="Planned delivery: ${o.on} WhatsApp, ${o.cd} cards, including sub-groups" title="Planned: ${o.on} WhatsApp invitations and ${o.cd} cards, including sub-groups">${c("wa", o.on, "WhatsApp invitations")}${c("card", o.cd, "cards to print")}</span>`; };
+function renderPlannerRaw(){
   ui._famPage = ""; $("view").classList.add("wide");
   const G = plGrand(), nodes = plTopNodes();
   const fmt = (t, ev) => `<span class="sum ${ev}"><b class="evb ${ev}">${ev === "w" ? "Wedding" : "Reception"}</b> Expected <b>${t.e}</b> · Veg <b class="gv">${t.v}</b> · Non-veg <b>${Math.max(0, t.e - t.v)}</b>${t.miss ? ` <button type="button" class="link sm" data-plmiss="1" title="Show rows without an estimate">${t.miss} missing</button>` : ""}</span>`;
@@ -3013,12 +3027,12 @@ function renderPlanner(){
   <div class="wrap plbar" style="gap:8px;align-items:center"><select data-fl="group" aria-label="Category"><option value="">All categories</option>${allGroups().map(v => `<option ${v === ui.group ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>
     <button type="button" class="outline sm${ui.plMiss ? " on" : ""}" data-plmiss="toggle">${ui.plMiss ? "Showing missing estimates" : "Find missing estimates"}</button>
     <span class="grow"></span><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button>
-    <button type="button" class="outline sm" data-famact="new" data-type="family">New family</button><button type="button" class="outline sm" data-qdefs="1">Quick add</button></div>
+    <button type="button" class="outline sm" data-famact="new" data-type="${ui.org === "soc" ? "social" : "family"}">${ui.org === "soc" ? "New group" : "New family"}</button><button type="button" class="outline sm" data-qdefs="1">Quick add</button></div>
   ${plSelBar()}
   <section class="plbox" aria-label="Guest planner"><div class="pl" role="table" style="--cols:${PL_COLS}"><div class="pldz" data-pldetach="1">Drop here to make an individual guest</div>
     <div class="prow ph0" role="row"><span>Guest</span><span>Invite</span><span>Phone</span><span><b class="evb w">W</b> Expected</span><span class="vh">Veg</span><span><b class="evb r">R</b> Expected</span><span class="vh">Veg</span><span>Reception time</span><span>Delivery</span><span class="sr">Manage</span></div>
     ${rows || `<div class="empty">Nothing matches these filters.</div>`}<div class="pldz" data-pldetach="1">Drop here to make an individual guest</div></div></section>
-  <small class="plnote">Expected includes vegetarians. Non-veg is Expected minus Veg. A row with no estimate shows – and is counted as missing. Estimates never limit or change a reply. Confirmed replies, locks and household replies: <button type="button" class="link sm" data-fview="all">All guests</button> · <button type="button" class="link sm" data-fview="fam">Families</button> · Who is Coming tab.</small>`;
+  <small class="plnote">Expected includes vegetarians. Non-veg is Expected minus Veg. A row with no estimate shows – and is counted as missing. Estimates never limit or change a reply. Confirmed replies, locks and household replies: <button type="button" class="link sm" data-classic="1">Classic view</button> (replies, locks, household replies) · Who is Coming tab.</small>`;
   ui._famPage = "plan";
 }
 /* ---- editing: Expected and Veg ---- */
@@ -3079,7 +3093,7 @@ async function plSetGroupTime(fid, v, label){
   all.forEach(g => saveFields(g.code, { r_time: v }, g.code + "|r|t", render0));
   toast("Reception time set for " + all.length + " guests");
 }
-const render0 = () => { if (ui.page === "guests" && ui.org === "plan") renderPlanner(); else if (ui.page === "send" && ui.sendOrg === "table") renderSendTable(); else rerender(); };
+const render0 = () => { if (ui.page === "guests" && planOn()) renderPlanner(); else if (ui.page === "send" && ui.sendOrg === "table") renderSendTable(); else rerender(); };
 /* ================= Send invitations ================= */
 const sdWA = g => !notInvitedAtAll(g) && delOf(g).wa;
 const sdFam = g => { const f = famOf(g.code); return f && !isSoc(f) ? f : null; };
@@ -3200,10 +3214,11 @@ function sdFix(code){
 }
 /* ---- events ---- */
 document.addEventListener("click", e => {
-  const t = e.target.closest && e.target.closest("[data-pe],[data-ph],[data-pg],[data-pltoggle],[data-plmiss],[data-sdsend],[data-sdundo],[data-sdcard],[data-sdfcard],[data-sdfix],[data-sdf],[data-sdhide]");
+  const t = e.target.closest && e.target.closest("[data-classic],[data-pe],[data-ph],[data-pg],[data-pltoggle],[data-plmiss],[data-sdsend],[data-sdundo],[data-sdcard],[data-sdfcard],[data-sdfix],[data-sdf],[data-sdhide]");
   if (!t || (ui.page !== "guests" && ui.page !== "send")) return;
   const d = t.dataset;
   if (d.pe !== undefined){ e.stopPropagation(); const [code, ev, kind, dd] = d.pe.split("|"); plStepGuest(code, ev, kind, +dd); return; }
+  if (d.classic !== undefined){ e.stopPropagation(); ui.classic = d.classic === "1"; render(); return; }
   if (d.pg !== undefined){ e.stopPropagation(); const [fid, ev, kind, dd] = d.pg.split("|"); plStepGroup(fid, ev, kind, +dd); return; }
   if (d.ph !== undefined){ e.stopPropagation(); const [fid, ev, kind, dd] = d.ph.split("|"); plStepHH(fid, ev, kind, +dd); return; }
   if (d.pltoggle !== undefined){ e.stopPropagation(); if (ui.open.has(d.pltoggle)) ui.open.delete(d.pltoggle); else ui.open.add(d.pltoggle); saveOpen(); render0(); return; }
