@@ -434,6 +434,15 @@ h1,h2{color:#3a1a47}
 .hact{display:inline-flex;gap:6px;margin-left:6px}.prow.hd .hact{opacity:.0;transition:opacity .15s}.prow.hd:hover .hact,.prow.hd:focus-within .hact{opacity:1}@media(hover:none){.prow.hd .hact{opacity:1}}
 .gname[data-pltoggle]{cursor:pointer}.prow .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .prow select.gt{max-width:84px;font-size:12px}
+.prow{position:relative}
+.prow.dz-before::before,.prow.dz-after::after{content:"";position:absolute;left:var(--ind,10px);right:6px;height:4px;border-radius:2px;background:#7a1fd0;box-shadow:0 0 0 1px #fff;z-index:5;pointer-events:none}
+.prow.dz-before::before{top:-2px}.prow.dz-after::after{bottom:-2px}
+.prow.dz-in{outline:3px solid #7a4aa8;outline-offset:-3px;background:#efe3f8!important}
+.prow.dropover:not(.dz-in){outline:none}
+.prow.indest{background:#f1e6f7!important}
+.pldz{display:none;align-items:center;justify-content:center;min-height:40px;margin:6px;border:2px dashed #b8a3c9;border-radius:10px;color:#5b2a63;background:#faf5fc;font-size:13px}body.dragguest .pldz{display:flex}.pldz.dropover{background:#efe3f8;border-color:#7a4aa8}
+.plsel{background:#efe3f8;border-radius:10px;padding:6px 10px;margin:6px 0}.plsel-c{margin:0 4px 0 0;accent-color:#7a4aa8}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
 .prow.hd>span{position:relative}.prow.hd .mis{position:absolute;left:50%;transform:translateX(-50%);bottom:-3px;font-size:10px;line-height:1;font-style:normal;color:#8a5a00;white-space:nowrap}
 </style>
 </head>
@@ -1964,13 +1973,14 @@ document.addEventListener("keydown", e => { const r = e.target.closest && e.targ
 let DRAG = null;
 document.addEventListener("dragstart", e => {
   const m = e.target.closest && e.target.closest("[data-fcode]"), h = e.target.closest && e.target.closest("[data-famid]");
-  if (m && m.getAttribute("draggable") === "true"){ DRAG = { code: m.dataset.fcode }; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", m.dataset.fcode); m.classList.add("dragging"); }
+  if (m && m.getAttribute("draggable") === "true"){ DRAG = { code: m.dataset.fcode, codes: (ui.plSel && ui.plSel.has(m.dataset.fcode) && ui.plSel.size > 1) ? [...ui.plSel] : [m.dataset.fcode] }; document.body.classList.add("dragguest"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", m.dataset.fcode); m.classList.add("dragging"); }
   else if (h && h.getAttribute("draggable") === "true"){ DRAG = { fam: h.dataset.famid }; document.body.classList.add("dragfam"); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", h.dataset.famid); }
 });
-document.addEventListener("dragend", () => { DRAG = null; document.body.classList.remove("dragfam"); document.querySelectorAll(".dragging,.dropover,.dz-before,.dz-after,.dz-in").forEach(x => x.classList.remove("dragging","dropover","dz-before","dz-after","dz-in")); });
+document.addEventListener("dragend", () => { DRAG = null; document.body.classList.remove("dragfam", "dragguest"); document.querySelectorAll(".dragging,.dropover,.dz-before,.dz-after,.dz-in,.indest").forEach(x => x.classList.remove("dragging","dropover","dz-before","dz-after","dz-in","indest")); });
 document.addEventListener("dragover", e => {
   if (!DRAG) return;
-  const tgt = e.target.closest && (e.target.closest("[data-unnest]") || e.target.closest("[data-famid]") || e.target.closest("[data-fcode]") || e.target.closest("[data-famdrop]"));
+  plAutoScroll(e.clientY);
+  const tgt = e.target.closest && (e.target.closest("[data-pldetach]") || e.target.closest("[data-unnest]") || e.target.closest("[data-famid]") || e.target.closest("[data-fcode]") || e.target.closest("[data-famdrop]"));
   if (!tgt) return;
   e.preventDefault(); showZone(tgt, e.clientY);
 });
@@ -1979,11 +1989,9 @@ document.addEventListener("drop", async e => {
   const h = e.target.closest("[data-famid]"), m = e.target.closest("[data-fcode]"), zone = e.target.closest("[data-famdrop]");
   const fr = el => { if (!el) return 1; const r = el.getBoundingClientRect(); return (e.clientY - r.top) / Math.max(1, r.height); }, hRect0 = fr(h), mFrac = fr(m);   // measured before the drop bar hides
   e.preventDefault(); const drag = DRAG; DRAG = null; document.body.classList.remove("dragfam");
-  document.querySelectorAll(".dragging,.dropover,.dz-before,.dz-after,.dz-in").forEach(x => x.classList.remove("dragging","dropover","dz-before","dz-after","dz-in"));
-  if (drag.fam){ await dropFam(drag.fam, h, e.target.closest("[data-unnest]"), hRect0); return; }
-  if (m && m.dataset.fcode !== drag.code){ await dropGuest(drag.code, m.dataset.fcode, mFrac); return; }
-  if (h){ ui.open.add(h.dataset.famid); saveOpen(); await moveMember(drag.code, h.dataset.famid); return; }
-  if (zone){ await moveMember(drag.code, zone.dataset.famdrop || ""); }
+  document.querySelectorAll(".dragging,.dropover,.dz-before,.dz-after,.dz-in,.indest").forEach(x => x.classList.remove("dragging","dropover","dz-before","dz-after","dz-in","indest"));
+  document.body.classList.remove("dragguest");
+  await plDropAny(drag, h, m, zone, e.target.closest("[data-pldetach]"), e.target.closest("[data-unnest]"), hRect0, mFrac);
 });
 /* ---------- IP-UI-08: quick entry, inline event / delivery / phone controls, empty parents ---------- */
 Object.assign(PATHS, {
@@ -2696,12 +2704,17 @@ async function nestFam(id, parentId){
   const ok = await famSave(f, parentId ? `${f.name} is now under ${p.name}` : `${f.name} is now top level`);
   if (!ok){ f.parentId = old; drawGroups(); }
 }
-const zoneOf = frac => frac < 0.25 ? "before" : frac > 0.75 ? "after" : "in";
+const zoneOf = frac => frac < 0.30 ? "before" : frac > 0.70 ? "after" : "in";
 function showZone(tgt, y){
-  document.querySelectorAll(".dropover,.dz-before,.dz-after,.dz-in").forEach(x => x !== tgt && x.classList.remove("dropover", "dz-before", "dz-after", "dz-in"));
-  tgt.classList.add("dropover"); if (tgt.hasAttribute("data-unnest") || tgt.hasAttribute("data-famdrop") && !tgt.matches("[data-famid],[data-fcode]")) return;
-  const r = tgt.getBoundingClientRect(), z = zoneOf((y - r.top) / Math.max(1, r.height));
+  document.querySelectorAll(".dropover,.dz-before,.dz-after,.dz-in,.indest").forEach(x => x !== tgt && x.classList.remove("dropover", "dz-before", "dz-after", "dz-in", "indest"));
+  tgt.classList.add("dropover"); if (tgt.hasAttribute("data-unnest") || tgt.hasAttribute("data-pldetach") || tgt.hasAttribute("data-famdrop") && !tgt.matches("[data-famid],[data-fcode]")) return;
+  const r = tgt.getBoundingClientRect(); let z = zoneOf((y - r.top) / Math.max(1, r.height));
+  const gd = document.body.classList.contains("dragguest") && tgt.matches("[data-famid]");
+  if (gd) z = "in";   // a guest dropped on a family or group header always goes into it
+  tgt.style.setProperty("--ind", (14 + (Number(tgt.dataset.depth) || 0) * 22) + "px");
   ["before", "after", "in"].forEach(k => tgt.classList.toggle("dz-" + k, k === z));
+  document.querySelectorAll(".indest").forEach(x => x.classList.remove("indest"));
+  if (gd) document.querySelectorAll(`[data-par="${CSS.escape(tgt.dataset.famid)}"]`).forEach(x => x.classList.add("indest"));
 }
 async function saveOrder(list){
   list.forEach((f, i) => f.order = i + 1);
@@ -2742,10 +2755,10 @@ async function dropGuest(code, targetCode, frac){
     let before = targetCode;
     if (z !== "before"){ const rest = tf.members.filter(m => m.code !== code), at = rest.findIndex(m => m.code === targetCode); before = rest[at + 1] ? rest[at + 1].code : "\u0000end"; }
     ui.open.add(tf.id); saveOpen(); await moveMember(code, tf.id, before);
-    snack(`${g.name} is now in ${tf.name}`, "Show", () => { ui.open.add(tf.id); saveOpen(); render0(); const r = document.querySelector(`[data-famid="${CSS.escape(tf.id)}"]`); if (r) r.scrollIntoView({ block: "center", behavior: "smooth" }); });
+    window._dropMsg = `${g.name} moved ${df && df.id === tf.id ? "within" : "into"} ${tf.name}`;
     return;
   }
-  if (!tf && z !== "in") return;   // loose guests have no order of their own
+  if (!tf && z !== "in"){ if (df){ await detachGuest(code); window._dropMsg = `${g.name} is now an individual guest`; render0(); } return; }   // outside every group
   const type = tf ? typeOf(tf) : (ui.org === "soc" ? "social" : "family");
   let parent = tf ? (tf.parentId ? famById(tf.parentId) : tf) : null;
   if (parent && df && df.id !== parent.id && false) parent = parent;
@@ -2761,17 +2774,12 @@ async function dropGuest(code, targetCode, frac){
   if (!saved) return;
   ui.open.add(saved.id); if (saved.parentId) ui.open.add(saved.parentId); saveOpen(); render0();
   const row = () => document.querySelector(`[data-famid="${CSS.escape(saved.id)}"]`);
-  snack(`Created ${saved.name} with ${g.name} and ${tg.name}`, "Undo", async () => {
-    await famDelete(saved);
-    for (const o of snap){ const cur = famById(o.id); if (cur) await famSave(o, ""); }
-    try { const r = await call("families"); DATA.families = r.families || DATA.families; } catch(_){}
-    render0(); toast("Undone. " + g.name + " and " + tg.name + " are back where they were.");
-  });
+  window._dropMsg = `Created ${saved.name} with ${g.name} and ${tg.name}`;
   setTimeout(() => { const r = row(); if (r) r.scrollIntoView({ block: "center", behavior: "smooth" }); }, 60);
 }
 (function(){
   let t = null, st = null, ghost = null, over = null;
-  const clear = () => { clearTimeout(t); t = null; if (ghost){ ghost.remove(); ghost = null; } document.body.classList.remove("dragfam"); document.querySelectorAll(".dropover,.dz-before,.dz-after,.dz-in").forEach(x => x.classList.remove("dropover","dz-before","dz-after","dz-in")); over = null; };
+  const clear = () => { clearTimeout(t); t = null; if (ghost){ ghost.remove(); ghost = null; } document.body.classList.remove("dragfam"); document.querySelectorAll(".dropover,.dz-before,.dz-after,.dz-in,.indest").forEach(x => x.classList.remove("dropover","dz-before","dz-after","dz-in","indest")); over = null; };
   document.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse") return;
     const h = e.target.closest && e.target.closest(".fhead[data-famid][draggable=true]"); if (!h || e.target.closest("button,a,input,select")) return;
@@ -2949,8 +2957,8 @@ function plTime(g){
 function plGuestRow(g, depth, f, hhOwn){
   const c = esc(g.code), ev = e => plEvCells(g, e, hhOwn && hhOwn[e]);
   const bad = depth === 0 && !f;
-  return `<div class="prow gr" role="row" draggable="true" data-fcode="${c}" data-depth="${depth}">
-    <span class="pn" style="padding-left:${14 + depth * 22}px"><span class="grip" aria-hidden="true">${icon("grip")}</span><button type="button" class="nm" data-prof="${c}">${esc(g.name)}</button><small>${esc(g.side)}${f ? "" : " · " + esc(g.group)}</small>${f ? "" : ` <button type="button" class="link sm" data-fmove="${c}">Move</button>`}</span>
+  return `<div class="prow gr" role="row" draggable="true" data-fcode="${c}" data-depth="${depth}" data-par="${f ? esc(f.id) : ""}">
+    <span class="pn" style="padding-left:${14 + depth * 22}px"><input type="checkbox" class="plsel-c" data-plsel="${c}" ${ui.plSel.has(g.code) ? "checked" : ""} aria-label="Select ${esc(g.name)}"><span class="grip" aria-hidden="true">${icon("grip")}</span><button type="button" class="nm" data-prof="${c}">${esc(g.name)}</button><small>${esc(g.side)}${f ? "" : " · " + esc(g.group)}</small>${f ? "" : ` <button type="button" class="link sm" data-fmove="${c}">Move</button>`}</span>
     <span>${plInv(g)}</span><span class="ph">${phoneBtn(g)}</span>${ev("w")}${ev("r")}<span>${plTime(g)}</span><span>${notInvitedAtAll(g) ? plDash : delBtns(g)}</span><span></span></div>`;
 }
 function plBreak(f, ev){
@@ -2982,7 +2990,7 @@ function plGroupRow(f, depth){
   };
   const kind = depth ? (isSoc(f) ? "Sub-group" : "Sub-family") : (isSoc(f) ? "Group" : "Family");
   const n = ms.length + kids.reduce((a, k) => a + plMembers(k).length, 0);
-  let html = `<div class="prow hd ${depth ? "sub" : "top"}" role="row" draggable="true" data-famid="${id}" data-depth="${depth}">
+  let html = `<div class="prow hd ${depth ? "sub" : "top"}" role="row" draggable="true" data-famid="${id}" data-depth="${depth}" data-par="${esc(f.parentId || "")}">
     <span class="pn" style="padding-left:${6 + depth * 22}px"><button type="button" class="chv${open ? " open" : ""}" data-pltoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${icon("chev")}</button><b class="gname" data-pltoggle="${id}">${esc(f.name)}</b><span class="mb" title="${n} guests">${n}</span><small>${kind} · ${esc(f.side)}${depth ? "" : " · " + esc(f.group)}</small><span class="hact"><button type="button" class="link sm" data-gadd="${id}">+ Member</button>${depth ? "" : `<button type="button" class="link sm" data-fsub="${id}">+ Subgroup</button>`}</span></span>
     <span></span><span></span>${cell("w")}${cell("r")}<span>${plGroupTimes(f)}</span><span></span><span><button type="button" class="gear" data-famman="${id}" aria-label="Manage ${esc(f.name)}" title="Manage ${esc(f.name)}">&#9881;</button></span></div>`;
   if (open){
@@ -3006,9 +3014,10 @@ function renderPlanner(){
     <button type="button" class="outline sm${ui.plMiss ? " on" : ""}" data-plmiss="toggle">${ui.plMiss ? "Showing missing estimates" : "Find missing estimates"}</button>
     <span class="grow"></span><button type="button" class="outline sm" data-famact="expand">Expand all</button><button type="button" class="outline sm" data-famact="collapse">Collapse all</button>
     <button type="button" class="outline sm" data-famact="new" data-type="family">New family</button><button type="button" class="outline sm" data-qdefs="1">Quick add</button></div>
-  <section class="plbox" aria-label="Guest planner"><div class="pl" role="table" style="--cols:${PL_COLS}">
+  ${plSelBar()}
+  <section class="plbox" aria-label="Guest planner"><div class="pl" role="table" style="--cols:${PL_COLS}"><div class="pldz" data-pldetach="1">Drop here to make an individual guest</div>
     <div class="prow ph0" role="row"><span>Guest</span><span>Invite</span><span>Phone</span><span><b class="evb w">W</b> Expected</span><span class="vh">Veg</span><span><b class="evb r">R</b> Expected</span><span class="vh">Veg</span><span>Reception time</span><span>Delivery</span><span class="sr">Manage</span></div>
-    ${rows || `<div class="empty">Nothing matches these filters.</div>`}</div></section>
+    ${rows || `<div class="empty">Nothing matches these filters.</div>`}<div class="pldz" data-pldetach="1">Drop here to make an individual guest</div></div></section>
   <small class="plnote">Expected includes vegetarians. Non-veg is Expected minus Veg. A row with no estimate shows – and is counted as missing. Estimates never limit or change a reply. Confirmed replies, locks and household replies: <button type="button" class="link sm" data-fview="all">All guests</button> · <button type="button" class="link sm" data-fview="fam">Families</button> · Who is Coming tab.</small>`;
   ui._famPage = "plan";
 }
@@ -3209,6 +3218,80 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => { const t = e.target.closest && e.target.closest("[data-sdhide]"); if (!t) return; ui.hideDone = t.checked; LSset("wp_hidedone", t.checked ? "1" : ""); render0(); });
 
 document.addEventListener("change", e => { const t = e.target.closest && e.target.closest("[data-gtime]"); if (!t) return; plSetGroupTime(t.dataset.gtime, t.value, t.options[t.selectedIndex].text); });
+
+/* ---- IP-UI-10: drag and drop that reorders, moves out, creates families on purpose, moves several people, and can be undone ---- */
+ui.plSel = new Set();
+const famSnap = () => JSON.parse(JSON.stringify(DATA.families));
+const famSlim = list => JSON.stringify(list.map(f => [f.id, f.name, f.parentId || "", f.head || "", f.order, f.members.map(m => m.code)]).sort((a, b) => String(a[0]).localeCompare(String(b[0]))));
+async function famRestore(snap){
+  for (const f of DATA.families.slice()) if (!snap.some(o => o.id === f.id)) await famDelete(f);
+  for (const o of snap){ const c = famById(o.id); if (!c || famSlim([c]) !== famSlim([o])) await famSave(JSON.parse(JSON.stringify(o)), ""); }
+  try { const r = await call("families"); if (r && r.families) DATA.families = r.families; } catch(_){}
+  const ids = snap.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).map(f => f.id);
+  try { await call("familyOrder", { ids }); ids.forEach((id, i) => { const f = famById(id); if (f) f.order = i + 1; }); } catch(_){}
+  render0();
+}
+function famUndoOffer(snap, msg){
+  if (famSlim(snap) === famSlim(DATA.families)){ return; }
+  snack(msg || "Moved", "Undo", async () => { await famRestore(snap); toast("Undone. Everyone is back where they were."); });
+}
+function plAutoScroll(y){
+  const box = document.querySelector(".plbox");
+  if (box){ const r = box.getBoundingClientRect(); if (y > r.top && y < r.top + 56) box.scrollTop -= 18; else if (y < r.bottom && y > r.bottom - 56) box.scrollTop += 18; }
+  if (y < 60) window.scrollBy(0, -18); else if (y > window.innerHeight - 60) window.scrollBy(0, 18);
+}
+async function detachMany(codes){
+  for (const c of codes) await detachGuest(c);
+  window._dropMsg = codes.length > 1 ? codes.length + " people are now individual guests" : (byCode(codes[0]) || {}).name + " is now an individual guest";
+  render0();
+}
+async function moveMany(codes, toId, beforeCode){
+  const to = toId ? famById(toId) : null;
+  if (to){ const bad = codes.map(byCode).filter(g => g && !sideOK(to.side, g.side)); if (bad.length){ await dlg(esc(`${bad.map(g => g.name).join(", ")} can't join ${to.name}: their side does not match.`), ["OK"]); return false; } }
+  if (!to){ await detachMany(codes); return true; }
+  ui.open.add(to.id); saveOpen();
+  for (const c of codes) await moveMember(c, to.id, beforeCode || null, codes.length > 1);
+  window._dropMsg = codes.length > 1 ? `${codes.length} people moved into ${to.name}` : `${(byCode(codes[0]) || {}).name} moved into ${to.name}`;
+  return true;
+}
+async function plDropAny(drag, h, m, zone, det, unn, hRect0, mFrac){
+  const snap = famSnap(); window._dropMsg = "";
+  if (drag.fam){ await dropFam(drag.fam, h, unn, hRect0); window._dropMsg = "Order changed"; famUndoOffer(snap, "Order changed"); return; }
+  const codes = (drag.codes && drag.codes.length ? drag.codes : [drag.code]).filter(c => byCode(c));
+  if (det){ await detachMany(codes); }
+  else if (m && !codes.includes(m.dataset.fcode)){
+    const tc = m.dataset.fcode;
+    if (codes.length === 1) await dropGuest(codes[0], tc, mFrac);
+    else {
+      const z = zoneOf(mFrac), tf = famOf(tc);
+      if (z === "in"){ toast("To move several people, drop them on the top or bottom edge of a row, or on a family header."); return; }
+      if (!tf) await detachMany(codes);
+      else { const rest = tf.members.filter(x => !codes.includes(x.code)), at = rest.findIndex(x => x.code === tc); const before = z === "before" ? tc : (rest[at + 1] ? rest[at + 1].code : "\u0000end"); await moveMany(codes, tf.id, before); }
+    }
+  }
+  else if (h){ ui.open.add(h.dataset.famid); saveOpen(); await moveMany(codes, h.dataset.famid); }
+  else if (zone){ await moveMany(codes, zone.dataset.famdrop || ""); }
+  else return;
+  ui.plSel.clear(); render0();
+  famUndoOffer(snap, window._dropMsg || "Moved");
+}
+/* multi-select bar and non-drag move */
+function plSelBar(){
+  const n = ui.plSel.size; if (!n) return "";
+  const gs = [...ui.plSel].map(byCode).filter(Boolean);
+  const opts = famSorted().filter(f => gs.every(g => sideOK(f.side, g.side))).map(f => `<option value="${esc(f.id)}">${f.parentId ? "   " : ""}${esc(f.name)} (${isSoc(f) ? "group" : "family"})</option>`).join("");
+  return `<div class="wrap plbar plsel" role="region" aria-label="Selected guests" style="gap:8px;align-items:center"><b>${n} selected</b><label class="sr-only" for="plMoveTo">Move to</label><select id="plMoveTo"><option value="">Move to...</option><option value="\u0000none">Individual guests (no group)</option>${opts}</select><button type="button" class="outline sm" data-plmove="1">Move</button><button type="button" class="link sm" data-plclear="1">Clear</button></div>`;
+}
+document.addEventListener("change", e => { const t = e.target.closest && e.target.closest("[data-plsel]"); if (!t) return; if (t.checked) ui.plSel.add(t.dataset.plsel); else ui.plSel.delete(t.dataset.plsel); render0(); });
+document.addEventListener("click", async e => {
+  const mv = e.target.closest && e.target.closest("[data-plmove]"), cl = e.target.closest && e.target.closest("[data-plclear]");
+  if (cl){ ui.plSel.clear(); render0(); return; }
+  if (!mv) return;
+  const v = $("plMoveTo").value; if (!v) return toast("Choose where to move them.");
+  const snap = famSnap(); window._dropMsg = "";
+  const ok = await moveMany([...ui.plSel], v === "\u0000none" ? "" : v);
+  if (!ok) return; ui.plSel.clear(); render0(); famUndoOffer(snap, window._dropMsg || "Moved");
+});
 
 /* ---------- Reception slots ---------- */
 function renderSlots(box){
