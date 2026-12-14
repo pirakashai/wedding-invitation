@@ -1447,7 +1447,7 @@ function famMatch(f, s){
 }
 function famHeader(f, s, open){
   const id = esc(f.id), head = s.head ? esc(s.head.name) : "no head set";
-  const rsvp = ev => s.inv[ev] ? `${ev === "w" ? "W" : "R"} ${s.coming[ev]}/${s.ent[ev] + grpUnn(f, ev)}${s.src[ev] === "family" ? " (household total) " + hhCell(f, ev, "v", num(f.reply[ev].veg)) + " veg " + hhCell(f, ev, "n", num(f.reply[ev].nonveg)) + " non-veg" : s.awaiting[ev] ? ` · ${s.awaiting[ev]} awaiting` : ""}` : "";
+  const rsvp = ev => s.inv[ev] ? `${ev === "w" ? "W" : "R"} ${s.coming[ev]}/${s.entTot ? s.entTot[ev] : s.ent[ev] + grpUnn(f, ev)}${s.src[ev] === "family" ? " (household total) " + hhCell(f, ev, "v", num(f.reply[ev].veg)) + " veg " + hhCell(f, ev, "n", num(f.reply[ev].nonveg)) + " non-veg" : s.awaiting[ev] ? ` · ${s.awaiting[ev]} awaiting` : ""}` : "";
   const st = { full: ["Fully covered","mint"], partial: ["Partly covered","peach"], none: ["No invitation yet","neutral"] }[s.state];
   return `<div class="fhead${open ? " open" : ""}" draggable="true" data-famid="${id}">
     <button type="button" class="fchev" data-famtoggle="${id}" aria-expanded="${open}" aria-label="${open ? "Collapse" : "Expand"} ${esc(f.name)}">${open ? "&#9662;" : "&#9656;"}</button>
@@ -1484,7 +1484,7 @@ function socMatch(f, s){
 }
 const SORTS = [["orig","Original list order"],["custom","Custom order"],["az","A to Z"],["out","Most outstanding first"],["inc","Incomplete first"]];
 function sortGroups(list){
-  const st = new Map(list.map(f => [f.id, progStats(f)]));
+  const st = new Map(list.map(f => [f.id, rollProg(f)]));
   const by = {
     orig: (a,b) => (num(a.srcOrder) || 9999) - (num(b.srcOrder) || 9999) || (a.order||0) - (b.order||0),
     custom: (a,b) => (a.order||0) - (b.order||0),
@@ -1535,7 +1535,7 @@ function drawGroups(){
   const filt = fam ? ui.famF : ui.socF;
   if (filt !== "unassigned" && filt !== "individuals"){
     list.forEach(f => {
-      const fs = fam ? famStats(f) : null, ps = progStats(f);
+      const fs = fam ? rollFam(f) : null, ps = rollProg(f);
       if (fam ? !famMatch(f, fs) : !socMatch(f, ps)) return;
       if (send && (!ps.elig || (ui.hideDone && ps.state === "done"))) return;
       const ms = f.members.map(m => ({ m, g: byCode(m.code) })).filter(x => x.g && memberOk(x.g));
@@ -2567,9 +2567,9 @@ function grpNamed(f, ev){ return f.members.map(m => byCode(m.code)).filter(g => 
 function grpExp(f, ent, inv){
   return ["w","r"].map(ev => {
     const named = ent ? ent[ev] : grpNamed(f, ev), any = inv ? inv[ev] : f.members.some(m => { const g = byCode(m.code); return g && invited(g, ev); });
-    if (!any && !grpUnn(f, ev)) return "";
-    const u = grpUnn(f, ev), key = f.id + "|" + ev, s = stState("g" + key);
-    return `<span class="gxl${s ? " " + s : ""}"><span class="evb">${ev === "w" ? "Wedding" : "Reception"}</span> <span class="stp" role="group" aria-label="${evLbl(ev)} expected total for ${esc(f.name)}"><button type="button" class="stb" data-gexp="${esc(key)}|-1" ${u ? "" : "disabled"} aria-label="One fewer unnamed">${icon("minus")}</button><b>${named + u}</b><button type="button" class="stb" data-gexp="${esc(key)}|1" aria-label="One more">${icon("plus")}</button></span>${u ? `<small class="gxs">${named} named + ${u} unnamed</small>` : ""}</span>`;
+    if (!any && !grpUnn(f, ev) && !kidsTot(f, ev)) return "";
+    const u = grpUnn(f, ev), kt = kidsTot(f, ev), key = f.id + "|" + ev, s = stState("g" + key);
+    return `<span class="gxl${s ? " " + s : ""}"><span class="evb">${ev === "w" ? "Wedding" : "Reception"}</span> <span class="stp" role="group" aria-label="${evLbl(ev)} expected total for ${esc(f.name)}"><button type="button" class="stb" data-gexp="${esc(key)}|-1" ${u ? "" : "disabled"} aria-label="One fewer unnamed">${icon("minus")}</button><b>${named + u + kt}</b><button type="button" class="stb" data-gexp="${esc(key)}|1" aria-label="One more">${icon("plus")}</button></span>${u || kt ? `<small class="gxs">${named + u} own${kt ? ` + ${kt} in sub-groups` : ""}${u ? ` (${named} named + ${u} unnamed)` : ""}</small>` : ""}</span>`;
   }).filter(Boolean).join("<br>") || "Not invited yet";
 }
 async function stepGroupTotal(fid, ev, d){
@@ -2670,6 +2670,25 @@ async function dropFam(id, h, un, frac){
   };
   document.addEventListener("pointerup", end); document.addEventListener("pointercancel", () => { st = null; clear(); });
 })();
+
+/* ---------- A parent counts its sub-groups too ---------- */
+const kidsOf = f => DATA.families.filter(c => c.parentId === f.id);
+const kidsTot = (f, ev) => kidsOf(f).reduce((a, c) => a + grpNamed(c, ev) + grpUnn(c, ev), 0);
+function rollProg(f){
+  const s = progStats(f), ks = kidsOf(f); if (!ks.length) return s;
+  ks.forEach(c => { const k = progStats(c); ["n","elig","dist","rem","notInv","awaiting"].forEach(x => s[x] += k[x]); });
+  s.kids = ks.length; s.pct = s.elig ? Math.round(100 * s.dist / s.elig) : 0;
+  s.state = !s.elig ? "empty" : s.rem === 0 ? "done" : s.dist ? "partial" : "none";
+  return s;
+}
+function rollFam(f){
+  const s = famStats(f), ks = kidsOf(f); if (!ks.length) return s;
+  const cov = { w: s.cov.w, r: s.cov.r }, inv = { w: s.inv.w, r: s.inv.r }; s.entTot = { w: s.ent.w + grpUnn(f, "w") + kidsTot(f, "w"), r: s.ent.r + grpUnn(f, "r") + kidsTot(f, "r") };
+  ks.forEach(c => { const k = famStats(c); ["n","covered","invited","personalPending","waSent","waNeed"].forEach(x => s[x] += k[x]);
+    ["w","r"].forEach(ev => { s.coming[ev] += k.coming[ev]; s.awaiting[ev] += k.awaiting[ev]; cov[ev] += k.cov[ev]; inv[ev] += k.inv[ev]; }); s.conflicts = s.conflicts.concat(k.conflicts); });
+  s.state = !s.invited ? "none" : s.covered === 0 ? "none" : cov.w === inv.w && cov.r === inv.r ? "full" : "partial";
+  return s;
+}
 /* ---------- IP-BACKLOG-UI-02: physical card print planning ---------- */
 /* Counted from Card delivery recipients only: one card per family that has a Card member, one per individual or
    social-group guest whose delivery includes Card. Not from expected people, meal counts or the people one card covers. */
