@@ -1455,7 +1455,7 @@ function famHeader(f, s, open){
     <div class="fst"><small>Expected · planning only</small>${grpExp(f, s.ent, s.inv)}</div>
     <div class="fst"><small>Distribution</small>${f.cardAt ? "Card given" : "Card to give"} · WhatsApp ${s.waSent}/${s.waNeed}<br><span class="tag ${st[1]}">${st[0]}</span> <small style="display:inline">${s.covered}/${s.invited} covered${s.personalPending ? ` · ${s.personalPending} personal pending` : ""}</small></div>
     <div class="fst"><small>Confirmed / expected</small>${[rsvp("w"), rsvp("r")].filter(Boolean).join("<br>") || "–"}</div>
-    <div class="fact"><button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-famman="${id}">Manage</button></div>
+    <div class="fact"><button type="button" class="outline sm" data-gadd="${id}">Add member</button><button type="button" class="outline sm" data-famman="${id}">Manage</button>${f.parentId ? "" : `<button type="button" class="outline sm" data-fsub="${id}">Add sub-family</button>`}</div>
   </div>`;
 }
 
@@ -2613,6 +2613,14 @@ function expReport(list, ev){
     <details class="info"><summary>By group</summary><div class="tblw"><table class="tbl">${head.replace("{L}", "Group")}${grows || `<tr><td colspan="5">Nothing expected yet</td></tr>`}</table></div></details>
     <small>Veg and non-veg come from the planning split where it was entered. Everyone else, and unnamed people, are counted under Not split yet.</small></section>`;
 }
+
+/* Add a sub-family: a new family opened with its parent already chosen (one level deep). */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fsub]"); if (!b) return; e.stopPropagation();
+  const par = famById(b.dataset.fsub); if (!par) return;
+  const d = newFamilyFor(null, "family"); d.name = "New sub-family"; d.parentId = par.id; d.side = par.side; d.group = par.group; d.members = []; d.head = "";
+  famManage("", d, "family");
+}, true);
 /* ---------- IP-BACKLOG-UI-02: physical card print planning ---------- */
 /* Counted from Card delivery recipients only: one card per family that has a Card member, one per individual or
    social-group guest whose delivery includes Card. Not from expected people, meal counts or the people one card covers. */
