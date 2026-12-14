@@ -265,6 +265,8 @@ main section.turn-out{z-index:5;opacity:1;visibility:visible!important;overflow:
 #rcGate > .rc-in{opacity:0;transition:opacity 1.2s ease}
 #rcGate.ready > .rc-in{opacity:1}
 </style>
+<style id="rtHide">html{background:#f7e9df}body{visibility:hidden}</style>
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("d")==="1"||q.get("pv")){var s=document.getElementById("rtHide");if(s)s.remove();return}window.RTSHOW=function(){var s=document.getElementById("rtHide");if(s)s.remove()};setTimeout(window.RTSHOW,3000)})();</script>
 </head>
 <body>
 
@@ -509,6 +511,7 @@ function pvData(j){
 if (PV){ try { const b = document.createElement("div"); b.textContent = "Preview · not saved"; b.style.cssText = "position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(0,0,0,.62);color:#fff;font:500 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:20px;pointer-events:none;letter-spacing:.3px;white-space:nowrap"; document.body.appendChild(b); } catch(e){} }
 const API = window.WEDDING_API || "";
 let G0 = null, PRIOR = null, CLOSED = null, TIME = C.defaultTime;
+if (!API && window.RTSHOW) window.RTSHOW();
 if (API){
   $("rcOpen").disabled = true; $("rcOpen").textContent = "Loading…";
   try {
@@ -534,6 +537,7 @@ if (API){
     }
   } catch(e){}
   $("rcOpen").disabled = false; $("rcOpen").textContent = "Open invitation";
+  window.RTSHOW&&window.RTSHOW();
 }
 
 /* ---------- Date, time and text ---------- */
