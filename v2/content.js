@@ -63,11 +63,9 @@ window.V2 = {
     "p03.generic": "family & friends",
     "p03.message": "With the blessings of the Almighty and our families,<br>we joyfully invite you<br>to celebrate our wedding",
 
-    "p04.caps": "Our story began",
+    "p04.caps": "Born in June 1996",
     "p04.title": "Three hours<br>apart",
-    "p04.leftTime": "11:00 PM",  "p04.leftDate": "24th January",
-    "p04.rightTime": "2:00 AM",  "p04.rightDate": "25th January",
-    "p04.caption": "Two little beginnings,<br>one beautiful journey.",
+    "p04.caption": "<b>Born just three hours apart,</b> two little hearts began their journey long before they knew each other.",
 
     "p05.caps": "First meeting",
     "p05.title": "Where it<br>all began",

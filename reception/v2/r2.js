@@ -172,8 +172,6 @@
     $("prevB").hidden = cur < 2;
     const hint = cur >= 2 && cur <= 4 && !swiped;
     $("hintR").hidden = !hint || $("nextB").hidden; $("hintL").hidden = !hint || cur === 2;
-    $("skipB").hidden = cur >= P.date || cur === 2;
-    $("rsvpB").hidden = cur >= P.rsvp;
   }
   function wake() {
     document.body.classList.remove("idle"); clearTimeout(idleT);
@@ -195,8 +193,6 @@
   const canNext = () => !$("nextB").hidden;
   $("prevB").onclick = () => show(cur - 1, true);
   $("nextB").onclick = () => { if (!canNext() || cur >= N) return; show(cur + 1); };
-  $("skipB").onclick = () => show(P.date);
-  $("rsvpB").onclick = () => show(P.rsvp);
   $("rLater").onclick = () => show(P.contact);
   document.addEventListener("keydown", e => {
     if (!cur || e.target.closest("input,textarea,select")) return;

@@ -101,10 +101,10 @@ h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em 
 #p04 figure img{display:block;width:100%;height:min(21vh,190px);height:min(21svh,190px);min-height:130px;object-fit:cover;border:2px solid var(--gold-l);border-radius:60px 60px 8px 8px;box-shadow:0 3px 10px #92642a20}
 #p04 figcaption{padding-top:8px;color:var(--maroon);font:400 15px/1.35 Marcellus,serif}
 #p04 figcaption span{display:block;font:400 17px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-#p04 .caption{top:66.5%}
+#p04 .caption{top:64%;font-size:18px}
+#p04 .caption b{display:block;font:400 25px/1.2 "Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--maroon);margin-bottom:5px}
 
-/* P06 prefects: picture keeps its own shape, no frame */
-#p06 .picture{aspect-ratio:700/684;border:0;box-shadow:none;overflow:visible}
+/* P06 prefects: original square photograph incl. background (DI-ASSET-001), shown whole */
 #p06 .picture img{object-fit:contain}
 #p09 h2.t{font-size:38px}
 #p09 .picture{aspect-ratio:1199/1312;width:min(68%,242px,26vh);width:min(68%,242px,26svh)}

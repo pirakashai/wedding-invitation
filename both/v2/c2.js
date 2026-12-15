@@ -157,8 +157,6 @@
     $("prevB").hidden = cur < 2;
     const hint = cur >= 2 && cur <= 4 && !swiped;
     $("hintR").hidden = !hint || $("nextB").hidden; $("hintL").hidden = !hint || cur === 2;
-    $("skipB").hidden = cur >= P.wedding || cur === 2;
-    $("rsvpB").hidden = cur >= P.rsvp;
   }
   /* Grow a page only when its content is taller than the screen (then the whole page scrolls). */
   function fit(p) {
@@ -256,8 +254,6 @@
   const canNext = () => !$("nextB").hidden;
   $("prevB").onclick = () => cur > 2 ? go(cur - 1, true) : show(cur - 1, true);
   $("nextB").onclick = () => { if (!canNext() || cur >= N) return; go(cur + 1, false); };
-  $("skipB").onclick = () => go(P.wedding, false);
-  $("rsvpB").onclick = () => go(P.rsvp, false);
   $("rLater").onclick = () => go(P.thanks, false);
   document.addEventListener("keydown", e => {
     if (!cur || e.target.closest("input,textarea,select")) return;

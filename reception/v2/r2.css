@@ -92,9 +92,7 @@ h2.t.big{font-size:clamp(44px,14vw,56px)}
 #p03 .births{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,330px)}
 #p03 figure{margin:0;min-width:0}
 #p03 figure img{display:block;width:100%;aspect-ratio:593/850;height:auto;max-height:calc(var(--H) * .3);object-fit:cover;object-position:center 30%;border:2px solid var(--gold-l);border-radius:60px 60px 10px 10px;box-shadow:0 3px 10px #462c4320}
-#p03 figcaption{padding-top:7px;color:var(--plum);line-height:1.25}
-#p03 figcaption b{display:block;font:400 16px/1.3 Marcellus,serif}
-#p03 figcaption span{display:block;font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+#p03 .caption b{display:block;font:italic 400 25px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--plum);margin-bottom:5px}
 
 /* P09 signature */
 #p09 .pic{--ph:clamp(150px,calc(var(--H) * .3),270px)}
