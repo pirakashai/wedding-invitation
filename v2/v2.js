@@ -584,7 +584,7 @@
   if (netErr) $("netNote").hidden = false;
   $("openBtn").disabled = false;
   const plate = $("plate");
-  const ready = () => setTimeout(() => { gate.classList.add("ready"); videos(); }, reduced ? 0 : 400);
+  const ready = () => setTimeout(() => { gate.classList.add("ready"); videos(); prep(2); prep(3); }, reduced ? 0 : 400);
   if (plate.complete) ready(); else { plate.onload = ready; plate.onerror = ready; setTimeout(ready, 5000); }
 
   /* ---------- Living illustration (CSS only; off with reduced motion; paused when hidden) ---------- */
@@ -669,14 +669,9 @@
   // Autoplay refused: a clear "Tap to play" button (any other tap also starts it). Opening the invitation always works without it.
   $("gPlay").onclick = () => { $("gPlay").hidden = true; gv.muted = true; const pr = gv.play(); if (pr) pr.catch(() => { gFail = true; }); };
   gv.addEventListener("playing", () => { $("gPlay").hidden = true; if (!gv.paused && want(gv)) gv.classList.add("on"); });
-  /* Completion: the film plays once and rests on its last frame (the same artwork as the poster). A first-time guest then moves on once;
-     a returning guest stays on the welcome-back options. */
-  let advanced = false;
-  gv.addEventListener("ended", () => {
-    gEnded = true; if (VIDG) gv.classList.add("on");
-    const go = () => { if (advanced || cur !== 0 || LAST || $("openBtn").disabled) return; advanced = true; openInv(); };
-    if (!$("openBtn").disabled) go(); else { const t = setInterval(() => { if (!$("openBtn").disabled || cur !== 0) { clearInterval(t); go(); } }, 200); setTimeout(() => clearInterval(t), 15000); }
-  });
+  /* Completion: the film plays once and rests on its last frame (same artwork as the poster). Every guest, first-time or returning,
+     taps "Open invitation" themselves (Pirakash 15 Dec); that tap starts the song and shows the welcome page. */
+  gv.addEventListener("ended", () => { gEnded = true; gv.classList.add("on"); });
   if (!gv.paused && gv.readyState > 2) gv.classList.add("on");
   const kick = () => { if ([gv, dv].some(v => v && v.paused && want(v))) videos(); };
   ["touchend", "click", "keydown"].forEach(ev => addEventListener(ev, kick, { passive: true }));

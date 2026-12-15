@@ -570,7 +570,7 @@
   if (netErr) $("netNote").hidden = false;
   $("openBtn").disabled = false;
   const still = $("still");
-  const ready = () => { if (ready.done) return; ready.done = true; setTimeout(() => { gate.classList.add("ready"); motionRun(); }, reduced ? 0 : 300); };
+  const ready = () => { if (ready.done) return; ready.done = true; setTimeout(() => { gate.classList.add("ready"); motionRun(); prep(2); prep(3); }, reduced ? 0 : 300); };
   if (still.complete) ready(); else { still.onload = ready; still.onerror = ready; setTimeout(ready, 5000); }
   document.addEventListener("visibilitychange", () => {
     document.body.classList.toggle("paused", document.hidden);

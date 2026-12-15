@@ -384,7 +384,7 @@
   if (netErr) $("netNote").hidden = false;
   $("openBtn").disabled = false;
   const still = $("still");
-  const ready = () => { if (ready.done) return; ready.done = true; setTimeout(() => { gate.classList.add("ready"); motionRun(); }, reduced ? 0 : 400); };
+  const ready = () => { if (ready.done) return; ready.done = true; setTimeout(() => { gate.classList.add("ready"); motionRun(); [2, 3].forEach(n => { const q = sec(n); q && q.querySelectorAll("img[loading=lazy]").forEach(i => i.loading = "eager"); }); }, reduced ? 0 : 400); };
   if (still.complete) ready(); else { still.onload = ready; still.onerror = ready; setTimeout(ready, 5000); }
   document.addEventListener("visibilitychange", () => { document.body.classList.toggle("paused", document.hidden); if (document.hidden) motionStop(); else if (!cur) motionRun(); });
   if (V.motion.sway === false) document.querySelectorAll("#decor img").forEach(i => i.style.animation = "none");
