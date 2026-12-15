@@ -234,27 +234,26 @@
     if (need > H) p.style.setProperty("--need", Math.ceil(need) + "px");
     if (p.id === "p16") fitRsvp(p);
   }
-  /* RSVP (as in V04): the answer and meals sit above the lower divider, the wish and buttons start below it.
-     The page grows when they need more room. Cards in the "Let's talk" view never sit on the divider. */
+  /* RSVP (DI-04-IMP-007 R02). The page is exactly the visible browser area and the artwork stays proportional to it
+     (CSS: #p16 background-size uses --vh, never the page height). The form is compacted to sit between the heading
+     and the peacocks (about 82% of the height). Only when it genuinely cannot (very short screens, large text) does
+     the page grow and scroll, with a peacock band at the foot (.grown). Cards in the "Let's talk" view never sit on the divider. */
   function fitRsvp(p) {
-    const lower = p.querySelector(".bottom");
-    lower.style.marginTop = "";
+    const VH = Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--vh")) || innerHeight);
+    p.classList.remove("grown");
+    p.style.setProperty("--need", "0px");
     p.querySelectorAll("#closed .ccard").forEach(c => c.style.marginTop = "");
+    const f = p.querySelector(".formpanel"), end = f.offsetTop + f.offsetHeight;
     if (!$("formState").hidden) {
-      lower.style.marginTop = "0px";
-      const upper = lower.offsetTop, lowerH = lower.offsetHeight, H0 = Math.max(innerHeight, 760);
-      const need = Math.ceil(Math.max(H0, upper / .294, (lowerH + 70) / .343));
-      p.style.setProperty("--need", need + "px");
-      const ph = p.offsetHeight;
-      lower.style.marginTop = Math.max(12, Math.ceil(ph * .657 - ph * .307 - upper)) + "px";
+      if (end > VH * .82) { p.classList.add("grown"); p.style.setProperty("--need", Math.ceil(end + VH * .22) + "px"); }
     } else if (!$("closed").hidden) {
-      const ph = p.offsetHeight, panelTop = p.querySelector(".formpanel").offsetTop, line = ph * .617;
+      const ph = p.offsetHeight, panelTop = f.offsetTop, line = ph * .617;
       p.querySelectorAll("#closed .ccard").forEach(c => {
         const top = panelTop + c.offsetTop, bottom = top + c.offsetHeight;
         if (top < line + 10 && bottom > line - 10) c.style.marginTop = Math.ceil(line + 14 - top) + "px";
       });
-      const f = p.querySelector(".formpanel"), end = f.offsetTop + f.offsetHeight + 80;
-      if (end > p.offsetHeight) p.style.setProperty("--need", end + "px");
+      const e2 = f.offsetTop + f.offsetHeight + 80;
+      if (e2 > p.offsetHeight) { p.classList.add("grown"); p.style.setProperty("--need", e2 + "px"); }
     }
   }
   function fitName() {

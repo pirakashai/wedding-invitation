@@ -170,31 +170,32 @@ h2.t{font:400 42px/1.03 "Great Vibes",cursive;color:var(--maroon);padding:.12em 
 #p14 .detail p{font:italic 400 16px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:4px 0 0}
 
 /* P16 RSVP: transparent and compact, no inner scrolling, the page grows instead */
-#p16 .heading{top:12%;height:14%;left:18%;right:18%}
+#p16{background-size:100% var(--vh,100svh);background-position:0 0}
+#p16 .heading{top:calc(var(--vh,100svh) * .12);height:calc(var(--vh,100svh) * .14);left:18%;right:18%}
 #p16 h2.t{font-size:36px;line-height:1.1;padding:.15em .35em}
-#p16 .formpanel{position:absolute;top:30.7%;left:11%;right:11%;text-align:center}
-#p16 .note{font:italic 400 17px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 auto 6px;max-width:300px}
-#p16 .replyby{font:400 12px/1.3 Marcellus,serif;color:var(--maroon);margin:7px 0 12px}
+#p16 .formpanel{position:absolute;top:calc(var(--vh,100svh) * .285);left:11%;right:11%;text-align:center}
+#p16 .note{font:italic 400 16px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 auto 3px;max-width:300px}
+#p16 .replyby{font:400 12px/1.3 Marcellus,serif;color:var(--maroon);margin:3px 0 8px}
 #p16 .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #p16 .choice{display:flex;align-items:center;gap:5px;text-align:left;min-height:44px;padding:6px 7px;background:#ffffff45;border:1px solid var(--gold-l);border-radius:8px;font:400 17px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--maroon);cursor:pointer}
 #p16 .choice:has(input:checked){background:#ffffff80;border-color:var(--maroon)}
 #p16 .choice input{flex:0 0 auto;margin:0;accent-color:var(--maroon);width:18px;height:18px}
-#p16 .fl{display:block;font:400 10.5px/1.2 Marcellus,serif;text-transform:uppercase;letter-spacing:.12em;color:var(--maroon);margin:12px 0 7px}
-#p16 .meal{display:grid;grid-template-columns:minmax(0,1fr) 44px 30px 44px;gap:8px;align-items:center;margin:0 0 7px;text-align:left;font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+#p16 .fl{display:block;font:400 10.5px/1.2 Marcellus,serif;text-transform:uppercase;letter-spacing:.12em;color:var(--maroon);margin:8px 0 3px}
+#p16 .meal{display:grid;grid-template-columns:minmax(0,1fr) 44px 30px 44px;gap:8px;align-items:center;margin:0 0 3px;text-align:left;font:400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
 #p16 .meal button{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--gold-l);background:#ffffff55;color:var(--maroon);font:400 20px/1 Marcellus,serif;cursor:pointer;touch-action:manipulation}
 #p16 .meal output{display:grid;place-items:center;font:400 19px/1 Marcellus,serif;color:var(--maroon);font-variant-numeric:tabular-nums}
 #p16 .total{font:400 10px/1.2 Marcellus,serif;color:var(--muted);text-align:right;letter-spacing:.06em}
 #p16 .total:empty{display:none}
-#p16 .bottom{margin-top:22px}
+#p16 .bottom{margin-top:6px}
 #p16 #closed .ccard+.ccard{border-top:0}
 #p16 .bottom>.fl{margin:0 0 6px}
 #p16 .field{display:block;width:100%;min-height:44px;border:1px solid var(--gold-l);border-radius:7px;padding:6px 9px;background:#ffffff55;color:var(--ink);font:400 18px/1.2 "Cormorant Garamond",Georgia,serif}
 #p16 .field::placeholder{color:#8a6a55;opacity:1}
 #p16 textarea.field{height:44px;resize:none}
-#p16 #nameWrap{margin-bottom:9px}
+#p16 #nameWrap{margin-bottom:6px}
 #p16 .err{margin:6px 0 0;font:400 15px/1.15 "Cormorant Garamond",Georgia,serif;color:#a3262f}
 #p16 .err:empty{display:none}
-#p16 .actions{margin-top:13px;gap:12px}
+#p16 .actions{margin-top:8px;gap:12px}
 #p16 .result{max-width:310px;margin:0 auto}
 #p16 .result .msg{font:italic 400 18px/1.25 "Cormorant Garamond",Georgia,serif;color:var(--muted);margin:0 0 10px}
 #p16 .result .actions{margin-top:8px}
@@ -405,7 +406,7 @@ body.paused .sway i{animation-play-state:paused}
 .heading .gdivider{margin:6px auto calc(-1 * var(--dh) - 6px)}
 .caption>.gdivider,[data-flow]>.gdivider.d2{margin:calc(-1 * var(--dh) - 12px) auto 12px}
 #p14 .timeline>.gdivider{margin:6px auto 0;justify-self:center}
-#p16 .bottom>.gdivider{margin:0 auto 10px}
+#p16 .bottom>.gdivider{margin:0 auto 6px}
 #p03 .label .gdivider{margin:8px auto 0}
 #p03 .children{flex-wrap:wrap;align-content:flex-end}
 #p03 .children>.gdivider{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin:0 0 8px}
@@ -435,3 +436,8 @@ body.paused .sway i{animation-play-state:paused}
 @media (max-height:700px){ #p11 .heading{height:auto;top:9.5%} }
 @media (max-height:820px){ #p11 .heading{height:auto;top:9.5%} }
 @media (max-height:700px){ .heading .gdivider{margin:2px auto calc(-1 * var(--dh) - 2px)} }
+
+/* DI-04-IMP-007 R02: when the form genuinely needs more than the visible area (very short screens, large text) the page grows and scrolls;
+   the artwork stays proportional to the visible area: top part at the top, a peacock band at the foot, plain cream between. */
+#p16.grown::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--vh,100svh) * .24);background:url("assets/page-background-divider-free.webp") 0 100%/100% var(--vh,100svh) no-repeat;z-index:-1;pointer-events:none}
+@media (max-height:740px){#p16 .formpanel{top:calc(var(--vh,100svh) * .275)}}

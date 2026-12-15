@@ -24,7 +24,7 @@ window.V2 = {
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Thalsevana+Holiday+Resort+Kankesanthurai"
     },
     timeline: [
-      { time: "7.45 am",  title: "Rituals begin",      note: "Poojas and sacred ceremonies" },
+      { time: "7.00 am",  title: "Rituals begin",      note: "Poojas and sacred ceremonies" },
       { time: "9.25 am",  title: "Muhurtham",          note: "Thaali kattu within the auspicious time" },
       { time: "9.45 am",  title: "Blessings & photos", note: "Come and bless the couple" },
       { time: "10.00 am", title: "Kalyaana Saapaadu",  note: "Traditional virunthu" }
