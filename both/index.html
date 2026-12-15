@@ -415,6 +415,8 @@ textarea{min-height:48px;resize:vertical}
 #gate:not(.ready) .pulse{animation:none}
 #gate.ready .pulse{animation-delay:1.2s}
 </style>
+<style id="rtHide">html{background:#f7e9df}body{visibility:hidden}</style>
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("d")==="1"||q.get("pv")){var s=document.getElementById("rtHide");if(s)s.remove();return}window.RTSHOW=function(){var s=document.getElementById("rtHide");if(s)s.remove()};setTimeout(window.RTSHOW,3000)})();</script>
 </head>
 <body class="locked">
 
@@ -741,6 +743,7 @@ if (EV === "both"){
   $("goW").href = new URL("./" + q0, document.baseURI).href; $("goR").href = new URL("reception/" + q0, document.baseURI).href;
   $("openBtn").hidden = true; $("bothBox").hidden = false;
 }
+if (!API && window.RTSHOW) window.RTSHOW();
 if (API){
   $("openBtn").disabled = true; $("openBtn").textContent = "Loading…";
   try {
@@ -764,6 +767,7 @@ if (API){
     }
   } catch(e){}
   $("openBtn").disabled = false; $("openBtn").textContent = "Open invitation";
+  window.RTSHOW&&window.RTSHOW();
 }
 $("gateFor").hidden = true; $("gateCaps").hidden = true;   // no guest name or label outside; it shows inside
 if (G0){

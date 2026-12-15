@@ -79,6 +79,8 @@
     }
     return true;
   }
+  /* DI-03-BUG-01: start the opening motion download now, in parallel with the guest lookup */
+  try { const ev = $("motion"); if (ev && !reduced && V.images.openingMotion && V.motion.opening !== false) { ev.preload = "auto"; ev.muted = true; ev.src = V.images.openingMotion; } } catch (e) {}
   if (!(await load())) return;
 
   /* ---------- Fill in the reception ---------- */
@@ -236,10 +238,14 @@
     if (!motionOn() || motionPaused || document.hidden || gate.hidden || cur) { motionStop(); return; }
     if (!vid.getAttribute("src")) { vid.src = V.images.openingMotion; vid.preload = "auto"; }
     vid.muted = true;
-    const pr = vid.play(); if (pr) pr.catch(() => { motionStop(); mt.hidden = true; });
+    const pr = vid.play(); if (pr) pr.catch(() => { motionStop(); mt.hidden = true; reveal(false); });
   }
   vid.addEventListener("playing", () => { if (cur || motionPaused) { motionStop(); return; } vid.classList.add("playing"); mt.hidden = false; });
   vid.addEventListener("error", () => { motionStop(); mt.hidden = true; });
+  vid.addEventListener("canplay", () => { if (!cur && vid.paused && !motionPaused) motionRun(); });
+  /* DI-03-BUG-01: keep the gate neutral (champagne) until the motion really plays, so the guest never sees a still, a poster fade, then the motion. Still stays as the fallback (error, refused autoplay, 2.5 s timeout, reduced motion). */
+  function reveal(v) { if (reveal.done) return; reveal.done = true; if (v) gate.classList.add("vr"); gate.classList.remove("wait"); }
+  if (motionOn()) { vid.preload = "auto"; vid.src = V.images.openingMotion; vid.addEventListener("playing", () => reveal(true)); vid.addEventListener("error", () => reveal(false)); setTimeout(() => reveal(false), 2500); } else reveal(false);
   mt.onclick = () => {
     motionPaused = !motionPaused;
     mt.textContent = motionPaused ? "Play animation" : "Pause animation"; mt.setAttribute("aria-pressed", String(motionPaused));

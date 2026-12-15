@@ -92,6 +92,8 @@
     }
     return true;
   }
+  /* DI-03-BUG-01: start the opening motion download now, in parallel with the guest lookup */
+  try { const ev = $("motion"); if (ev && !reduced && V.images.openingMotion && V.motion.opening !== false) { ev.preload = "auto"; ev.muted = true; ev.src = V.images.openingMotion; } } catch (e) {}
   if (!(await load())) return;
 
   /* ---------- Facts ---------- */
@@ -343,13 +345,16 @@
     if (!motionOn() || motionPaused || document.hidden || gate.hidden || cur) { motionStop(); return; }
     if (!vid.getAttribute("src")) { vid.preload = "auto"; vid.src = V.images.openingMotion; }
     vid.muted = true; vid.defaultMuted = true; vid.playsInline = true; vid.setAttribute("webkit-playsinline", "");
-    if (vid.paused) { const pr = vid.play(); if (pr) pr.catch(() => { /* autoplay refused: still stays; first tap tries again */ }); }
+    if (vid.paused) { const pr = vid.play(); if (pr) pr.catch(() => { reveal(false); /* autoplay refused: still stays; first tap tries again */ }); }
   }
   if (motionOn() && V.images.openingPoster) {
     poster.onload = () => gate.classList.add("anim"); poster.onerror = () => {}; poster.src = V.images.openingPoster; poster.hidden = false;
   }
   vid.addEventListener("playing", () => { if (cur || motionPaused) { motionStop(); return; } vid.classList.add("playing"); mt.hidden = false; });
   vid.addEventListener("error", motionFail);
+  /* DI-03-BUG-01: keep the gate neutral (champagne) until the motion really plays, so the guest never sees a still, a poster fade, then the motion. Still stays as the fallback (error, refused autoplay, 2.5 s timeout, reduced motion). */
+  function reveal(v) { if (reveal.done) return; reveal.done = true; if (v) gate.classList.add("vr"); gate.classList.remove("wait"); }
+  if (motionOn()) { vid.preload = "auto"; vid.src = V.images.openingMotion; vid.addEventListener("playing", () => reveal(true)); vid.addEventListener("error", () => reveal(false)); setTimeout(() => reveal(false), 2500); } else reveal(false);
   vid.addEventListener("canplay", () => { if (!cur && vid.paused) motionRun(); });
   mt.onclick = () => {
     motionPaused = !motionPaused;
