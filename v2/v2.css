@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* ================= Pages P02–P17 ================= */
 main{position:relative;width:var(--col);margin:0 auto;overflow-x:clip}
-.pg{position:relative;isolation:isolate;width:100%;min-height:max(100vh,var(--need,0px));min-height:max(100svh,var(--need,0px));min-height:max(var(--vh,100svh),var(--need,0px));touch-action:pan-y;background:var(--cream) url("assets/bg.webp") 0 0/100% 100% no-repeat;overflow:hidden;display:none}
+.pg{position:relative;isolation:isolate;width:100%;min-height:max(100vh,var(--need,0px));min-height:max(100svh,var(--need,0px));min-height:max(var(--vh,100svh),var(--need,0px));touch-action:pan-y;background:var(--cream) url("assets/page-background.webp") 0 0/100% 100% no-repeat;overflow:hidden;display:none}
 .pg.on{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .heading{position:absolute;top:11.5%;left:22%;right:22%;height:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -398,3 +398,8 @@ body{overscroll-behavior:none}
 @keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
 body.paused .sway i{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){ .sway i{animation:none} }
+
+/* ================= DI-04-IMP-005 R01: supplied pastel opening ================= */
+#gate.baked .ringbox,#gate.baked .gdiv,#gate.baked .gheading{display:none!important}
+#gate.vid.baked .col{background:#f2d9cf}
+.gplay{position:absolute;left:50%;top:70%;transform:translateX(-50%);z-index:3;min-height:44px;padding:8px 20px;border:1.5px solid #d5af64;border-radius:999px;background:#fffaf0e6;color:var(--maroon);font:400 15px/1.2 Marcellus,serif;letter-spacing:.06em;cursor:pointer}

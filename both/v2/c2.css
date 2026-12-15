@@ -268,3 +268,12 @@ body.paused *{animation-play-state:paused!important}
 #p10{padding-top:calc(var(--ft) * .78);padding-bottom:calc(var(--fb) * .8)}
 
 .wbdir{margin-left:6px;font:400 10.5px/1.2 Marcellus,serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--rose);text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:6px 0}
+
+/* DI-04-IMP-005 R05: seated wedding couple (with the ceremonial fire) larger and higher. The artwork file has empty transparent space above
+   and below the people (top 19%, bottom 5%); that space is pulled back so the couple sits right under the heading. Whole artwork stays visible, aspect kept. */
+#p10.on,#p10.peek{justify-content:flex-start}
+#p10{padding-top:calc(var(--ft) * .62)}
+#p10 .frame{gap:calc(var(--gap) * .5)}
+#p10 .couple{--cw:min(118%,calc(clamp(250px,calc(var(--H) * .5),560px) * .7833));overflow:visible}
+#p10 .couple img{width:var(--cw);max-width:none;height:auto;margin-top:calc(var(--cw) * -.2422);margin-bottom:calc(var(--cw) * -.0667)}
+#p10 .names{margin-top:calc(var(--gap) * 1.2)}

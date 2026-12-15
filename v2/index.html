@@ -8,15 +8,24 @@
      active wedding design is Invitation 2. Nothing personal is shown before the invitation is opened,
      so the sharing preview says only "Wedding Invitation". -->
 <meta name="robots" content="noindex">
-<meta name="description" content="Tap to open your personal invitation">
+<meta name="description" content="Wedding · 22 January 2027. Tap to open your personal invitation">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wedding Invitation">
-<meta property="og:description" content="Tap to open your personal invitation">
+<meta property="og:description" content="Wedding · 22 January 2027. Tap to open your personal invitation">
+<meta property="og:url" content="https://pirakashai.github.io/wedding-invitation/v2/">
+<meta property="og:image" content="https://pirakashai.github.io/wedding-invitation/assets/thumbnails/wedding.jpg?v=2">
+<meta property="og:image:secure_url" content="https://pirakashai.github.io/wedding-invitation/assets/thumbnails/wedding.jpg?v=2">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Wedding invitation, 22 January 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pirakashai.github.io/wedding-invitation/assets/thumbnails/wedding.jpg?v=2">
 <meta name="theme-color" content="#7a1d2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/a05-a02-opening-poster.webp">
+<link rel="preload" as="image" href="assets/opening-poster.webp">
 <script>
 /* Safety net: if this page can't start, send the guest to Invitation 1 with the same link.
    Preview links (?demo=…) stay here so problems can be seen. */
@@ -33,10 +42,10 @@
   setTimeout(function(){ V2FAIL("timeout"); }, 20000);
 })();
 </script>
-<link rel="stylesheet" href="v2.css?v=2">
+<link rel="stylesheet" href="v2.css?v=3">
 <script src="../config.js" onerror="V2FAIL('config')"></script>
 <script src="../shared/invite-core.js?v=2" onerror="V2FAIL('core')"></script>
-<script src="content.js?v=2" onerror="V2FAIL('content')"></script>
+<script src="content.js?v=3" onerror="V2FAIL('content')"></script>
 </head>
 <body class="gated">
 <div id="side" aria-hidden="true"></div>
@@ -46,8 +55,8 @@
   <div class="col">
     <div class="ext top" aria-hidden="true"></div>
     <div class="frame">
-      <img id="plate" alt="" src="assets/a05-a02-opening-poster.webp" fetchpriority="high">
-      <video id="gvid" class="bgv" muted playsinline loop preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <img id="plate" alt="" src="assets/opening-poster.webp" fetchpriority="high">
+      <video id="gvid" class="bgv" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <div class="gamb" id="gamb" aria-hidden="true"></div>
       <div class="cq">
       <div class="ringbox" id="ringbox" aria-hidden="true" hidden><img alt="" src="assets/a05-ring.webp"></div>
@@ -63,6 +72,7 @@
         </div>
       </div>
       <div class="plaque" id="plaque" hidden></div>
+      <button class="gplay" id="gPlay" type="button" hidden>Tap to play</button>
       <button class="openbtn" id="openBtn" type="button" disabled><span id="openLbl">Loading…</span><span class="arr" aria-hidden="true">→</span></button>
       <div class="gsub" id="gsub">
         <p class="gnote" id="netNote" hidden>We couldn't load your personal invitation. Check your connection. <button class="chip" id="retry" type="button" style="margin-top:6px">Try again</button></p>
@@ -241,6 +251,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <audio id="audio" loop preload="none"></audio>
 
-<script src="v2.js?v=2" onerror="V2FAIL('app')"></script>
+<script src="v2.js?v=3" onerror="V2FAIL('app')"></script>
 </body>
 </html>

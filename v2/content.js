@@ -148,17 +148,18 @@ window.V2 = {
 
   /* ---- Pictures ---- */
   images: {
-    background: "assets/bg.webp",
+    background: "assets/page-background.webp",
     openingPlate: "assets/opening-plate.webp",
     openingTop: "assets/opening-top.webp",
     openingBottom: "assets/opening-bottom.webp",
     // Animated backgrounds (DI-01-A05). Set a video to "" to go back to the still artwork for that screen.
-    openingVideo: "", openingPoster: "assets/a05-a02-opening-poster.webp",
+    // DI-04-IMP-005 R01: the supplied pastel opening (monogram and "Wedding Invitation" are part of the picture). Poster = same artwork, shown only while loading or if the video can't play.
+    openingVideo: "assets/opening.mp4", openingPoster: "assets/opening-poster.webp", openingBaked: true,
     dateVideo: "", datePoster: "assets/a05-a04-save-the-date-poster.webp",   // videos retired 13 Dec: still art + gentle bell sway
     // Moving Vanakkam (short silent video, plays once on the thank-you page). Set to "" to show only the still picture.
     vanakkamAnim: "assets/p17-vanakkam.mp4"
   },
 
   /* ---- Gentle movement: lamp flames, sea glints, birds, drifting petals. false = still pictures only. ---- */
-  motion: { ambient: true }
+  motion: { ambient: true, bellSway: false }
 };

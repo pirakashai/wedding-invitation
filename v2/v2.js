@@ -28,8 +28,9 @@
   /* Animated opening (DI-01-A05): the video is only a background. Monogram, ring, heading, divider and buttons
      are separate layers. The poster still shows first and stays if the video can't play. */
   const VIDG = !!V.images.openingPoster;   // still A02 artwork + separate layers (video optional)
+  const BAKED = !!V.images.openingBaked;   // DI-04-IMP-005: monogram and heading are part of the supplied opening picture/video, so no live copies on top
   if (VIDG) {
-    $("gate").classList.add("vid"); $("ringbox").hidden = false; $("gdiv").hidden = false;
+    $("gate").classList.add("vid"); if (BAKED) $("gate").classList.add("baked"); else { $("ringbox").hidden = false; $("gdiv").hidden = false; }
     $("ringbox").appendChild(document.querySelector("#gate .mono"));
   } else $("plate").src = V.images.openingPlate;
   $("side").style.backgroundImage = `url("${VIDG ? V.images.openingPoster : V.images.openingPlate}")`;
@@ -48,9 +49,10 @@
     host.appendChild(box);
   }
   function artbox(host) { const a = document.createElement("div"); a.className = "artbox"; host.appendChild(a); return a; }
-  if (VIDG) { const fr = document.querySelector("#gate .frame"); const ab = artbox(fr); fr.insertBefore(ab, $("gvid")); sway(ab, "op"); }
+  if (VIDG) { const fr = document.querySelector("#gate .frame"); const ab = artbox(fr); fr.insertBefore(ab, $("gvid")); if (!BAKED) sway(ab, "op"); }
   const pv = document.querySelector("#p12 .pvid"); if (pv) { const ab = artbox(pv); pv.insertBefore(ab, pv.querySelector(".pdiv")); sway(ab, "sd"); }
-  document.querySelectorAll("main .pg").forEach(p => { if (p.id !== "p12" || !pv) { sway(p, "pg"); p.lastChild.classList.add("pgsway"); } });
+  // The bell cut-outs were made from the earlier golden background; the pastel background (DI-04-IMP-005) has its own bells, so they stay still.
+  if (V.motion.bellSway !== false) document.querySelectorAll("main .pg").forEach(p => { if (p.id !== "p12" || !pv) { sway(p, "pg"); p.lastChild.classList.add("pgsway"); } });
   [["lYes", T.yes], ["lNo", T.no], ["lMeals", T.meals], ["lVeg", T.veg], ["lNv", T.nonveg], ["lName", T.name], ["lWish", T.wish], ["rBtn", T.send], ["rLater", T.later], ["rEdit", T.change], ["lCal", T.addCal], ["lMap", T.directions], ["wbChange", T.change], ["tyEdit", T.change], ["tyRsvp", T.replyNow]]
     .forEach(([id, t]) => $(id).textContent = t);
   $("rName").placeholder = T.name; $("rMsg").placeholder = T.wishPh;
@@ -65,6 +67,16 @@
 
   // The page has drawn itself: from here on a problem no longer sends the guest to Invitation 1.
   window.V2READY = true;
+
+  /* DI-04-IMP-005 R01: the opening video starts straight away, in parallel with the guest lookup (muted, inline: allowed to autoplay
+     on iPhone/Android/desktop). The matching poster is only a loading/failure state; the video fades in once frames really play. */
+  const gv = $("gvid"), dv = $("dvid");
+  let gEnded = false, gFail = false;
+  if (VIDG && V.images.openingVideo && !reduced) {
+    gv.muted = true; gv.defaultMuted = true; gv.playsInline = true; gv.setAttribute("webkit-playsinline", "");
+    gv.src = V.images.openingVideo;
+    const pr = gv.play(); if (pr) pr.catch(() => {});
+  }
 
   /* ---------- Guest ---------- */
   let G0 = null, PRIOR = null, CLOSED = null, netErr = false, S = {};
@@ -625,10 +637,10 @@
   vk.addEventListener("ended", () => { /* stays on the last frame */ });
 
   /* ---------- Animated backgrounds: play only the one on screen; pause button; never wait for them ---------- */
-  const gv = $("gvid"), dv = $("dvid"), mB = $("motionB");
+  const mB = $("motionB");
   let userPaused = false;
   function onVideo() { return (cur === 0 && VIDG && !!V.images.openingVideo) || (cur === 12 && !!V.images.dateVideo); }
-  function want(v) { return !reduced && !userPaused && !document.hidden && ((v === gv && cur === 0 && VIDG && !!V.images.openingVideo && !$("gate").hidden) || (v === dv && cur === 12)); }
+  function want(v) { return !reduced && !userPaused && !document.hidden && !(v === gv && (gEnded || gFail)) && ((v === gv && cur === 0 && VIDG && !!V.images.openingVideo && !$("gate").hidden) || (v === dv && cur === 12)); }
   function videos() {
     if (reduced) { mB.hidden = true; return; }
     if (VIDG && V.images.openingVideo && !gv.getAttribute("src")) { gv.preload = "auto"; gv.src = V.images.openingVideo; }
@@ -638,7 +650,7 @@
       if (want(v)) {
         // iPad/iPhone Safari: autoplay needs the muted *property* and inline playback set in script, not only the attributes.
         v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("webkit-playsinline", "");
-        if (v.paused) { const pr = v.play(); if (pr) pr.catch(() => {}); }
+        if (v.paused) { const pr = v.play(); if (pr) pr.catch(e => { if (v === gv && e && e.name === "NotAllowedError" && !gFail) $("gPlay").hidden = false; }); }
       } else if (!v.paused) v.pause();
     });
     mB.hidden = !onVideo(); document.body.classList.toggle("onvid", onVideo());
@@ -652,8 +664,20 @@
   [gv, dv].forEach(v => { if (!v) return;
     v.addEventListener("playing", () => { if (want(v)) v.classList.add("on"); else v.pause(); });
     v.addEventListener("canplay", () => { if (want(v) && v.paused) videos(); });
-    v.addEventListener("error", () => v.classList.remove("on"));
+    v.addEventListener("error", () => { v.classList.remove("on"); if (v === gv) { gFail = true; $("gPlay").hidden = true; } });
   });
+  // Autoplay refused: a clear "Tap to play" button (any other tap also starts it). Opening the invitation always works without it.
+  $("gPlay").onclick = () => { $("gPlay").hidden = true; gv.muted = true; const pr = gv.play(); if (pr) pr.catch(() => { gFail = true; }); };
+  gv.addEventListener("playing", () => { $("gPlay").hidden = true; if (!gv.paused && want(gv)) gv.classList.add("on"); });
+  /* Completion: the film plays once and rests on its last frame (the same artwork as the poster). A first-time guest then moves on once;
+     a returning guest stays on the welcome-back options. */
+  let advanced = false;
+  gv.addEventListener("ended", () => {
+    gEnded = true; if (VIDG) gv.classList.add("on");
+    const go = () => { if (advanced || cur !== 0 || LAST || $("openBtn").disabled) return; advanced = true; openInv(); };
+    if (!$("openBtn").disabled) go(); else { const t = setInterval(() => { if (!$("openBtn").disabled || cur !== 0) { clearInterval(t); go(); } }, 200); setTimeout(() => clearInterval(t), 15000); }
+  });
+  if (!gv.paused && gv.readyState > 2) gv.classList.add("on");
   const kick = () => { if ([gv, dv].some(v => v && v.paused && want(v))) videos(); };
   ["touchend", "click", "keydown"].forEach(ev => addEventListener(ev, kick, { passive: true }));
   videos();
