@@ -32,9 +32,10 @@
   if (VIDG) {
     $("gate").classList.add("vid"); if (BAKED) $("gate").classList.add("baked"); else { $("ringbox").hidden = false; $("gdiv").hidden = false; }
     $("ringbox").appendChild(document.querySelector("#gate .mono"));
-  } else $("plate").src = V.images.openingPlate;
-  $("side").style.backgroundImage = `url("${VIDG ? V.images.openingPoster : V.images.openingPlate}")`;
-  if (!V.images.dateVideo && !V.images.datePoster) document.querySelector("#p12 .pvid").remove();
+  } else $("plate").src = V.images.openingPlate;   // legacy still opening (no video)
+  // The blurred backdrop beside the column uses the poster only once the video is playing or has failed (never competes with the video download)
+  const sideArt = () => { $("side").style.backgroundImage = `url("${VIDG ? V.images.openingPoster : V.images.openingPlate}")`; };
+  { const x = document.querySelector("#p12 .pvid"); if (x && !V.images.dateVideo && !V.images.datePoster) x.remove(); }
   /* Gentle sway (Pirakash 13 Dec): each bell is a separate cut-out laid exactly over the artwork and swings
      slightly from its chain. The artwork itself is untouched. Geometry = % of the artwork it sits on. */
   const SWAY = {"pg": [[17.75, 8.01, 8.29, 8.79], [11.05, 9.99, 8.4, 12.62], [73.96, 8.01, 8.5, 8.79], [80.55, 9.99, 8.4, 12.62]], "op": [[26.56, 16.04, 8.01, 7.47], [18.95, 20.55, 8.01, 6.92], [14.84, 32.53, 4.88, 4.51], [69.53, 16.04, 8.01, 7.47], [76.56, 20.55, 7.42, 6.92], [83.01, 32.53, 5.08, 4.51]], "sd": [[18.95, 8.46, 8.01, 8.57], [8.01, 16.48, 7.42, 6.04], [73.05, 8.46, 8.01, 8.57], [84.57, 16.48, 7.42, 6.04]]};
@@ -56,6 +57,19 @@
   [["lYes", T.yes], ["lNo", T.no], ["lMeals", T.meals], ["lVeg", T.veg], ["lNv", T.nonveg], ["lName", T.name], ["lWish", T.wish], ["rBtn", T.send], ["rLater", T.later], ["rEdit", T.change], ["lCal", T.addCal], ["lMap", T.directions], ["wbChange", T.change], ["tyEdit", T.change], ["tyRsvp", T.replyNow]]
     .forEach(([id, t]) => $(id).textContent = t);
   $("rName").placeholder = T.name; $("rMsg").placeholder = T.wishPh;
+  /* DI-04-IMP-006 R03: the golden ornamental dividers (the same artwork as before, restored from DI-01-A05) are real elements that sit inside the
+     page's own blocks, so they move with the text and can never land on it. The page background itself carries no dividers. */
+  document.querySelectorAll("main .pg").forEach(p => {
+    const mk = n => { const i = document.createElement("img"); i.className = "gdivider d" + n; i.alt = ""; i.decoding = "async"; i.setAttribute("aria-hidden", "true"); i.src = "assets/a05-p12-div" + n + ".webp"; return i; };
+    const first = (host, n, where) => { if (host) host.insertBefore(mk(n), host.firstChild); };
+    const id = p.id, h = p.querySelector(".heading"), flow = p.querySelector("[data-flow]");
+    if (id === "p02") { p.querySelector(".sacred").appendChild(mk(1)); const k = p.querySelector(".kural"); k.insertBefore(mk(2), k.querySelector(".meaning")); return; }
+    if (id === "p03") { p.querySelector(".label").appendChild(mk(1)); p.querySelector(".children").appendChild(mk(2)); return; }
+    if (h) h.appendChild(mk(1));
+    if (id === "p14") { p.querySelector(".timeline").appendChild(mk(2)); return; }
+    if (id === "p16") { first(p.querySelector(".bottom"), 2); return; }
+    if (flow) first(flow, 2);
+  });
   $("rsvpH").textContent = V.text["p16.title"];
   document.querySelectorAll("[data-xlink]").forEach(a => a.textContent = T.reception);
 
@@ -72,10 +86,21 @@
      on iPhone/Android/desktop). The matching poster is only a loading/failure state; the video fades in once frames really play. */
   const gv = $("gvid"), dv = $("dvid");
   let gEnded = false, gFail = false;
+  /* DI-04-IMP-006 R01: the <video> already carries its source in the HTML so the download starts at parse time. The poster is fallback only:
+     it is never shown first. Until frames play, a plain theme-matched gradient shows (no photograph). The poster appears only if the guest
+     prefers reduced motion, autoplay is refused, the video fails, or nothing has played after 4 s on a very slow connection. */
+  const showPoster = () => {
+    const pl = $("plate"); if (!pl.getAttribute("src") && pl.dataset.src) pl.src = pl.dataset.src;
+    $("gate").classList.add("fb"); sideArt();
+  };
+  if (!VIDG) sideArt();
+  if (VIDG && (reduced || !V.images.openingVideo)) showPoster();
   if (VIDG && V.images.openingVideo && !reduced) {
     gv.muted = true; gv.defaultMuted = true; gv.playsInline = true; gv.setAttribute("webkit-playsinline", "");
-    gv.src = V.images.openingVideo;
-    const pr = gv.play(); if (pr) pr.catch(() => {});
+    if (!gv.getAttribute("src")) gv.src = V.images.openingVideo;
+    const pr = gv.play(); if (pr) pr.catch(e => { if (e && e.name === "NotAllowedError") showPoster(); });
+    setTimeout(() => { if (gv.paused || gv.readyState < 3 || !gv.classList.contains("on")) { if (!gv.classList.contains("on")) showPoster(); } }, 4000);
+    gv.addEventListener("playing", () => sideArt(), { once: true });
   }
 
   /* ---------- Guest ---------- */
@@ -193,7 +218,7 @@
   }
   function fit(p) {
     // Grow the page so nothing overlaps the buttons at the bottom; it scrolls instead (no scrolling boxes inside).
-    if (!p) return;
+    if (!p || p.id === "p17" || p.id === "p02") return;   // these two lay themselves out in normal flow (DI-04-IMP-006)
     p.style.setProperty("--need", "0px");
     const H = p.offsetHeight; let need = 0;
     p.querySelectorAll("[data-flow]").forEach(el => {
@@ -359,7 +384,7 @@
   /* Gesture: decide the axis after a few pixels. Sideways = drag the pages; up/down = normal scrolling
      (only pages that genuinely need it, such as the RSVP form on a small phone, are taller than the screen). */
   const G = { id: null, x: 0, y: 0, axis: "", dx: 0, hist: [] };
-  const noDrag = t => !cur || !!t.closest("form,input,textarea,select,button,a,label,.tools,.unav,#motionB");
+  const noDrag = t => !cur || !!t.closest("form,input,textarea,select,button,a,label,.tools,.unav");
   document.addEventListener("touchstart", e => {
     if (e.touches.length > 1 || noDrag(e.target)) { G.id = null; return; }
     finish();                                      // rapid swipes: land the previous page first
@@ -583,9 +608,8 @@
   }
   if (netErr) $("netNote").hidden = false;
   $("openBtn").disabled = false;
-  const plate = $("plate");
-  const ready = () => setTimeout(() => { gate.classList.add("ready"); videos(); prep(2); prep(3); }, reduced ? 0 : 400);
-  if (plate.complete) ready(); else { plate.onload = ready; plate.onerror = ready; setTimeout(ready, 5000); }
+  // Open Invitation never waits for the video or the poster (DI-04-IMP-006 R01): the page is ready as soon as the guest lookup is done.
+  setTimeout(() => { gate.classList.add("ready"); videos(); prep(2); prep(3); }, 0);
 
   /* ---------- Living illustration (CSS only; off with reduced motion; paused when hidden) ---------- */
   function ambient() {
@@ -637,12 +661,11 @@
   vk.addEventListener("ended", () => { /* stays on the last frame */ });
 
   /* ---------- Animated backgrounds: play only the one on screen; pause button; never wait for them ---------- */
-  const mB = $("motionB");
-  let userPaused = false;
+  let userPaused = false;   // DI-04-IMP-006 R05: the visible Pause/Play animation button is gone; reduced-motion keeps the video off
   function onVideo() { return (cur === 0 && VIDG && !!V.images.openingVideo) || (cur === 12 && !!V.images.dateVideo); }
   function want(v) { return !reduced && !userPaused && !document.hidden && !(v === gv && (gEnded || gFail)) && ((v === gv && cur === 0 && VIDG && !!V.images.openingVideo && !$("gate").hidden) || (v === dv && cur === 12)); }
   function videos() {
-    if (reduced) { mB.hidden = true; return; }
+    if (reduced) return;
     if (VIDG && V.images.openingVideo && !gv.getAttribute("src")) { gv.preload = "auto"; gv.src = V.images.openingVideo; }
     if (dv && V.images.dateVideo && !dv.getAttribute("src") && cur >= 10) { dv.preload = "auto"; dv.src = V.images.dateVideo; }
     [gv, dv].forEach(v => {
@@ -650,23 +673,21 @@
       if (want(v)) {
         // iPad/iPhone Safari: autoplay needs the muted *property* and inline playback set in script, not only the attributes.
         v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("webkit-playsinline", "");
-        if (v.paused) { const pr = v.play(); if (pr) pr.catch(e => { if (v === gv && e && e.name === "NotAllowedError" && !gFail) $("gPlay").hidden = false; }); }
+        if (v.paused) { const pr = v.play(); if (pr) pr.catch(e => { if (v === gv && e && e.name === "NotAllowedError" && !gFail) { $("gPlay").hidden = false; showPoster(); } }); }
       } else if (!v.paused) v.pause();
     });
-    mB.hidden = !onVideo(); document.body.classList.toggle("onvid", onVideo());
-    mB.setAttribute("aria-pressed", userPaused ? "true" : "false");
-    mB.textContent = userPaused ? "Play animation" : "Pause animation";
+    document.body.classList.toggle("onvid", onVideo());
   }
   [gv, dv].forEach(v => v && v.addEventListener("playing", () => v.classList.add("on")));
-  mB.onclick = () => { userPaused = !userPaused; videos(); };
   // Show the video only once frames are really playing (the poster stays underneath until then);
   // if Safari refused autoplay, the first touch or click anywhere starts it.
   [gv, dv].forEach(v => { if (!v) return;
     v.addEventListener("playing", () => { if (want(v)) v.classList.add("on"); else v.pause(); });
     v.addEventListener("canplay", () => { if (want(v) && v.paused) videos(); });
-    v.addEventListener("error", () => { v.classList.remove("on"); if (v === gv) { gFail = true; $("gPlay").hidden = true; } });
+    v.addEventListener("error", () => { v.classList.remove("on"); if (v === gv) { gFail = true; $("gPlay").hidden = true; showPoster(); } });
   });
   // Autoplay refused: a clear "Tap to play" button (any other tap also starts it). Opening the invitation always works without it.
+  if (gv.error || gv.networkState === 3) { gFail = true; showPoster(); }   // failed before this script attached its listener
   $("gPlay").onclick = () => { $("gPlay").hidden = true; gv.muted = true; const pr = gv.play(); if (pr) pr.catch(() => { gFail = true; }); };
   gv.addEventListener("playing", () => { $("gPlay").hidden = true; if (!gv.paused && want(gv)) gv.classList.add("on"); });
   /* Completion: the film plays once and rests on its last frame (same artwork as the poster). Every guest, first-time or returning,

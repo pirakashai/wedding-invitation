@@ -148,14 +148,14 @@ window.V2 = {
 
   /* ---- Pictures ---- */
   images: {
-    background: "assets/page-background.webp",
+    background: "assets/page-background-divider-free.webp",
     openingPlate: "assets/opening-plate.webp",
     openingTop: "assets/opening-top.webp",
     openingBottom: "assets/opening-bottom.webp",
     // Animated backgrounds (DI-01-A05). Set a video to "" to go back to the still artwork for that screen.
-    // DI-04-IMP-005 R01: the supplied pastel opening (monogram and "Wedding Invitation" are part of the picture). Poster = same artwork, shown only while loading or if the video can't play.
-    openingVideo: "assets/opening.mp4", openingPoster: "assets/opening-poster.webp", openingBaked: true,
-    dateVideo: "", datePoster: "assets/a05-a04-save-the-date-poster.webp",   // videos retired 13 Dec: still art + gentle bell sway
+    // DI-04-IMP-006 R01: the supplied 1080x1920 opening video (monogram and "Wedding Invitation" are part of the picture), used as delivered. The poster is a fallback only (reduced motion, blocked or failed playback, very slow load); it is never shown first.
+    openingVideo: "assets/opening-1080.mp4", openingPoster: "assets/opening-poster.webp", openingBaked: true,
+    dateVideo: "", datePoster: "",   // DI-04-IMP-006 R03: Save the Date uses the same divider-free page background as every other page
     // Moving Vanakkam (short silent video, plays once on the thank-you page). Set to "" to show only the still picture.
     vanakkamAnim: "assets/p17-vanakkam.mp4"
   },

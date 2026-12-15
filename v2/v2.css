@@ -67,7 +67,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 /* ================= Pages P02–P17 ================= */
 main{position:relative;width:var(--col);margin:0 auto;overflow-x:clip}
-.pg{position:relative;isolation:isolate;width:100%;min-height:max(100vh,var(--need,0px));min-height:max(100svh,var(--need,0px));min-height:max(var(--vh,100svh),var(--need,0px));touch-action:pan-y;background:var(--cream) url("assets/page-background.webp") 0 0/100% 100% no-repeat;overflow:hidden;display:none}
+.pg{position:relative;isolation:isolate;width:100%;min-height:max(100vh,var(--need,0px));min-height:max(100svh,var(--need,0px));min-height:max(var(--vh,100svh),var(--need,0px));touch-action:pan-y;background:var(--cream) url("assets/page-background-divider-free.webp") 0 0/100% 100% no-repeat;overflow:hidden;display:none}
 .pg.on{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .heading{position:absolute;top:11.5%;left:22%;right:22%;height:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -340,12 +340,13 @@ body.paused *{animation-play-state:paused!important}
 /* ================= DI-01-A05 animated backgrounds ================= */
 /* Opening: the column has the video's own shape (512×910); on tall phones the video fills the height and
    only the outer pillars are trimmed at the sides. Every word and button is a separate layer on top. */
-#gate.vid .col{--cw:min(100vw,520px,56.26vh);--cw:min(100vw,520px,56.26svh);display:block;position:relative;background:#e9c9a4}
+/* R02: the column is as wide as the screen (up to 520px) whenever the screen's width is at most 60% of its height; the 9:16 video then fills it edge to edge, trimmed at most a few % at top and bottom */
+#gate.vid .col{--cw:min(100vw,520px,60vh);--cw:min(100vw,520px,60svh);display:block;position:relative;background:linear-gradient(#ebc9c9,#f3d4c4 50%,#e9cba8)}
 #gate.vid .ext{display:none}
 #gate.vid .frame{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%}
 #gate.vid .frame>img#plate,#gate.vid .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .bgv{display:none}
-#gate.vid .bgv{display:block;opacity:0;transition:opacity .6s ease}
+#gate.vid .bgv{display:block;opacity:0;transition:opacity .3s ease}
 #gate.vid .bgv.on{opacity:1}
 #gate.vid .cq{container-type:size}
 #gate.vid .gamb{display:none}
@@ -368,17 +369,8 @@ body.paused *{animation-play-state:paused!important}
 #gate.vid .wbact{position:absolute;left:4%;right:4%;top:77%;padding:0}
 #gate.vid.returning .col{grid-template-rows:none}
 /* Save the Date: video background with the golden dividers restored as overlays */
-#p12{background-image:none}
-#p12 .pvid{position:absolute;inset:0;z-index:-1;overflow:hidden}
-#p12 .pvid>img:first-child,#p12 .pvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-#p12 .pvid video{opacity:0;transition:opacity .6s ease}
-#p12 .pvid video.on{opacity:1}
-#p12 .pdiv{position:absolute;left:20%;width:60%;height:4%;object-fit:contain}
-#p12 .pdiv.d1{top:26.5%}#p12 .pdiv.d2{top:59.8%}
-#motionB{position:fixed;z-index:60;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:36px;padding:6px 12px;border:1px solid #b8862f99;border-radius:20px;background:#fffaf0b3;color:var(--maroon);font:400 10px/1 Marcellus,serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-body:not(.gated) #motionB{left:14px;transform:none}
 body.onvid:not(.gated) .petal{display:none}
-@media (prefers-reduced-motion:reduce){ .bgv,#p12 .pvid video{display:none!important} #motionB{display:none} }
+@media (prefers-reduced-motion:reduce){ .bgv{display:none!important} }
 #gate.vid .wbact .openbtn{position:static;left:auto;top:auto;transform:none;font-size:14px;padding:10px 20px}
 #gate.vid .wbact .chip{font-size:13px}
 
@@ -401,5 +393,45 @@ body.paused .sway i{animation-play-state:paused}
 
 /* ================= DI-04-IMP-005 R01: supplied pastel opening ================= */
 #gate.baked .ringbox,#gate.baked .gdiv,#gate.baked .gheading{display:none!important}
-#gate.vid.baked .col{background:#f2d9cf}
+#gate.vid.baked .col{background:linear-gradient(#ebc9c9,#f3d4c4 50%,#e9cba8)}   /* theme-matched loading state, not a photograph */
+#gate.vid #plate{opacity:0}
+#gate.vid.fb #plate{opacity:1;transition:opacity .4s ease}
 .gplay{position:absolute;left:50%;top:70%;transform:translateX(-50%);z-index:3;min-height:44px;padding:8px 20px;border:1.5px solid #d5af64;border-radius:999px;background:#fffaf0e6;color:var(--maroon);font:400 15px/1.2 Marcellus,serif;letter-spacing:.06em;cursor:pointer}
+
+/* ================= DI-04-IMP-006 ================= */
+/* R03: golden dividers are in-flow images inside each page's own blocks. --dh is the divider's height, so a divider can sit in the gap
+   above/below a block without changing where the block's text sits. */
+.gdivider{display:block;--dw:min(58vw,232px);--dh:calc(var(--dw) * 66 / 564);width:var(--dw);height:var(--dh);margin:0 auto;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
+.heading .gdivider{margin:6px auto calc(-1 * var(--dh) - 6px)}
+.caption>.gdivider,[data-flow]>.gdivider.d2{margin:calc(-1 * var(--dh) - 12px) auto 12px}
+#p14 .timeline>.gdivider{margin:6px auto 0;justify-self:center}
+#p16 .bottom>.gdivider{margin:0 auto 10px}
+#p03 .label .gdivider{margin:8px auto 0}
+#p03 .children{flex-wrap:wrap;align-content:flex-end}
+#p03 .children>.gdivider{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin:0 0 8px}
+/* P02: normal flow, so the Tamil verse, its English meaning and both dividers can never overlap */
+#p02.on{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:calc(var(--vh,100svh) * .115) 9% calc(var(--vh,100svh) * .25)}
+#p02 .sacred,#p02 .kural{position:static;transform:none;width:100%}
+#p02 .sacred .gdivider{margin:10px auto 0}
+#p02 .kural{margin:auto 0;padding:14px 0}
+#p02 .kural .gdivider{margin:12px auto 10px}
+/* P17 (final page): artwork takes the space that is left, the message, names and every action stay above the peacocks */
+#p17.on{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:calc(var(--vh,100svh) * .115) 8% calc(var(--vh,100svh) * .245)}
+#p17 .heading{position:static;width:100%;height:auto;min-height:0;flex:0 0 auto}
+#p17 .picture{position:relative;top:auto;left:auto;transform:none;width:100%;height:auto;flex:1 1 150px;min-height:150px;margin:8px 0 0}
+#p17 .caption{position:static;width:100%;flex:0 0 auto;margin:0}
+#p17 .caption>.gdivider{margin:10px auto 8px}
+#p17 .tylinks{flex-wrap:wrap;gap:8px;margin:8px 0 0}
+#p17 .tylinks span{display:none}
+#p17 .tylinks a{min-height:44px;padding:0 14px;border:1px solid var(--gold);border-radius:40px;background:#fffaf0e6;color:var(--maroon);text-decoration:none;font-size:11.5px;letter-spacing:.07em}
+@media (max-width:375px){ .gdivider{--dw:min(56vw,200px)} }
+#p17 .heading .gdivider{margin:6px auto 0}
+#p03 .children>.gdivider{width:var(--dw);height:var(--dh)}
+#p11 .picture{top:30.4%}
+#p11 .names{top:65.4%}
+@media (max-height:700px){ .gdivider{--dw:min(50vw,176px)} #p11 h2.t{font-size:35px;line-height:1} #p11 .heading{left:12%;right:12%} }
+#p11 .picture{height:31%}
+#p11 .names>.gdivider{margin:calc(-1 * var(--dh) - 4px) auto 4px}
+@media (max-height:700px){ #p11 .heading{height:auto;top:9.5%} }
+@media (max-height:820px){ #p11 .heading{height:auto;top:9.5%} }
+@media (max-height:700px){ .heading .gdivider{margin:2px auto calc(-1 * var(--dh) - 2px)} }
