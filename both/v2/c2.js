@@ -207,7 +207,7 @@
   /* ---------- Navigation (as Wedding Invitation 2): the page follows the finger, the next page waits beside it;
      taps, arrows and keys use a soft drift and cross-fade. One move at a time. ---------- */
   const NAV = { state: "idle", to: 0, el: null, nb: null, fin: null };
-  const EASE = "cubic-bezier(.22,.8,.24,1)", SOFT = 460;
+  const EASE = "cubic-bezier(.22,.8,.24,1)", SOFT = 350;
   const colW = () => $("pages").clientWidth || innerWidth;
   function place(el, x, anim) { el.style.transition = anim ? `transform 300ms ${EASE}` : "none"; el.style.transform = `translate3d(${x || 0}px,0,0)`; }
   function peek(n, side) {
@@ -219,7 +219,7 @@
   function finish() { if (NAV.state !== "settle") return; clearTimeout(NAV.t); const f = NAV.fin; NAV.fin = null; NAV.state = "idle"; if (f) f(); }
   function settle(to, back, cancel, soft) {
     const el = NAV.el, nb = NAV.nb, w = colW(), dir = back ? 1 : -1, ms = reduced ? 0 : soft ? SOFT : 380;
-    const tr = `transform ${ms}ms ${EASE}, opacity ${ms}ms ease`;
+    const tr = soft ? `opacity ${ms}ms ease-in-out` : `transform ${ms}ms ${EASE}, opacity ${ms}ms ease`;   // button/key turns: opacity crossfade only
     NAV.state = "settle";
     [el, nb].forEach(x => x && (x.style.transition = tr));
     if (cancel || !nb) {
@@ -227,7 +227,7 @@
       if (nb) { nb.style.transform = `translate3d(${back ? -w : w}px,0,0)`; nb.style.opacity = ""; }
       NAV.fin = () => { el.style.transition = el.style.transform = el.style.opacity = ""; unpeek(); };
     } else {
-      const off = soft ? 42 : w;
+      const off = soft ? 0 : w;
       el.style.transform = `translate3d(${dir * off}px,0,0)`; el.style.opacity = "0";
       nb.style.transform = "translate3d(0,0,0)"; nb.style.opacity = "1";
       NAV.fin = () => { el.style.transition = el.style.transform = el.style.opacity = ""; if (nb) nb.style.opacity = ""; show(to, back); };
@@ -243,7 +243,7 @@
     back = back == null ? n < cur : back;
     const start = () => {
       NAV.el = sec(cur); NAV.nb = peek(n, back ? -1 : 1);
-      NAV.nb.style.transform = `translate3d(${back ? -42 : 42}px,0,0)`; NAV.nb.style.opacity = "0";
+      NAV.nb.style.transform = `translate3d(0,0,0)`; NAV.nb.style.opacity = "0";
       void NAV.nb.offsetWidth;
       settle(n, back, false, true);
     };
